@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:get/get.dart';
+
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
+
+class FlutterWaveWebPaymentScreen extends StatelessWidget {
+  FlutterWaveWebPaymentScreen({super.key});
+
+  final controller = Get.put(DepositController());
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (value) {
+        if (!value) {
+          Get.offAllNamed(Routes.bottomNavBarScreen);
+        }
+      },
+      child: Scaffold(
+        appBar: AppBarWidget(
+          homeButtonShow: false,
+          text: Strings.flutterwavePayment,
+          onTapLeading: () {
+            Get.offAllNamed(Routes.bottomNavBarScreen);
+          },
+        ),
+        body: Obx(
+          () => controller.isLoading
+              ? const CustomLoadingAPI()
+              : _bodyWidget(context),
+        ),
+      ),
+    );
+  }
+
+  _bodyWidget(BuildContext context) {
+    final data = controller.addMoneyInsertFlutterWaveModel.data;
+    var paymentUrl = data.url;
+
+    return InAppWebView(
+      initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
+      onWebViewCreated: (InAppWebViewController controller) {},
+      onProgressChanged: (InAppWebViewController controller, int progress) {},
+      onLoadStop: (controller, url) {
+        if (url.toString().contains('/callback')) {
+          StatusScreen.show(
+            context: context,
+            subTitle: Strings.yourMoneyAddedSucces.tr,
+            onPressed: () {
+              Get.offAllNamed(Routes.bottomNavBarScreen);
+            },
+          );
+        }
+      },
+    );
+  }
+}
