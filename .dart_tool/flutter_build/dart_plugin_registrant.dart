@@ -3,25 +3,30 @@
 // This file is generated from template in file `flutter_tools/lib/src/flutter_plugins.dart`.
 //
 
-// @dart = 3.3
+// @dart = 3.5
 
 import 'dart:io'; // flutter_ignore: dart_io_import.
+import 'package:flutter_inappwebview_android/flutter_inappwebview_android.dart';
 import 'package:image_picker_android/image_picker_android.dart';
 import 'package:local_auth_android/local_auth_android.dart';
 import 'package:path_provider_android/path_provider_android.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:flutter_inappwebview_ios/flutter_inappwebview_ios.dart';
 import 'package:image_picker_ios/image_picker_ios.dart';
-import 'package:local_auth_ios/local_auth_ios.dart';
+import 'package:local_auth_darwin/local_auth_darwin.dart';
 import 'package:path_provider_foundation/path_provider_foundation.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:connectivity_plus_linux/connectivity_plus_linux.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:file_selector_linux/file_selector_linux.dart';
+import 'package:flutter_local_notifications_linux/flutter_local_notifications_linux.dart';
 import 'package:image_picker_linux/image_picker_linux.dart';
 import 'package:path_provider_linux/path_provider_linux.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher_linux/url_launcher_linux.dart';
 import 'package:file_selector_macos/file_selector_macos.dart';
+import 'package:flutter_inappwebview_macos/flutter_inappwebview_macos.dart';
 import 'package:image_picker_macos/image_picker_macos.dart';
+import 'package:local_auth_darwin/local_auth_darwin.dart';
 import 'package:path_provider_foundation/path_provider_foundation.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:file_selector_windows/file_selector_windows.dart';
@@ -37,6 +42,15 @@ class _PluginRegistrant {
   @pragma('vm:entry-point')
   static void register() {
     if (Platform.isAndroid) {
+      try {
+        AndroidInAppWebViewPlatform.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_inappwebview_android` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
       try {
         ImagePickerAndroid.registerWith();
       } catch (err) {
@@ -75,6 +89,15 @@ class _PluginRegistrant {
 
     } else if (Platform.isIOS) {
       try {
+        IOSInAppWebViewPlatform.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_inappwebview_ios` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
         ImagePickerIOS.registerWith();
       } catch (err) {
         print(
@@ -84,10 +107,10 @@ class _PluginRegistrant {
       }
 
       try {
-        LocalAuthIOS.registerWith();
+        LocalAuthDarwin.registerWith();
       } catch (err) {
         print(
-          '`local_auth_ios` threw an error: $err. '
+          '`local_auth_darwin` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }
@@ -112,10 +135,10 @@ class _PluginRegistrant {
 
     } else if (Platform.isLinux) {
       try {
-        ConnectivityLinux.registerWith();
+        ConnectivityPlusLinuxPlugin.registerWith();
       } catch (err) {
         print(
-          '`connectivity_plus_linux` threw an error: $err. '
+          '`connectivity_plus` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }
@@ -125,6 +148,15 @@ class _PluginRegistrant {
       } catch (err) {
         print(
           '`file_selector_linux` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
+        LinuxFlutterLocalNotificationsPlugin.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_local_notifications_linux` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }
@@ -176,10 +208,28 @@ class _PluginRegistrant {
       }
 
       try {
+        MacOSInAppWebViewPlatform.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_inappwebview_macos` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
         ImagePickerMacOS.registerWith();
       } catch (err) {
         print(
           '`image_picker_macos` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
+        LocalAuthDarwin.registerWith();
+      } catch (err) {
+        print(
+          '`local_auth_darwin` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }

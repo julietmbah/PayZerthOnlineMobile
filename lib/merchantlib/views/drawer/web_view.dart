@@ -38,7 +38,7 @@ class WebScreen extends StatelessWidget {
 
   _bodyWidget(BuildContext context) {
     return InAppWebView(
-      initialUrlRequest: URLRequest(url: Uri.parse(url)),
+      initialUrlRequest: URLRequest(url: WebUri(url)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},
     );
