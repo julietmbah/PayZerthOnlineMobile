@@ -1,4 +1,10 @@
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart'
+    as merchant_controller;
+import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart'
+    as merchantSplashScreen;
+import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart'
+    as agentSplashScreen;
 import 'package:qrpay/widgets/others/glass_widget.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
@@ -63,6 +69,30 @@ class _SignInScreenState extends State<SignInScreen> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Get.to(agentSplashScreen.SplashScreen());
+                    },
+                    child: const Text(
+                      'Agents',
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Get.to(merchantSplashScreen.SplashScreen());
+                    },
+                    child: const Text(
+                      'Merchants',
+                    ),
+                  ),
+                ],
+              ),
+            ),
             _logoWidget(
               context,
               logoHeight: height * 0.27,
@@ -89,7 +119,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
   _logoWidget(BuildContext context, {required double logoHeight}) {
     return Container(
-      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 1.2),
+      // margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 1.2),
       height: logoHeight,
       padding: EdgeInsets.only(
         top: Dimensions.marginSizeVertical * 3,
@@ -238,7 +268,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   fontWeight: FontWeight.w500,
                 ),
                 children: [
-                  WidgetSpan( 
+                  WidgetSpan(
                     child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: Dimensions.widthSize * 0.3,

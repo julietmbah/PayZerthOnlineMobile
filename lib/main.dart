@@ -9,8 +9,9 @@ import 'package:qrpay/routes/routes.dart';
 
 import 'backend/services/notification_service.dart';
 import 'backend/utils/network_check/dependency_injection.dart';
-import 'controller/app_settings/app_settings_controller.dart';
-import 'language/language_controller.dart';
+import 'controller/app_settings/app_settings_controller.dart'
+    as general_controller;
+import 'language/language_controller.dart' as language_controller;
 import 'utils/theme.dart';
 
 void main() async {
@@ -79,13 +80,15 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         getPages: Routes.list,
         initialBinding: BindingsBuilder(
           () {
-            Get.put(LanguageController());
-            Get.put(AppSettingsController(), permanent: true);
+            Get.put(language_controller.LanguageController());
+            Get.put(general_controller.AppSettingsController(),
+                permanent: true);
           },
         ),
         builder: (context, widget) {
           ScreenUtil.init(context);
-          final languageController = Get.find<LanguageController>();
+          final languageController =
+              Get.find<language_controller.LanguageController>();
           return Obx(
             () => MediaQuery(
               data: MediaQuery.of(context)
