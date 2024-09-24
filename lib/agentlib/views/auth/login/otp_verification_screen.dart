@@ -6,17 +6,17 @@ import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/utils/custom_style.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/auth/login/otp_reset_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/responsive_layout.dart';
-import '../../../utils/size.dart';
-import '../../../widgets/appbar/back_button.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/text_labels/title_heading2_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/auth/login/otp_reset_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/appbar/back_button.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class ResetOtpScreen extends StatelessWidget {
   ResetOtpScreen({Key? key}) : super(key: key);
