@@ -7,17 +7,17 @@ import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart'
     as agentSplashScreen;
 import 'package:qrpay/widgets/others/glass_widget.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/auth/login/signin_controller.dart';
-import '../../../controller/fingerprint/fingerprint_controller.dart';
-import '../../../language/language_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/basic_screen_imports.dart';
-import '../../../utils/responsive_layout.dart';
-import '../../../widgets/buttons/custom_text_button.dart';
-import '../../../widgets/inputs/password_input_widget.dart';
-import '../../../widgets/logo/basic_logo_widget.dart';
+import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/controller/auth/login/signin_controller.dart';
+import 'package:qrpay/controller/fingerprint/fingerprint_controller.dart';
+import 'package:qrpay/language/language_controller.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/utils/basic_screen_imports.dart';
+import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/buttons/custom_text_button.dart';
+import 'package:qrpay/widgets/inputs/password_input_widget.dart';
+import 'package:qrpay/widgets/logo/basic_logo_widget.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -76,7 +76,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      Get.to(agentSplashScreen.SplashScreen());
+                      Get.off(agentSplashScreen.SplashScreen());
                     },
                     child: const Text(
                       'Agents',
@@ -84,7 +84,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      Get.to(merchantSplashScreen.SplashScreen());
+                      Get.off(merchantSplashScreen.SplashScreen());
                     },
                     child: const Text(
                       'Merchants',
