@@ -7,12 +7,12 @@ import 'package:get_storage/get_storage.dart';
 import 'package:pusher_beams/pusher_beams.dart';
 import 'package:qrpay/routes/routes.dart';
 
-import 'backend/services/notification_service.dart';
-import 'backend/utils/network_check/dependency_injection.dart';
-import 'controller/app_settings/app_settings_controller.dart'
+import 'package:qrpay/backend/services/notification_service.dart';
+import 'package:qrpay/backend/utils/network_check/dependency_injection.dart';
+import 'package:qrpay/controller/app_settings/app_settings_controller.dart'
     as general_controller;
-import 'language/language_controller.dart' as language_controller;
-import 'utils/theme.dart';
+import 'package:qrpay/language/language_controller.dart' as language_controller;
+import 'package:qrpay/utils/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
