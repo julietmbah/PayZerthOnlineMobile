@@ -638,6 +638,10 @@ rename_app
 2.12
 file:///home/martins/.pub-cache/hosted/pub.dev/rename_app-1.6.1/
 file:///home/martins/.pub-cache/hosted/pub.dev/rename_app-1.6.1/lib/
+restart_app
+3.0
+file:///home/martins/.pub-cache/hosted/pub.dev/restart_app-1.2.1/
+file:///home/martins/.pub-cache/hosted/pub.dev/restart_app-1.2.1/lib/
 rxdart
 2.12
 file:///home/martins/.pub-cache/hosted/pub.dev/rxdart-0.27.7/

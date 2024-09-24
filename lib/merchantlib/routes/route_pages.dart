@@ -16,26 +16,26 @@ import 'package:qrpay/merchantlib/views/profile/profile_screen.dart';
 import 'package:qrpay/merchantlib/views/profile/update_kyc_screen.dart';
 import 'package:qrpay/merchantlib/views/profile/update_profile_screen.dart';
 
-import '../backend/services/api_endpoint.dart';
-import '../bindings/splash_screen_binding.dart';
-import '../utils/strings.dart';
-import '../views/auth/kyc_from/kyc_from_screen.dart';
-import '../views/auth/login/email_verification_screen.dart';
-import '../views/auth/login/reset_password_screen.dart';
-import '../views/auth/login/signin_screen.dart';
-import '../views/categories/pay_link/payment_log/payment_log_screen.dart';
-import '../views/categories/pay_link/payments_edit/payments_edit_screen.dart';
-import '../views/categories/pay_link/payments_screen.dart';
-import '../views/categories/received_money/money_received_screen.dart';
-import '../views/categories/withdraw/withdraw_flutterwave_screen.dart';
-import '../views/categories/withdraw/withdraw_manual_payment_screen.dart';
-import '../views/categories/withdraw/withdraw_screen.dart';
-import '../views/drawer/api_key_screen.dart';
-import '../views/drawer/gateway_settings_screen.dart';
-import '../views/drawer/web_view.dart';
-import '../views/onboard/onboard_screen.dart';
-import '../views/profile/2fa/two_fa_otp_screen.dart';
-import '../views/splash_screen/splash_screen.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/bindings/splash_screen_binding.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/views/auth/kyc_from/kyc_from_screen.dart';
+import 'package:qrpay/merchantlib/views/auth/login/email_verification_screen.dart';
+import 'package:qrpay/merchantlib/views/auth/login/reset_password_screen.dart';
+import 'package:qrpay/merchantlib/views/auth/login/signin_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/pay_link/payment_log/payment_log_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/pay_link/payments_edit/payments_edit_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/pay_link/payments_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/received_money/money_received_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/withdraw/withdraw_flutterwave_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/withdraw/withdraw_manual_payment_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/withdraw/withdraw_screen.dart';
+import 'package:qrpay/merchantlib/views/drawer/api_key_screen.dart';
+import 'package:qrpay/merchantlib/views/drawer/gateway_settings_screen.dart';
+import 'package:qrpay/merchantlib/views/drawer/web_view.dart';
+import 'package:qrpay/merchantlib/views/onboard/onboard_screen.dart';
+import 'package:qrpay/merchantlib/views/profile/2fa/two_fa_otp_screen.dart';
+import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart';
 
 class RoutePageList {
   static var list = [

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:qrpay/main.dart';
+import 'package:restart_app/restart_app.dart';
 
 class AppController extends GetxController {
   var appType = AppType.MyApp.obs; // Observable to track the current app
@@ -15,10 +15,14 @@ class AppController extends GetxController {
   }
 
   // Method to switch apps and save the selection
-  void switchApp(AppType newApp) {
+  void switchApp(AppType newApp, [bool restart = true]) {
     final box = GetStorage();
     box.write('lastApp', newApp.name);
-    appType.value = newApp;
+    if (!restart) {
+      appType.value = newApp;
+    } else {
+      Restart.restartApp();
+    }
   }
 }
 

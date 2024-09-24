@@ -60,6 +60,7 @@ dependencies:
   loading_animation_widget: ^1.2.0+4
   lottie: ^3.1.2
   dropdown_button2: ^2.3.9
+  restart_app: ^1.2.1
 
   #merchant app side packages
   #logger: ^1.1.0
