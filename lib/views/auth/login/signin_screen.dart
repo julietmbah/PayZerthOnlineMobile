@@ -1,4 +1,5 @@
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/app_controller.dart';
 import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart'
     as merchant_controller;
 import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart'
@@ -76,7 +77,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      Get.off(agentSplashScreen.SplashScreen());
+                      changeApp(AppType.MyAgentApp);
                     },
                     child: const Text(
                       'Agents',
@@ -84,7 +85,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      Get.off(merchantSplashScreen.SplashScreen());
+                      changeApp(AppType.MyMerchantApp);
                     },
                     child: const Text(
                       'Merchants',

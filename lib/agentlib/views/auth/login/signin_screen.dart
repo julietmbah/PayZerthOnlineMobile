@@ -10,6 +10,7 @@ import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/others/glass_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/app_controller.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
 import '../../../controller/auth/login/signin_controller.dart';
@@ -64,9 +65,34 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
+
             _logoWidget(
               context,
               logoHeight: height * 0.27,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      changeApp(AppType.MyApp);
+                    },
+                    child: const Text(
+                      'Customers',
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      changeApp(AppType.MyMerchantApp);
+                    },
+                    child: const Text(
+                      'Merchants',
+                    ),
+                  ),
+                ],
+              ),
             ),
             _bottomContainerWidget(
               context,

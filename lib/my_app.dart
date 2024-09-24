@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pusher_beams/pusher_beams.dart';
 import 'package:qrpay/backend/services/notification_service.dart';
-import 'package:qrpay/controller/app_settings/app_settings_controller.dart' as general_controller;
-import 'package:qrpay/language/language_controller.dart' as language_controller;
+import 'package:qrpay/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/language/language_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/theme.dart';
 
@@ -56,15 +56,15 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         getPages: Routes.list,
         initialBinding: BindingsBuilder(
           () {
-            Get.put(language_controller.LanguageController());
-            Get.put(general_controller.AppSettingsController(),
+            Get.put(LanguageController());
+            Get.put(AppSettingsController(),
                 permanent: true);
           },
         ),
         builder: (context, widget) {
           ScreenUtil.init(context);
           final languageController =
-              Get.find<language_controller.LanguageController>();
+              Get.find<LanguageController>();
           return Obx(
             () => MediaQuery(
               data: MediaQuery.of(context)
