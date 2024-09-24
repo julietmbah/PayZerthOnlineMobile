@@ -27,8 +27,9 @@ class AppController extends GetxController {
 }
 
 // Example function to switch between apps
-void changeApp(AppType appType) {
-  Get.find<AppController>().switchApp(appType);
+void changeApp(AppType appType, [bool restart = true]) {
+    final box = GetStorage();
+   box.write('lastApp', appType.name).then((value) => Restart.restartApp(),);
 }
 
 enum AppType { MyApp, MyMerchantApp, MyAgentApp }
