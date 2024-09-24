@@ -1,8 +1,8 @@
 import 'package:get_storage/get_storage.dart';
 
-import '../utils/basic_screen_imports.dart';
-import 'language_model.dart';
-import 'language_service.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/language/language_model.dart';
+import 'package:qrpay/agentlib/language/language_service.dart';
 
 class LanguageController extends GetxController {
   RxString selectedLanguage = "".obs; // Selected language is English

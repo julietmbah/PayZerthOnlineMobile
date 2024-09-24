@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../language/language_controller.dart';
-import '../../utils/custom_style.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
 
 class TitleHeading4Widget extends StatelessWidget {
   const TitleHeading4Widget({
