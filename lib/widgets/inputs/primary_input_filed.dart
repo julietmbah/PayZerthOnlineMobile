@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 
-import '../../language/language_controller.dart';
+import 'package:qrpay/language/language_controller.dart';
 
 class PrimaryInputWidget extends StatefulWidget {
   final String hint, icon, label;

@@ -1,0 +1,1 @@
+ /home/amo/development/kpie-projects/PayZerthOnlineMobile/.dart_tool/flutter_build/7c54a0b6059fc0c8e21537de1c26beda/native_assets.yaml: 
