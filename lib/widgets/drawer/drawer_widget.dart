@@ -103,7 +103,7 @@ class CustomDrawer extends StatelessWidget {
       children: [
         TitleHeading3Widget(
           text: data.user.username,
-          fontSize: Dimensions.headingTextSize2,
+          fontSize: Dimensions.headingTextSize3,
         ),
         FittedBox(
           child: Padding(

@@ -178,11 +178,11 @@ class DashboardScreen extends StatelessWidget {
                 padding: EdgeInsets.only(top: Dimensions.marginSizeVertical),
                 style: Get.isDarkMode
                     ? CustomStyle.darkHeading3TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize2 * 0.9,
+                        fontSize: Dimensions.headingTextSize3 * 0.9,
                         fontWeight: FontWeight.w500,
                       )
                     : CustomStyle.lightHeading3TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize2 * 0.9,
+                        fontSize: Dimensions.headingTextSize3 * 0.9,
                         fontWeight: FontWeight.w500,
                       ),
               ),
