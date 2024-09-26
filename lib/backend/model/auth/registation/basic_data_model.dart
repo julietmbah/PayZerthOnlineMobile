@@ -1,7 +1,7 @@
 class BasicDataModel {
   BasicDataModel({
     required this.message,
-    required this.data,   
+    required this.data,
   });
 
   Message message;
@@ -26,20 +26,18 @@ class Data {
     required this.registerKycFields,
     required this.countries,
   });
-  
   bool emailVerification;
   bool kycVerification;
   dynamic mobileCode;
-  RegisterKycFields? registerKycFields; // Make it nullable
+  RegisterKycFields registerKycFields;
   List<Country> countries;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         emailVerification: json["email_verification"],
         kycVerification: json["kyc_verification"],
         mobileCode: json["mobile_code"],
-        registerKycFields: json["register_kyc_fields"] != null
-            ? RegisterKycFields.fromJson(json["register_kyc_fields"])
-            : null, // Handle null case
+        registerKycFields:
+            RegisterKycFields.fromJson(json["register_kyc_fields"]),
         countries: List<Country>.from(
             json["countries"].map((x) => Country.fromJson(x))),
       );
@@ -48,7 +46,7 @@ class Data {
         "email_verification": emailVerification,
         "kyc_verification": kycVerification,
         "mobile_code": mobileCode,
-        "register_kyc_fields": registerKycFields?.toJson(), // Handle null case
+        "register_kyc_fields": registerKycFields.toJson(),
         "countries": List<dynamic>.from(countries.map((x) => x.toJson())),
       };
 }
@@ -82,7 +80,7 @@ class Country {
         iso2: json["iso2"],
       );
 
-Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
         "mobile_code": mobileCode,
@@ -92,7 +90,6 @@ Map<String, dynamic> toJson() => {
         "iso2": iso2,
       };
 }
-
 
 class RegisterKycFields {
   RegisterKycFields({

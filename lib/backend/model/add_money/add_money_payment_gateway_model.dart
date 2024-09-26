@@ -29,21 +29,19 @@ class AddMoneyPaymentGatewayModel {
 
 class Data {
   dynamic baseCurr;
-  int baseCurrRate;
+  dynamic baseCurrRate;
   dynamic defaultImage;
   dynamic imagePath;
-  UserWallet userWallet;
   List<Gateway> gateways;
-  List<Transactionss> transactionss;
+  List<Transactions> transactions;
 
   Data({
     required this.baseCurr,
     required this.baseCurrRate,
     required this.defaultImage,
     required this.imagePath,
-    required this.userWallet,
     required this.gateways,
-    required this.transactionss,
+    required this.transactions,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -51,11 +49,10 @@ class Data {
         baseCurrRate: json["base_curr_rate"],
         defaultImage: json["default_image"] ?? "",
         imagePath: json["image_path"] ?? "",
-        userWallet: UserWallet.fromJson(json["userWallet"]),
         gateways: List<Gateway>.from(
             json["gateways"].map((x) => Gateway.fromJson(x))),
-        transactionss: List<Transactionss>.from(
-            json["transactionss"].map((x) => Transactionss.fromJson(x))),
+        transactions: List<Transactions>.from(
+            json["transactions"].map((x) => Transactions.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -63,10 +60,8 @@ class Data {
         "base_curr_rate": baseCurrRate,
         "default_image": defaultImage,
         "image_path": imagePath,
-        "userWallet": userWallet.toJson(),
         "gateways": List<dynamic>.from(gateways.map((x) => x.toJson())),
-        "transactionss":
-            List<dynamic>.from(transactionss.map((x) => x.toJson())),
+        "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
       };
 }
 
@@ -123,6 +118,7 @@ class Gateway {
 
 class Currency {
   int id;
+  int crypto;
   int paymentGatewayId;
   dynamic type;
   dynamic name;
@@ -141,6 +137,7 @@ class Currency {
   Currency({
     required this.id,
     required this.paymentGatewayId,
+    required this.crypto,
     required this.type,
     required this.name,
     required this.alias,
@@ -158,6 +155,7 @@ class Currency {
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
         id: json["id"],
+        crypto: json["crypto"],
         paymentGatewayId: json["payment_gateway_id"],
         type: json["type"] ?? "",
         name: json["name"] ?? "",
@@ -165,11 +163,11 @@ class Currency {
         currencyCode: json["currency_code"] ?? "",
         currencySymbol: json["currency_symbol"] ?? "",
         image: json["image"] ?? "",
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        rate: json["rate"]?.toDouble(),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        rate: double.parse(json["rate"] ?? "0.0"),
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
       );
@@ -193,7 +191,7 @@ class Currency {
       };
 }
 
-class Transactionss {
+class Transactions {
   int id;
   dynamic trx;
   dynamic gatewayName;
@@ -208,7 +206,7 @@ class Transactionss {
   StatusInfo statusInfo;
   dynamic rejectionReason;
 
-  Transactionss({
+  Transactions({
     required this.id,
     required this.trx,
     required this.gatewayName,
@@ -224,7 +222,7 @@ class Transactionss {
     required this.rejectionReason,
   });
 
-  factory Transactionss.fromJson(Map<String, dynamic> json) => Transactionss(
+  factory Transactions.fromJson(Map<String, dynamic> json) => Transactions(
         id: json["id"],
         trx: json["trx"] ?? "",
         gatewayName: json["gateway_name"] ?? "",
@@ -278,26 +276,6 @@ class StatusInfo {
         "success": success,
         "pending": pending,
         "rejected": rejected,
-      };
-}
-
-class UserWallet {
-  double balance;
-  dynamic currency;
-
-  UserWallet({
-    required this.balance,
-    required this.currency,
-  });
-
-  factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]?.toDouble(),
-        currency: json["currency"] ?? "",
-      );
-
-  Map<String, dynamic> toJson() => {
-        "balance": balance,
-        "currency": currency,
       };
 }
 

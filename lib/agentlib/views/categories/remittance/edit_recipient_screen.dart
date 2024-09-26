@@ -261,6 +261,7 @@ class EditRecipientScreen extends StatelessWidget {
             if (formKey.currentState!.validate()) {
               controller.recipientUpdateApiProcess().then((value) {
                 myRecipientController.getMyRecipientData();
+                // ignore: use_build_context_synchronously
                 Navigator.pop(context);
               });
             }

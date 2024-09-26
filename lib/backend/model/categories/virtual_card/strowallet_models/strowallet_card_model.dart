@@ -24,20 +24,20 @@ class Data {
   CardBasicInfo cardBasicInfo;
   List<MyCard> myCards;
   User user;
-  UserWallet userWallet;
   CardCharge cardCharge;
   List<Transaction> transactions;
   bool cardCreateAction;
+  List<SupportedCurrency> supportedCurrency;
 
   Data({
     required this.baseCurr,
     required this.cardBasicInfo,
     required this.myCards,
     required this.user,
-    required this.userWallet,
     required this.cardCharge,
     required this.transactions,
     required this.cardCreateAction,
+    required this.supportedCurrency,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -46,11 +46,13 @@ class Data {
         myCards:
             List<MyCard>.from(json["myCards"].map((x) => MyCard.fromJson(x))),
         user: User.fromJson(json["user"]),
-        userWallet: UserWallet.fromJson(json["userWallet"]),
         cardCharge: CardCharge.fromJson(json["cardCharge"]),
         transactions: List<Transaction>.from(
             json["transactions"].map((x) => Transaction.fromJson(x))),
         cardCreateAction: json['card_create_action'] ?? false,
+        supportedCurrency: List<SupportedCurrency>.from(
+            json["supported_currency"]
+                .map((x) => SupportedCurrency.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -58,10 +60,11 @@ class Data {
         "card_basic_info": cardBasicInfo.toJson(),
         "myCards": List<dynamic>.from(myCards.map((x) => x.toJson())),
         "user": user.toJson(),
-        "userWallet": userWallet.toJson(),
         "cardCharge": cardCharge.toJson(),
         "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
         "card_create_action": cardCreateAction,
+        "supported_currency":
+            List<dynamic>.from(supportedCurrency.map((x) => x.toJson())),
       };
 }
 
@@ -120,10 +123,10 @@ class CardCharge {
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
+        fixedCharge: double.parse(json["fixed_charge"] ?? '0.0'),
+        percentCharge: double.parse(json["percent_charge"] ?? '0.0'),
+        minLimit: double.parse(json["min_limit"] ?? '0.0'),
+        maxLimit: double.parse(json["max_limit"] ?? '0.0'),
       );
 
   Map<String, dynamic> toJson() => {
@@ -177,7 +180,7 @@ class MyCard {
         cardNumber: json["card_number"],
         expiry: json["expiry"],
         cvv: json["cvv"],
-        balance: json["balance"]?.toDouble() ?? 0.0,
+        balance: json["balance"],
         cardBackDetails: json["card_back_details"],
         siteTitle: json["site_title"],
         siteLogo: json["site_logo"],
@@ -229,7 +232,7 @@ class MyCardStatusInfo {
 class Transaction {
   int id;
   String trx;
-  String transactinType;
+  String transactionType;
   String requestAmount;
   String payable;
   String totalCharge;
@@ -243,7 +246,7 @@ class Transaction {
   Transaction({
     required this.id,
     required this.trx,
-    required this.transactinType,
+    required this.transactionType,
     required this.requestAmount,
     required this.payable,
     required this.totalCharge,
@@ -258,7 +261,7 @@ class Transaction {
   factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
         id: json["id"],
         trx: json["trx"],
-        transactinType: json["transactin_type"],
+        transactionType: json["transaction_type"],
         requestAmount: json["request_amount"],
         payable: json["payable"],
         totalCharge: json["total_charge"],
@@ -273,7 +276,7 @@ class Transaction {
   Map<String, dynamic> toJson() => {
         "id": id,
         "trx": trx,
-        "transactin_type": transactinType,
+        "transaction_type": transactionType,
         "request_amount": requestAmount,
         "payable": payable,
         "total_charge": totalCharge,
@@ -593,26 +596,6 @@ class StrowalletCustomer {
       };
 }
 
-class UserWallet {
-  dynamic balance;
-  String currency;
-
-  UserWallet({
-    this.balance,
-    required this.currency,
-  });
-
-  factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]?.toDouble() ?? 0.0,
-        currency: json["currency"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "balance": balance,
-        "currency": currency,
-      };
-}
-
 class Message {
   List<String> success;
 
@@ -626,5 +609,58 @@ class Message {
 
   Map<String, dynamic> toJson() => {
         "success": List<dynamic>.from(success.map((x) => x)),
+      };
+}
+
+class SupportedCurrency {
+  int id;
+  String country;
+  String name;
+  String code;
+  String type;
+  dynamic rate;
+  int supportedCurrencyDefault;
+  int status;
+  DateTime createdAt;
+  String currencyImage;
+
+  SupportedCurrency({
+    required this.id,
+    required this.country,
+    required this.name,
+    required this.code,
+    required this.type,
+    required this.rate,
+    required this.supportedCurrencyDefault,
+    required this.status,
+    required this.createdAt,
+    required this.currencyImage,
+  });
+
+  factory SupportedCurrency.fromJson(Map<String, dynamic> json) =>
+      SupportedCurrency(
+        id: json["id"],
+        country: json["country"],
+        name: json["name"],
+        code: json["code"],
+        type: json["type"],
+        rate: double.parse(json["rate"] ?? '0.0'),
+        supportedCurrencyDefault: json["default"],
+        status: json["status"],
+        createdAt: DateTime.parse(json["created_at"]),
+        currencyImage: json["currencyImage"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "country": country,
+        "name": name,
+        "code": code,
+        "type": type,
+        "rate": rate,
+        "default": supportedCurrencyDefault,
+        "status": status,
+        "created_at": createdAt.toIso8601String(),
+        "currencyImage": currencyImage,
       };
 }

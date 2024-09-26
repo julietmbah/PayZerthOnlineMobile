@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
@@ -25,24 +27,25 @@ class Otp2FaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
-        canPop: true,
-        onPopInvoked: (value) {
-          Get.close(0);
-        },
-        child: Scaffold(
-          appBar: AppBar(
-            elevation: 0,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            leading: BackButtonWidget(
-              onTap: () {
-                Get.close(0);
-              },
-            ),
+          canPop: true,
+          onPopInvokedWithResult: (isTrue,value) {
+    Get.close(0);
+    },
+      child: Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: Theme
+              .of(context)
+              .scaffoldBackgroundColor,
+          leading: BackButtonWidget(
+            onTap: () {
+              Get.close(0);
+            },
           ),
-          body: _bodyWidget(context),
         ),
+        body: _bodyWidget(context),
       ),
-    );
+    ),);
   }
 
   _bodyWidget(BuildContext context) {
@@ -90,23 +93,25 @@ class Otp2FaScreen extends StatelessWidget {
   }
 
   _continueButtonWidget(BuildContext context) {
-    return Obx(() => controller.isLoading
+    return Obx(() =>
+    controller.isLoading
         ? const CustomLoadingAPI()
         : PrimaryButton(
-            title: Strings.submit,
-            onPressed: () {
-              controller
-                  .twoFAEnabledProcess()
-                  .then((value) => StatusScreen.show(
-                      context: context,
-                      subTitle: Strings.yourTwoSecurityHAsBeenActive.tr,
-                      onPressed: () {
-                        LocalStorage.isLoginSuccess(isLoggedIn: true);
-                        LocalStorage.isLoggedIn();
+      title: Strings.submit,
+      onPressed: () {
+        controller
+            .twoFAEnabledProcess()
+            .then((value) =>
+            StatusScreen.show(
+                context: context,
+                subTitle: Strings.yourTwoSecurityHAsBeenActive.tr,
+                onPressed: () {
+                  LocalStorage.isLoginSuccess(isLoggedIn: true);
+                  LocalStorage.isLoggedIn();
 
-                        Get.offAllNamed(Routes.bottomNavBarScreen);
-                      }));
-            },
-          ));
+                  Get.offAllNamed(Routes.bottomNavBarScreen);
+                }));
+      },
+    ));
   }
 }

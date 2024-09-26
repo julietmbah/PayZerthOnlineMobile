@@ -40,8 +40,8 @@ class NotificationWidget extends StatelessWidget {
                 child: Container(
                   margin: EdgeInsets.only(
                     left: Dimensions.marginSizeVertical * 0.4,
-                    top: Dimensions.marginSizeVertical * 0.5,
-                    bottom: Dimensions.marginSizeVertical * 0.4,
+                    top: Dimensions.marginSizeVertical * 0.4,
+                    bottom: Dimensions.marginSizeVertical * 0.3,
                     right: Dimensions.marginSizeVertical * 0.2,
                   ),
                   alignment: Alignment.center,

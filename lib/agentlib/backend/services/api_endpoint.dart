@@ -1,8 +1,10 @@
 import 'package:qrpay/agentlib/extentions/custom_extentions.dart';
 
 class ApiEndpoint {
+  
   static const String mainDomain = "https://pay.zerth.online";
   static const String baseUrl = "$mainDomain/agent-api";
+
   //! auth
   static String loginURL = '/agent/login'.addBaseURl();
   static String logOutURL = '/agent/logout'.addBaseURl();
@@ -14,8 +16,8 @@ class ApiEndpoint {
   static String checkingUserURL =
       '/agent/forget/password/check/agent'.addBaseURl();
   static String resetPasswordURL = '/agent/forget/reset/password'.addBaseURl();
-  //!register
 
+  //!register
   static String checkRegisterURL = '/agent/register/check/exist'.addBaseURl();
   static String basicDataURL = '/agent/get/basic/data'.addBaseURl();
   static String userKycURL = '/agent/kyc'.addBaseURl();
@@ -91,6 +93,8 @@ class ApiEndpoint {
       '/agent/withdraw/check/flutterwave/bank'.addBaseURlDefault();
   static String automaticWithdrawConfirmURL =
       '/agent/withdraw/automatic/confirmed'.addBaseURl();
+  static String flutterWaveBanksBranchURL =
+      '/agent/withdraw/get/flutterwave/bank/branches'.addBaseURlDefault();
 
   static String billPayInfoURL = '/agent/bill-pay/info'.addBaseURl();
   static String billPayConfirmedURL = '/agent/bill-pay/confirmed'.addBaseURl();
@@ -107,6 +111,8 @@ class ApiEndpoint {
       '/agent/remittance/get/recipient/receiver'.addBaseURl();
   static String remittanceConfirmedURL =
       '/agent/remittance/confirmed'.addBaseURl();
+  static String remittanceGetRecipientURL =
+      '/agent/remittance/get/recipient'.addBaseURl();
 
   /// transactions
   static String transactionLogURL = '/agent/transactions'.addBaseURl();
@@ -241,4 +247,14 @@ class ApiEndpoint {
       '/agent/pusher/beams-auth?user_id='.addBaseURlDefault();
   static String pusherBeamsAuthMain =
       '/agent/pusher/beams-auth'.addBaseURlDefault();
+
+  ///wallet
+  static String walletsURL = '/agent/wallets'.addBaseURl();
+
+  ///money exchange
+  static String moneyExchangeInfoURL = '/agent/money-exchange'.addBaseURl();
+  static String moneyExchangeSubmitURL =
+      '/agent/money-exchange/submit'.addBaseURl();
+  static String getBankInfoURL =
+      '/agent/remittance/get/bank/charges?alias='.addBaseURlDefault();
 }

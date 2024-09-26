@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use, use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/widgets/text_labels/title_heading2_widget.dart';
@@ -28,10 +30,8 @@ class Otp2FaScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
-        onPopInvokedWithResult: (bool didPop, Object? result) {
-          if (didPop) {
-            Get.close(0);
-          }
+        onPopInvoked: (value) {
+          Get.close(0);
         },
         child: Scaffold(
           appBar: AppBar(
@@ -99,20 +99,17 @@ class Otp2FaScreen extends StatelessWidget {
         : PrimaryButton(
             title: Strings.submit,
             onPressed: () {
-              controller.twoFAEnabledProcess().then((value) {
-                if (context.mounted) {
-                  StatusScreen.show(
-                    context: context,
-                    subTitle: Strings.yourTwoSecurityHAsBeenActive.tr,
-                    onPressed: () {
-                      LocalStorages.isLoginSuccess(isLoggedIn: true);
-                      LocalStorages.isLoggedIn();
+              controller
+                  .twoFAEnabledProcess()
+                  .then((value) => StatusScreen.show(
+                      context: context,
+                      subTitle: Strings.yourTwoSecurityHAsBeenActive.tr,
+                      onPressed: () {
+                        LocalStorages.isLoginSuccess(isLoggedIn: true);
+                        LocalStorages.isLoggedIn();
 
-                      Get.offAllNamed(Routes.bottomNavBarScreen);
-                    },
-                  );
-                }
-              });
+                        Get.offAllNamed(Routes.bottomNavBarScreen);
+                      }));
             },
           ));
   }

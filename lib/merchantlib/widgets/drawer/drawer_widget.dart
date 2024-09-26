@@ -142,12 +142,14 @@ class CustomDrawer extends StatelessWidget {
       crossAxisAlignment: crossStart,
       mainAxisAlignment: mainCenter,
       children: [
-        if (dashBoardController.payLink.value) ...[
-          _drawerTileWidget(context, Assets.icon.payLink, Strings.payLink,
-              onTap: () {
-            Get.toNamed(Routes.paymentLogScreen);
-          }),
-        ],
+        _drawerTileWidget(
+          context,
+          Assets.icon.wallet,
+          Strings.myWallets,
+          onTap: () {
+            Get.toNamed(Routes.walletsScreen);
+          },
+        ),
         _drawerTileWidget(context, Assets.icon.tLog, Strings.transactionLog,
             onTap: () {
           Get.toNamed(Routes.transactionLogScreen);

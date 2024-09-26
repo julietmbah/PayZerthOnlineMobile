@@ -40,9 +40,9 @@ class TitleHeading5Widget extends StatelessWidget {
           child: Text(
             languageController.getTranslation(text),
             style: Get.isDarkMode
-                ? CustomStyle.lightHeading5TextStyle.copyWith(
+                ? CustomStyle.darkHeading5TextStyle.copyWith(
                     fontSize: fontSize, fontWeight: fontWeight, color: color)
-                : CustomStyle.darkHeading5TextStyle.copyWith(
+                : CustomStyle.lightHeading5TextStyle.copyWith(
                     fontSize: fontSize, fontWeight: fontWeight, color: color),
             textAlign: textAlign,
             overflow: textOverflow,

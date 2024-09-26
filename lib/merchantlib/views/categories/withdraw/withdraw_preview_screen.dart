@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
-import 'package:qrpay/merchantlib/utils/strings.dart';
 import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/merchantlib/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/merchantlib/widgets/others/preview/information_amount_widget.dart';
-
 import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/dimensions.dart';
+import '../../../utils/strings.dart';
 import '../../../widgets/buttons/primary_button.dart';
 
 class WithdrawPreviewScreen extends StatelessWidget {
@@ -20,7 +19,7 @@ class WithdrawPreviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
         mobileScaffold: Scaffold(
-      appBar: AppBarWidget(text: Strings.preview.tr),
+      appBar: const AppBarWidget(text: Strings.preview),
       body: _bodyWidget(context),
     ));
   }
@@ -30,7 +29,7 @@ class WithdrawPreviewScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.8),
       physics: const BouncingScrollPhysics(),
       children: [
-        _amountWidget(context),
+        _amountWidget(context), 
         _amountInformationWidget(context),
         _buttonWidget(context),
       ],
@@ -43,15 +42,15 @@ class WithdrawPreviewScreen extends StatelessWidget {
 
   _amountInformationWidget(BuildContext context) {
     return amountInformationWidget(
-      information: Strings.amountInformation.tr,
-      enterAmount: Strings.enterAmount.tr,
+      information: Strings.amountInformation,
+      enterAmount: Strings.enterAmount,
       enterAmountRow: controller.enteredAmount,
-      fee: Strings.transferFee.tr,
+      fee: Strings.transferFee,
       feeRow: controller.transferFeeAmount,
-      received: Strings.recipientReceived.tr,
+      received: Strings.willGet,
       receivedRow: controller.youWillGet,
-      total: Strings.totalPayable.tr,
-      totalRow: controller.enteredAmount,
+      total: Strings.totalPayable,
+      totalRow: controller.payableAmount,
     );
   }
 
@@ -61,20 +60,18 @@ class WithdrawPreviewScreen extends StatelessWidget {
         top: Dimensions.marginSizeVertical * 2,
       ),
       child: PrimaryButton(
-          title: Strings.confirm.tr,
-          onPressed: () {
-            if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
-              if (controller.selectedCurrencyAlias.value == "flutterwave-ngn-money-out-automatic" ||
-                  controller.selectedCurrencyAlias.value ==
-                      "flutterwave-usd-money-out-automatic" ||
-                  controller.selectedCurrencyAlias.value ==
-                      "flutterwave-tzs-money-out-automatic") {
-                Get.toNamed(Routes.withdrawFlutterwaveScreen);
-              }
-            } else {
-              Get.toNamed(Routes.withdrawManualPaymentScreen);
+        title: Strings.confirm,
+        onPressed: () {
+          if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
+            if (controller.selectedCurrencyAlias.value
+                .contains('flutterwave')) {
+              Get.toNamed(Routes.withdrawFlutterwaveScreen);
             }
-          }),
+          } else {
+            Get.toNamed(Routes.withdrawManualPaymentScreen);
+          }
+        },
+      ),
     );
   }
 }

@@ -29,10 +29,9 @@ class WithdrawInfoModel {
 
 class Data {
   String baseCurr;
-  int baseCurrRate;
+  dynamic baseCurrRate;
   String defaultImage;
   String imagePath;
-  MerchantWallet merchantWallet;
   List<Gateway> gateways;
   List<dynamic> transactions;
 
@@ -41,7 +40,6 @@ class Data {
     required this.baseCurrRate,
     required this.defaultImage,
     required this.imagePath,
-    required this.merchantWallet,
     required this.gateways,
     required this.transactions,
   });
@@ -51,7 +49,6 @@ class Data {
         baseCurrRate: json["base_curr_rate"],
         defaultImage: json["default_image"],
         imagePath: json["image_path"],
-        merchantWallet: MerchantWallet.fromJson(json["merchantWallet"]),
         gateways: List<Gateway>.from(
             json["gateways"].map((x) => Gateway.fromJson(x))),
         transactions: List<dynamic>.from(json["transactions"].map((x) => x)),
@@ -62,7 +59,6 @@ class Data {
         "base_curr_rate": baseCurrRate,
         "default_image": defaultImage,
         "image_path": imagePath,
-        "merchantWallet": merchantWallet.toJson(),
         "gateways": List<dynamic>.from(gateways.map((x) => x.toJson())),
         "transactions": List<dynamic>.from(transactions.map((x) => x)),
       };
@@ -73,13 +69,13 @@ class Gateway {
   String name;
   dynamic image;
   String slug;
-  int code;
+  dynamic code;
   String type;
   String alias;
   List<String> supportedCurrencies;
   dynamic inputFields;
-  int status;
-  List<Currency> currencies;
+  dynamic status;
+  List<GatewayCurrency> currencies;
 
   Gateway({
     required this.id,
@@ -107,8 +103,8 @@ class Gateway {
             List<String>.from(json["supported_currencies"].map((x) => x)),
         inputFields: json["input_fields"],
         status: json["status"],
-        currencies: List<Currency>.from(
-            json["currencies"].map((x) => Currency.fromJson(x))),
+        currencies: List<GatewayCurrency>.from(
+            json["currencies"].map((x) => GatewayCurrency.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -127,32 +123,34 @@ class Gateway {
       };
 }
 
-class Currency {
+class GatewayCurrency {
   int id;
-  int paymentGatewayId;
+  dynamic paymentGatewayId;
   String type;
+  int crypto;
   String name;
   String alias;
   String currencyCode;
   String currencySymbol;
   dynamic image;
-  int minLimit;
-  int maxLimit;
-  int percentCharge;
-  int fixedCharge;
-  double rate;
+  dynamic minLimit;
+  dynamic maxLimit;
+  dynamic percentCharge;
+  dynamic fixedCharge;
+  dynamic rate;
   DateTime createdAt;
   DateTime updatedAt;
 
-  Currency({
+  GatewayCurrency({
     required this.id,
     required this.paymentGatewayId,
     required this.type,
+    required this.crypto,
     required this.name,
     required this.alias,
     required this.currencyCode,
     required this.currencySymbol,
-    this.image,
+    this.image, 
     required this.minLimit,
     required this.maxLimit,
     required this.percentCharge,
@@ -162,10 +160,12 @@ class Currency {
     required this.updatedAt,
   });
 
-  factory Currency.fromJson(Map<String, dynamic> json) => Currency(
+  factory GatewayCurrency.fromJson(Map<String, dynamic> json) =>
+      GatewayCurrency(
         id: json["id"],
         paymentGatewayId: json["payment_gateway_id"],
         type: json["type"],
+        crypto: json["crypto"],
         name: json["name"],
         alias: json["alias"],
         currencyCode: json["currency_code"],
@@ -175,7 +175,7 @@ class Currency {
         maxLimit: json["max_limit"],
         percentCharge: json["percent_charge"],
         fixedCharge: json["fixed_charge"],
-        rate: json["rate"]?.toDouble(),
+        rate: json["rate"],
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
       );
@@ -184,6 +184,7 @@ class Currency {
         "id": id,
         "payment_gateway_id": paymentGatewayId,
         "type": type,
+        "crypto": crypto,
         "name": name,
         "alias": alias,
         "currency_code": currencyCode,
@@ -209,7 +210,7 @@ class MerchantWallet {
   });
 
   factory MerchantWallet.fromJson(Map<String, dynamic> json) => MerchantWallet(
-        balance: json["balance"]?.toDouble ?? 0.0,
+        balance: json["balance"],
         currency: json["currency"],
       );
 

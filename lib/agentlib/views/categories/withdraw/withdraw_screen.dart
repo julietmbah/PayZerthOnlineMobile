@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/agentlib/utils/responsive_layout.dart';
-import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
+import '/utils/responsive_layout.dart';
+import '/widgets/appbar/appbar_widget.dart';
 import '../../../backend/utils/custom_loading_api.dart';
 import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
 import '../../../language/english.dart';
@@ -38,11 +38,8 @@ class WithdrawScreen extends StatelessWidget {
             debugPrint(controller.selectedCurrencyAlias.value);
             if (controller.amountTextController.text.isNotEmpty) {
               if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
-                if (controller.selectedCurrencyAlias.value == "flutterwave-ngn-money-out-automatic" ||
-                    controller.selectedCurrencyAlias.value ==
-                        "flutterwave-usd-money-out-automatic" ||
-                    controller.selectedCurrencyAlias.value ==
-                        "flutterwave-tzs-money-out-automatic") {
+                if (controller.selectedCurrencyAlias.value
+                    .contains('flutterwave')) {
                   controller.automaticPaymentFlutterwaveInsertProcess();
                 }
               } else {

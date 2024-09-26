@@ -32,19 +32,19 @@ class MerchantPaymentLogScreen extends StatelessWidget {
             height: MediaQuery.of(context).size.height * 0.78,
             child: data.isNotEmpty
                 ? ListView.separated(
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.symmetric(
-                horizontal: Dimensions.paddingSize * .3,
-              ),
-              separatorBuilder: (_, index) => verticalSpace(4),
-              itemCount: data.length,
-              itemBuilder: (_, i) {
-                return _mainListWidget(i, data, context);
-              },
-            )
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Dimensions.paddingSize * .3,
+                    ),
+                    separatorBuilder: (_, index) => verticalSpace(4),
+                    itemCount: data.length,
+                    itemBuilder: (_, i) {
+                      return _mainListWidget(i, data, context);
+                    },
+                  )
                 : NoDataWidget(
-              title: Strings.noTransaction.tr,
-            ),
+                    title: Strings.noTransaction.tr,
+                  ),
           ),
         ],
       ),
@@ -61,47 +61,48 @@ class MerchantPaymentLogScreen extends StatelessWidget {
         children: [
           TransactionWidget(
             status: data[i].status,
-            amount: data[i].payable,
+            amount: data[i].requestAmount,
+            payableAmount: data[i].payable,
             title: data[i].transactionType,
             dateText: DateFormat.d().format(data[i].dateTime),
             transaction: data[i].trx,
-            monthText: DateFormat.MMMM().format(data[i].dateTime),
+            monthText: DateFormat.MMM().format(data[i].dateTime),
           ),
           Obx(() => Visibility(
-            visible: isExpansion.value,
-            child: Container(
-              padding: EdgeInsets.all(Dimensions.paddingSize * .6),
-              decoration: BoxDecoration(
-                color: CustomColor.primaryLightColor.withOpacity(0.9),
-                borderRadius: BorderRadius.circular(Dimensions.radius),
-              ),
-              child: Column(
-                children: [
-                  ExpendedItemWidget(
-                    title: Strings.transactionId.tr,
-                    value: data[i].trx,
+                visible: isExpansion.value,
+                child: Container(
+                  padding: EdgeInsets.all(Dimensions.paddingSize * .6),
+                  decoration: BoxDecoration(
+                    color: CustomColor.primaryLightColor.withOpacity(0.9),
+                    borderRadius: BorderRadius.circular(Dimensions.radius),
                   ),
-                  ExpendedItemWidget(
-                    title: Strings.businessName.tr,
-                    value: data[i].businessName,
+                  child: Column(
+                    children: [
+                      ExpendedItemWidget(
+                        title: Strings.transactionId.tr,
+                        value: data[i].trx,
+                      ),
+                      ExpendedItemWidget(
+                        title: Strings.businessName.tr,
+                        value: data[i].businessName,
+                      ),
+                      ExpendedItemWidget(
+                        title: Strings.sender.tr,
+                        value: data[i].sender,
+                      ),
+                      ExpendedItemWidget(
+                        title: Strings.paymentAmount.tr,
+                        value: data[i].paymentAmount,
+                      ),
+                      ExpendedItemWidget(
+                        title: Strings.timeAndDate.tr,
+                        value:
+                            DateFormat('yyyy-MM-dd').format(data[i].dateTime),
+                      ),
+                    ],
                   ),
-                  ExpendedItemWidget(
-                    title: Strings.sender.tr,
-                    value: data[i].sender,
-                  ),
-                  ExpendedItemWidget(
-                    title: Strings.paymentAmount.tr,
-                    value: data[i].paymentAmount,
-                  ),
-                  ExpendedItemWidget(
-                    title: Strings.timeAndDate.tr,
-                    value:
-                    DateFormat('yyyy-MM-dd').format(data[i].dateTime),
-                  ),
-                ],
-              ),
-            ),
-          ))
+                ),
+              ))
         ],
       ),
     );

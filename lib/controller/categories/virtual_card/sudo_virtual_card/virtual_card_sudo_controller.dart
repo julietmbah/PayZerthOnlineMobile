@@ -1,4 +1,3 @@
-import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
 
@@ -6,10 +5,13 @@ import '../../../../backend/local_storage/local_storage.dart';
 import '../../../../backend/model/categories/virtual_card/virtual_card_flutter_wave/card_transaction_model.dart';
 import '../../../../backend/model/categories/virtual_card/virtual_card_sudo/VirtualCardSudoInfoModel.dart';
 import '../../../../backend/model/categories/virtual_card/virtual_card_sudo/sudo_card_details_model.dart';
+import '../../../../backend/model/wallets/wallets_model.dart';
 import '../../../../backend/services/api_services.dart';
 import '../../../../backend/utils/logger.dart';
 import '../../../../routes/routes.dart';
+import '../../../../utils/basic_screen_imports.dart';
 import '../../../navbar/dashboard_controller.dart';
+import '../../../wallets/wallets_controller.dart';
 
 final log = logger(VirtualSudoCardController);
 
@@ -17,6 +19,8 @@ class VirtualSudoCardController extends GetxController {
   RxString baseCurrency = "".obs;
   List<String> baseCurrencyList = [];
   final dashboardController = Get.find<DashBoardController>();
+  final walletsController = Get.find<WalletsController>();
+  final fundAmountController = TextEditingController();
   RxDouble fee = 0.0.obs;
   RxDouble limitMin = 0.0.obs;
   RxDouble limitMax = 0.0.obs;
@@ -30,7 +34,12 @@ class VirtualSudoCardController extends GetxController {
   RxString cardBackDetails = ''.obs;
   RxString siteTitle = ''.obs;
   RxString siteLogo = ''.obs;
-
+  RxDouble totalCharge = 0.00.obs;
+  RxDouble totalPay = 0.00.obs;
+  List<SupportedCurrency> supportedCurrencyList = [];
+  Rxn<SupportedCurrency> selectedSupportedCurrency = Rxn<SupportedCurrency>();
+  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
   @override
   void onInit() {
     if (LocalStorages.getCardType() == 'sudo') {
@@ -93,7 +102,36 @@ class VirtualSudoCardController extends GetxController {
       cardBackDetails.value = _cardInfoModel.data.cardBasicInfo.cardBackDetails;
       siteTitle.value = _cardInfoModel.data.cardBasicInfo.siteTitle;
       siteLogo.value = _cardInfoModel.data.cardBasicInfo.siteLogo;
+      selectedSupportedCurrency.value =
+          _cardInfoModel.data.supportedCurrency.first;
 
+      for (var v in _cardInfoModel.data.supportedCurrency) {
+        supportedCurrencyList.add(
+          SupportedCurrency(
+            id: v.id,
+            country: v.country,
+            name: v.name,
+            code: v.code,
+            type: v.type,
+            rate: v.rate,
+            supportedCurrencyDefault: v.supportedCurrencyDefault,
+            status: v.status,
+            createdAt: v.createdAt,
+            currencyImage: v.currencyImage,
+          ),
+        );
+      }
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
       update();
     }).catchError((onError) {
       log.e(onError);
@@ -287,5 +325,31 @@ class VirtualSudoCardController extends GetxController {
     _isLoading.value = false;
     update();
     return _cardCreateData;
+  }
+
+  void calculation() {
+    CardCharge data = _cardInfoModel.data.cardCharge;
+    double amount = 0.0;
+
+    if (fundAmountController.text.isNotEmpty) {
+      try {
+        amount = double.parse(fundAmountController.text);
+      } catch (e) {
+        // print('Error parsing double: $e');
+      }
+    }
+
+    percentCharge.value = ((amount / 100) * data.percentCharge);
+    totalCharge.value = (double.parse(data.fixedCharge.toString()) *
+            selectMainWallet.value!.currency.rate) +
+        percentCharge.value;
+
+    totalPay.value = amount + totalCharge.value;
+  }
+
+  updateLimit() {
+    var limit = _cardInfoModel.data.cardCharge;
+    limitMax.value = limit.maxLimit * selectedSupportedCurrency.value!.rate;
+    limitMin.value = limit.minLimit * selectedSupportedCurrency.value!.rate;
   }
 }

@@ -39,6 +39,7 @@ class DepositScreen extends StatelessWidget {
           } else if (controller.selectedCurrencyAlias.contains('flutterwave')) {
             controller.addMoneyFlutterWaveInsertProcess();
           } else if (controller.selectedCurrencyAlias.contains('stripe')) {
+            debugPrint("Stripe is working");
             controller.addMoneyStripeInsertProcess();
           } else if (controller.selectedCurrencyAlias.contains('razorpay')) {
             controller.addMoneyRazorPayInsertProcess();
@@ -51,10 +52,11 @@ class DepositScreen extends StatelessWidget {
           } else if (controller.selectedCurrencyAlias
               .contains('perfect-money')) {
             controller.addMoneyPerfectMoneyInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('paystack')) {
-            controller.addMoneyPayStackInsertProcess();
           } else if (controller.selectedCurrencyAlias.contains('tatum')) {
             controller.tatumProcess();
+          } else if (controller.selectedCurrencyAlias.contains('paystack')) {
+            debugPrint("==============> this is working ");
+            controller.addMoneyPayStackInsertProcess();
           }
         } else if (controller.selectedCurrencyType.value.contains('MANUAL')) {
           controller.manualPaymentGetGatewaysProcess();

@@ -102,12 +102,12 @@ class MySenderEditRecipientController extends GetxController {
           country: i.country,
           name: i.name,
           code: i.code,
-          mobileCode: i.mobileCode,
+
           symbol: i.symbol,
           rate: i.rate,
-          status: i.status,
-          createdAt: i.createdAt,
-          updatedAt: i.updatedAt,
+          status: i.status, mobileCode: i.mobileCode,
+
+
         ));
       }
     }

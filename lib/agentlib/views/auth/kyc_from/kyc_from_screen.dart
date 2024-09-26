@@ -33,7 +33,8 @@ class KycFromScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
-        onPopInvoked: (value) async {
+        onPopInvokedWithResult: (isTrue, value) async {
+          isTrue = true;
           await Get.offAllNamed(Routes.registrationScreen);
         },
         child: Scaffold(

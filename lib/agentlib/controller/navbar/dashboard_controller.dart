@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pusher_beams/pusher_beams.dart';
@@ -12,11 +13,16 @@ import '../../custom_assets/assets.gen.dart';
 import '../../language/english.dart';
 import '../../model/categories_model.dart';
 import '../../routes/routes.dart';
+import '../wallet/wallets_controller.dart';
 
 class DashBoardController extends GetxController {
   List<CategoriesModel> categoriesData = [];
+  final CarouselController carouselController = CarouselController();
+  final walletController = Get.put(WalletsController());
+  RxInt switchCurrency = 0.obs;
   RxInt current = 0.obs;
   RxString totalReceive = ''.obs;
+
   RxString profitBalance = ''.obs;
 
   @override
@@ -145,11 +151,11 @@ class DashBoardController extends GetxController {
     final BeamsAuthProvider provider = BeamsAuthProvider()
       ..authUrl = ApiEndpoint.pusherBeamsAuthMain
       ..headers = {'Content-Type': 'application/json'}
-      ..queryParams = {'user_id': LocalStorage.getId() ?? ''}
+      ..queryParams = {'user_id': '1'}
       ..credentials = 'omit';
 
     await PusherBeams.instance.setUserId(
-      LocalStorage.getId() ?? '',
+      '1',
       provider,
       (error) => {
         if (error != null) {debugPrint("----------$error---------")}

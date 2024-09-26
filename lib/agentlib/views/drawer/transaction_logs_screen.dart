@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '/views/drawer/transactions/exchange_money_log_screen.dart';
 import '../../backend/utils/custom_loading_api.dart';
 import '../../controller/drawer/transaction_controller.dart';
 import '../../language/english.dart';
@@ -29,7 +30,7 @@ class TransactionLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: DefaultTabController(
-        length: 9,
+        length: 10,
         child: Scaffold(
           appBar: TransactionAppBarWidget(
               text: Strings.transactionLog,
@@ -101,6 +102,13 @@ class TransactionLogScreen extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ),
+          // add new tab
+          Tab(
+            child: _textWidget(
+              'Exchange Money Log',
+              textAlign: TextAlign.center,
+            ),
+          ),
           Tab(
             child: _textWidget(
               Strings.billPayLog,
@@ -151,6 +159,7 @@ class TransactionLogScreen extends StatelessWidget {
           ProfitLogScreen(controller: controller),
           WithdrawLogScreen(controller: controller),
           SendMoneyLogScreen(controller: controller),
+          ExchangeMoneyLogScreen(controller: controller),
           BillPayLogScreen(controller: controller),
           MobileTopUpLogScreen(controller: controller),
           RemittanceLogScreen(controller: controller),

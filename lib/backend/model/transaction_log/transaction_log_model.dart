@@ -64,6 +64,7 @@ class TransactionTypes {
   String addSubBalance;
   String payLink;
   String payUserPayLink;
+  String exchangeMoney;
   TransactionTypes({
     required this.addMoney,
     required this.moneyOut,
@@ -78,6 +79,7 @@ class TransactionTypes {
     required this.addSubBalance,
     required this.payLink,
     required this.payUserPayLink,
+    required this.exchangeMoney,
   });
 
   factory TransactionTypes.fromRawJson(String str) =>
@@ -100,6 +102,7 @@ class TransactionTypes {
         addSubBalance: json["add_sub_balance"] ?? '',
         payLink: json["pay_link"] ?? '',
         payUserPayLink: json["pay_user_pay_link"] ?? '',
+        exchangeMoney: json["exchange_money"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -116,6 +119,7 @@ class TransactionTypes {
         "add_sub_balance": addSubBalance,
         "pay_link": payLink,
         "pay_user_pay_link": payUserPayLink,
+        "exchange_money": exchangeMoney,
       };
 }
 
@@ -133,6 +137,7 @@ class Transactions {
   List<AddSubBalance> addSubBalance;
   List<PayPayLink> payLink;
   List<PayUserPayLink> payUserPayLink;
+  List<ExchangeMoney> exchangeMoney;
   Transactions({
     required this.billPay,
     required this.mobileTopUp,
@@ -147,6 +152,7 @@ class Transactions {
     required this.addSubBalance,
     required this.payLink,
     required this.payUserPayLink,
+    required this.exchangeMoney,
   });
 
   factory Transactions.fromRawJson(String str) =>
@@ -181,6 +187,8 @@ class Transactions {
             json["pay_link"].map((x) => PayPayLink.fromJson(x))),
         payUserPayLink: List<PayUserPayLink>.from(
             json["pay_user_pay_link"].map((x) => PayUserPayLink.fromJson(x))),
+        exchangeMoney: List<ExchangeMoney>.from(
+            json["exchange_money"].map((x) => ExchangeMoney.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -199,6 +207,8 @@ class Transactions {
         "pay_link": List<dynamic>.from(payLink.map((x) => x.toJson())),
         "pay_user_pay_link":
             List<dynamic>.from(payUserPayLink.map((x) => x.toJson())),
+        "exchange_money":
+            List<dynamic>.from(exchangeMoney.map((x) => x.toJson())),
       };
 }
 
@@ -1332,6 +1342,78 @@ class PayUserPayLink {
         "payment_type": paymentType,
         "status_value": statusValue,
         "status": status,
+        "date_time": dateTime.toIso8601String(),
+        "status_info": statusInfo.toJson(),
+      };
+}
+
+class ExchangeMoney {
+  int id;
+  String type;
+  String trx;
+  String transactionType;
+  String transactionHeading;
+  String requestAmount;
+  String payable;
+  String exchangeRate;
+  String totalCharge;
+  String exchangeableAmount;
+  String currentBalance;
+  String status;
+  int statusValue;
+  DateTime dateTime;
+  StatusInfo statusInfo;
+
+  ExchangeMoney({
+    required this.id,
+    required this.type,
+    required this.trx,
+    required this.transactionType,
+    required this.transactionHeading,
+    required this.requestAmount,
+    required this.payable,
+    required this.exchangeRate,
+    required this.totalCharge,
+    required this.exchangeableAmount,
+    required this.currentBalance,
+    required this.status,
+    required this.statusValue,
+    required this.dateTime,
+    required this.statusInfo,
+  });
+
+  factory ExchangeMoney.fromJson(Map<String, dynamic> json) => ExchangeMoney(
+        id: json["id"],
+        type: json["type"],
+        trx: json["trx"],
+        transactionType: json["transaction_type"],
+        transactionHeading: json["transaction_heading"],
+        requestAmount: json["request_amount"],
+        payable: json["payable"],
+        exchangeRate: json["exchange_rate"],
+        totalCharge: json["total_charge"],
+        exchangeableAmount: json["exchangeable_amount"],
+        currentBalance: json["current_balance"],
+        status: json["status"],
+        statusValue: json["status_value"],
+        dateTime: DateTime.parse(json["date_time"]),
+        statusInfo: StatusInfo.fromJson(json["status_info"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "type": type,
+        "trx": trx,
+        "transaction_type": transactionType,
+        "transaction_heading": transactionHeading,
+        "request_amount": requestAmount,
+        "payable": payable,
+        "exchange_rate": exchangeRate,
+        "total_charge": totalCharge,
+        "exchangeable_amount": exchangeableAmount,
+        "current_balance": currentBalance,
+        "status": status,
+        "status_value": statusValue,
         "date_time": dateTime.toIso8601String(),
         "status_info": statusInfo.toJson(),
       };

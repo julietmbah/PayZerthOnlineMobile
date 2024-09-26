@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 
-import 'package:qrpay/language/language_controller.dart';
+import '../../language/language_controller.dart';
 
 class PrimaryInputWidget extends StatefulWidget {
   final String hint, icon, label;
@@ -17,7 +17,9 @@ class PrimaryInputWidget extends StatefulWidget {
   final ValueChanged? onFieldSubmitted;
   final bool? readOnly;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final String? optionalLabel;
+  final double? radius;
 
   const PrimaryInputWidget({
     super.key,
@@ -35,7 +37,9 @@ class PrimaryInputWidget extends StatefulWidget {
     this.onFieldSubmitted,
     this.readOnly,
     this.suffixIcon,
+    this.prefixIcon,
     this.optionalLabel,
+    this.radius,
   });
 
   @override
@@ -65,23 +69,25 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            TitleHeading4Widget(
-              text: widget.label,
-              fontWeight: widget.isTrxHash ? FontWeight.w400 : FontWeight.w600,
-              color: widget.isTrxHash
-                  ? CustomColor.whiteColor.withOpacity(0.5)
-                  : null,
-            ),
-            TitleHeading4Widget(
-              text: widget.optionalLabel ?? "",
-              fontWeight: FontWeight.w600,
-              fontSize: Dimensions.headingTextSize4,
-              color: CustomColor.primaryLightColor.withOpacity(.8),
-            ),
-          ],
-        ),
+        if (widget.label != '')
+          Row(
+            children: [
+              TitleHeading4Widget(
+                text: widget.label,
+                fontWeight:
+                    widget.isTrxHash ? FontWeight.w400 : FontWeight.w600,
+                color: widget.isTrxHash
+                    ? CustomColor.whiteColor.withOpacity(0.5)
+                    : null,
+              ),
+              TitleHeading4Widget(
+                text: widget.optionalLabel ?? "",
+                fontWeight: FontWeight.w600,
+                fontSize: Dimensions.headingTextSize4,
+                color: CustomColor.primaryLightColor.withOpacity(.8),
+              ),
+            ],
+          ),
         verticalSpace(7),
         Obx(
           () => TextFormField(
@@ -129,7 +135,8 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
                         : CustomColor.primaryLightTextColor.withOpacity(0.2),
               ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
+                borderRadius: BorderRadius.circular(
+                    widget.radius ?? Dimensions.radius * 0.5),
                 borderSide: BorderSide(
                   color: widget.isTrxHash
                       ? CustomColor.whiteColor
@@ -137,7 +144,8 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
                 ),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
+                borderRadius: BorderRadius.circular(
+                    widget.radius ?? Dimensions.radius * 0.5),
                 borderSide: BorderSide(
                   color: widget.isTrxHash
                       ? CustomColor.whiteColor
@@ -145,7 +153,8 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
                 ),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
+                borderRadius: BorderRadius.circular(
+                    widget.radius ?? Dimensions.radius * 0.5),
                 borderSide: BorderSide(
                     width: 2,
                     color: widget.isTrxHash
@@ -157,6 +166,7 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
                 vertical: Dimensions.heightSize,
               ),
               suffixIcon: widget.suffixIcon,
+              prefixIcon: widget.prefixIcon,
             ),
           ),
         ),

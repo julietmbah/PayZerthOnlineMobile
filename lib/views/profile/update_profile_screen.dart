@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
@@ -175,33 +177,27 @@ class UpdateProfileScreen extends StatelessWidget {
                 onPressed: () {
                   if (_fromKey.currentState!.validate()) {
                     if (controller.imageController.isImagePathSet.value) {
-                      controller.profileUpdateWithImageProcess().then((value) {
-                        if (context.mounted) {
-                          StatusScreen.show(
-                            context: context,
-                            subTitle: value.message.success.first,
-                            showAppName: false,
-                            onPressed: () {
-                              Get.offAllNamed(Routes.bottomNavBarScreen);
-                            },
-                          );
-                        }
-                      });
-                    } else {
-                      controller.profileUpdateWithOutImageProcess().then(
-                        (value) {
-                          if (context.mounted) {
-                            StatusScreen.show(
+                      controller.profileUpdateWithImageProcess().then(
+                            (value) => StatusScreen.show(
                               context: context,
                               subTitle: value.message.success.first,
                               showAppName: false,
                               onPressed: () {
                                 Get.offAllNamed(Routes.bottomNavBarScreen);
                               },
-                            );
-                          }
-                        },
-                      );
+                            ),
+                          );
+                    } else {
+                      controller.profileUpdateWithOutImageProcess().then(
+                            (value) => StatusScreen.show(
+                              context: context,
+                              subTitle: value.message.success.first,
+                              showAppName: false,
+                              onPressed: () {
+                                Get.offAllNamed(Routes.bottomNavBarScreen);
+                              },
+                            ),
+                          );
                     }
                   }
                 },

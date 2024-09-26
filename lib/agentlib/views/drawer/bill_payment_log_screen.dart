@@ -48,6 +48,7 @@ class BillPaymentLogScreen extends StatelessWidget {
                 dateText: data.dateTime.day.toString(),
                 transaction: data.trx,
                 monthText: "${data.dateTime.month}/${data.dateTime.year}",
+                payableAmount: data.payable,
               );
             })
         : const NoDataWidget();

@@ -32,7 +32,7 @@ class Data {
   String gatewayCurrencyName;
   String alias;
   String identify;
-  PaymentInformations paymentInformations;
+  PaymentInformation paymentInformation;
   String url;
   String method;
 
@@ -41,7 +41,7 @@ class Data {
     required this.gatewayCurrencyName,
     required this.alias,
     required this.identify,
-    required this.paymentInformations,
+    required this.paymentInformation,
     required this.url,
     required this.method,
   });
@@ -51,8 +51,8 @@ class Data {
         gatewayCurrencyName: json["gateway_currency_name"],
         alias: json["alias"],
         identify: json["identify"],
-        paymentInformations:
-            PaymentInformations.fromJson(json["payment_informations"]),
+        paymentInformation:
+            PaymentInformation.fromJson(json["payment_information"]),
         url: json["url"],
         method: json["method"],
       );
@@ -62,13 +62,13 @@ class Data {
         "gateway_currency_name": gatewayCurrencyName,
         "alias": alias,
         "identify": identify,
-        "payment_informations": paymentInformations.toJson(),
+        "payment_information": paymentInformation.toJson(),
         "url": url,
         "method": method,
       };
 }
 
-class PaymentInformations {
+class PaymentInformation {
   String trx;
   String gatewayCurrencyName;
   String requestAmount;
@@ -77,7 +77,7 @@ class PaymentInformations {
   String willGet;
   String payableAmount;
 
-  PaymentInformations({
+  PaymentInformation({
     required this.trx,
     required this.gatewayCurrencyName,
     required this.requestAmount,
@@ -87,8 +87,8 @@ class PaymentInformations {
     required this.payableAmount,
   });
 
-  factory PaymentInformations.fromJson(Map<String, dynamic> json) =>
-      PaymentInformations(
+  factory PaymentInformation.fromJson(Map<String, dynamic> json) =>
+      PaymentInformation(
         trx: json["trx"],
         gatewayCurrencyName: json["gateway_currency_name"],
         requestAmount: json["request_amount"],

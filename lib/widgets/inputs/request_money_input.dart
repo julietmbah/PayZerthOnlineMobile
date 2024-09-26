@@ -6,13 +6,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/language/language_controller.dart';
 import 'package:qrpay/utils/size.dart';
 
+import '../../backend/model/wallets/wallets_model.dart';
 import '../../controller/categories/request_money/request_money_controller.dart';
 import '../../language/english.dart';
 import '../../utils/custom_color.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/dimensions.dart';
 import '../text_labels/title_heading4_widget.dart';
-import 'decimal_formater_widget.dart';
+import 'input_formater.dart';
 
 class RequestMoneyInputWithDropdown extends StatefulWidget {
   final String hint, icon, label;
@@ -92,7 +93,8 @@ class _PrimaryInputWidgetState extends State<RequestMoneyInputWithDropdown> {
                 },
                 onChanged: (v) {
                   currencyController.getFee(
-                      rate: currencyController.rate.value);
+                    rate: currencyController.rate.value,
+                  );
                 },
                 onFieldSubmitted: (value) {
                   setState(() {
@@ -104,8 +106,8 @@ class _PrimaryInputWidgetState extends State<RequestMoneyInputWithDropdown> {
                 style: Get.isDarkMode
                     ? CustomStyle.darkHeading3TextStyle
                     : CustomStyle.lightHeading3TextStyle,
-              inputFormatters: <TextInputFormatter>[
-                  DecimalTextInputFormatter(decimalRange: 2)
+                inputFormatters: <TextInputFormatter>[
+                  DecimalTextInputFormatter()
                 ],
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
@@ -164,18 +166,27 @@ class _PrimaryInputWidgetState extends State<RequestMoneyInputWithDropdown> {
                           )),
                       child: Padding(
                         padding: const EdgeInsets.only(right: 10),
-                        child: DropdownButton(
+                        child: DropdownButton<MainUserWallet>(
                           iconEnabledColor: CustomColor.whiteColor,
                           iconSize: Dimensions.heightSize * 1.5,
                           dropdownColor: CustomColor.primaryLightColor,
                           underline: Container(),
-                          items: currencyController.baseCurrencyList
-                              .map<DropdownMenuItem<String>>(
+                          hint: Text(
+                            currencyController
+                                .selectMainWallet.value!.currency.code,
+                            style: GoogleFonts.inter(
+                              color: CustomColor.whiteColor,
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          items: currencyController.walletsList
+                              .map<DropdownMenuItem<MainUserWallet>>(
                             (value) {
-                              return DropdownMenuItem<String>(
+                              return DropdownMenuItem<MainUserWallet>(
                                 value: value,
                                 child: Text(
-                                  value,
+                                  value.currency.code,
                                   style: GoogleFonts.inter(
                                     color: CustomColor.whiteColor,
                                     fontSize: 16.sp,
@@ -185,10 +196,23 @@ class _PrimaryInputWidgetState extends State<RequestMoneyInputWithDropdown> {
                               );
                             },
                           ).toList(),
-                          onChanged: (String? value) {
-                            currencyController.baseCurrency.value = value!;
+                          onChanged: (MainUserWallet? value) {
+                            currencyController.selectMainWallet.value = value!;
+                            currencyController.rate.value = currencyController
+                                    .requestMoneyInfoModel.data.baseCurrRate *
+                                value.currency.rate;
+                            currencyController.limitMin.value =
+                                currencyController.requestMoneyInfoModel.data
+                                        .requestMoneyCharge.minLimit *
+                                    currencyController.rate.value;
+                            currencyController.limitMax.value =
+                                currencyController.requestMoneyInfoModel.data
+                                        .requestMoneyCharge.maxLimit *
+                                    currencyController.rate.value;
+                            currencyController.getFee(
+                              rate: currencyController.rate.value,
+                            );
                           },
-                          value: currencyController.baseCurrency.value,
                         ),
                       ),
                     ),

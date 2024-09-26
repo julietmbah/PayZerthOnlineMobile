@@ -17,6 +17,8 @@ class AppSettingsController extends GetxController {
   RxString contactUs = ''.obs;
   RxString aboutUs = ''.obs;
   RxString path = ''.obs;
+  RxInt cryptoValue = 8.obs;
+  RxInt fiatValue = 2.obs;
   RxBool isVisible = false.obs;
   @override
   void onInit() {
@@ -72,7 +74,9 @@ class AppSettingsController extends GetxController {
         appBasicLogoDark.value =
             "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/${_appSettingsModel.data.appSettings.merchant.basicSettings.siteLogoDark}";
       }
-
+      var data = _appSettingsModel.data.appSettings.merchant.basicSettings;
+      cryptoValue.value = data.cryptoPrecisionValue;
+      fiatValue.value = data.fiatPrecisionValue;
       Strings.appName =
           _appSettingsModel.data.appSettings.merchant.basicSettings.siteName;
       update();

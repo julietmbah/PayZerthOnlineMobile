@@ -60,6 +60,9 @@ class Routes {
   static const String withdrawScreen = '/withdrawScreen';
   static const String withdrawPreviewScreen = '/withdrawPreviewScreen';
   static const String pagaditoWebPaymentScreen = '/pagaditoWebPaymentScreen';
+  static const String sslWebPaymentScreen = '/sslWebPaymentScreen';
+  static const String perfectMoneyWebPaymentScreen =
+      '/perfectMoneyWebPaymentScreen';
 
   //! drawer screens
   static const String settingScreen = '/settingScreen';
@@ -75,6 +78,7 @@ class Routes {
 
   //!profile
   static const String myWalletScreen = '/myWalletScreen';
+  static const String walletScreen = '/walletScreen';
   static const String profileScreen = '/profileScreen';
 
   static const String buyGiftCardDetailsScreen = '/buyGiftCardDetailsScreen';
@@ -88,6 +92,7 @@ class Routes {
   static const String sendMoneyStripeAnimatedScreen =
       '/sendMoneyStripeAnimatedScreen';
   static const String razorPayScreen = '/razorPayScreen';
+  static const String paystackScreen = '/paystackScreen';
   static const String sendMoneyManualPaymentScreen =
       '/sendMoneyManualPaymentScreen';
 
@@ -101,7 +106,7 @@ class Routes {
   static const String sudoCreateCardScreen = '/sudoCreateCardScreen';
   static const String sudoAddFuncCardScreen = '/sudoAddFuncCardScreen';
   static const String stripeWebPaymentScreen = '/stripeWebPaymentScreen';
-  static const String sslWebPaymentScreen = '/sslWebPaymentScreen';
+
   static const String coinGatePaymentScreen = '/coinGatePaymentScreen';
 
   static const String paymentLogScreen = '/paymentLogScreen';
@@ -131,4 +136,10 @@ class Routes {
       '/editMySenderRecipientScreen';
   static const String addMySenderRecipientScreen =
       '/addMySenderRecipientScreen';
+
+  //money exchange
+  static const String moneyExchange = '/moneyExchange';
+  static const String exchangeMoneyPreviewScreen =
+      '/exchangeMoneyPreviewScreen';
+  static const String walletsScreen = '/walletsScreen';
 }

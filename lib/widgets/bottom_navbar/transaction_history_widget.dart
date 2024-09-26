@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/utils/custom_color.dart';
-import 'package:qrpay/utils/custom_style.dart';
-import 'package:qrpay/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading3_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading4_widget.dart';
 
@@ -16,6 +14,7 @@ class TransactionWidget extends StatelessWidget {
   const TransactionWidget({
     super.key,
     required this.amount,
+    this.payableAmount = '',
     required this.title,
     required this.dateText,
     this.status,
@@ -24,7 +23,7 @@ class TransactionWidget extends StatelessWidget {
     this.requestMoney = false,
   });
 
-  final String title, monthText, dateText, amount, transaction;
+  final String title, monthText, dateText, amount, payableAmount, transaction;
   final String? status;
   final bool requestMoney;
 
@@ -35,49 +34,48 @@ class TransactionWidget extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radius),
-          color: CustomColor.primaryLightColor.withOpacity(0.05),
+          color: Get.isDarkMode
+              ? CustomColor.whiteColor.withOpacity(0.06)
+              : CustomColor.whiteColor,
         ),
         padding: EdgeInsets.only(right: Dimensions.paddingSize * 0.2),
         child: Row(
           children: [
             Expanded(
-                flex: 4,
                 child: Container(
-                  margin: EdgeInsets.only(
-                    left: Dimensions.marginSizeVertical * 0.4,
-                    top: Dimensions.marginSizeVertical * 0.5,
-                    bottom: Dimensions.marginSizeVertical * 0.4,
-                    right: Dimensions.marginSizeVertical * 0.2,
+              margin: EdgeInsets.only(
+                left: Dimensions.marginSizeVertical * 0.4,
+                top: Dimensions.marginSizeVertical * 0.5,
+                bottom: Dimensions.marginSizeVertical * 0.4,
+                right: Dimensions.marginSizeVertical * 0.2,
+              ),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: CustomColor.primaryLightColor.withOpacity(0.04),
+                borderRadius: BorderRadius.circular(Dimensions.radius * 0.6),
+              ),
+              child: Column(
+                mainAxisAlignment: mainCenter,
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: crossCenter,
+                children: [
+                  TitleHeading4Widget(
+                    text: dateText,
+                    fontSize: Dimensions.headingTextSize3 * 2,
+                    fontWeight: FontWeight.w800,
+                    color: CustomColor.primaryLightColor,
                   ),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: CustomColor.primaryLightColor.withOpacity(0.04),
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radius * 0.6),
+                  TitleHeading4Widget(
+                    text: monthText,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w500,
+                    color: CustomColor.primaryLightColor,
                   ),
-                  child: Column(
-                    mainAxisAlignment: mainCenter,
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: crossCenter,
-                    children: [
-                      TitleHeading4Widget(
-                        text: dateText,
-                        fontSize: Dimensions.headingTextSize3 * 2,
-                        fontWeight: FontWeight.w800,
-                        color: CustomColor.primaryLightColor,
-                      ),
-                      TitleHeading4Widget(
-                        text: monthText,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w500,
-                        color: CustomColor.primaryLightColor,
-                      ),
-                    ],
-                  ),
-                )),
-         horizontalSpace(Dimensions.widthSize),
-            Flexible(
-              flex: 8,
+                ],
+              ),
+            )),
+            Expanded(
+              flex: 2,
               child: Column(
                 crossAxisAlignment: crossStart,
                 mainAxisAlignment: mainCenter,
@@ -91,28 +89,6 @@ class TransactionWidget extends StatelessWidget {
                     fontSize: Dimensions.headingTextSize4,
                   ),
                   verticalSpace(Dimensions.widthSize * 0.7),
-                  CustomTitleHeadingWidget(
-                    text: transaction,
-                    style: CustomStyle.darkHeading4TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize5,
-                        fontWeight: FontWeight.w400,
-                        color: CustomColor.primaryLightColor),
-                  ),
-                ],
-              ),
-            ),
-          
-         horizontalSpace(Dimensions.widthSize *2),
-            Expanded(
-              flex: 5,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  TitleHeading3Widget(
-                    text: amount,
-                    fontSize: Dimensions.headingTextSize5,
-                  ),
                   Visibility(
                     visible: !requestMoney && status != null,
                     child: Container(
@@ -162,6 +138,23 @@ class TransactionWidget extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              flex: 0,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  TitleHeading3Widget(
+                    text: amount,
+                    fontSize: Dimensions.headingTextSize5,
+                  ),
+                  TitleHeading3Widget(
+                    text: payableAmount,
+                    fontSize: Dimensions.headingTextSize5,
                   ),
                 ],
               ),

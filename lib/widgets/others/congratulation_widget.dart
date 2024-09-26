@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,9 +23,7 @@ class StatusScreen {
   }) {
     var widget = PopScope(
       canPop: false,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) {}
-      },
+      onPopInvoked: (value) {},
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: Center(

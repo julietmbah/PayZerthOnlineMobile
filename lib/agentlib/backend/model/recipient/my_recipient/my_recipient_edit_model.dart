@@ -118,26 +118,26 @@ class ReceiverCountry {
   final String country;
   final String name;
   final String code;
-  final String mobileCode;
+
   final String symbol;
   final dynamic flag;
   final double rate;
   final int status;
   final DateTime createdAt;
-  final DateTime updatedAt;
+
 
   ReceiverCountry({
     required this.id,
     required this.country,
     required this.name,
     required this.code,
-    required this.mobileCode,
+
     required this.symbol,
     this.flag,
     required this.rate,
     required this.status,
     required this.createdAt,
-    required this.updatedAt,
+
   });
 
   factory ReceiverCountry.fromJson(Map<String, dynamic> json) =>
@@ -146,13 +146,13 @@ class ReceiverCountry {
         country: json["country"],
         name: json["name"],
         code: json["code"],
-        mobileCode: json["mobile_code"],
+
         symbol: json["symbol"],
         flag: json["flag"] ?? "",
-        rate: json["rate"]?.toDouble(),
+        rate: double.parse(json["rate"] ?? "0.0"),
         status: json["status"],
         createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+
       );
 
   Map<String, dynamic> toJson() => {
@@ -160,13 +160,13 @@ class ReceiverCountry {
         "country": country,
         "name": name,
         "code": code,
-        "mobile_code": mobileCode,
+
         "symbol": symbol,
         "flag": flag,
         "rate": rate,
         "status": status,
         "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+
       };
 }
 

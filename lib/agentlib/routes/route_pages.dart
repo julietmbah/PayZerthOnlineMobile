@@ -8,8 +8,8 @@ import 'package:qrpay/agentlib/views/auth/registration/registration_screen.dart'
 import 'package:qrpay/agentlib/views/categories/add_money/add_money_preview_screen.dart';
 import 'package:qrpay/agentlib/views/categories/bill_pay/bill_pay_screen.dart';
 import 'package:qrpay/agentlib/views/categories/mobile_topup/mobile_topup_screen.dart';
+import 'package:qrpay/agentlib/views/categories/money_in/qr_code_screen.dart';
 import 'package:qrpay/agentlib/views/categories/remittance/remitance_preview_screen.dart';
-import 'package:qrpay/agentlib/views/categories/send_money/qr_code_screen.dart';
 import 'package:qrpay/agentlib/views/categories/send_money/send_money_preview_screen.dart';
 import 'package:qrpay/agentlib/views/categories/send_money/send_money_screen.dart';
 import 'package:qrpay/agentlib/views/categories/withdraw/withdraw_preview_screen.dart';
@@ -30,6 +30,7 @@ import 'package:qrpay/agentlib/views/profile/profile_screen.dart';
 import 'package:qrpay/agentlib/views/profile/update_kyc_screen.dart';
 import 'package:qrpay/agentlib/views/profile/update_profile_screen.dart';
 
+import '../bindings/initial_binding.dart';
 import '../bindings/splash_screen_binding.dart';
 import '../language/english.dart';
 import '../views/auth/kyc_from/kyc_from_screen.dart';
@@ -42,11 +43,15 @@ import '../views/categories/add_money/coingate_payment_screen.dart';
 import '../views/categories/add_money/flutterwave_web_payment_screen.dart';
 import '../views/categories/add_money/pagadito_web_payment_screen.dart';
 import '../views/categories/add_money/paypal_web_payment_screen.dart';
+import '../views/categories/add_money/paystack_money_payment_screen.dart';
+import '../views/categories/add_money/perfect_money_payment_screen.dart';
 import '../views/categories/add_money/razor_pay_web_screen.dart';
 import '../views/categories/add_money/ssl_web_payment_screen.dart';
 import '../views/categories/add_money/stripe_web_payment_screen.dart';
 import '../views/categories/add_money/tatum/tatum_payment_screen.dart';
 import '../views/categories/bill_pay/billpay_preview_screen.dart';
+import '../views/categories/exchange_money/exchange_money_preview_screen.dart';
+import '../views/categories/exchange_money/exchange_money_screen.dart';
 import '../views/categories/mobile_topup/mobile_preview_screen.dart';
 import '../views/categories/money_in/money_in_preview_screen.dart';
 import '../views/categories/money_in/money_in_screen.dart';
@@ -70,6 +75,7 @@ import '../views/categories/withdraw/withdraw_screen.dart';
 import '../views/drawer/giftcard_log_screen.dart';
 import '../views/drawer/receipients/my_sender/my_sender_recipient_screen.dart';
 import '../views/drawer/web_view.dart';
+import '../views/navbar/wallets_screen.dart';
 import '../views/splash_screen/splash_screen.dart';
 
 class RoutePageList {
@@ -131,7 +137,9 @@ class RoutePageList {
     GetPage(
       name: Routes.bottomNavBarScreen,
       page: () => BottomNavBarScreen(),
+      binding: InitialScreenBindings(),
     ),
+
     GetPage(
       name: Routes.dashboardScreen,
       page: () => DashboardScreen(),
@@ -251,6 +259,10 @@ class RoutePageList {
       page: () => const MyWalletScreen(),
     ),
     GetPage(
+      name: Routes.walletScreen,
+      page: () => WalletsScreen(),
+    ),
+    GetPage(
       name: Routes.updateProfileScreen,
       page: () => UpdateProfileScreen(),
     ),
@@ -296,6 +308,10 @@ class RoutePageList {
     GetPage(
       name: Routes.razorPayScreen,
       page: () => RazorPayWebPaymentScreen(),
+    ),
+    GetPage(
+      name: Routes.paystackScreen,
+      page: () => PaystackWebPaymentScreen(),
     ),
 
     GetPage(
@@ -396,6 +412,24 @@ class RoutePageList {
     GetPage(
       name: Routes.sendMoneyQRCodeScreen,
       page: () => const SendMoneyQRCodeScreen(),
+    ),
+
+    // Exchange money screen
+    GetPage(
+      name: Routes.moneyExchange,
+      page: () => ExchangeMoneyScreen(),
+    ),
+    GetPage(
+      name: Routes.exchangeMoneyPreviewScreen,
+      page: () => ExchangeMoneyPreviewScreen(),
+    ),
+    GetPage(
+      name: Routes.perfectMoneyWebPaymentScreen,
+      page: () => PerfectMoneyWebPaymentScreen(),
+    ),
+    GetPage(
+      name: Routes.walletsScreen,
+      page: () => WalletsScreen(),
     ),
   ];
 }

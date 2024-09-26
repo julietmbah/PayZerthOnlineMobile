@@ -45,6 +45,7 @@ import '../views/categories/add_money/add_money_screen.dart';
 import '../views/categories/add_money/coingate_payment_screen.dart';
 import '../views/categories/add_money/flutterwave_web_payment_screen.dart';
 import '../views/categories/add_money/pagadito_web_payment_screen.dart';
+import '../views/categories/add_money/pay_stack_payment_screen.dart';
 import '../views/categories/add_money/paypal_web_payment_screen.dart';
 import '../views/categories/add_money/perfect_money_payment_screen.dart';
 import '../views/categories/add_money/razor_pay_web_screen.dart';
@@ -55,6 +56,8 @@ import '../views/categories/agent_moneyout/agent_money_screen.dart';
 import '../views/categories/agent_moneyout/agent_moneyout_preview_screen.dart';
 import '../views/categories/agent_moneyout/qr_code_screen.dart';
 import '../views/categories/bill_pay/billpay_preview_screen.dart';
+import '../views/categories/exchange_money/exchange_money_preview_screen.dart';
+import '../views/categories/exchange_money/exchange_money_screen.dart';
 import '../views/categories/make_payment/make_payment_qr_code_screen.dart';
 import '../views/categories/make_payment/make_payment_screen.dart';
 import '../views/categories/mobile_topup/mobile_preview_screen.dart';
@@ -85,6 +88,7 @@ import '../views/drawer/web_view.dart';
 import '../views/gift_card/all_gift_card_screen.dart';
 import '../views/gift_card/create_gift_card_screen.dart';
 import '../views/gift_card/gift_card_screen.dart';
+import '../views/navbar/wallets_screen.dart';
 import '../views/splash_screen/splash_screen.dart';
 
 class RoutePageList {
@@ -466,6 +470,24 @@ class RoutePageList {
     GetPage(
       name: Routes.crateStrowalletScreen,
       page: () => CrateStrowalletScreen(),
+    ),
+
+    // Exchange money screen
+    GetPage(
+      name: Routes.moneyExchange,
+      page: () => ExchangeMoneyScreen(),
+    ),
+    GetPage(
+      name: Routes.exchangeMoneyPreviewScreen,
+      page: () => ExchangeMoneyPreviewScreen(),
+    ),
+    GetPage(
+      name: Routes.walletsScreen,
+      page: () => WalletsScreen(),
+    ),
+    GetPage(
+      name: Routes.paystackScreen,
+      page: () => PaystackWebPaymentScreen(),
     ),
   ];
 }

@@ -31,7 +31,6 @@ class Data {
   String fromCountryFlugPath;
   String toCountryFlugPath;
   String defaultImage;
-  UserWallet userWallet;
   List<TransactionType> transactionTypes;
   RemittanceCharge remittanceCharge;
   List<Country> fromCountry;
@@ -43,7 +42,6 @@ class Data {
     required this.fromCountryFlugPath,
     required this.toCountryFlugPath,
     required this.defaultImage,
-    required this.userWallet,
     required this.transactionTypes,
     required this.remittanceCharge,
     required this.fromCountry,
@@ -56,7 +54,6 @@ class Data {
         fromCountryFlugPath: json["fromCountryFlugPath"],
         toCountryFlugPath: json["toCountryFlugPath"],
         defaultImage: json["default_image"],
-        userWallet: UserWallet.fromJson(json["userWallet"]),
         transactionTypes: List<TransactionType>.from(
             json["transactionTypes"].map((x) => TransactionType.fromJson(x))),
         remittanceCharge: RemittanceCharge.fromJson(json["remittanceCharge"]),
@@ -74,7 +71,6 @@ class Data {
         "fromCountryFlugPath": fromCountryFlugPath,
         "toCountryFlugPath": toCountryFlugPath,
         "default_image": defaultImage,
-        "userWallet": userWallet.toJson(),
         "transactionTypes":
             List<dynamic>.from(transactionTypes.map((x) => x.toJson())),
         "remittanceCharge": remittanceCharge.toJson(),
@@ -91,11 +87,11 @@ class Country {
   String name;
   String code;
   String symbol;
+  String type;
   dynamic flag;
   double rate;
   int status;
   DateTime createdAt;
-  DateTime updatedAt;
   String? mobileCode;
 
   Country({
@@ -104,11 +100,11 @@ class Country {
     required this.name,
     required this.code,
     required this.symbol,
+    required this.type,
     this.flag,
     required this.rate,
     required this.status,
     required this.createdAt,
-    required this.updatedAt,
     this.mobileCode,
   });
 
@@ -118,11 +114,11 @@ class Country {
         name: json["name"],
         code: json["code"],
         symbol: json["symbol"],
+        type: json["type"],
         flag: json["flag"] ?? '',
-        rate: json["rate"]?.toDouble(),
+        rate: double.parse(json["rate"] ?? "0.0"),
         status: json["status"],
         createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
         mobileCode: json["mobile_code"],
       );
 
@@ -132,11 +128,11 @@ class Country {
         "name": name,
         "code": code,
         "symbol": symbol,
+        "type": type,
         "flag": flag,
         "rate": rate,
         "status": status,
         "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
         "mobile_code": mobileCode,
       };
 }
@@ -245,12 +241,12 @@ class RemittanceCharge {
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
-        monthlyLimit: json["monthly_limit"]?.toDouble() ?? 0.0,
-        dailyLimit: json["daily_limit"]?.toDouble() ?? 0.0,
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
+        monthlyLimit: double.parse(json["monthly_limit"] ?? "0.0"),
+        dailyLimit: double.parse(json["daily_limit"] ?? "0.0"),
       );
 
   Map<String, dynamic> toJson() => {
@@ -421,7 +417,7 @@ class UserWallet {
   });
 
   factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]?.toDouble(),
+        balance: double.parse(json["balance"] ?? "0.0"),
         currency: json["currency"],
       );
 

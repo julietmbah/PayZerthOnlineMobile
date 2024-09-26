@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:qrpay/controller/auth/login/signin_controller.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
@@ -19,11 +21,9 @@ class ResetOtpScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
-        onPopInvokedWithResult: (bool didPop, Object? result) {
-          if (didPop) {
-            Get.toNamed(Routes.signInScreen);
-            signInController.emailForgotController.clear();
-          }
+        onPopInvoked: (value) {
+          Get.toNamed(Routes.signInScreen);
+          signInController.emailForgotController.clear();
         },
         child: Scaffold(
           appBar: AppBar(

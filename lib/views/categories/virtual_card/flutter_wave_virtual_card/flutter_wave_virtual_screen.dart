@@ -462,6 +462,7 @@ class FlutterWaveVirtualCardScreen extends StatelessWidget {
                     return TransactionWidget(
                       amount: data[index].requestAmount,
                       title: data[index].transactionType,
+                      payableAmount: data[index].payable,
                       dateText:
                           controller.getDay(data[index].dateTime.toString()),
                       transaction: data[index].trx,

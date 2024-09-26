@@ -76,21 +76,19 @@ class _DropFileState extends State<KycImageWidget> {
             horizontal: Dimensions.marginSizeHorizontal * 0.2,
             vertical: Dimensions.marginSizeVertical * 0.2,
           ),
-          decoration: controller.getImagePath(widget.fieldName) == null
-              ? BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.radius),
-                  image: DecorationImage(
-                    fit: BoxFit.contain,
-                    image: FileImage(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radius),
+            image: DecorationImage(
+              fit: BoxFit.contain,
+              image: controller.getImagePath(widget.fieldName) == null
+                  ? AssetImage(Assets.clipart.idcardBack.path) as ImageProvider
+                  : FileImage(
                       File(
                         controller.getImagePath(widget.fieldName) ?? '',
                       ),
                     ),
-                  ),
-                )
-              : BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.radius),
-                ),
+            ),
+          ),
           child: GestureDetector(
             onTap: () {
               openImageSourceOptions(

@@ -15,6 +15,10 @@ class $AssetsClipartGen {
   /// File path: assets/clipart/confirmation.svg
   String get confirmation => 'assets/clipart/confirmation.svg';
 
+  /// File path: assets/clipart/idcard_back.png
+  AssetGenImage get idcardBack =>
+      const AssetGenImage('assets/clipart/idcard_back.png');
+
   /// File path: assets/clipart/upload_image.png
   AssetGenImage get uploadImage =>
       const AssetGenImage('assets/clipart/upload_image.png');
@@ -27,11 +31,14 @@ class $AssetsClipartGen {
 
   /// List of all assets
   List<dynamic> get values =>
-      [confirmation, uploadImage, user, waitForApproval];
+      [confirmation, idcardBack, uploadImage, user, waitForApproval];
 }
 
 class $AssetsIconGen {
   const $AssetsIconGen();
+
+  /// File path: assets/icon/Paylink.svg
+  String get paylink => 'assets/icon/Paylink.svg';
 
   /// File path: assets/icon/about.svg
   String get about => 'assets/icon/about.svg';
@@ -77,6 +84,9 @@ class $AssetsIconGen {
 
   /// File path: assets/icon/edit.svg
   String get edit => 'assets/icon/edit.svg';
+
+  /// File path: assets/icon/exchange-alt.svg
+  String get exchangeAlt => 'assets/icon/exchange-alt.svg';
 
   /// File path: assets/icon/eye_off.svg
   String get eyeOff => 'assets/icon/eye_off.svg';
@@ -174,13 +184,15 @@ class $AssetsIconGen {
   /// File path: assets/icon/virtual_card.svg
   String get virtualCard => 'assets/icon/virtual_card.svg';
 
+  /// File path: assets/icon/wallet.svg
+  String get wallet => 'assets/icon/wallet.svg';
+
   /// File path: assets/icon/withdraw.svg
   String get withdraw => 'assets/icon/withdraw.svg';
 
-  String get payLink => 'assets/icon/Paylink.svg';
-
   /// List of all assets
   List<String> get values => [
+        paylink,
         about,
         america,
         api,
@@ -196,6 +208,7 @@ class $AssetsIconGen {
         drawerMenu,
         dropdown,
         edit,
+        exchangeAlt,
         eyeOff,
         facelock,
         finger,
@@ -228,8 +241,8 @@ class $AssetsIconGen {
         twoFa,
         upload,
         virtualCard,
-        withdraw,
-        payLink,
+        wallet,
+        withdraw
       ];
 }
 
@@ -274,9 +287,16 @@ class Assets {
 }
 
 class AssetGenImage {
-  const AssetGenImage(this._assetName);
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+  });
 
   final String _assetName;
+
+  final Size? size;
+  final Set<String> flavors;
 
   Image image({
     Key? key,

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/custom_color.dart';
-import 'package:qrpay/merchantlib/utils/custom_style.dart';
-import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
@@ -12,71 +10,72 @@ import '../../utils/size.dart';
 import '../text_labels/title_heading5_widget.dart';
 
 class TransactionWidget extends StatelessWidget {
-  const TransactionWidget(
-      {super.key,
-      required this.amount,
-      required this.title,
-      required this.dateText,
-      this.status,
-      required this.transaction,
-      required this.monthText});
+  const TransactionWidget({
+    super.key,
+    required this.amount,
+    this.payableAmount = '',
+    required this.title,
+    required this.dateText,
+    this.status,
+    required this.transaction,
+    required this.monthText,
+    this.requestMoney = false,
+  });
 
-  final String title, monthText, dateText, amount, transaction;
+  final String title, monthText, dateText, amount, payableAmount, transaction;
   final String? status;
+  final bool requestMoney;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: Dimensions.paddingSize * 0.3),
+      padding: EdgeInsets.only(bottom: Dimensions.marginSizeVertical * 0.3),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radius),
-          color: Theme.of(context).primaryColor.withOpacity(0.05),
+          color: Get.isDarkMode
+              ? CustomColor.whiteColor.withOpacity(0.06)
+              : CustomColor.whiteColor,
         ),
         padding: EdgeInsets.only(right: Dimensions.paddingSize * 0.2),
         child: Row(
           children: [
             Expanded(
-                flex: 4,
+              flex: 2,
                 child: Container(
-                  margin: EdgeInsets.only(
-                    left: Dimensions.marginSizeVertical * 0.4,
-                    top: Dimensions.marginSizeVertical * 0.5,
-                    bottom: Dimensions.marginSizeVertical * 0.4,
-                    right: Dimensions.marginSizeVertical * 0.2,
+              margin: EdgeInsets.only(
+                left: Dimensions.marginSizeVertical * 0.4,
+                top: Dimensions.marginSizeVertical * 0.5,
+                bottom: Dimensions.marginSizeVertical * 0.4,
+                right: Dimensions.marginSizeVertical * 0.2,
+              ),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: CustomColor.primaryLightColor.withOpacity(0.04),
+                borderRadius: BorderRadius.circular(Dimensions.radius * 0.6),
+              ),
+              child: Column(
+                mainAxisAlignment: mainCenter,
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: crossCenter,
+                children: [
+                  TitleHeading4Widget(
+                    text: dateText,
+                    fontSize: Dimensions.headingTextSize3 * 2,
+                    fontWeight: FontWeight.w800,
+                    color: CustomColor.primaryLightColor,
                   ),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor.withOpacity(0.04),
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radius * 0.6),
+                  TitleHeading4Widget(
+                    text: monthText,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w500,
+                    color: CustomColor.primaryLightColor,
                   ),
-                  child: Column(
-                    mainAxisAlignment: mainCenter,
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: crossCenter,
-                    children: [
-                      TitleHeading4Widget(
-                        text: dateText,
-                        fontSize: Dimensions.headingTextSize3 * 2,
-                        fontWeight: FontWeight.w800,
-                        color: Get.isDarkMode
-                            ? CustomColor.primaryDarkTextColor
-                            : CustomColor.primaryDarkColor,
-                      ),
-                      TitleHeading4Widget(
-                        text: monthText,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w500,
-                        color: Get.isDarkMode
-                            ? CustomColor.primaryDarkTextColor
-                            : CustomColor.primaryDarkColor,
-                      ),
-                    ],
-                  ),
-                )),
+                ],
+              ),
+            )),
             Expanded(
-              flex: 7,
+              flex: 4,
               child: Column(
                 crossAxisAlignment: crossStart,
                 mainAxisAlignment: mainCenter,
@@ -91,59 +90,81 @@ class TransactionWidget extends StatelessWidget {
                         : CustomColor.primaryDarkColor,
                   ),
                   verticalSpace(Dimensions.widthSize * 0.7),
-                  CustomTitleHeadingWidget(
-                    text: transaction,
-                    style: CustomStyle.darkHeading4TextStyle.copyWith(
-                      fontSize: Dimensions.headingTextSize5,
-                      fontWeight: FontWeight.w400,
-                      color: Get.isDarkMode
-                          ? CustomColor.primaryDarkTextColor
-                          : CustomColor.primaryDarkColor,
+                  Visibility(
+                    visible: !requestMoney && status != null,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Dimensions.paddingSize * .5,
+                        vertical: Dimensions.paddingSize * .1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: status == 'Pending'
+                            ? CustomColor.yellowColor.withOpacity(0.8)
+                            : status == 'success'
+                                ? CustomColor.greenColor.withOpacity(0.8)
+                                : CustomColor.redColor.withOpacity(0.8),
+                        borderRadius: BorderRadius.circular(Dimensions.radius),
+                      ),
+                      child: TitleHeading5Widget(
+                        text: status ?? "",
+                        fontSize: Dimensions.headingTextSize6,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  Visibility(
+                    visible: requestMoney && status != null,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Dimensions.paddingSize * .5,
+                        vertical: Dimensions.paddingSize * .1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: status == '2' || status == '0'
+                            ? CustomColor.yellowColor.withOpacity(0.8)
+                            : status == '1'
+                                ? CustomColor.greenColor.withOpacity(0.8)
+                                : CustomColor.redColor.withOpacity(0.8),
+                        borderRadius: BorderRadius.circular(Dimensions.radius),
+                      ),
+                      child: TitleHeading5Widget(
+                        text: status == '4'
+                            ? 'Rejected'
+                            : status == '2'
+                                ? 'Pending'
+                                : status == '1'
+                                    ? 'Success'
+                                    : 'Default',
+                        fontSize: Dimensions.headingTextSize5,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
             Expanded(
-              flex: 5,
+              flex: 3,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Visibility(
-                    visible: status != null,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Dimensions.paddingSize * .2,
-                        vertical: Dimensions.paddingSize * .1,
-                      ),
-                      decoration: BoxDecoration(
-                        color: status == 'Pending'
-                            ? CustomColor.pendingColor
-                            : status == 'success'
-                                ? CustomColor.successColor
-                                : CustomColor.redColor.withOpacity(1),
-                        borderRadius:
-                            BorderRadius.circular(Dimensions.radius * 0.5),
-                      ),
-                      child: TitleHeading5Widget(
-                        text: Get.find<LanguageController>()
-                            .getTranslation(status!.toLowerCase()),
-                        fontSize: Dimensions.headingTextSize5 * 0.8,
-                        color: CustomColor.primaryDarkTextColor,
-                      ),
-                    ),
-                  ),
                   TitleHeading3Widget(
                     text: amount,
-                    fontSize: Dimensions.headingTextSize5,
-                    color: Get.isDarkMode
-                        ? CustomColor.primaryDarkTextColor
-                        : CustomColor.primaryDarkColor,
+                    fontSize: Dimensions.headingTextSize6,
+                    color: CustomColor.primaryLightColor,
+                    maxLines: 1,
+
+                  ),
+                  TitleHeading3Widget(
+                    text: payableAmount,
+                    fontSize: Dimensions.headingTextSize6,
+                    color: CustomColor.primaryLightColor,
                   ),
                 ],
               ),
             ),
+            horizontalSpace(Dimensions.widthSize)
           ],
         ),
       ),

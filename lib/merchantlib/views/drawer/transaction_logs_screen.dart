@@ -11,6 +11,7 @@ import '../../utils/custom_color.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/strings.dart';
 import '../../widgets/appbar/appbar_widget.dart';
+import 'pay_link_log_screen.dart';
 import 'transactions/add_sub_balance_log_screen.dart';
 import 'transactions/make_payment_log_screen.dart';
 import 'transactions/merchant_payment_log_screen.dart';
@@ -24,7 +25,7 @@ class TransactionLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: DefaultTabController(
-        length: 4,
+        length: 5,
         child: Scaffold(
           appBar: PreferredSize(
             preferredSize: Size.fromHeight(Dimensions.heightSize * 7),
@@ -97,6 +98,13 @@ class TransactionLogScreen extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ),
+          Tab(
+            child: Text(
+              Get.find<LanguageController>()
+                  .getTranslation(Strings.payLinkLogs),
+              textAlign: TextAlign.center,
+            ),
+          ),
         ],
       );
 
@@ -114,6 +122,7 @@ class TransactionLogScreen extends StatelessWidget {
           MerchantPaymentLogScreen(controller: controller),
           MakePaymentLogScreen(controller: controller),
           AddSubBalanceLogScreen(controller: controller),
+          PayLinkLogScreen(controller: controller),
         ],
       ),
     );

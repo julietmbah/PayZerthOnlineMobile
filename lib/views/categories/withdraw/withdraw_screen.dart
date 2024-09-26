@@ -38,11 +38,8 @@ class WithdrawScreen extends StatelessWidget {
             debugPrint(controller.selectedCurrencyAlias.value);
             if (controller.amountTextController.text.isNotEmpty) {
               if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
-                if (controller.selectedCurrencyAlias.value == "flutterwave-ngn-money-out-automatic" ||
-                    controller.selectedCurrencyAlias.value ==
-                        "flutterwave-usd-money-out-automatic" ||
-                    controller.selectedCurrencyAlias.value ==
-                        "flutterwave-tzs-money-out-automatic") {
+                if (controller.selectedCurrencyAlias.value
+                    .contains('flutterwave')) {
                   controller.automaticPaymentFlutterwaveInsertProcess();
                 }
               } else {

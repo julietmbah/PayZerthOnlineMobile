@@ -4,6 +4,7 @@ import 'package:qrpay/controller/navbar/navbar_controller.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/views/others/custom_image_widget.dart';
+import 'package:qrpay/widgets/logo/basic_logo_widget.dart';
 
 import '../../language/english.dart';
 import '../../utils/custom_color.dart';
@@ -44,9 +45,7 @@ class BottomNavBarScreen extends StatelessWidget {
     }
 
     return AppBar(
-      backgroundColor: bottomNavBarController.selectedIndex.value == 0
-          ? CustomColor.primaryLightColor
-          : Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       elevation: bottomNavBarController.selectedIndex.value == 0 ? 0 : 0,
       centerTitle: true,
       leading: bottomNavBarController.selectedIndex.value == 0
@@ -65,20 +64,15 @@ class BottomNavBarScreen extends StatelessWidget {
                   path: Assets.icon.drawerMenu,
                   height: Dimensions.heightSize * 2,
                   width: Dimensions.widthSize * 2.8,
-                  color: CustomColor.whiteColor,
+                  color: Get.isDarkMode
+                      ? CustomColor.whiteColor
+                      : CustomColor.blackColor,
                 ),
               ),
             )
           : Container(),
       title: bottomNavBarController.selectedIndex.value == 0
-          ? Padding(
-              padding: EdgeInsets.all(Dimensions.paddingSize * 1.2),
-              child: TitleHeading4Widget(
-                  text: Strings.appName,
-                  fontWeight: FontWeight.w500,
-                  color: CustomColor.whiteColor,
-                  fontSize: Dimensions.headingTextSize1 * 0.8),
-            )
+          ? BasicLogoWidget(isDashBoard: true)
           : Container(
               padding: EdgeInsets.only(left: Dimensions.marginSizeHorizontal),
               child: TitleHeading4Widget(
@@ -104,7 +98,9 @@ class BottomNavBarScreen extends StatelessWidget {
                     path: Assets.icon.profile,
                     height: Dimensions.heightSize * 2,
                     width: Dimensions.widthSize * 2.8,
-                    color: CustomColor.whiteColor,
+                    color: Get.isDarkMode
+                        ? CustomColor.whiteColor
+                        : CustomColor.blackColor,
                   ),
                 ),
               )

@@ -3,17 +3,17 @@ import 'package:get/get.dart';
 import 'package:qrpay/agentlib/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 
-import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/agentlib/controller/auth/login/reset_password_controller.dart';
-import 'package:qrpay/agentlib/language/english.dart';
-import 'package:qrpay/agentlib/routes/routes.dart';
-import 'package:qrpay/agentlib/utils/dimensions.dart';
-import 'package:qrpay/agentlib/utils/responsive_layout.dart';
-import 'package:qrpay/agentlib/utils/size.dart';
-import 'package:qrpay/agentlib/widgets/appbar/back_button.dart';
-import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
-import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
-import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
+import '../../../backend/utils/custom_loading_api.dart';
+import '../../../controller/auth/login/reset_password_controller.dart';
+import '../../../language/english.dart';
+import '../../../routes/routes.dart';
+import '../../../utils/dimensions.dart';
+import '../../../utils/responsive_layout.dart';
+import '../../../utils/size.dart';
+import '../../../widgets/appbar/back_button.dart';
+import '../../../widgets/buttons/primary_button.dart';
+import '../../../widgets/others/congratulation_widget.dart';
+import '../../../widgets/text_labels/title_heading4_widget.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
   ResetPasswordScreen({Key? key}) : super(key: key);
@@ -25,24 +25,25 @@ class ResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
-        canPop: true,
-        onPopInvoked: (value) {
-          Get.offAllNamed(Routes.signInScreen);
-        },
-        child: Scaffold(
-          appBar: AppBar(
-            elevation: 0,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            leading: BackButtonWidget(
-              onTap: () {
-                Get.toNamed(Routes.signInScreen);
-              },
-            ),
+          canPop: true,
+          onPopInvokedWithResult: (isTrue,value) {
+    Get.offAllNamed(Routes.signInScreen);
+    },
+      child: Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: Theme
+              .of(context)
+              .scaffoldBackgroundColor,
+          leading: BackButtonWidget(
+            onTap: () {
+              Get.toNamed(Routes.signInScreen);
+            },
           ),
-          body: _bodyWidget(context),
         ),
+        body: _bodyWidget(context),
       ),
-    );
+    ),);
   }
 
   _bodyWidget(BuildContext context) {
@@ -78,7 +79,7 @@ class ResetPasswordScreen extends StatelessWidget {
   _inputWidget(BuildContext context) {
     return Container(
       margin:
-          EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical * 1.4),
+      EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical * 1.4),
       child: Form(
         key: _resetFormKey,
         child: Column(
@@ -104,23 +105,26 @@ class ResetPasswordScreen extends StatelessWidget {
   _continueButtonWidget(BuildContext context) {
     return Column(
       children: [
-        Obx(() => controller.isLoading
+        Obx(() =>
+        controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-                title: Strings.resetPassword,
-                onPressed: () {
-                  if (_resetFormKey.currentState!.validate()) {
-                    controller.resetApiProcess().then(
-                          (value) => StatusScreen.show(
-                              context: context,
-                              subTitle: Strings.yourPasswordHasBeen.tr,
-                              onPressed: () {
-                                Get.offAllNamed(Routes.signInScreen);
-                              }),
-                        );
-                  }
-                },
-              )),
+          title: Strings.resetPassword,
+          onPressed: () {
+            if (_resetFormKey.currentState!.validate()) {
+              controller.resetApiProcess().then(
+                    (value) =>
+                    StatusScreen.show(
+                      // ignore: use_build_context_synchronously
+                        context: context,
+                        subTitle: Strings.yourPasswordHasBeen.tr,
+                        onPressed: () {
+                          Get.offAllNamed(Routes.signInScreen);
+                        }),
+              );
+            }
+          },
+        )),
         verticalSpace(Dimensions.heightSize * 2),
       ],
     );

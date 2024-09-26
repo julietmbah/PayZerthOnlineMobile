@@ -26,9 +26,10 @@ class DashboardModel {
 }
 
 class Data {
+  final PusherCredentials pusherCredentials;
   String baseCurr;
   final ModuleAccess moduleAccess;
-  UserWallet userWallet;
+  List<UserWallet> userWallets;
   String defaultImage;
   String imagePath;
   Merchant merchant;
@@ -38,9 +39,10 @@ class Data {
   List<Transaction> transactions;
 
   Data({
+    required this.pusherCredentials,
     required this.baseCurr,
     required this.moduleAccess,
-    required this.userWallet,
+    required this.userWallets,
     required this.defaultImage,
     required this.imagePath,
     required this.merchant,
@@ -51,9 +53,12 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
+        pusherCredentials:
+            PusherCredentials.fromJson(json["pusher_credentials"]),
         baseCurr: json["base_curr"],
         moduleAccess: ModuleAccess.fromJson(json["module_access"]),
-        userWallet: UserWallet.fromJson(json["userWallet"]),
+        userWallets: List<UserWallet>.from(
+            json["userWallets"].map((x) => UserWallet.fromJson(x))),
         defaultImage: json["default_image"],
         imagePath: json["image_path"],
         merchant: Merchant.fromJson(json["merchant"]),
@@ -65,9 +70,10 @@ class Data {
       );
 
   Map<String, dynamic> toJson() => {
+        "pusher_credentials": pusherCredentials.toJson(),
         "base_curr": baseCurr,
         "module_access": moduleAccess.toJson(),
-        "userWallet": userWallet.toJson(),
+        "userWallets": List<dynamic>.from(userWallets.map((x) => x.toJson())),
         "default_image": defaultImage,
         "image_path": imagePath,
         "merchant": merchant.toJson(),
@@ -204,8 +210,8 @@ class Transaction {
   String type;
   String trx;
   String transactionType;
-  String requestAmount;
-  String payable;
+  dynamic requestAmount;
+  dynamic payable;
   String status;
   String remark;
   DateTime dateTime;
@@ -273,21 +279,25 @@ class StatusInfo {
 
 class UserWallet {
   dynamic balance;
-  String currency;
+  int status;
+  Currency currency;
 
   UserWallet({
     required this.balance,
+    required this.status,
     required this.currency,
   });
 
   factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]?.toDouble() ?? 0.0,
-        currency: json["currency"],
+        balance: json["balance"],
+        status: json["status"],
+        currency: Currency.fromJson(json["currency"]),
       );
 
   Map<String, dynamic> toJson() => {
         "balance": balance,
-        "currency": currency,
+        "status": status,
+        "currency": currency.toJson(),
       };
 }
 
@@ -336,5 +346,90 @@ class Message {
 
   Map<String, dynamic> toJson() => {
         "success": List<dynamic>.from(success.map((x) => x)),
+      };
+}
+
+class PusherCredentials {
+  final String instanceId;
+  final String secretKey;
+
+  PusherCredentials({
+    required this.instanceId,
+    required this.secretKey,
+  });
+
+  factory PusherCredentials.fromJson(Map<String, dynamic> json) =>
+      PusherCredentials(
+        instanceId: json["instanceId"],
+        secretKey: json["secretKey"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "instanceId": instanceId,
+        "secretKey": secretKey,
+      };
+}
+
+class Currency {
+  int id;
+  String code;
+  dynamic country;
+  dynamic rate;
+  String? flag;
+  String symbol;
+  String type;
+  int currencyDefault;
+  bool both;
+  bool senderCurrency;
+  bool receiverCurrency;
+  String? editData;
+  String currencyImage;
+
+  Currency({
+    required this.id,
+    required this.code,
+    this.country,
+    required this.rate,
+    this.flag,
+    required this.symbol,
+    required this.type,
+    required this.currencyDefault,
+    required this.both,
+    required this.senderCurrency,
+    required this.receiverCurrency,
+    this.editData,
+    required this.currencyImage,
+  });
+
+  factory Currency.fromJson(Map<String, dynamic> json) => Currency(
+        id: json["id"],
+        code: json["code"],
+        country: json["country"] ?? '',
+        rate: json["rate"],
+        flag: json["flag"] ?? "",
+        symbol: json["symbol"],
+        type: json["type"],
+        currencyDefault: json["default"],
+        both: json["both"],
+        senderCurrency: json["senderCurrency"],
+        receiverCurrency: json["receiverCurrency"],
+        editData: json["editData"],
+        currencyImage: json["currencyImage"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "code": code,
+        "country": country,
+        "rate": rate,
+        "flag": flag,
+        "symbol": symbol,
+        "type": type,
+        "default": currencyDefault,
+        "both": both,
+        "senderCurrency": senderCurrency,
+        "receiverCurrency": receiverCurrency,
+        "editData": editData,
+        "currencyImage": currencyImage,
       };
 }

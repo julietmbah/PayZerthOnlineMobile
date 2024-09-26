@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter_svg/svg.dart';
 import 'package:qrpay/widgets/payment_link/primary_input_widget.dart';
 
@@ -26,10 +28,8 @@ class ShareLinkScreenMobile extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvoked: (value) async {
+        await Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         body: _bodyWidget(
@@ -55,6 +55,7 @@ class ShareLinkScreenMobile extends StatelessWidget {
           ),
           verticalSpace(Dimensions.heightSize * 1.33),
           _buttonWidget(context),
+          _backButtonWidget(context),
         ],
       ),
     );
@@ -126,6 +127,22 @@ class ShareLinkScreenMobile extends StatelessWidget {
         ),
         child: Icon(Icons.copy,
             color: CustomColor.whiteColor, size: Dimensions.heightSize * 1.5),
+      ),
+    );
+  }
+
+  _backButtonWidget(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        Get.offAllNamed(Routes.bottomNavBarScreen);
+      },
+      child: Padding(
+        padding: EdgeInsets.only(top: Dimensions.paddingVerticalSize),
+        child: TitleHeading4Widget(
+          text: Strings.backtoHome,
+          fontWeight: FontWeight.w600,
+          color: CustomColor.primaryLightColor,
+        ),
       ),
     );
   }

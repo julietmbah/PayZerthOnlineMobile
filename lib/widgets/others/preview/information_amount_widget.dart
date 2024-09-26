@@ -20,6 +20,7 @@ extension AmountInformation on Widget {
     receivedRow,
     total,
     totalRow,
+    Widget? children,
   }) {
     return Container(
       margin: EdgeInsets.only(top: Dimensions.heightSize * 0.4),
@@ -62,6 +63,9 @@ extension AmountInformation on Widget {
             ),
             child: Column(
               children: [
+                ...[
+                  Container(child: children),
+                ],
                 Row(
                   mainAxisAlignment: mainSpaceBet,
                   children: [

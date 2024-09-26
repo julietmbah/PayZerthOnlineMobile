@@ -90,6 +90,22 @@ class AddMySenderRecipientScreen extends StatelessWidget {
           hint: Strings.enterEmailAddress.tr,
           label: Strings.emailAddress.tr,
           maxLines: 1,
+          // onFieldSubmitted: (v) {
+          //   if (controller.emailController.text.isNotEmpty &&
+          //       controller.transactionTypeFieldName.value ==
+          //           'wallet-to-wallet-transfer') {
+          //     controller.recipientCheckApiProcess();
+          //     print("working");
+          //   }
+          // },
+          // onChanged: (v) {
+          //   if (controller.emailController.text.isNotEmpty &&
+          //       controller.transactionTypeFieldName.value ==
+          //           'wallet-to-wallet-transfer') {
+          //     controller.recipientCheckApiProcess();
+          //     print("working");
+          //   }
+          // },
         ),
         verticalSpace(Dimensions.heightSize),
         Obx(() {
@@ -270,7 +286,8 @@ class AddMySenderRecipientScreen extends StatelessWidget {
           selectMethod: controller.receiverCountrySelectedMethod,
           itemsList: controller.receiverCountryList,
           onChanged: (value) {
-            controller.receiverCountrySelectedMethod.value = value!.name;
+            controller.receiverCountrySelectedMethod.value =
+                "${value!.name} (${value.code})";
             controller.receiverCountry = value;
             controller.numberCode.value = value.mobileCode;
           },
@@ -292,6 +309,7 @@ class AddMySenderRecipientScreen extends StatelessWidget {
                   if (formKey.currentState!.validate()) {
                     controller.recipientStoreApiProcess(context).then(
                       (value) {
+                        // ignore: use_build_context_synchronously
                         Navigator.pop(context);
                         mySenderRecipientController.getMySenderRecipientData();
                       },

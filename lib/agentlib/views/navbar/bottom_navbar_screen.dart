@@ -46,7 +46,7 @@ class BottomNavBarScreen extends StatelessWidget {
 
     return AppBar(
       backgroundColor: bottomNavBarController.selectedIndex.value == 0
-          ? Theme.of(context).primaryColor
+          ? Theme.of(context).scaffoldBackgroundColor
           : Theme.of(context).scaffoldBackgroundColor,
       elevation: bottomNavBarController.selectedIndex.value == 0 ? 0 : 0,
       leadingWidth: 49.w,
@@ -64,7 +64,7 @@ class BottomNavBarScreen extends StatelessWidget {
                   path: Assets.icon.drawerMenu,
                   height: Dimensions.heightSize * 2,
                   width: Dimensions.widthSize * 2.8,
-                  color: CustomColor.whiteColor,
+                  color: CustomColor.primaryLightColor,
                 ),
               ),
             )
@@ -75,7 +75,7 @@ class BottomNavBarScreen extends StatelessWidget {
               child: TitleHeading4Widget(
                 text: Strings.appName,
                 fontWeight: FontWeight.w600,
-                color: CustomColor.whiteColor,
+                color: CustomColor.primaryLightColor,
                 fontSize: Dimensions.headingTextSize1 * 0.8,
               ),
             )
@@ -85,7 +85,7 @@ class BottomNavBarScreen extends StatelessWidget {
               fontWeight: FontWeight.w500,
               fontSize: Dimensions.headingTextSize1 * 0.8,
               color: Get.isDarkMode
-                  ? CustomColor.whiteColor
+                  ? CustomColor.primaryLightColor
                   : CustomColor.primaryLightTextColor,
             ),
       actions: [
@@ -101,7 +101,7 @@ class BottomNavBarScreen extends StatelessWidget {
                     path: Assets.icon.profile,
                     height: Dimensions.heightSize * 2,
                     width: Dimensions.widthSize * 2.8,
-                    color: CustomColor.whiteColor,
+                    color: CustomColor.primaryLightColor,
                   ),
                 ),
               )

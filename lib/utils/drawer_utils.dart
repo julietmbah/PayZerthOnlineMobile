@@ -5,19 +5,24 @@ import '../routes/routes.dart';
 class DrawerUtils {
   static List items = [
     {
+      'title': Strings.myWallets,
+      'icon': Assets.icon.wallet,
+      'route': Routes.walletsScreen,
+    },
+    {
       'title': Strings.giftCard,
       'icon': Assets.icon.giftLog,
       'route': Routes.giftCardScreen,
     },
     {
-      'title': Strings.transactionLog,
-      'icon': Assets.icon.tLog,
-      'route': Routes.transactionLogScreen,
-    },
-    {
       'title': Strings.savedReceipients,
       'icon': Assets.icon.userRecipient,
       'route': Routes.saveRecipientScreen,
+    },
+    {
+      'title': Strings.transactionLog,
+      'icon': Assets.icon.tLog,
+      'route': Routes.transactionLogScreen,
     },
     {
       'title': Strings.requestMoneyLog,

@@ -10,18 +10,17 @@ import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/others/glass_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
-import 'package:qrpay/app_controller.dart';
 
-import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
-import 'package:qrpay/agentlib/controller/auth/login/signin_controller.dart';
-import 'package:qrpay/agentlib/controller/fingerprint/fingerprint_controller.dart';
-import 'package:qrpay/agentlib/language/english.dart';
-import 'package:qrpay/agentlib/routes/routes.dart';
-import 'package:qrpay/agentlib/utils/custom_color.dart';
-import 'package:qrpay/agentlib/utils/dimensions.dart';
-import 'package:qrpay/agentlib/widgets/inputs/password_input_widget.dart';
-import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
-import 'package:qrpay/agentlib/widgets/logo/basic_logo_widget.dart';
+import '../../../backend/local_storage/local_storage.dart';
+import '../../../controller/auth/login/signin_controller.dart';
+import '../../../controller/fingerprint/fingerprint_controller.dart';
+import '../../../language/english.dart';
+import '../../../routes/routes.dart';
+import '../../../utils/custom_color.dart';
+import '../../../utils/dimensions.dart';
+import '../../../widgets/inputs/password_input_widget.dart';
+import '../../../widgets/inputs/primary_input_filed.dart';
+import '../../../widgets/logo/basic_logo_widget.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -65,34 +64,9 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
-
             _logoWidget(
               context,
-              logoHeight: height * 0.07,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      changeApp(AppType.MyApp);
-                    },
-                    child: const Text(
-                      'For Customers',
-                    ),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      changeApp(AppType.MyMerchantApp);
-                    },
-                    child: const Text(
-                      'Online Merchants',
-                    ),
-                  ),
-                ],
-              ),
+              logoHeight: height * 0.27,
             ),
             _bottomContainerWidget(
               context,
@@ -333,7 +307,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       verticalSpace(Dimensions.heightSize * 1.5),
                       Obx(
-                        () => controller.isSendForgotOTPLoading
+                        () => controller.isLoading2
                             ? const CustomLoadingAPI()
                             : PrimaryButton(
                                 title: Strings.forgetPassword.tr,

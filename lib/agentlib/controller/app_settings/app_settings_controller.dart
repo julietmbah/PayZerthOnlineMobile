@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 import '../../backend/model/app_settings/app_settings_model.dart';
@@ -39,6 +40,12 @@ class AppSettingsController extends GetxController {
 
     await ApiServices.appSettingsApi().then((value) {
       _appSettingsModel = value!;
+      LocalStorage.saveFiatPrecision(
+          value: _appSettingsModel
+              .data.appSettings.agent.basicSettings.fiatPrecisionValue);
+      LocalStorage.saveCryptoPrecision(
+          value: _appSettingsModel
+              .data.appSettings.agent.basicSettings.cryptoPrecisionValue);
       splashImagePath.value =
           "${_appSettingsModel.data.baseUrl}/${_appSettingsModel.data.screenImagePath}/${_appSettingsModel.data.appSettings.agent.splashScreen.splashScreenImage}";
       debugPrint(splashImagePath.value);

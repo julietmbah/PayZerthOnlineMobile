@@ -62,9 +62,10 @@ class MakePaymentLogScreen extends StatelessWidget {
             status: data[i].status,
             amount: data[i].recipientReceived,
             title: data[i].transactionType,
+            payableAmount: data[i].payable,
             dateText: DateFormat.d().format(data[i].dateTime),
             transaction: data[i].trx,
-            monthText: DateFormat.MMMM().format(data[i].dateTime),
+            monthText: DateFormat.MMM().format(data[i].dateTime),
           ),
           Obx(() => Visibility(
                 visible: isExpansion.value,

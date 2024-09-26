@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/app_controller.dart';
 import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
@@ -12,16 +11,17 @@ import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/merchantlib/widgets/others/glass_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
-import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
-import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/merchantlib/controller/auth/login/signin_controller.dart';
-import 'package:qrpay/merchantlib/controller/fingerprint/fingerprint_controller.dart';
-import 'package:qrpay/merchantlib/language/language_controller.dart';
-import 'package:qrpay/merchantlib/routes/routes.dart';
-import 'package:qrpay/merchantlib/utils/custom_color.dart';
-import 'package:qrpay/merchantlib/utils/dimensions.dart';
-import 'package:qrpay/merchantlib/widgets/inputs/password_input_widget.dart';
-import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
+
+import '../../../backend/local_storage/local_storage.dart';
+import '../../../backend/utils/custom_loading_api.dart';
+import '../../../controller/auth/login/signin_controller.dart';
+import '../../../controller/fingerprint/fingerprint_controller.dart';
+import '../../../language/language_controller.dart';
+import '../../../routes/routes.dart';
+import '../../../utils/custom_color.dart';
+import '../../../utils/dimensions.dart';
+import '../../../widgets/inputs/password_input_widget.dart';
+import '../../../widgets/inputs/primary_input_filed.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -69,31 +69,7 @@ class _SignInScreenState extends State<SignInScreen> {
           children: [
             _logoWidget(
               context,
-              logoHeight: height * 0.07,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      changeApp(AppType.MyApp);
-                    },
-                    child: const Text(
-                      'For Customers',
-                    ),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      changeApp(AppType.MyAgentApp);
-                    },
-                    child: const Text(
-                      'Agency Partner',
-                    ),
-                  ),
-                ],
-              ),
+              logoHeight: height * 0.27,
             ),
             _bottomContainerWidget(
               context,

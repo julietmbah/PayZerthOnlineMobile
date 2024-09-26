@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/agentlib/utils/responsive_layout.dart';
-import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
-import 'package:qrpay/agentlib/widgets/others/preview/amount_preview_widget.dart';
-import 'package:qrpay/agentlib/widgets/others/preview/information_amount_widget.dart';
 
+import '/utils/responsive_layout.dart';
+import '/widgets/appbar/appbar_widget.dart';
+import '/widgets/others/preview/amount_preview_widget.dart';
+import '/widgets/others/preview/information_amount_widget.dart';
 import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
 import '../../../language/english.dart';
 import '../../../routes/routes.dart';
@@ -51,7 +51,7 @@ class WithdrawPreviewScreen extends StatelessWidget {
       received: Strings.recipientReceived,
       receivedRow: controller.youWillGet,
       total: Strings.totalPayable,
-      totalRow: controller.enteredAmount,
+      totalRow: controller.payableAmount,
     );
   }
 
@@ -61,20 +61,18 @@ class WithdrawPreviewScreen extends StatelessWidget {
         top: Dimensions.marginSizeVertical * 2,
       ),
       child: PrimaryButton(
-          title: Strings.confirm,
-          onPressed: () {
-            if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
-              if (controller.selectedCurrencyAlias.value == "flutterwave-ngn-money-out-automatic" ||
-                  controller.selectedCurrencyAlias.value ==
-                      "flutterwave-usd-money-out-automatic" ||
-                  controller.selectedCurrencyAlias.value ==
-                      "flutterwave-tzs-money-out-automatic") {
-                Get.toNamed(Routes.withdrawFlutterwaveScreen);
-              }
-            } else {
-              Get.toNamed(Routes.withdrawManualPaymentScreen);
+        title: Strings.confirm,
+        onPressed: () {
+          if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
+            if (controller.selectedCurrencyAlias.value
+                .contains('flutterwave')) {
+              Get.toNamed(Routes.withdrawFlutterwaveScreen);
             }
-          }),
+          } else {
+            Get.toNamed(Routes.withdrawManualPaymentScreen);
+          }
+        },
+      ),
     );
   }
 }

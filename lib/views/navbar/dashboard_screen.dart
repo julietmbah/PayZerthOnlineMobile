@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
+import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
@@ -8,7 +9,6 @@ import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
 import '../../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../../backend/utils/no_data_widget.dart';
-import '../../custom_assets/assets.gen.dart';
 import '../../widgets/bottom_navbar/transaction_history_widget.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -19,7 +19,9 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ResponsiveLayout(
-      mobileScaffold: Scaffold(body: _bodyWidget(context)),
+      mobileScaffold: Scaffold(
+        body: _bodyWidget(context),
+      ),
     );
   }
 
@@ -31,17 +33,19 @@ class DashboardScreen extends StatelessWidget {
           return const Center(child: Text(Strings.somethingWentWrong));
         }
         if (snapshot.hasData) {
-          return Stack(
-            children: [
-              ListView(
+          return Obx(() => Stack(
                 children: [
-                  _appBarContainer(context),
-                  _categoriesWidget(context),
+                  ListView(
+                    children: [
+                      verticalSpace(Dimensions.heightSize * .5),
+                      _walletsWidget(context),
+                      verticalSpace(Dimensions.heightSize * .3),
+                      _categoriesWidget(context),
+                    ],
+                  ),
+                  _draggableSheet(context)
                 ],
-              ),
-              _draggableSheet(context)
-            ],
-          );
+              ));
         }
         return const Align(
           alignment: Alignment.center,
@@ -60,55 +64,24 @@ class DashboardScreen extends StatelessWidget {
       builder: (_, scrollController) {
         return _transactionWidget(context, scrollController);
       },
-      initialChildSize: isTablet() ? 0.60 : 0.52,
-      minChildSize: isTablet() ? 0.60 : 0.52,
+      initialChildSize: isTablet() ? 0.42 : 0.46,
+      minChildSize: isTablet() ? 0.42 : 0.46,
       maxChildSize: 1,
-    );
-  }
-
-  _appBarContainer(BuildContext context) {
-    var data = controller.dashBoardModel.data.userWallet;
-
-    return Container(
-      alignment: Alignment.center,
-      height: MediaQuery.of(context).size.height * 0.17,
-      decoration: BoxDecoration(
-        color: CustomColor.primaryLightColor,
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(Dimensions.radius * 2),
-          bottomRight: Radius.circular(Dimensions.radius * 2),
-        ),
-      ),
-      child: Column(
-        mainAxisAlignment: mainCenter,
-        children: [
-          CustomTitleHeadingWidget(
-            text: "${data.balance.toString()} ${data.currency}",
-            style: CustomStyle.darkHeading1TextStyle.copyWith(
-              fontSize: Dimensions.headingTextSize4 * 2,
-              fontWeight: FontWeight.w800,
-              color: CustomColor.whiteColor,
-            ),
-          ),
-          CustomTitleHeadingWidget(
-            text: Strings.currentBalance,
-            style: CustomStyle.lightHeading4TextStyle.copyWith(
-              fontSize: Dimensions.headingTextSize3,
-              color: CustomColor.whiteColor.withOpacity(0.6),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
   _categoriesWidget(BuildContext context) {
     return Container(
+      padding: EdgeInsets.all(Dimensions.paddingSize * 0.6),
+      decoration: BoxDecoration(
+        color: Get.isDarkMode
+            ? CustomColor.whiteColor.withOpacity(0.06)
+            : CustomColor.whiteColor,
+        borderRadius: BorderRadius.circular(Dimensions.radius * 1.4),
+      ),
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 0.5,
-        bottom: Dimensions.marginSizeVertical * 0.8,
-        right: Dimensions.marginSizeVertical * 0.4,
-        left: Dimensions.marginSizeVertical * 0.2,
+        right: Dimensions.marginSizeVertical * 0.8,
+        left: Dimensions.marginSizeVertical * 0.8,
       ),
       child: GridView.count(
         padding: const EdgeInsets.only(),
@@ -182,8 +155,7 @@ class DashboardScreen extends StatelessWidget {
                 );
               },
               icon: Assets.icon.more,
-              // text: Strings.more,
-              text: "Top Up!",
+              text: Strings.more,
             );
           }
           return CategoriesWidget(
@@ -209,14 +181,13 @@ class DashboardScreen extends StatelessWidget {
             children: [
               CustomTitleHeadingWidget(
                 text: Strings.recentTransactions,
-                padding: EdgeInsets.only(top: Dimensions.marginSizeVertical),
                 style: Get.isDarkMode
                     ? CustomStyle.darkHeading3TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize3,
+                        fontSize: Dimensions.headingTextSize2,
                         fontWeight: FontWeight.w600,
                       )
                     : CustomStyle.lightHeading3TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize3,
+                        fontSize: Dimensions.headingTextSize2,
                         fontWeight: FontWeight.w600,
                       ),
               ),
@@ -229,17 +200,168 @@ class DashboardScreen extends StatelessWidget {
                   itemCount: data.length,
                   itemBuilder: (context, index) {
                     return TransactionWidget(
+                      status: data[index].status!,
                       amount: data[index].requestAmount!,
+                      payableAmount: data[index].payable!,
                       title: data[index].transactionType!,
                       dateText: DateFormat.d().format(data[index].dateTime!),
                       transaction: data[index].trx!,
-                      monthText:
-                          DateFormat.MMMM().format(data[index].dateTime!),
+                      monthText: DateFormat.MMM().format(data[index].dateTime!),
                     );
                   },
                 ),
               )
             ],
           ).customGlassWidget();
+  }
+
+  _walletsWidget(BuildContext context) {
+    var wallets = controller.walletController.walletsInfoModel.data.userWallets
+        .where(
+          (e) =>
+              e.currency.type ==
+              (controller.switchCurrency.value == 0 ? 'FIAT' : 'CRYPTO'),
+        )
+        .toList();
+    return Column(
+      crossAxisAlignment: crossStart,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: Dimensions.marginSizeHorizontal * 0.9,
+          ),
+          child: Column(
+            children: [
+              _currencySwitchWidget(context),
+            ],
+          ),
+        ),
+        verticalSpace(Dimensions.heightSize * 0.8),
+        SizedBox(
+          height: MediaQuery.sizeOf(context).height * 0.12,
+          child: ListView(
+            shrinkWrap: true,
+            scrollDirection: Axis.horizontal,
+            children: List.generate(
+              wallets.length,
+              (index) => Container(
+                margin: EdgeInsets.only(
+                  left: index == 0 ? Dimensions.marginSizeHorizontal * 0.8 : 0,
+                  right: Dimensions.marginSizeHorizontal * 0.5,
+                ),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Dimensions.marginSizeHorizontal * 0.5,
+                ),
+                decoration: BoxDecoration(
+                  color: Get.isDarkMode
+                      ? CustomColor.whiteColor.withOpacity(0.06)
+                      : CustomColor.whiteColor,
+                  borderRadius: BorderRadius.circular(Dimensions.radius * 1.4),
+                ),
+                child: Row(
+                  mainAxisSize: mainMin,
+                  mainAxisAlignment: mainSpaceBet,
+                  crossAxisAlignment: crossCenter,
+                  children: [
+                    CircleAvatar(
+                      radius: Dimensions.radius * 1.5,
+                      backgroundImage: NetworkImage(
+                        wallets[index].currency.currencyImage,
+                      ),
+                    ),
+                    horizontalSpace(Dimensions.widthSize),
+                    Column(
+                      crossAxisAlignment: crossStart,
+                      mainAxisAlignment: mainCenter,
+                      children: [
+                        TitleHeading4Widget(
+                          text: wallets[index].currency.country,
+                          fontSize: Dimensions.headingTextSize4,
+                          color: Get.isDarkMode ? Colors.white : Colors.black,
+                        ),
+                        Row(
+                          children: [
+                            TitleHeading3Widget(
+                              text: wallets[index].balance.toStringAsFixed(
+                                  wallets[index].currency.type == 'FIAT'
+                                      ? 2
+                                      : 8),
+                              color:
+                                  Get.isDarkMode ? Colors.white : Colors.black,
+                            ),
+                            horizontalSpace(Dimensions.widthSize * 0.5),
+                            TitleHeading3Widget(
+                              text: wallets[index].currency.code,
+                              color:
+                                  Get.isDarkMode ? Colors.white : Colors.black,
+                              opacity: 0.6,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        verticalSpace(Dimensions.heightSize * 0.5),
+      ],
+    );
+  }
+
+  _currencySwitchWidget(BuildContext context) {
+    return Row(
+      children: [
+        GestureDetector(
+          onTap: () {
+            controller.switchCurrency.value = 0;
+          },
+          child: Chip(
+            backgroundColor: controller.switchCurrency.value == 0
+                ? Get.isDarkMode
+                    ? CustomColor.primaryBGDarkColor
+                    : CustomColor.whiteColor
+                : Theme.of(context).scaffoldBackgroundColor,
+            side: BorderSide(
+                color: controller.switchCurrency.value == 0
+                    ? Colors.transparent
+                    : Colors.grey.withOpacity(0.2)),
+            label: const TitleHeading4Widget(
+              text: Strings.fiatCurrency,
+              fontWeight: FontWeight.w500,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radius),
+            ),
+          ),
+        ),
+        horizontalSpace(Dimensions.widthSize),
+        GestureDetector(
+          onTap: () {
+            controller.switchCurrency.value = 1;
+          },
+          child: Chip(
+            backgroundColor: controller.switchCurrency.value == 1
+                ? Get.isDarkMode
+                    ? CustomColor.primaryBGDarkColor
+                    : CustomColor.whiteColor
+                : Theme.of(context).scaffoldBackgroundColor,
+            side: BorderSide(
+                color: controller.switchCurrency.value == 1
+                    ? Colors.transparent
+                    : Colors.grey.withOpacity(0.2)),
+            label: const TitleHeading4Widget(
+              text: Strings.cryptoCurrency,
+              fontWeight: FontWeight.w500,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radius),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }

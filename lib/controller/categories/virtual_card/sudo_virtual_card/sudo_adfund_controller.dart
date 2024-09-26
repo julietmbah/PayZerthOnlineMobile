@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/controller/categories/virtual_card/sudo_virtual_card/virtual_card_sudo_controller.dart';
 
@@ -7,32 +6,13 @@ import '../../../../backend/services/api_services.dart';
 import '../../../../backend/utils/custom_snackbar.dart';
 import '../../../../backend/utils/logger.dart';
 import '../../../../routes/routes.dart';
-import '../../../../utils/custom_color.dart';
-import '../../../../utils/custom_style.dart';
-import '../../../../utils/dimensions.dart';
-import '../../../../widgets/text_labels/custom_title_heading_widget.dart';
 
 final log = logger(SudoAddFundController);
 
 class SudoAddFundController extends GetxController {
   final virtualCardController = Get.put(VirtualSudoCardController());
 
-  final amountTextController = TextEditingController();
-
   List<String> totalAmount = [];
-
-  @override
-  void dispose() {
-    amountTextController.dispose();
-
-    super.dispose();
-  }
-
-  @override
-  void onInit() {
-    amountTextController.text = '0.0';
-    super.onInit();
-  }
 
   goToAddMoneyPreviewScreen() {
     Get.toNamed(Routes.addFundPreviewScreen);
@@ -60,54 +40,54 @@ class SudoAddFundController extends GetxController {
   List currencyList = ['USD', 'BDT'];
   List gatewayList = ['Paypal', 'Stripe'];
 
-  inputItem(int index) {
-    return InkWell(
-      overlayColor: WidgetStateProperty.all(Colors.transparent),
-      onLongPress: () {
-        if (index == 11) {
-          if (totalAmount.isNotEmpty) {
-            totalAmount.clear();
-            amountTextController.text = totalAmount.join('');
-          } else {
-            return;
-          }
-        }
-      },
-      onTap: () {
-        if (index == 11) {
-          if (totalAmount.isNotEmpty) {
-            totalAmount.removeLast();
-            amountTextController.text = totalAmount.join('');
-          } else {
-            return;
-          }
-        } else {
-          if (totalAmount.contains('.') && index == 9) {
-            return;
-          } else {
-            totalAmount.add(keyboardItemList[index]);
-            amountTextController.text = totalAmount.join('');
-            debugPrint(totalAmount.join(''));
-          }
-        }
-        getFee(rate: virtualCardController.rate.value);
-      },
-      child: Center(
-        child: CustomTitleHeadingWidget(
-          text: keyboardItemList[index],
-          style: Get.isDarkMode
-              ? CustomStyle.lightHeading2TextStyle.copyWith(
-                  fontSize: Dimensions.headingTextSize3 * 2,
-                  color: CustomColor.whiteColor,
-                )
-              : CustomStyle.darkHeading2TextStyle.copyWith(
-                  color: CustomColor.primaryLightColor,
-                  fontSize: Dimensions.headingTextSize3 * 2,
-                ),
-        ),
-      ),
-    );
-  }
+  // inputItem(int index) {
+  //   return InkWell(
+  //     overlayColor: WidgetStateProperty.all(Colors.transparent),
+  //     onLongPress: () {
+  //       if (index == 11) {
+  //         if (totalAmount.isNotEmpty) {
+  //           totalAmount.clear();
+  //           amountTextController.text = totalAmount.join('');
+  //         } else {
+  //           return;
+  //         }
+  //       }
+  //     },
+  //     onTap: () {
+  //       if (index == 11) {
+  //         if (totalAmount.isNotEmpty) {
+  //           totalAmount.removeLast();
+  //           amountTextController.text = totalAmount.join('');
+  //         } else {
+  //           return;
+  //         }
+  //       } else {
+  //         if (totalAmount.contains('.') && index == 9) {
+  //           return;
+  //         } else {
+  //           totalAmount.add(keyboardItemList[index]);
+  //           amountTextController.text = totalAmount.join('');
+  //           debugPrint(totalAmount.join(''));
+  //         }
+  //       }
+  //       getFee(rate: virtualCardController.rate.value);
+  //     },
+  //     child: Center(
+  //       child: CustomTitleHeadingWidget(
+  //         text: keyboardItemList[index],
+  //         style: Get.isDarkMode
+  //             ? CustomStyle.lightHeading2TextStyle.copyWith(
+  //                 fontSize: Dimensions.headingTextSize3 * 2,
+  //                 color: CustomColor.whiteColor,
+  //               )
+  //             : CustomStyle.darkHeading2TextStyle.copyWith(
+  //                 color: CustomColor.primaryLightColor,
+  //                 fontSize: Dimensions.headingTextSize3 * 2,
+  //               ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   // ---------------------------------------------------------------------------
   //                              Card Block Process
@@ -128,7 +108,10 @@ class SudoAddFundController extends GetxController {
   Future<CommonSuccessModel> cardCreateProcess() async {
     _isLoading.value = true;
     Map<String, dynamic> inputBody = {
-      'card_amount': amountTextController.text,
+      'card_amount': virtualCardController.fundAmountController.text,
+      'currency': virtualCardController.selectedSupportedCurrency.value!.code,
+      'from_currency':
+          virtualCardController.selectMainWallet.value!.currency.code
     };
 
     update();
@@ -149,23 +132,23 @@ class SudoAddFundController extends GetxController {
     return _cardCreateData;
   }
 
-  RxDouble getFee({required double rate}) {
-    double value =
-        virtualCardController.dashboardController.fixedCharge.value * rate;
-    value = value +
-        (double.parse(amountTextController.text.isEmpty
-                ? '0.0'
-                : amountTextController.text) *
-            (virtualCardController.dashboardController.percentCharge.value /
-                100));
+  // RxDouble getFee({required double rate}) {
+  //   double value =
+  //       virtualCardController.dashboardController.fixedCharge.value * rate;
+  //   value = value +
+  //       (double.parse(amountTextController.text.isEmpty
+  //               ? '0.0'
+  //               : amountTextController.text) *
+  //           (virtualCardController.dashboardController.percentCharge.value /
+  //               100));
 
-    if (amountTextController.text.isEmpty) {
-      virtualCardController.totalFee.value = 0.0;
-    } else {
-      virtualCardController.totalFee.value = value;
-    }
+  //   if (amountTextController.text.isEmpty) {
+  //     virtualCardController.totalFee.value = 0.0;
+  //   } else {
+  //     virtualCardController.totalFee.value = value;
+  //   }
 
-    debugPrint(virtualCardController.totalFee.value.toStringAsPrecision(2));
-    return virtualCardController.totalFee;
-  }
+  //   debugPrint(virtualCardController.totalFee.value.toStringAsPrecision(2));
+  //   return virtualCardController.totalFee;
+  // }
 }

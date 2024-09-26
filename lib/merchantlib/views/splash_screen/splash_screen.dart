@@ -1,12 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/app_controller.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 
-import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart';
-import 'package:qrpay/merchantlib/language/language_controller.dart';
+import '../../backend/utils/custom_loading_api.dart';
+import '../../controller/app_settings/app_settings_controller.dart';
+import '../../language/language_controller.dart';
 
 class SplashScreen extends StatelessWidget {
   SplashScreen({Key? key}) : super(key: key);
@@ -43,30 +42,6 @@ class SplashScreen extends StatelessWidget {
                                 Theme.of(context).primaryColor.withOpacity(0.8),
                             backgroundColor: Colors.transparent,
                           ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 40),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            ElevatedButton(
-                              onPressed: () {
-                                changeApp(AppType.MyApp);
-                              },
-                              child: const Text(
-                                'Customers',
-                              ),
-                            ),
-                            ElevatedButton(
-                              onPressed: () {
-                                changeApp(AppType.MyAgentApp);
-                              },
-                              child: const Text(
-                                'Agents',
-                              ),
-                            ),
-                          ],
                         ),
                       ),
                     ],

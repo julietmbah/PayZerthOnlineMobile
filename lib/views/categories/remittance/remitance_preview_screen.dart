@@ -8,6 +8,7 @@ import 'package:qrpay/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/widgets/others/preview/information_amount_widget.dart';
 import 'package:qrpay/widgets/others/preview/recipient_preview_widget.dart';
 
+import '../../../backend/local_storage/local_storage.dart';
 import '../../../backend/utils/custom_loading_api.dart';
 import '../../../controller/categories/remittance/remitance_controller.dart';
 import '../../../language/english.dart';
@@ -40,9 +41,12 @@ class RemittancePreviewScreen extends StatelessWidget {
   }
 
   _amountWidget(BuildContext context) {
+    int precision = controller.fromCountriesType.value == 'FIAT'
+        ? LocalStorages.getFiatPrecision()
+        : LocalStorages.getCryptoPrecision();
     return previewAmount(
         amount:
-            "${controller.amountController.text} ${controller.baseCurrency}");
+            "${double.parse(controller.amountController.text).toStringAsFixed(precision)} ${controller.selectedSendingCountryCode.value}");
   }
 
   _recipientWidget(BuildContext context) {
@@ -56,6 +60,9 @@ class RemittancePreviewScreen extends StatelessWidget {
   }
 
   _amountInformationWidget(BuildContext context) {
+    int precision = controller.fromCountriesType.value == 'FIAT'
+        ? LocalStorages.getFiatPrecision()
+        : LocalStorages.getCryptoPrecision();
     var data = controller.remittanceInfoModel.data.remittanceCharge;
     double amount = double.parse(controller.amountController.text);
     double cardChare = double.parse(data.fixedCharge.toString());
@@ -64,15 +71,17 @@ class RemittancePreviewScreen extends StatelessWidget {
     return amountInformationWidget(
       information: Strings.amountInformation,
       enterAmount: Strings.enterAmount,
-      enterAmountRow: "${amount.toString()} ${controller.baseCurrency}",
+      enterAmountRow:
+          "${amount.toStringAsFixed(precision)} ${controller.selectedSendingCountryCode.value}",
       fee: Strings.transferFee,
       feeRow:
-          "${controller.totalFee.value.toStringAsFixed(4)} ${controller.baseCurrency}",
+          "${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectedSendingCountryCode.value}",
       received: Strings.recipientReceived,
       receivedRow:
-          "${controller.recipientGetController.text.toString()} ${controller.selectedReceivingCountryCode.value} ",
+          "${double.parse(controller.recipientGetController.text).toStringAsFixed(precision)} ${controller.selectedReceivingCountryCode.value} ",
       total: Strings.totalPayable,
-      totalRow: "${totalPayable.toString()} ${controller.baseCurrency}",
+      totalRow:
+          "${totalPayable.toStringAsFixed(precision)} ${controller.selectedSendingCountryCode.value}",
     );
   }
 

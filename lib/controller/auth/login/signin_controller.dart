@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
+
 import '../../../backend/local_storage/local_storage.dart';
 import '../../../backend/model/auth/login/login_model.dart';
 import '../../../backend/services/api_services.dart';
@@ -93,7 +94,10 @@ class SignInController extends GetxController {
 
         /// this is for 2fa check
         if (twoFaStatus.value == 1 && twoFaVerified.value == 0) {
- 
+          debugPrint("1 : 0");
+          debugPrint("1 : 0");
+          debugPrint("1 : 0");
+          debugPrint("1 : 0");
           Get.toNamed(Routes.otp2FaScreen);
         } else {
           LocalStorages.isLoginSuccess(isLoggedIn: true);

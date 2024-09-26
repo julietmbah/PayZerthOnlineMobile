@@ -66,6 +66,7 @@ class SendMoneyLogScreen extends StatelessWidget {
             dateText: DateFormat.d().format(data[i].dateTime),
             transaction: data[i].trx,
             monthText: DateFormat.MMMM().format(data[i].dateTime),
+            payableAmount: data[i].payable,
           ),
           Obx(() => Visibility(
                 visible: isExpansion.value,

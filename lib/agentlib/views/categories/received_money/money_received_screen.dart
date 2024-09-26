@@ -85,6 +85,7 @@ class MoneyReceiveScreen extends StatelessWidget {
                     ClipboardData(text: controller.inputController.text))
                 .then(
               (_) {
+                // ignore: use_build_context_synchronously
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text(Strings.qrCodeAddressCopy),

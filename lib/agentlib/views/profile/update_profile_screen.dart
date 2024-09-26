@@ -168,6 +168,7 @@ class UpdateProfileScreen extends StatelessWidget {
                       controller
                           .profileUpdateWithImageProcess()
                           .then((value) => StatusScreen.show(
+                              // ignore: use_build_context_synchronously
                               context: context,
                               subTitle: value.message.success.first,
                               onPressed: () {
@@ -177,6 +178,7 @@ class UpdateProfileScreen extends StatelessWidget {
                       controller
                           .profileUpdateWithOutImageProcess()
                           .then((value) => StatusScreen.show(
+                              // ignore: use_build_context_synchronously
                               context: context,
                               subTitle: value.message.success.first,
                               onPressed: () {

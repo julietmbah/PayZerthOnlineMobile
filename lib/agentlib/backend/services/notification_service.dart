@@ -1,7 +1,6 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../language/language_controller.dart';
 import '../../utils/basic_screen_imports.dart';
 
 class NotificationService {
@@ -52,7 +51,7 @@ class NotificationService {
     flutterLocalNotificationsPlugin.show(
       const Uuid().v4().hashCode, // Use the unique ID as the notification ID
       title,
-      Get.find<LanguageController>().getTranslation(body),
+      body,
       notificationDetails,
     );
     debugPrint("<<< Success! >>>");

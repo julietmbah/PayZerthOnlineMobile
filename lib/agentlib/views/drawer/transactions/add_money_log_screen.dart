@@ -101,6 +101,7 @@ class AddMoneyLogScreen extends StatelessWidget {
             dateText: DateFormat.d().format(data.dateTime),
             transaction: data.trx,
             monthText: DateFormat.MMMM().format(data.dateTime),
+            payableAmount: data.payable,
           ),
         ),
         Obx(() => Visibility(

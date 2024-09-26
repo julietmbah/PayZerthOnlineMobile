@@ -1,16 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
-import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/information_amount_widget.dart';
 
 import '../../../controller/categories/send_money/send_money_controller.dart';
-import '../../../language/english.dart';
 import '../../../routes/routes.dart';
+import '../../../utils/basic_screen_imports.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 
 class SendMoneyPreviewScreen extends StatelessWidget {
@@ -24,7 +20,6 @@ class SendMoneyPreviewScreen extends StatelessWidget {
       mobileScaffold: Scaffold(
         appBar: const AppBarWidget(text: Strings.preview),
         body: _bodyWidget(context),
-        bottomNavigationBar: _buttonWidget(context),
       ),
     );
   }
@@ -36,6 +31,7 @@ class SendMoneyPreviewScreen extends StatelessWidget {
       children: [
         _amountWidget(context),
         _amountInformationWidget(context),
+        _buttonWidget(context),
       ],
     );
   }
@@ -43,32 +39,49 @@ class SendMoneyPreviewScreen extends StatelessWidget {
   _amountWidget(BuildContext context) {
     return previewAmount(
         amount:
-            '${controller.amountController.text} ${controller.baseCurrency.value}');
+            '${controller.senderAmountController.text} ${controller.selectSenderWallet.value!.currency.code}');
   }
 
   _amountInformationWidget(BuildContext context) {
+    var senderCurrency = controller.selectSenderWallet.value!.currency;
+    var receiverCurrency = controller.selectReceiverWallet.value!.currency;
+    int precision = controller.selectSenderWallet.value!.currency.type == 'FIAT'
+        ? controller.fiatPrecision
+        : controller.cryptoPrecision;
+
     return amountInformationWidget(
+      children: Column(
+        children: [
+          _rowWidget(
+            title: Strings.sendingWallet,
+            subTitle: "${senderCurrency.code} (${senderCurrency.country})",
+          ),
+          _rowWidget(
+            title: Strings.receivingWallet,
+            subTitle: "${receiverCurrency.code} (${receiverCurrency.country})",
+          ),
+        ],
+      ),
       information: Strings.amountInformation,
       enterAmount: Strings.enterAmount,
       enterAmountRow:
-          '${controller.amountController.text} ${controller.baseCurrency.value}',
+          '${controller.senderAmountController.text} ${controller.selectSenderWallet.value!.currency.code}',
       fee: Strings.transferFee,
       feeRow:
-          '${controller.totalFee.value.toStringAsFixed(2)} ${controller.baseCurrency.value}',
+          '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
       received: Strings.recipientReceived,
       receivedRow:
-          '${controller.amountController.text} ${controller.baseCurrency.value}',
+          '${controller.receiverAmountController.text} ${controller.selectReceiverWallet.value!.currency.code}',
       total: Strings.totalPayable,
       totalRow:
-          '${(double.parse(controller.amountController.text.isNotEmpty ? controller.amountController.text : '0.0') + controller.totalFee.value)} ${controller.baseCurrency.value}',
+          '${("${double.parse(controller.senderAmountController.text.isNotEmpty ? controller.senderAmountController.text : '0.0') + controller.totalFee.value}")} ${controller.selectSenderWallet.value!.currency.code}',
     );
   }
 
   _buttonWidget(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(
-        vertical: Dimensions.marginSizeVertical,
-        horizontal: Dimensions.marginSizeVertical * 0.8,
+      margin: EdgeInsets.only(
+        top: Dimensions.marginSizeVertical * 2,
       ),
       child: Obx(
         () => controller.isSendMoneyLoading
@@ -76,10 +89,11 @@ class SendMoneyPreviewScreen extends StatelessWidget {
             : PrimaryButton(
                 title: Strings.confirm,
                 onPressed: () {
-                  controller.sendMoneyProcess().then(
+                  controller.sendMoneyProcess(context).then(
                         (value) => StatusScreen.show(
+                          // ignore: use_build_context_synchronously
                           context: context,
-                          subTitle: Strings.yourmoneySenSuccess.tr,
+                          subTitle: Strings.yourmoneySenSuccess,
                           onPressed: () {
                             Get.offAllNamed(Routes.bottomNavBarScreen);
                           },
@@ -88,6 +102,36 @@ class SendMoneyPreviewScreen extends StatelessWidget {
                 },
               ),
       ),
+    );
+  }
+
+  _rowWidget({required String title, required String subTitle}) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: mainSpaceBet,
+          children: [
+            TitleHeading4Widget(
+              text: title,
+              color: Get.isDarkMode
+                  ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
+                  : CustomColor.primaryLightColor.withOpacity(
+                      0.4,
+                    ),
+            ),
+            TitleHeading3Widget(
+              text: subTitle,
+              color: Get.isDarkMode
+                  ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
+                  : CustomColor.primaryLightColor.withOpacity(
+                      0.6,
+                    ),
+              fontWeight: FontWeight.w600,
+            ),
+          ],
+        ),
+        verticalSpace(Dimensions.heightSize * 0.7),
+      ],
     );
   }
 }

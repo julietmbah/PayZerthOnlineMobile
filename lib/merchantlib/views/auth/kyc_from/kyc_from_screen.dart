@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
@@ -226,11 +228,11 @@ class KycFromScreen extends StatelessWidget {
                         borderRadius:
                             BorderRadius.circular(Dimensions.radius * 0.3),
                       ),
-                      fillColor: MaterialStateProperty.all(
+                      fillColor: WidgetStateProperty.all(
                           Theme.of(context).primaryColor),
                       value: kycController.termsAndCondition.value,
                       onChanged: kycController.termsAndCondition,
-                      side: MaterialStateBorderSide.resolveWith(
+                      side: WidgetStateBorderSide.resolveWith(
                         (states) => BorderSide(
                           width: 1.4,
                           color:

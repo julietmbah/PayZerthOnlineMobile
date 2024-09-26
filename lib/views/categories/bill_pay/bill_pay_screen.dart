@@ -1,5 +1,9 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
@@ -7,16 +11,18 @@ import 'package:qrpay/utils/size.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/dropdown/input_dropdown.dart';
-import 'package:qrpay/widgets/inputs/input_with_text.dart';
 import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
 
+import '../../../backend/local_storage/local_storage.dart';
+import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../controller/categories/bill_pay/bill_pay_controller.dart';
 import '../../../language/english.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/custom_color.dart';
 import '../../../utils/custom_style.dart';
 import '../../../widgets/dropdown/custom_input_drop_down.dart';
+import '../../../widgets/inputs/primary_text_input_widget.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 import '../../../widgets/text_labels/custom_title_heading_widget.dart';
 
@@ -56,6 +62,9 @@ class BillPayScreen extends StatelessWidget {
 
   // Drop down input, bill number input ,and amount input
   _inputWidget(BuildContext context) {
+    int precision = controller.selectMainWallet.value!.currency.type == 'FIAT'
+        ? LocalStorages.getFiatPrecision()
+        : LocalStorages.getCryptoPrecision();
     return Container(
       margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 1.5),
       child: Column(
@@ -77,19 +86,20 @@ class BillPayScreen extends StatelessWidget {
             onChanged: ((v) {
               controller.billMethodselected.value = v!.name!;
               controller.automaticCharge.value = v.localTransactionFee!;
-              controller.automaticLimitMax.value = v.minLocalTransactionAmount!;
-              controller.automaticLimitMax.value = v.maxLocalTransactionAmount!;
-
+              controller.automaticMin.value = v.minLocalTransactionAmount!;
+              controller.automaticMax.value = v.maxLocalTransactionAmount!;
               // Rate & currency get
               controller.automaticRate.value = v.receiverCurrencyRate!;
               controller.automaticSelectedCurrency.value =
                   v.receiverCurrencyCode!;
               controller.getExchangeRate(r: v.receiverCurrencyRate);
-
               if (v.itemType == "AUTOMATIC") {
                 controller.isAutomatic.value = true;
+                controller.exchangeRateUpdate();
+                controller.getAutomaticFee();
               } else {
                 controller.isAutomatic.value = false;
+                controller.getFee(rate: controller.rate.value);
               }
             }),
           ),
@@ -102,18 +112,69 @@ class BillPayScreen extends StatelessWidget {
             label: Strings.billNumber,
           ),
           verticalSpace(Dimensions.heightSize),
-          InputWithText(
+          PrimaryTextInputWidget(
             controller: controller.amountController,
             hint: Strings.zero00,
-            label: Strings.amount.tr,
-            suffixText: controller.baseCurrency.value,
+            labelText: Strings.amount,
             onChanged: (v) {
-              // if (controller.isAutomatic.value) {
-              //   controller.getAutomaticFee(rate: controller.rate.value);
-              // } else {
-              controller.getFee(rate: controller.rate.value);
-              // }
+              if (controller.isAutomatic.value) {
+                controller.exchangeRateUpdate();
+                controller.getAutomaticFee();
+              } else {
+                controller.getFee(rate: controller.rate.value);
+              }
             },
+            suffixIcon: Container(
+              height: Dimensions.inputBoxHeight,
+              alignment: Alignment.center,
+              width: Dimensions.widthSize * 7.5,
+              decoration: BoxDecoration(
+                color: CustomColor.primaryLightColor,
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(Dimensions.radius * 0.5),
+                  bottomRight: Radius.circular(Dimensions.radius * 0.5),
+                ),
+              ),
+              child: Obx(
+                () => DropdownButton<MainUserWallet>(
+                  hint: Text(
+                    controller.selectMainWallet.value!.currency.code,
+                    style: GoogleFonts.inter(
+                      color: CustomColor.whiteColor,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  iconEnabledColor: CustomColor.whiteColor,
+                  iconSize: Dimensions.heightSize * 1.5,
+                  dropdownColor: CustomColor.primaryLightColor,
+                  underline: Container(),
+                  items: controller.walletsList
+                      .map<DropdownMenuItem<MainUserWallet>>(
+                    (value) {
+                      return DropdownMenuItem<MainUserWallet>(
+                        value: value,
+                        child: Text(
+                          value.currency.code,
+                          style: GoogleFonts.inter(
+                            color: CustomColor.whiteColor,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      );
+                    },
+                  ).toList(),
+                  onChanged: (MainUserWallet? value) {
+                    controller.selectMainWallet.value = value!;
+                    controller.rate.value = value.currency.rate;
+                    controller.exchangeRateUpdate();
+                    controller.getFee(rate: value.currency.rate);
+                    controller.getAutomaticFee();
+                  },
+                ),
+              ),
+            ),
           ),
 
           Obx(
@@ -121,14 +182,14 @@ class BillPayScreen extends StatelessWidget {
               return controller.isAutomatic.value
                   ? LimitWidget(
                       fee:
-                          '${controller.automaticCharge.value.toStringAsFixed(4)} ${controller.baseCurrency.value}',
+                          '${controller.automaticTotalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
                       limit:
-                          '${controller.automaticLimitMin} - ${controller.automaticLimitMax} ${controller.automaticSelectedCurrency.value}')
+                          '${controller.automaticLimitMin.value.toStringAsFixed(precision)} - ${controller.automaticLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}')
                   : LimitWidget(
                       fee:
-                          '${controller.totalFee.value.toStringAsFixed(4)} ${controller.baseCurrency.value}',
+                          '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
                       limit:
-                          '${controller.limitMin} - ${controller.limitMax} ${controller.baseCurrency.value}',
+                          '${controller.manualLimitMin.value.toStringAsFixed(precision)} - ${controller.manualLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
                     );
             },
           ),
@@ -146,7 +207,7 @@ class BillPayScreen extends StatelessWidget {
           ? const CustomLoadingAPI()
           : PrimaryButton(
               title: Strings.payBill.tr,
-              onPressed: () {
+              onPressed: () async {
                 controller.type.value =
                     controller.getType(controller.billMethodselected.value)!;
                 controller
@@ -154,17 +215,15 @@ class BillPayScreen extends StatelessWidget {
                         amount: controller.amountController.text,
                         billNumber: controller.billNumberController.text,
                         type: controller.type.value)
-                    .then((value) {
-                  if (context.mounted) {
-                    StatusScreen.show(
-                      context: context,
-                      subTitle: Strings.yourBillPaySuccess.tr,
-                      onPressed: () {
-                        Get.offAllNamed(Routes.bottomNavBarScreen);
-                      },
+                    .then(
+                      (value) => StatusScreen.show(
+                        context: context,
+                        subTitle: Strings.yourBillPaySuccess.tr,
+                        onPressed: () {
+                          Get.offAllNamed(Routes.bottomNavBarScreen);
+                        },
+                      ),
                     );
-                  }
-                });
               },
             ),
     );

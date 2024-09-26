@@ -62,6 +62,7 @@ class MoneyInLogScreen extends StatelessWidget {
           TransactionWidget(
             status: data[i].status,
             amount: data[i].requestAmount,
+            payableAmount: data[i].payable,
             title: data[i].transactionType,
             dateText: DateFormat.d().format(data[i].dateTime),
             transaction: data[i].trx,

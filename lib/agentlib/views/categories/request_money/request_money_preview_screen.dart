@@ -77,6 +77,7 @@ class RequestMoneyPreviewScreen extends StatelessWidget {
                 onPressed: () {
                   controller.requestMoneyProcess().then(
                         (value) => StatusScreen.show(
+                          // ignore: use_build_context_synchronously
                           context: context,
                           subTitle: Strings.requestMoneySuccess,
                           onPressed: () {

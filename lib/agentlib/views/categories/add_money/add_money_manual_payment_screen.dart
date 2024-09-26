@@ -5,11 +5,10 @@ import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.
 
 import '../../../backend/utils/custom_loading_api.dart';
 import '../../../language/english.dart';
-import '../../../routes/routes.dart';
+import '../../../utils/custom_color.dart';
 import '../../../utils/dimensions.dart';
 import '../../../widgets/appbar/appbar_widget.dart';
 import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/others/congratulation_widget.dart';
 
 class AddMoneyManualPaymentScreen extends StatelessWidget {
   AddMoneyManualPaymentScreen({super.key});
@@ -19,18 +18,12 @@ class AddMoneyManualPaymentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: true,
-      onPopInvoked: (value) {
-        Get.offAllNamed(Routes.bottomNavBarScreen);
-      },
-      child: Scaffold(
-        appBar: const AppBarWidget(text: Strings.preview),
-        body: Obx(
-          () => controller.isLoading
-              ? const CustomLoadingAPI()
-              : _bodyWidget(context),
-        ),
+    return Scaffold(
+      appBar: const AppBarWidget(text: Strings.preview),
+      body: Obx(
+        () => controller.isLoading
+            ? const CustomLoadingAPI()
+            : _bodyWidget(context),
       ),
     );
   }
@@ -49,7 +42,7 @@ class AddMoneyManualPaymentScreen extends StatelessWidget {
             _descriptionWidget(context),
             ...controller.inputFields.map((element) {
               return element;
-            }).toList(),
+            }),
             _buttonWidget(context)
           ],
         ),
@@ -64,17 +57,9 @@ class AddMoneyManualPaymentScreen extends StatelessWidget {
           ? const CustomLoadingAPI()
           : PrimaryButton(
               title: Strings.payNow.tr,
-              onPressed: () async {
+              onPressed: () {
                 if (formKey.currentState!.validate()) {
-                  controller.manualPaymentProcess(context).then(
-                        (value) => StatusScreen.show(
-                          context: context,
-                          subTitle: Strings.yourmoneyDepositSuccess.tr,
-                          onPressed: () {
-                            Get.offAllNamed(Routes.bottomNavBarScreen);
-                          },
-                        ),
-                      );
+                  controller.manualPaymentProcess();
                 }
               },
             )),
@@ -93,7 +78,7 @@ class AddMoneyManualPaymentScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(Dimensions.radius),
         border: Border.all(
           width: 0.8,
-          color: Theme.of(context).primaryColor.withOpacity(0.3),
+          color: CustomColor.primaryLightColor.withOpacity(0.3),
         ),
       ),
       child: Html(

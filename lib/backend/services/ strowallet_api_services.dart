@@ -73,7 +73,7 @@ class StrowalletApiServices {
       return null;
     }
   }
-   
+
   // strowallet card active api
   static Future<CommonSuccessModel?> strowalletpeActiveApi(
       {required Map<String, dynamic> body}) async {

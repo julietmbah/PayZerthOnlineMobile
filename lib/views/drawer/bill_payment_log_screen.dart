@@ -44,6 +44,7 @@ class BillPaymentLogScreen extends StatelessWidget {
 
               return TransactionWidget(
                 amount: data.requestAmount,
+                payableAmount: data.payable,
                 title: data.transactionType,
                 dateText: data.dateTime.day.toString(),
                 transaction: data.trx,

@@ -1,17 +1,14 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+// ignore_for_file: use_build_context_synchronously
+
+import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
-import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
-import 'package:qrpay/utils/size.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
-import 'package:qrpay/widgets/buttons/primary_button.dart';
 
 import '../../../controller/categories/make_payment/make_payment_controller.dart';
-import '../../../language/english.dart';
-import '../../../utils/custom_color.dart';
+import '../../../utils/basic_screen_imports.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 import '../../../widgets/others/limit_widget.dart';
 import '../../../widgets/text_labels/title_heading5_widget.dart';
@@ -39,18 +36,24 @@ class MakePaymentScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
+    int precision = controller.selectSenderWallet.value!.currency.type == 'FIAT'
+        ? LocalStorages.getFiatPrecision()
+        : LocalStorages.getCryptoPrecision();
     return ListView(
       padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.9),
       physics: const BouncingScrollPhysics(),
       children: [
         _inputWidget(context),
-        Obx(() {
-          return LimitWidget(
+        Obx(
+          () {
+            return LimitWidget(
               fee:
-                  '${controller.totalFee.value.toStringAsFixed(4)} ${controller.baseCurrency.value}',
+                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
               limit:
-                  '${controller.limitMin} - ${controller.limitMax} ${controller.baseCurrency.value}');
-        }),
+                  '${controller.limitMin..value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
+            );
+          },
+        ),
         _buttonWidget(context),
       ],
     );
@@ -88,9 +91,26 @@ class MakePaymentScreen extends StatelessWidget {
             ),
             verticalSpace(Dimensions.heightSize),
             MakePaymentInputWithDropdown(
-              controller: controller.amountController,
+              controller: controller.senderAmountController,
               hint: Strings.zero00,
-              label: Strings.amount,
+              label: Strings.senderAmount,
+              selectWallet: controller.selectSenderWallet,
+            ),
+            verticalSpace(Dimensions.heightSize),
+            MakePaymentInputWithDropdown(
+              controller: controller.receiverAmountController,
+              hint: Strings.zero00,
+              label: Strings.receiverAmount,
+              selectWallet: controller.selectReceiverWallet,
+            ),
+            verticalSpace(Dimensions.heightSize),
+            PrimaryInputWidget(
+              controller: controller.remarkController,
+              hint: Strings.enterRemark,
+              isValidator: false,
+              label:
+                  "${Strings.remark.translation} (${Strings.optional.translation})",
+              maxLines: 5,
             ),
           ],
         ),
@@ -101,7 +121,7 @@ class MakePaymentScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 4,
+        top: Dimensions.marginSizeVertical * 2,
         bottom: Dimensions.marginSizeVertical,
       ),
       child: Obx(
@@ -111,19 +131,17 @@ class MakePaymentScreen extends StatelessWidget {
                 title: Strings.makePayment,
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
-                    controller.makePaymentProcess().then((value) {
-                      if (context.mounted) {
-                        StatusScreen.show(
-                          context: context,
-                          subTitle: controller
-                              .makePaymentModelData.message.success.first,
-                          showAppName: false,
-                          onPressed: () {
-                            Get.offAllNamed(Routes.bottomNavBarScreen);
-                          },
+                    controller.makePaymentProcess().then(
+                          (value) => StatusScreen.show(
+                            context: context,
+                            subTitle: controller
+                                .makePaymentModelData.message.success.first,
+                            showAppName: false,
+                            onPressed: () {
+                              Get.offAllNamed(Routes.bottomNavBarScreen);
+                            },
+                          ),
                         );
-                      }
-                    });
                   }
                 },
               ),

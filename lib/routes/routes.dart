@@ -27,6 +27,7 @@ class Routes {
   static const String dashboardScreen = '/dashboardScreen';
   static const String qRCodeScreen = '/qRCodeScreen';
   static const String notificationScreen = '/notificationScreen';
+  static const String walletsScreen = '/walletsScreen';
 
   //!categories
   static const String moneyTransferScreen = '/moneyTransferScreen';
@@ -124,8 +125,14 @@ class Routes {
   static const String strowalletAddFundScreen = '/strowalletAddFundScreen';
   static const String crateStrowalletScreen = '/crateStrowalletScreen';
 
-  //>>>.. gift card
+  // gift card
   static const String giftCardScreen = '/giftCardScreen';
   static const String allGiftCardScreen = '/allGiftCardScreen';
   static const String createGiftCardScreen = '/createGiftCardScreen';
+
+  // Exchange money
+  static const String moneyExchange = '/moneyExchange';
+  static const String paystackScreen = '/paystackScreen';
+  static const String exchangeMoneyPreviewScreen =
+      '/exchangeMoneyPreviewScreen';
 }

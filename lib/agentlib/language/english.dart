@@ -593,5 +593,49 @@ class Strings {
   static const String transferMoneyAppL = 'transferMoneyAppl';
   static const String billMonths = 'billmonths';
   static const String selectTopUpType = 'selecttopuptype';
-  static const String payStack = 'Paystack';
+
+  // Update language key
+  static const String viewAll = "applViewAll";
+  static const String fiatCurrency = "applFiatCurrency";
+  static const String cryptoCurrency = "applCryptoCurrency";
+  static const String userWallets = "applUserWallets";
+  static const String receiverAmount = "applReceiverAmount";
+  static const String enterRemark = "applEnterRemark";
+  static const String sendingWallet = "applSendingWallet";
+  static const String receivingWallet = "applReceivingWallet";
+  static const String pleaseSelectARecipient = "applPleaseSelectARecipient";
+  static const String moneyExchange = "applMoneyExchange";
+  static const String exchangeFrom = "applExchangeFrom";
+  static const String exchangeTo = "applExchangeTo";
+  static const String fromWallet = "applFromWallet";
+  static const String toWallet = "applToWallet";
+  static const String totalExchangeAmount = "applTotalExchangeAmount";
+  static const String convertedAmount = "applConvertedAmount";
+  static const String myWallets = "applMyWallets";
+  static const String exchangeableAmount = "applExchangeableAmount";
+  static const String enter = "applEnter";
+  static const String theSelectedWallet =
+      "applTheSelectedWalletCannotBeTheSameAsTheFromWallet";
+  static const String wallets = "applWallets";
+  static const String more = "applMore";
+  static const String payLinkLogs = "applPayLinkLogs";
+  static const String createNewApiKey = "applCreateNewApiKeys";
+  static const String enterName = "applEnterName";
+  static const String create = "applCreate";
+  static const String delete = "applDelete";
+  static const String deleteAlert = "applAreYouSure";
+
+  static const String fromCountry = "applFromCountry";
+  static const String toCountry = "applToCountry";
+  static const String senderRecipient = "applSenderRecipient";
+  static const String receiverRecipient = "applReceiverRecipient";
+
+  static const String paystack = "appLPaystack";
+  static const String beneficiaryName = 'appLBeneficiaryName';
+  static const String enterBeneficiaryName = 'appLEnterBeneficiarName';
+  static const String bankBranch = 'appLBankBranch';
+  static const String enterBranchName = 'appLEnterBranchName';
+  static const String noBranchFound = 'appLNoBranchFound';
+  static const String selectBranch = 'appLSelectBranch';
+  static const String search = 'appLSearch';
 }

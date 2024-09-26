@@ -1,5 +1,4 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_flutter_wave/card_info_model.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
@@ -7,10 +6,13 @@ import 'package:qrpay/backend/model/common/common_success_model.dart';
 import '../../../../backend/local_storage/local_storage.dart';
 import '../../../../backend/model/categories/virtual_card/virtual_card_flutter_wave/card_details_model.dart';
 import '../../../../backend/model/categories/virtual_card/virtual_card_flutter_wave/card_transaction_model.dart';
+import '../../../../backend/model/wallets/wallets_model.dart';
 import '../../../../backend/services/api_services.dart';
 import '../../../../backend/utils/logger.dart';
 import '../../../../routes/routes.dart';
+import '../../../../utils/basic_screen_imports.dart';
 import '../../../navbar/dashboard_controller.dart';
+import '../../../wallets/wallets_controller.dart';
 
 final log = logger(VirtualCardController);
 
@@ -19,6 +21,8 @@ class VirtualCardController extends GetxController {
   RxString flutterWaveCardId = "".obs;
   List<String> baseCurrencyList = [];
   final dashboardController = Get.find<DashBoardController>();
+  final walletsController = Get.find<WalletsController>();
+  final fundAmountController = TextEditingController();
   RxDouble fee = 0.0.obs;
   RxDouble limitMin = 0.0.obs;
   RxDouble limitMax = 0.0.obs;
@@ -26,6 +30,14 @@ class VirtualCardController extends GetxController {
   RxDouble fixedCharge = 0.0.obs;
   RxDouble rate = 0.0.obs;
   RxDouble totalFee = 0.0.obs;
+
+  RxDouble totalCharge = 0.00.obs;
+  RxDouble totalPay = 0.00.obs;
+
+  List<SupportedCurrency> supportedCurrencyList = [];
+  Rxn<SupportedCurrency> selectedSupportedCurrency = Rxn<SupportedCurrency>();
+  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
 
   //-- for slider
   final CarouselSliderController carouselController =
@@ -86,6 +98,35 @@ class VirtualCardController extends GetxController {
       percentCharge.value = _cardInfoModel.data.cardCharge.percentCharge;
       fixedCharge.value = _cardInfoModel.data.cardCharge.fixedCharge;
       rate.value = 1.0;
+      selectedSupportedCurrency.value =
+          _cardInfoModel.data.supportedCurrency.first;
+      for (var v in _cardInfoModel.data.supportedCurrency) {
+        supportedCurrencyList.add(
+          SupportedCurrency(
+            id: v.id,
+            country: v.country,
+            name: v.name,
+            code: v.code,
+            type: v.type,
+            rate: v.rate,
+            supportedCurrencyDefault: v.supportedCurrencyDefault,
+            status: v.status,
+            createdAt: v.createdAt,
+            currencyImage: v.currencyImage,
+          ),
+        );
+      }
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
 
       update();
     }).catchError((onError) {
@@ -281,5 +322,31 @@ class VirtualCardController extends GetxController {
     _isMakeDefaultLoading.value = false;
     update();
     return _cardDefaultModel;
+  }
+
+  void calculation() {
+    CardCharge data = _cardInfoModel.data.cardCharge;
+    double amount = 0.0;
+
+    if (fundAmountController.text.isNotEmpty) {
+      try {
+        amount = double.parse(fundAmountController.text);
+      } catch (e) {
+        // print('Error parsing double: $e');
+      }
+    }
+
+    percentCharge.value = ((amount / 100) * data.percentCharge);
+    totalCharge.value = (double.parse(data.fixedCharge.toString()) *
+            selectMainWallet.value!.currency.rate) +
+        percentCharge.value;
+
+    totalPay.value = amount + totalCharge.value;
+  }
+
+  updateLimit() {
+    var limit = _cardInfoModel.data.cardCharge;
+    limitMax.value = limit.maxLimit * selectedSupportedCurrency.value!.rate;
+    limitMin.value = limit.minLimit * selectedSupportedCurrency.value!.rate;
   }
 }

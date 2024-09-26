@@ -1,5 +1,5 @@
-import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import '/backend/utils/custom_loading_api.dart';
+import '/utils/basic_screen_imports.dart';
 
 import '../../backend/services/api_endpoint.dart';
 import '../../controller/others/log_out_controller.dart';

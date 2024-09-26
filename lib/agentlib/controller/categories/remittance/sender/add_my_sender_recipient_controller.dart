@@ -98,11 +98,12 @@ class AddMySenderRecipientController extends GetxController {
     final data = recipientInfoData.data.receiverCountries;
 
     for (var i in data) {
-      if (i.code == _recipientInfoData.data.baseCurr) {
-        numberCode.value = i.mobileCode;
-        receiverCountrySelectedMethod.value = i.name;
-        receiverCountry = i;
-        receiverCountryList.add(ReceiverCountry(
+      // if (i.code == _recipientInfoData.data.baseCurr) {
+      numberCode.value = i.mobileCode;
+      receiverCountrySelectedMethod.value = "${i.name} (${i.code})";
+      receiverCountry = i;
+      receiverCountryList.add(
+        ReceiverCountry(
           id: i.id,
           country: i.country,
           name: i.name,
@@ -111,10 +112,9 @@ class AddMySenderRecipientController extends GetxController {
           symbol: i.symbol,
           rate: i.rate,
           status: i.status,
-          createdAt: i.createdAt,
-          updatedAt: i.updatedAt,
-        ));
-      }
+        ),
+      );
+      // }
     }
     debugPrint("Set Value in add recipient controller--------------");
     baseCurrency.value = _recipientInfoData.data.baseCurr;
@@ -225,7 +225,7 @@ class AddMySenderRecipientController extends GetxController {
     // if (type == 'wallet-to-wallet-transfer') {
     for (var i in data) {
       if (i.code == baseCurrency.value) {
-        receiverCountrySelectedMethod.value = i.name;
+        receiverCountrySelectedMethod.value = "${i.name} (${i.code})";
         receiverCountry = i;
         numberCode.value = i.mobileCode;
       }

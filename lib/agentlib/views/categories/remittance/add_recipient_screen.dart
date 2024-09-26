@@ -269,7 +269,8 @@ class AddRecipientScreen extends StatelessWidget {
           selectMethod: controller.receiverCountrySelectedMethod,
           itemsList: controller.receiverCountryList,
           onChanged: (value) {
-            controller.receiverCountrySelectedMethod.value = value!.name;
+            controller.receiverCountrySelectedMethod.value =
+                "${value!.name} (${value.code})";
             controller.receiverCountry = value;
             controller.numberCode.value = value.mobileCode;
           },
@@ -291,6 +292,7 @@ class AddRecipientScreen extends StatelessWidget {
                   if (formKey.currentState!.validate()) {
                     controller.recipientStoreApiProcess().then(
                       (value) {
+                        // ignore: use_build_context_synchronously
                         Navigator.pop(context);
                         myRecipientController.getMyRecipientData();
                       },

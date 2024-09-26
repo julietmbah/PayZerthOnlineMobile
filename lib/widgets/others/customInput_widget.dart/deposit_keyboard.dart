@@ -5,11 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/backend/model/wallets/wallets_model.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/categories/deposit/deposti_controller.dart';
 import 'package:qrpay/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading4_widget.dart';
 
+import '../../../backend/local_storage/local_storage.dart';
 import '../../../language/english.dart';
 import '../../../utils/custom_color.dart';
 import '../../../utils/custom_style.dart';
@@ -41,7 +43,7 @@ class CustomAmountWidget extends StatelessWidget {
         _minMaxWidget(),
         _walletDropDownWidget(context),
         _customNumKeyBoardWidget(context),
-        _buttonWidget(context)
+        _buttonWidget(context),
       ],
     );
   }
@@ -200,14 +202,16 @@ class CustomAmountWidget extends StatelessWidget {
                 controller.selectedCurrencyType.value = value.type;
                 controller.selectedCurrencyId.value = value.id;
                 controller.currencyWalletCode.value = value.currencyCode;
-                controller.rate.value = value.rate;
-
+                controller.crypto.value = value.crypto;
+                controller.gatewayRate.value = value.rate;
+                controller.exchangeRate.value = value.rate /
+                    controller.selectMainWallet.value!.currency.rate;
                 controller.fee.value = value.fixedCharge.toDouble();
-                controller.limitMin.value =
-                    value.minLimit.toDouble() / controller.rate.value;
-                controller.limitMax.value =
-                    value.maxLimit.toDouble() / controller.rate.value;
+                controller.min.value = value.minLimit.toDouble();
+                controller.max.value = value.maxLimit.toDouble();
                 controller.percentCharge.value = value.percentCharge.toDouble();
+                controller.updateLimit();
+                controller.getFee();
               },
               value: value.name,
               child: Container(
@@ -261,10 +265,10 @@ class CustomAmountWidget extends StatelessWidget {
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radius * 3),
             color: CustomColor.primaryLightColor),
-        child: DropdownButton(
+        child: DropdownButton<MainUserWallet>(
           underline: Container(),
           hint: TitleHeading4Widget(
-            text: controller.baseCurrency.value,
+            text: controller.selectMainWallet.value!.currency.code,
             fontSize: isTablet()
                 ? Dimensions.headingTextSize3
                 : Dimensions.headingTextSize2,
@@ -278,17 +282,17 @@ class CustomAmountWidget extends StatelessWidget {
                 ? Dimensions.iconSizeLarge * 1.4
                 : Dimensions.iconSizeLarge,
           ),
-          items: controller.baseCurrencyList
-              .map<DropdownMenuItem<String>>((value) {
-            return DropdownMenuItem<String>(
-              value: value.toString(),
+          items: controller.walletsList
+              .map<DropdownMenuItem<MainUserWallet>>((value) {
+            return DropdownMenuItem<MainUserWallet>(
+              value: value,
               child: Container(
                 alignment: Alignment.centerLeft,
                 height: 40.h,
                 child: CustomTitleHeadingWidget(
-                  text: value.toString(),
+                  text: value.currency.code,
                   style: GoogleFonts.inter(
-                    color: controller.baseCurrency.value == value
+                    color: controller.selectMainWallet.value == value
                         ? CustomColor.primaryLightColor
                         : CustomColor.primaryLightColor,
                     fontSize: Dimensions.headingTextSize3,
@@ -298,8 +302,12 @@ class CustomAmountWidget extends StatelessWidget {
               ),
             );
           }).toList(),
-          onChanged: (String? value) {
-            controller.baseCurrency.value = value!;
+          onChanged: (MainUserWallet? value) {
+            controller.selectMainWallet.value = value!;
+            controller.exchangeRate.value =
+                controller.gatewayRate.value / value.currency.rate;
+            controller.updateLimit();
+            controller.getFee();
           },
         ),
       );
@@ -307,15 +315,19 @@ class CustomAmountWidget extends StatelessWidget {
   }
 
   _minMaxWidget() {
+    int precision = controller.crypto.value == 0
+        ? LocalStorages.getFiatPrecision()
+        : LocalStorages.getCryptoPrecision();
+
     return Obx(
       () => Center(
         child: LimitWithExchangeRateWidget(
           exchangeRate:
-              "1 ${controller.baseCurrency.value} = ${controller.rate.value.toStringAsFixed(2)} ${controller.currencyWalletCode.value}",
+              "1 ${controller.selectMainWallet.value!.currency.code} = ${controller.exchangeRate.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
           fee:
-              "${controller.fee.value} + ${controller.percentCharge.value}% ${controller.currencyWalletCode.value}",
+              "${controller.totalFee.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
           limit:
-              "${controller.limitMin.value.toStringAsFixed(2)} ~ ${controller.limitMax.value.toStringAsFixed(2)} ${controller.currencyCode.value}",
+              "${controller.limitMin.value.toStringAsFixed(precision)} ~ ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}",
         ),
       ),
     );

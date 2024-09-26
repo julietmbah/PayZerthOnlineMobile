@@ -161,6 +161,9 @@ class $AssetsIconGen {
   /// File path: assets/icon/edit.svg
   String get edit => 'assets/icon/edit.svg';
 
+  /// File path: assets/icon/exchange-alt.svg
+  String get exchangeAlt => 'assets/icon/exchange-alt.svg';
+
   /// File path: assets/icon/eye_off.svg
   String get eyeOff => 'assets/icon/eye_off.svg';
 
@@ -269,6 +272,9 @@ class $AssetsIconGen {
   /// File path: assets/icon/more.svg
   String get more => 'assets/icon/more.svg';
 
+  /// File path: assets/icon/wallet.svg
+  String get wallet => 'assets/icon/wallet.svg';
+
   /// List of all assets
   List<String> get values => [
         paylink,
@@ -287,6 +293,7 @@ class $AssetsIconGen {
         drawerMenu,
         dropdown,
         edit,
+        exchangeAlt,
         eyeOff,
         facelock,
         finger,
@@ -323,6 +330,7 @@ class $AssetsIconGen {
         virtualCard,
         withdraw,
         more,
+        wallet,
       ];
 }
 
@@ -338,35 +346,6 @@ class $AssetsLogoGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [appLauncher, logo];
-}
-
-class $AssetsOnboardGen {
-  const $AssetsOnboardGen();
-
-  /// File path: assets/onboard/assets 1.png
-  AssetGenImage get assets1 =>
-      const AssetGenImage('assets/onboard/assets 1.png');
-
-  /// File path: assets/onboard/one_onboard.png
-  AssetGenImage get oneOnboard =>
-      const AssetGenImage('assets/onboard/one_onboard.png');
-
-  /// File path: assets/onboard/small-business-qr-code-cashless-payment-store.jpg
-  AssetGenImage get smallBusinessQrCodeCashlessPaymentStore =>
-      const AssetGenImage(
-          'assets/onboard/small-business-qr-code-cashless-payment-store.jpg');
-
-  /// File path: assets/onboard/two_onboard.png
-  AssetGenImage get twoOnboard =>
-      const AssetGenImage('assets/onboard/two_onboard.png');
-
-  /// List of all assets
-  List<AssetGenImage> get values => [
-        assets1,
-        oneOnboard,
-        smallBusinessQrCodeCashlessPaymentStore,
-        twoOnboard
-      ];
 }
 
 class $AssetsQrGen {
@@ -392,7 +371,6 @@ class Assets {
   static const $AssetsClipartGen clipart = $AssetsClipartGen();
   static const $AssetsIconGen icon = $AssetsIconGen();
   static const $AssetsLogoGen logo = $AssetsLogoGen();
-  static const $AssetsOnboardGen onboard = $AssetsOnboardGen();
   static const $AssetsQrGen qr = $AssetsQrGen();
 }
 

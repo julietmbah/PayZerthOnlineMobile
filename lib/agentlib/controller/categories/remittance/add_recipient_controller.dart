@@ -110,7 +110,7 @@ class AddRecipientController extends GetxController {
     transactionType = _recipientInfoData.data.transactionTypes.first;
 
     receiverCountrySelectedMethod.value =
-        _recipientInfoData.data.receiverCountries.first.name;
+        "${_recipientInfoData.data.receiverCountries.first.name} (${_recipientInfoData.data.receiverCountries.first.code})";
     receiverCountry = _recipientInfoData.data.receiverCountries.first;
 
     receiverBankSelectedMethod.value = _recipientInfoData.data.banks.first.name;
@@ -213,7 +213,7 @@ class AddRecipientController extends GetxController {
         if (i.code == baseCurrency.value) {
           receiverCountrySelectedMethod.value = i.name;
           receiverCountry = i;
-          numberCode.value = i.mobileCode;
+          numberCode.value = i.code;
         }
       }
     }

@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
 import '../../../../custom_assets/assets.gen.dart';
 import '../../../../routes/routes.dart';
 import '../../../../utils/custom_color.dart';
@@ -13,6 +12,7 @@ import '../../../../utils/strings.dart';
 import '../../../../widgets/buttons/primary_button.dart';
 import '../../../../widgets/pay_link/primary_input_widget.dart';
 import '../../../../widgets/text_labels/title_heading2_widget.dart';
+import '../../../../widgets/text_labels/title_heading4_widget.dart';
 
 class ShareLinkScreenMobile extends StatelessWidget {
   const ShareLinkScreenMobile({
@@ -70,9 +70,29 @@ class ShareLinkScreenMobile extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: Dimensions.marginSizeHorizontal),
-      child: PrimaryButton(
-        title: btnName,
-        onPressed: onButtonTap,
+      child: Column(
+        children: [
+          PrimaryButton(
+            title: btnName,
+            onPressed: onButtonTap,
+          ),
+          verticalSpace(Dimensions.heightSize * 2),
+          Align(
+              alignment: Alignment.center,
+              child: InkWell(
+                onTap: () {
+                  Get.offAllNamed(Routes.bottomNavBarScreen);
+                },
+                child: Padding(
+                  padding: EdgeInsets.only(top: Dimensions.paddingVerticalSize),
+                  child: const TitleHeading4Widget(
+                    text: Strings.backtoHome,
+                    fontWeight: FontWeight.w600,
+                    color: CustomColor.primaryLightColor,
+                  ),
+                ),
+              ))
+        ],
       ),
     );
   }

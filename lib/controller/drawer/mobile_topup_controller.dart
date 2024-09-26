@@ -6,16 +6,12 @@ import '../../backend/utils/logger.dart';
 
 final log = logger(MobileTopLogUpController);
 
-class MobileTopLogUpController extends GetxController{
-
-
+class MobileTopLogUpController extends GetxController {
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
 
   late TransactionLogModel _transactioData;
-  TransactionLogModel get transactioData =>
-      _transactioData;
-
+  TransactionLogModel get transactioData => _transactioData;
 
   @override
   void onInit() {
@@ -39,6 +35,4 @@ class MobileTopLogUpController extends GetxController{
     update();
     return _transactioData;
   }
-
-
 }

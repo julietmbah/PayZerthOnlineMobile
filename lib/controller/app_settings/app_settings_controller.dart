@@ -2,10 +2,11 @@ import 'dart:async';
 
 import 'package:qrpay/extentions/custom_extentions.dart';
 
-import 'package:qrpay/backend/model/app_settings/app_settings_model.dart';
-import 'package:qrpay/backend/services/api_endpoint.dart';
-import 'package:qrpay/backend/services/api_services.dart';
-import 'package:qrpay/utils/basic_screen_imports.dart';
+import '../../backend/local_storage/local_storage.dart';
+import '../../backend/model/app_settings/app_settings_model.dart';
+import '../../backend/services/api_endpoint.dart';
+import '../../backend/services/api_services.dart';
+import '../../utils/basic_screen_imports.dart';
 
 class AppSettingsController extends GetxController {
   final List<OnboardScreen> onboardScreen = [];
@@ -71,6 +72,8 @@ class AppSettingsController extends GetxController {
       Strings.appName = basicSettings.siteName;
       CustomColor.primaryDarkColor = HexColor(basicSettings.baseColor);
       CustomColor.primaryLightColor = HexColor(basicSettings.baseColor);
+      LocalStorages.saveFiatPrecision(value: basicSettings.fiatPrecision);
+      LocalStorages.saveCryptoPrecision(value: basicSettings.cryptoPrecision);
       update();
       _isLoading.value = false;
       update();

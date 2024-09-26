@@ -4,11 +4,13 @@ import '../../../../../backend/services/api_services.dart';
 import '../../../../backend/local_storage/local_storage.dart';
 import '../../../../backend/model/categories/virtual_card/strowallet_models/strowallet_card_model.dart';
 import '../../../../backend/model/common/common_success_model.dart';
+import '../../../../backend/model/wallets/wallets_model.dart';
 import '../../../../backend/services/ strowallet_api_services.dart';
 import '../../../../routes/routes.dart';
 import '../../../../utils/basic_screen_imports.dart';
 import '../../../../widgets/others/congratulation_widget.dart';
 import '../../../navbar/dashboard_controller.dart';
+import '../../../wallets/wallets_controller.dart';
 
 class VirtualStrowalletCardController extends GetxController {
   final dashboardController = Get.find<DashBoardController>();
@@ -29,14 +31,21 @@ class VirtualStrowalletCardController extends GetxController {
   final cityController = TextEditingController();
   final countryController = TextEditingController();
   final idTypeController = TextEditingController();
+  final walletsController = Get.find<WalletsController>();
 
   RxString strowalletCardId = "".obs;
   RxInt activeIndicatorIndex = 0.obs;
-
+  RxDouble limitMin = 0.00.obs;
+  RxDouble limitMax = 0.00.obs;
   RxDouble totalCharge = 0.00.obs;
   RxDouble totalPay = 0.00.obs;
   RxDouble percentCharge = 0.00.obs;
   // RxDouble amount = 0.00.obs;
+
+  List<SupportedCurrency> supportedCurrencyList = [];
+  Rxn<SupportedCurrency> selectedSupportedCurrency = Rxn<SupportedCurrency>();
+  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
 
   @override
   void onInit() {
@@ -66,6 +75,37 @@ class VirtualStrowalletCardController extends GetxController {
 
       if (_strowalletCardModel.data.myCards.isNotEmpty) {
         strowalletCardId.value = _strowalletCardModel.data.myCards.first.cardId;
+      }
+      limitMin.value = _strowalletCardModel.data.cardCharge.minLimit;
+      limitMax.value = _strowalletCardModel.data.cardCharge.maxLimit;
+      selectedSupportedCurrency.value =
+          _strowalletCardModel.data.supportedCurrency.first;
+      for (var v in _strowalletCardModel.data.supportedCurrency) {
+        supportedCurrencyList.add(
+          SupportedCurrency(
+            id: v.id,
+            country: v.country,
+            name: v.name,
+            code: v.code,
+            type: v.type,
+            rate: v.rate,
+            supportedCurrencyDefault: v.supportedCurrencyDefault,
+            status: v.status,
+            createdAt: v.createdAt,
+            currencyImage: v.currencyImage,
+          ),
+        );
+      }
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
       }
       _calculation();
       update();
@@ -200,5 +240,31 @@ class VirtualStrowalletCardController extends GetxController {
     _isMakeDefaultLoading.value = false;
     update();
     return _cardDefaultModel;
+  }
+
+  void calculation() {
+    CardCharge data = _strowalletCardModel.data.cardCharge;
+    double amount = 0.0;
+
+    if (fundAmountController.text.isNotEmpty) {
+      try {
+        amount = double.parse(fundAmountController.text);
+      } catch (e) {
+        // print('Error parsing double: $e');
+      }
+    }
+
+    percentCharge.value = ((amount / 100) * data.percentCharge);
+    totalCharge.value = (double.parse(data.fixedCharge.toString()) *
+            selectedSupportedCurrency.value!.rate) +
+        percentCharge.value;
+
+    totalPay.value = amount + totalCharge.value;
+  }
+
+  updateLimit() {
+    var limit = _strowalletCardModel.data.cardCharge;
+    limitMax.value = limit.maxLimit * selectMainWallet.value!.currency.rate;
+    limitMin.value = limit.minLimit * selectMainWallet.value!.currency.rate;
   }
 }

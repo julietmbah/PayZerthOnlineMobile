@@ -11,6 +11,7 @@ import 'package:qrpay/backend/model/recipient_models/check_recipient_model.dart'
 import '../model/add_money/add_money_pagadito_insert_model.dart';
 import '../model/add_money/add_money_payment_gateway_model.dart';
 import '../model/add_money/add_money_paypal_insert_model.dart';
+import '../model/add_money/add_money_paystack_insert_model.dart';
 import '../model/add_money/add_money_razorpay_insert_model.dart';
 import '../model/add_money/add_money_stripe_insert_model.dart';
 import '../model/add_money/coingate_insert_model.dart';
@@ -56,6 +57,7 @@ import '../model/remittance/remittance_info_model.dart';
 import '../model/transaction_log/transaction_log_model.dart';
 import '../model/two_fa/two_fa_info_model.dart';
 import '../model/update_kyc/update_kyc_model.dart';
+import '../model/wallets/wallets_model.dart';
 import '../utils/api_method.dart';
 import '../utils/custom_snackbar.dart';
 import '../utils/logger.dart';
@@ -65,6 +67,44 @@ final log = logger(ApiServices);
 
 class ApiServices {
   static var client = http.Client();
+  static Future<T?> apiService<T>(
+    T Function(Map<String, dynamic>) fromJson,
+    String apiEndpoint, {
+    Map<String, dynamic>? body,
+    String method = 'GET',
+    int statusCode = 200,
+    bool showResult = false,
+    bool isBasic = false,
+  }) async {
+    try {
+      Map<String, dynamic>? mapResponse;
+
+      if (method == 'POST') {
+        mapResponse = await ApiMethod(isBasic: isBasic).post(
+          apiEndpoint,
+          body ?? {},
+          code: statusCode,
+        );
+      } else if (method == 'GET') {
+        mapResponse = await ApiMethod(isBasic: isBasic).get(
+          apiEndpoint,
+          showResult: showResult,
+        );
+      }
+      if (mapResponse != null) {
+        T result = fromJson(mapResponse);
+        // CommonSuccessModel messages = CommonSuccessModel.fromJson(mapResponse);
+        // CustomSnackBar.success(messages.message.success.first.toString());
+        return result;
+      } else {
+        return null;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from ApiService ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went wrong!');
+      return null;
+    }
+  }
 
 // App Settings Api
   static Future<AppSettingsModel?> appSettingsApi() async {
@@ -1665,7 +1705,7 @@ class ApiServices {
       }
     } catch (e) {
       log.e('🐞🐞🐞 err from send money info api service ==> $e 🐞🐞🐞');
-      CustomSnackBar.error('Something went Wrong! in add money info Api');
+      CustomSnackBar.error('Something went Wrong! in make payment info Api');
       return null;
     }
     return null;
@@ -2397,6 +2437,48 @@ class ApiServices {
     } catch (e) {
       log.e('🐞🐞🐞 err from agent money out api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! ');
+      return null;
+    }
+    return null;
+  }
+
+  // Wallets Info Api
+  static Future<WalletsModel?> walletsInfoApi() async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false).get(
+        ApiEndpoint.walletsURL,
+        showResult: true,
+      );
+      if (mapResponse != null) {
+        WalletsModel walletsModel = WalletsModel.fromJson(mapResponse);
+
+        return walletsModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from Wallets Info Api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! Wallets Info Api');
+      return null;
+    }
+    return null;
+  }
+
+  // Add Money Insert PayStack api
+  static Future<AddMoneyPaystackInsertModel?> addMoneyInsertPaystackPayApi(
+      {required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false)
+          .post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      if (mapResponse != null) {
+        AddMoneyPaystackInsertModel result =
+            AddMoneyPaystackInsertModel.fromJson(mapResponse);
+
+        return result;
+      }
+    } catch (e) {
+      log.e('err from Add Money Insert Paystack api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
       return null;
     }
     return null;

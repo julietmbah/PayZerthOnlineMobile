@@ -10,6 +10,7 @@ import 'package:qrpay/widgets/buttons/primary_button.dart';
 
 import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
 import '../../../language/english.dart';
+import '../../../widgets/dropdown/flutter_wave_banks_branches.dart';
 import '../../../widgets/dropdown/flutter_wave_banks_drop_down.dart';
 import '../../../widgets/inputs/primary_input_filed.dart';
 import '../../../widgets/others/congratulation_widget.dart';
@@ -18,6 +19,7 @@ class WithdrawFlutterWaveScreen extends StatelessWidget {
   WithdrawFlutterWaveScreen({super.key});
 
   final controller = Get.put(WithdrawController());
+
   final formKey = GlobalKey<FormState>();
 
   @override
@@ -54,6 +56,9 @@ class WithdrawFlutterWaveScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const FlutterWaveBanksDropDown(),
+            if (controller.isBranch.value)
+              const FlutterWaveBanksBranchesDropDown(),
             PrimaryInputWidget(
               controller: controller.accountNumberController,
               hint: Strings.enterAccountNumber.tr,
@@ -63,7 +68,14 @@ class WithdrawFlutterWaveScreen extends StatelessWidget {
               },
             ),
             verticalSpace(Dimensions.heightSize * .8),
-            const FlutterWaveBanksDropDown(),
+            PrimaryInputWidget(
+              controller: controller.beneficiaryNameController,
+              hint: Strings.enterBeneficiaryName.tr,
+              label: Strings.beneficiaryName.tr,
+              onFieldSubmitted: (value) {
+                controller.isButtonEnable.value = false;
+              },
+            ),
           ],
         ),
       ),

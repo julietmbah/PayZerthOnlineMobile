@@ -438,11 +438,14 @@ class SudoVirtualCardScreen extends StatelessWidget {
                       itemCount: data.length,
                       itemBuilder: (context, index) {
                         return TransactionWidget(
+                          payableAmount: data[index].payable,
                           amount: data[index].requestAmount,
                           title: data[index].transactionType,
-                          dateText: controller.getDay(data[index].dateTime),
+                          dateText: controller
+                              .getDay(data[index].dateTime.toString()),
                           transaction: data[index].trx,
-                          monthText: controller.getMonth(data[index].dateTime),
+                          monthText: controller
+                              .getMonth(data[index].dateTime.toString()),
                         );
                       }),
                 )

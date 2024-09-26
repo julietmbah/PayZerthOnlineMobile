@@ -5,9 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
-import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
+import '/widgets/text_labels/custom_title_heading_widget.dart';
+import '/widgets/text_labels/title_heading4_widget.dart';
+import '../../../backend/local_storage/local_storage.dart';
+import '../../../backend/model/wallet/wallets_model.dart';
 import '../../../backend/utils/custom_loading_api.dart';
 import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
 import '../../../language/english.dart';
@@ -19,11 +21,11 @@ import '../limit_with_exchange_rate_widget.dart';
 
 class WithdrawKeyboardWidget extends StatelessWidget {
   WithdrawKeyboardWidget({
-    Key? key,
+    super.key,
     required this.buttonText,
     required this.onTap,
     required this.isLoading,
-  }) : super(key: key);
+  });
   final String buttonText;
   final VoidCallback onTap;
   final controller = Get.put(WithdrawController());
@@ -75,7 +77,7 @@ class WithdrawKeyboardWidget extends StatelessWidget {
                               fontSize: Dimensions.headingTextSize3 * 2,
                             )
                           : CustomStyle.darkHeading2TextStyle.copyWith(
-                              color: Theme.of(context).primaryColor,
+                              color: CustomColor.primaryLightColor,
                               fontSize: Dimensions.headingTextSize3 * 2,
                             ),
                       readOnly: true,
@@ -151,8 +153,8 @@ class WithdrawKeyboardWidget extends StatelessWidget {
                 : PrimaryButton(
                     title: buttonText,
                     onPressed: onTap,
-                    borderColor: Theme.of(context).primaryColor,
-                    buttonColor: Theme.of(context).primaryColor,
+                    borderColor: CustomColor.primaryLightColor,
+                    buttonColor: CustomColor.primaryLightColor,
                   ),
           ),
         ],
@@ -173,14 +175,15 @@ class WithdrawKeyboardWidget extends StatelessWidget {
             : Dimensions.buttonHeight * 0.6,
         alignment: Alignment.center,
         margin: EdgeInsets.symmetric(
-            horizontal: Dimensions.marginSizeHorizontal * 3,
-            vertical: Dimensions.marginSizeVertical * 1.5),
+          horizontal: Dimensions.marginSizeHorizontal * 3,
+          vertical: Dimensions.marginSizeVertical * 1.5,
+        ),
         padding: EdgeInsets.symmetric(
           horizontal: Dimensions.marginSizeHorizontal * .4,
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radius * 3),
-          color: Theme.of(context).primaryColor,
+          color: CustomColor.primaryLightColor,
         ),
         child: FittedBox(
           child: Row(
@@ -210,16 +213,22 @@ class WithdrawKeyboardWidget extends StatelessWidget {
                       controller.selectedCurrencyType.value = value.type;
                       controller.selectedCurrencyId.value = value.id;
                       controller.currencyWalletCode.value = value.currencyCode;
+                      // controller.crypto.value = value.crypto;
+                      controller.crypto.value = value.crypto;
 
-                      controller.rate.value = value.rate.toDouble();
+                      controller.gateWayCurrencyRate.value =
+                          double.parse(value.rate.toString());
 
-                      controller.fee.value = value.fixedCharge.toDouble();
-                      controller.limitMin.value =
-                          value.minLimit.toDouble() / controller.rate.value;
-                      controller.limitMax.value =
-                          value.maxLimit.toDouble() / controller.rate.value;
+                      controller.fixedCharge.value =
+                          double.parse(value.fixedCharge.toString());
+                      controller.min.value =
+                          double.parse(value.minLimit.toString());
+                      controller.max.value =
+                          double.parse(value.maxLimit.toString());
                       controller.percentCharge.value =
-                          value.percentCharge.toDouble();
+                          double.parse(value.percentCharge);
+
+                      controller.updateExchangeRate();
                     },
                     value: value.name,
                     child: Container(
@@ -230,8 +239,8 @@ class WithdrawKeyboardWidget extends StatelessWidget {
                         style: TextStyle(
                           color: controller.selectedCurrencyName.value ==
                                   value.name
-                              ? Theme.of(context).primaryColor
-                              : Theme.of(context).primaryColor,
+                              ? CustomColor.primaryLightColor
+                              : CustomColor.primaryLightColor,
                           fontSize: Dimensions.headingTextSize4,
                           fontWeight: FontWeight.w500,
                         ),
@@ -267,11 +276,11 @@ class WithdrawKeyboardWidget extends StatelessWidget {
             vertical: Dimensions.marginSizeVertical * 0.2),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radius * 3),
-            color: Theme.of(context).primaryColor),
+            color: CustomColor.primaryLightColor),
         child: DropdownButton(
           underline: Container(),
           hint: TitleHeading4Widget(
-            text: controller.baseCurrency.value,
+            text: controller.selectMainWallet.value!.currency.code,
             fontSize: isTablet()
                 ? Dimensions.headingTextSize3
                 : Dimensions.headingTextSize2,
@@ -285,19 +294,19 @@ class WithdrawKeyboardWidget extends StatelessWidget {
                 ? Dimensions.iconSizeLarge * 1.4
                 : Dimensions.iconSizeLarge,
           ),
-          items: controller.baseCurrencyList
-              .map<DropdownMenuItem<String>>((value) {
-            return DropdownMenuItem<String>(
-              value: value.toString(),
+          items: controller.walletsList
+              .map<DropdownMenuItem<MainUserWallet>>((value) {
+            return DropdownMenuItem<MainUserWallet>(
+              value: value,
               child: Container(
                 alignment: Alignment.centerLeft,
                 height: 40.h,
                 child: CustomTitleHeadingWidget(
-                  text: value.toString(),
+                  text: value.currency.code,
                   style: GoogleFonts.inter(
-                    color: controller.baseCurrency.value == value
-                        ? Theme.of(context).primaryColor
-                        : Theme.of(context).primaryColor,
+                    color: controller.selectMainWallet.value == value
+                        ? CustomColor.primaryLightColor
+                        : CustomColor.primaryLightColor,
                     fontSize: Dimensions.headingTextSize3,
                     fontWeight: FontWeight.w500,
                   ),
@@ -305,8 +314,14 @@ class WithdrawKeyboardWidget extends StatelessWidget {
               ),
             );
           }).toList(),
-          onChanged: (String? value) {
-            controller.baseCurrency.value = value!;
+          onChanged: (MainUserWallet? value) {
+            controller.selectMainWallet.value = value!;
+            if (value.currency.type == "CRYPTO") {
+              controller.isCryptoCurrency.value = true;
+            } else {
+              controller.isCryptoCurrency.value = false;
+            }
+            controller.updateExchangeRate();
           },
         ),
       );
@@ -314,13 +329,23 @@ class WithdrawKeyboardWidget extends StatelessWidget {
   }
 
   _minMaxWidget() {
-    return Obx(() => LimitWithExchangeRateWidget(
+    return Obx(
+      () {
+        int precision = controller.crypto.value == 0
+            ? LocalStorage.getFiatPrecision()
+            : LocalStorage.getCryptoPrecision();
+        int limitPrecision = !controller.isCryptoCurrency.value
+            ? LocalStorage.getFiatPrecision()
+            : LocalStorage.getCryptoPrecision();
+        return LimitWithExchangeRateWidget(
           exchangeRate:
-              "1 ${controller.baseCurrency.value} = ${controller.rate.value.toStringAsFixed(2)} ${controller.currencyWalletCode.value}",
+              "1 ${controller.selectMainWallet.value!.currency.code} = ${controller.exchangeRate.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
           fee:
-              "${controller.fee.value} + ${controller.percentCharge.value}% ${controller.currencyWalletCode.value}",
+              "${controller.fee.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
           limit:
-              "${controller.limitMin.value.toStringAsFixed(2)} ~ ${controller.limitMax.value.toStringAsFixed(2)} ${controller.currencyCode.value}",
-        ));
+              "${controller.minLimit.value.toStringAsFixed(limitPrecision)} ~ ${controller.maxLimit.value.toStringAsFixed(limitPrecision)} ${controller.selectMainWallet.value!.currency.code}",
+        );
+      },
+    );
   }
 }

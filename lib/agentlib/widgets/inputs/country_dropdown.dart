@@ -59,7 +59,7 @@ class CountryDropDown extends StatelessWidget {
                   return DropdownMenuItem<Country>(
                     value: value,
                     child: Text(
-                      value.country.toString(),
+                      "${value.name.toString()} (${value.code.toString()})",
                       style: CustomStyle.lightHeading3TextStyle,
                     ),
                   );

@@ -179,7 +179,10 @@ class AddRecipientController extends GetxController {
     _isCheckLoading.value = true;
     update();
 
-    Map<String, dynamic> inputBody = {'email': emailController.text};
+    Map<String, dynamic> inputBody = {
+      'email': emailController.text,
+      'country_name': receiverCountry.country,
+    };
 
     await ApiServices.checkRecipientApi(body: inputBody).then((value) {
       _checkRecipientModel = value!;

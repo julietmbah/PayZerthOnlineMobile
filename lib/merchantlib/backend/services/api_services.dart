@@ -6,34 +6,72 @@ import 'package:qrpay/merchantlib/backend/model/auth/registation/basic_data_mode
 import 'package:qrpay/merchantlib/backend/model/categories/receive_money/receive_money_model.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 
-import 'package:qrpay/merchantlib/backend/model/app_settings/app_settings_model.dart';
-import 'package:qrpay/merchantlib/backend/model/auth/login/forget_password_model.dart';
-import 'package:qrpay/merchantlib/backend/model/auth/login/login_model.dart';
-import 'package:qrpay/merchantlib/backend/model/auth/registation/check_register_user_model.dart';
-import 'package:qrpay/merchantlib/backend/model/auth/registation/registration_with_kyc_model.dart';
-import 'package:qrpay/merchantlib/backend/model/bottom_navbar_model/dashboard_model.dart';
-import 'package:qrpay/merchantlib/backend/model/bottom_navbar_model/notification_model.dart';
-import 'package:qrpay/merchantlib/backend/model/categories/withdraw/flutter_wave_bank_model.dart';
-import 'package:qrpay/merchantlib/backend/model/categories/withdraw/flutterwave_account_cheack_model.dart';
-import 'package:qrpay/merchantlib/backend/model/categories/withdraw/money_out_manual_insert_model.dart';
-import 'package:qrpay/merchantlib/backend/model/categories/withdraw/money_out_payment_getway_model.dart';
-import 'package:qrpay/merchantlib/backend/model/categories/withdraw/withdraw_flutterwave_insert_model.dart';
-import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart';
-import 'package:qrpay/merchantlib/backend/model/gateway_settings_mode/gateway_settings_model.dart';
-import 'package:qrpay/merchantlib/backend/model/profile/profile_model.dart';
-import 'package:qrpay/merchantlib/backend/model/transaction_log/transaction_log_model.dart';
-import 'package:qrpay/merchantlib/backend/model/two_fa/two_fa_info_model.dart';
-import 'package:qrpay/merchantlib/backend/model/update_kyc/update_kyc_model.dart';
-import 'package:qrpay/merchantlib/backend/utils/api_method.dart';
-import 'package:qrpay/merchantlib/backend/utils/custom_snackbar.dart';
-import 'package:qrpay/merchantlib/backend/utils/logger.dart';
+import '../model/app_settings/app_settings_model.dart';
+import '../model/auth/login/forget_password_model.dart';
+import '../model/auth/login/login_model.dart';
+import '../model/auth/registation/check_register_user_model.dart';
+import '../model/auth/registation/registration_with_kyc_model.dart';
+import '../model/bottom_navbar_model/dashboard_model.dart';
+import '../model/bottom_navbar_model/notification_model.dart';
+import '../model/categories/withdraw/flutter_wave_bank_model.dart';
+import '../model/categories/withdraw/flutterwave_account_cheack_model.dart';
+import '../model/categories/withdraw/money_out_manual_insert_model.dart';
+import '../model/categories/withdraw/money_out_payment_getway_model.dart';
+import '../model/categories/withdraw/withdraw_flutterwave_insert_model.dart';
+import '../model/common/common_success_model.dart';
+import '../model/gateway_settings_mode/gateway_settings_model.dart';
+import '../model/profile/profile_model.dart';
+import '../model/transaction_log/transaction_log_model.dart';
+import '../model/two_fa/two_fa_info_model.dart';
+import '../model/update_kyc/update_kyc_model.dart';
+import '../model/wallets/wallets_model.dart';
+import '../utils/api_method.dart';
+import '../utils/custom_snackbar.dart';
+import '../utils/logger.dart';
 import 'api_endpoint.dart';
 
 final log = logger(ApiServices);
 
 class ApiServices {
   static var client = http.Client();
+ static Future<T?> apiService<T>(
+    T Function(Map<String, dynamic>) fromJson,
+    String apiEndpoint, {
+    Map<String, dynamic>? body,
+    String method = 'GET',
+    int statusCode = 200,
+    bool showResult = false,
+    bool isBasic = false,
+  }) async {
+    try {
+      Map<String, dynamic>? mapResponse;
 
+      if (method == 'POST') {
+        mapResponse = await ApiMethod(isBasic: isBasic).post(
+          apiEndpoint,
+          body ?? {},
+          code: statusCode,
+        );
+      } else if (method == 'GET') {
+        mapResponse = await ApiMethod(isBasic: isBasic).get(
+          apiEndpoint,
+          showResult: showResult,
+        );
+      }
+      if (mapResponse != null) {
+        T result = fromJson(mapResponse);
+        // CommonSuccessModel messages = CommonSuccessModel.fromJson(mapResponse);
+        // CustomSnackBar.success(messages.message.success.first.toString());
+        return result;
+      } else {
+        return null;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from ApiService ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went wrong!');
+      return null;
+    }
+  }
 // App Settings Api
   static Future<AppSettingsModel?> appSettingsApi() async {
     Map<String, dynamic>? mapResponse;
@@ -1094,6 +1132,75 @@ class ApiServices {
     } catch (e) {
       log.e('🐞🐞🐞 err from update key status  service ==> $e 🐞🐞🐞');
       CustomSnackBar.error(Strings.somethingWentWrong);
+      return null;
+    }
+    return null;
+  }
+
+  // api key create process
+  static Future<CommonSuccessModel?> createApiKeyApi({
+    required Map<String, dynamic> body,
+  }) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false).post(
+        ApiEndpoint.apiKeyCreateURL,
+        body,
+        code: 200,
+      );
+      if (mapResponse != null) {
+        CommonSuccessModel result = CommonSuccessModel.fromJson(mapResponse);
+        CustomSnackBar.success(result.message.success.first.toString());
+        return result;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from api key create service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error(Strings.somethingWentWrong);
+      return null;
+    }
+    return null;
+  }
+
+  // delete key  process
+  static Future<CommonSuccessModel?> deleteApiKeyApi({
+    required Map<String, dynamic> body,
+  }) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false).post(
+        ApiEndpoint.apiKeyDeleteURL,
+        body,
+        code: 200,
+      );
+      if (mapResponse != null) {
+        CommonSuccessModel result = CommonSuccessModel.fromJson(mapResponse);
+        CustomSnackBar.success(result.message.success.first.toString());
+        return result;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from api key delete service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error(Strings.somethingWentWrong);
+      return null;
+    }
+    return null;
+  }
+
+  // Wallet Info
+  static Future<WalletsModel?> walletsInfoApi() async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false).get(
+        ApiEndpoint.walletsURL,
+        showResult: true,
+      );
+      if (mapResponse != null) {
+        WalletsModel walletsModel = WalletsModel.fromJson(mapResponse);
+
+        return walletsModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from Wallets Info Api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! Wallets Info Api');
       return null;
     }
     return null;

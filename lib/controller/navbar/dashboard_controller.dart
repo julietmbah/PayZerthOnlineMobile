@@ -11,13 +11,15 @@ import '../../backend/services/api_services.dart';
 import '../../custom_assets/assets.gen.dart';
 import '../../model/categories_model.dart';
 import '../../routes/routes.dart';
-import '../app_settings/app_settings_controller.dart';
+import '../wallets/wallets_controller.dart';
 
 class DashBoardController extends GetxController {
   List<CategoriesModel> categoriesData = [];
   final CarouselSliderController carouselController =
       CarouselSliderController();
+  final walletController = Get.put(WalletsController());
   RxInt current = 0.obs;
+  RxInt switchCurrency = 0.obs;
 
   RxDouble percentCharge = 0.0.obs;
   RxDouble fixedCharge = 0.0.obs;
@@ -29,10 +31,10 @@ class DashBoardController extends GetxController {
   RxBool isLoggedIn = true.obs;
   Stream<DashboardModel> getDashboardDataStream() async* {
     while (isLoggedIn.value) {
-      await Future.delayed(Duration(seconds: isFirst.value ? 0 : 2));
+      await Future.delayed(Duration(seconds: isFirst.value ? 0 : 1000));
       if (isLoggedIn.value) {
         DashboardModel data = await getDashboardData();
-        Get.find<AppSettingsController>().getSplashAndOnboardData();
+        walletController.getWalletsInfoProcess();
         isFirst.value = false;
         yield data;
       }
@@ -40,7 +42,6 @@ class DashBoardController extends GetxController {
   }
 
   final _isLoading = false.obs;
-
   bool get isLoading => _isLoading.value;
   late DashboardModel _dashboardModel;
 
@@ -163,6 +164,12 @@ class DashBoardController extends GetxController {
           }),
         );
       }
+
+      categoriesData.add(
+        CategoriesModel(Assets.icon.exchangeAlt, Strings.moneyExchange, () {
+          Get.toNamed(Routes.moneyExchange);
+        }),
+      );
       _isLoading.value = false;
       limitMin.value = _dashboardModel.data.cardReloadCharge.minLimit;
       limitMax.value = _dashboardModel.data.cardReloadCharge.maxLimit;
@@ -206,14 +213,14 @@ class DashBoardController extends GetxController {
     final BeamsAuthProvider provider = BeamsAuthProvider()
       ..authUrl = ApiEndpoint.pusherBeamsAuthMain
       ..headers = {'Content-Type': 'application/json'}
-      ..queryParams = {'user_id': LocalStorages.getId() ?? ""}
+      ..queryParams = {'user_id': '1'}
       ..credentials = 'omit';
 
     await PusherBeams.instance.setUserId(
-      LocalStorages.getId() ?? "",
+      '1',
       provider,
       (error) => {
-        if (error != null) {},
+        if (error != null) {debugPrint("----------$error---------")}
       },
     );
   }

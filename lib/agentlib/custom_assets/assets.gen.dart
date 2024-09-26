@@ -188,6 +188,8 @@ class $AssetsIconGen {
   /// File path: assets/icon/my_wallet.svg
   String get myWallet => 'assets/icon/my_wallet.svg';
 
+  String get wallet => 'assets/icon/wallet.svg';
+
   /// File path: assets/icon/paypal.svg
   String get paypal => 'assets/icon/paypal.svg';
 
@@ -253,9 +255,13 @@ class $AssetsIconGen {
 
   /// File path: assets/icon/withdraw.svg
   String get withdraw => 'assets/icon/withdraw.svg';
+
   String get payLink => 'assets/icon/Paylink.svg';
+
   String get requestMoney => 'assets/icon/request_money.svg';
+
   String get requestMoney2 => 'assets/icon/request_money2.svg';
+
   String get recipientsIcon => 'assets/icon/recipients_icon.svg';
 
   /// List of all assets
@@ -285,6 +291,7 @@ class $AssetsIconGen {
         mobileTopUp,
         myGift,
         myWallet,
+        wallet,
         paypal,
         privacy,
         profile,

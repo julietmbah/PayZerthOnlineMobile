@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
 import 'package:flutter/material.dart';
@@ -15,9 +17,8 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
     child: Container(
       height: Dimensions.heightSize * 5,
       margin: EdgeInsets.only(
-        left: Dimensions.marginSizeVertical * 0.7,
-        right: Dimensions.marginSizeVertical * 0.7,
-        bottom: Dimensions.marginSizeVertical * 0.2,
+        left: Dimensions.marginSizeHorizontal * 0.7,
+        right: Dimensions.marginSizeHorizontal * 0.7,
       ),
       decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
@@ -32,9 +33,7 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
               Get.toNamed(Routes.moneyReceiveScreen);
             },
             child: CircleAvatar(
-              backgroundColor: CustomColor.whiteColor.withOpacity(
-                0.1,
-              ),
+              backgroundColor: CustomColor.whiteColor.withOpacity(0.1),
               radius: Dimensions.radius * 2.6,
               child: CustomImageWidget(
                 path: Assets.icon.scan,

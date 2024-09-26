@@ -232,6 +232,7 @@ class SignInController extends GetxController {
 
   void _goToSavedUser(LoginModel loginModel) {
     LocalStorages.saveToken(token: loginModel.data.token.toString());
+    LocalStorages.saveId(id: loginModel.data.user.id.toString());
   }
 
   void _goToEmailVerification(LoginModel loginModel) {

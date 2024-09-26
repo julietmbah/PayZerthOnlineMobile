@@ -2,7 +2,6 @@ import 'dart:convert';
 
 WithdrawInfoModel withdrawInfoModelFromJson(String str) =>
     WithdrawInfoModel.fromJson(json.decode(str));
-
 String withdrawInfoModelToJson(WithdrawInfoModel data) =>
     json.encode(data.toJson());
 
@@ -29,21 +28,19 @@ class WithdrawInfoModel {
 
 class Data {
   final String baseCurr;
-  final int baseCurrRate;
+  final dynamic baseCurrRate;
   final String defaultImage;
   final String imagePath;
-  final UserWallet userWallet;
   final List<Gateway> gateways;
-  final List<dynamic> transactionss;
+  final List<dynamic> transactions;
 
   Data({
     required this.baseCurr,
     required this.baseCurrRate,
     required this.defaultImage,
     required this.imagePath,
-    required this.userWallet,
     required this.gateways,
-    required this.transactionss,
+    required this.transactions,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -51,10 +48,9 @@ class Data {
         baseCurrRate: json["base_curr_rate"],
         defaultImage: json["default_image"],
         imagePath: json["image_path"],
-        userWallet: UserWallet.fromJson(json["userWallet"]),
         gateways: List<Gateway>.from(
             json["gateways"].map((x) => Gateway.fromJson(x))),
-        transactionss: List<dynamic>.from(json["transactionss"].map((x) => x)),
+        transactions: List<dynamic>.from(json["transactions"].map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
@@ -62,9 +58,8 @@ class Data {
         "base_curr_rate": baseCurrRate,
         "default_image": defaultImage,
         "image_path": imagePath,
-        "userWallet": userWallet.toJson(),
         "gateways": List<dynamic>.from(gateways.map((x) => x.toJson())),
-        "transactionss": List<dynamic>.from(transactionss.map((x) => x)),
+        "transactions": List<dynamic>.from(transactions.map((x) => x)),
       };
 }
 
@@ -130,6 +125,7 @@ class Gateway {
 class Currency {
   final int id;
   final int paymentGatewayId;
+  final int crypto;
   final String type;
   final String name;
   final String alias;
@@ -147,6 +143,7 @@ class Currency {
   Currency({
     required this.id,
     required this.paymentGatewayId,
+    required this.crypto,
     required this.type,
     required this.name,
     required this.alias,
@@ -165,17 +162,18 @@ class Currency {
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
         id: json["id"],
         paymentGatewayId: json["payment_gateway_id"],
+        crypto: json["crypto"],
         type: json["type"],
         name: json["name"],
         alias: json["alias"],
         currencyCode: json["currency_code"],
         currencySymbol: json["currency_symbol"],
         image: json["image"] ?? '',
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        rate: json["rate"]?.toDouble(),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        rate: double.parse(json["rate"] ?? "0.0"),
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
       );
@@ -183,6 +181,7 @@ class Currency {
   Map<String, dynamic> toJson() => {
         "id": id,
         "payment_gateway_id": paymentGatewayId,
+        "crypto": crypto,
         "type": type,
         "name": name,
         "alias": alias,
@@ -209,7 +208,7 @@ class UserWallet {
   });
 
   factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]?.toDouble() ?? 0.0,
+        balance: double.parse(json["balance"] ?? "0.0"),
         currency: json["currency"],
       );
 

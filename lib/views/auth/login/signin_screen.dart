@@ -1,24 +1,17 @@
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/app_controller.dart';
-import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart'
-    as merchant_controller;
-import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart'
-    as merchantSplashScreen;
-import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart'
-    as agentSplashScreen;
-import 'package:qrpay/widgets/others/glass_widget.dart';
-
-import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/controller/auth/login/signin_controller.dart';
-import 'package:qrpay/controller/fingerprint/fingerprint_controller.dart';
 import 'package:qrpay/language/language_controller.dart';
-import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/buttons/custom_text_button.dart';
-import 'package:qrpay/widgets/inputs/password_input_widget.dart';
-import 'package:qrpay/widgets/logo/basic_logo_widget.dart';
+import 'package:qrpay/widgets/others/glass_widget.dart';
+
+import '../../../backend/local_storage/local_storage.dart';
+import '../../../controller/auth/login/signin_controller.dart';
+import '../../../controller/fingerprint/fingerprint_controller.dart';
+import '../../../routes/routes.dart';
+import '../../../widgets/inputs/password_input_widget.dart';
+import '../../../widgets/logo/basic_logo_widget.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -67,43 +60,17 @@ class _SignInScreenState extends State<SignInScreen> {
         height: height,
         width: width,
         child: ListView(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
+          physics: const BouncingScrollPhysics(),
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      changeApp(AppType.MyAgentApp);
-                    },
-                    child: const Text(
-                      'Agency Partner',
-                    ),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      changeApp(AppType.MyMerchantApp);
-                    },
-                    child: const Text(
-                      'Online Merchants',
-                    ),
-                  ),
-                ],
-              ),
-            ),
             _logoWidget(
               context,
-              logoHeight: height * 0.07,
+              logoHeight: height * 0.27,
             ),
             _bottomContainerWidget(
               context,
               height: height * 0.73,
               child: ListView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
+                physics: const BouncingScrollPhysics(),
                 children: [
                   _titleAndSubtitleWidget(context),
                   _inputAndForgotWidget(context),
@@ -120,7 +87,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
   _logoWidget(BuildContext context, {required double logoHeight}) {
     return Container(
-      // margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 1.2),
+      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 1.2),
       height: logoHeight,
       padding: EdgeInsets.only(
         top: Dimensions.marginSizeVertical * 3,
@@ -256,7 +223,7 @@ class _SignInScreenState extends State<SignInScreen> {
               buttonTextColor: CustomColor.whiteColor,
             ),
           ),
-          verticalSpace(Dimensions.heightSize * 2.5),
+          verticalSpace(Dimensions.heightSize * 3.5),
           Obx(
             () => RichText(
               text: TextSpan(
@@ -340,7 +307,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       verticalSpace(Dimensions.heightSize * 0.5),
                       Obx(
-                        () => controller.isSendForgotOTPLoading
+                        () => controller.isLoading2
                             ? const CustomLoadingAPI()
                             : PrimaryButton(
                                 title: Strings.forgotPassword.tr,

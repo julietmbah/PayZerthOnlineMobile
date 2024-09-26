@@ -5,12 +5,19 @@ import 'package:qrpay/agentlib/routes/routes.dart';
 import '../../../backend/model/categories/money_in/money_in_info_model.dart';
 import '../../../backend/model/categories/send_money/check_user_with_qr_code.dart';
 import '../../../backend/model/common/common_success_model.dart';
+import '../../../backend/model/wallet/wallets_model.dart';
 import '../../../backend/services/api_services.dart';
 import '../../../language/english.dart';
+import '../../wallet/wallets_controller.dart';
 
 class MoneyInController extends GetxController {
   final copyInputController = TextEditingController();
-  final amountController = TextEditingController();
+  // final amountController = TextEditingController();
+
+  final senderAmountController = TextEditingController();
+  final receiverAmountController = TextEditingController();
+  final remarkController = TextEditingController();
+  final walletsController = Get.put(WalletsController());
 
   RxDouble fee = 0.0.obs;
   RxDouble limitMin = 0.0.obs;
@@ -19,6 +26,9 @@ class MoneyInController extends GetxController {
   RxDouble fixedCharge = 0.0.obs;
   RxDouble rate = 0.0.obs;
   RxDouble totalFee = 0.0.obs;
+
+  RxDouble receiverExchangeRate = 0.0.obs;
+  RxDouble senderExchangeRate = 0.0.obs;
 
   String enteredAmount = "";
   String transferFeeAmount = "";
@@ -29,7 +39,11 @@ class MoneyInController extends GetxController {
   RxBool isValidUser = false.obs;
 
   RxString baseCurrency = "".obs;
-  List<String> baseCurrencyList = [];
+  // List<String> baseCurrencyList = [];
+
+  Rxn<MainUserWallet> selectReceiverWallet = Rxn<MainUserWallet>();
+  Rxn<MainUserWallet> selectSenderWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
 
   void gotoPreview() {
     Get.toNamed(Routes.moneyInPreviewScreen);
@@ -66,13 +80,28 @@ class MoneyInController extends GetxController {
     await ApiServices.moneyInInfoApi().then((value) {
       _moneyInInfoModel = value!;
       baseCurrency.value = _moneyInInfoModel.data.baseCurr;
-      baseCurrencyList.add(_moneyInInfoModel.data.baseCurr);
+      selectReceiverWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
+      selectSenderWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
 
       limitMin.value = _moneyInInfoModel.data.moneyInCharge.minLimit;
       limitMax.value = _moneyInInfoModel.data.moneyInCharge.maxLimit;
       percentCharge.value = _moneyInInfoModel.data.moneyInCharge.percentCharge;
       fixedCharge.value = _moneyInInfoModel.data.moneyInCharge.fixedCharge;
       rate.value = _moneyInInfoModel.data.baseCurrRate;
+      receiverExchangeRate.value = walletsController.exchangeRate.value;
+      senderExchangeRate.value = walletsController.exchangeRate.value;
+
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
 
       update();
     }).catchError((onError) {
@@ -183,7 +212,11 @@ class MoneyInController extends GetxController {
 
     Map<String, dynamic> inputBody = {
       'email': copyInputController.text,
-      'amount': amountController.text,
+      'sender_amount': senderAmountController.text,
+      'receiver_amount': receiverAmountController.text,
+      'sender_wallet': selectSenderWallet.value!.currency.code,
+      'receiver_wallet': selectReceiverWallet.value!.currency.code,
+      'remark': remarkController.text,
     };
     update();
 
@@ -203,11 +236,12 @@ class MoneyInController extends GetxController {
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
     value = value +
-        (double.parse(
-                amountController.text.isEmpty ? '0.0' : amountController.text) *
+        (double.parse(senderAmountController.text.isEmpty
+                ? '0.0'
+                : senderAmountController.text) *
             (percentCharge.value / 100));
 
-    if (amountController.text.isEmpty) {
+    if (senderAmountController.text.isEmpty) {
       totalFee.value = 0.0;
     } else {
       totalFee.value = value;
@@ -215,5 +249,39 @@ class MoneyInController extends GetxController {
 
     debugPrint(totalFee.value.toStringAsPrecision(2));
     return totalFee;
+  }
+
+  updateExchangeRate() {
+    receiverExchangeRate.value =
+        double.parse(selectReceiverWallet.value!.currency.rate) /
+            double.parse(selectSenderWallet.value!.currency.rate);
+    senderExchangeRate.value =
+        double.parse(selectSenderWallet.value!.currency.rate) /
+            double.parse(selectReceiverWallet.value!.currency.rate);
+
+    getFee(rate: double.parse(selectSenderWallet.value!.currency.rate));
+    updateLimit();
+  }
+
+  void updateLimit() {
+    var limit = _moneyInInfoModel.data.moneyInCharge;
+    limitMin.value =
+        limit.minLimit! * double.parse(selectSenderWallet.value!.currency.rate);
+    limitMax.value =
+        limit.maxLimit! * double.parse(selectSenderWallet.value!.currency.rate);
+  }
+
+  void getSenderAmount() {
+    double receiverAmount =
+        double.tryParse(receiverAmountController.text) ?? 0.0;
+    senderAmountController.text =
+        (receiverAmount * senderExchangeRate.value).toStringAsFixed(2);
+  }
+
+  void getReceiverAmount() {
+    int precision = selectSenderWallet.value!.currency.type == 'FIAT' ? 2 : 8;
+    double senderAmount = double.tryParse(senderAmountController.text) ?? 0.0;
+    receiverAmountController.text =
+        (senderAmount * receiverExchangeRate.value).toStringAsFixed(precision);
   }
 }

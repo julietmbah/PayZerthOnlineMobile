@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/services.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
@@ -79,13 +81,11 @@ class MoneyReceiveScreen extends StatelessWidget {
                   ClipboardData(text: controller.inputController.text),
                 ).then(
                   (_) {
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("Qr Address copied to clipboard"),
-                        ),
-                      );
-                    }
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text("Qr Address copied to clipboard"),
+                      ),
+                    );
                   },
                 );
               },

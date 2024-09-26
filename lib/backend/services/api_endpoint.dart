@@ -3,7 +3,6 @@ import 'package:qrpay/extentions/custom_extentions.dart';
 class ApiEndpoint {
   static const String mainDomain = "https://pay.zerth.online";
   static const String baseUrl = "$mainDomain/api";
-
   //! auth
   static String loginURL = '/user/login'.addBaseURl();
   static String logOutURL = '/user/logout'.addBaseURl();
@@ -15,7 +14,6 @@ class ApiEndpoint {
   static String checkingUserURL =
       '/user/forget/password/check/user'.addBaseURl();
   static String resetPasswordURL = '/user/forget/reset/password'.addBaseURl();
-
   //!register
   static String checkRegisterURL = '/user/register/check/exist'.addBaseURl();
   static String basicDataURL = '/get/basic/data'.addBaseURl();
@@ -48,7 +46,7 @@ class ApiEndpoint {
   static String sendMoneyManualConfirmURL =
       '/user/add-money/manual/payment/confirmed'.addBaseURl();
 
-  //flutterwave virtual card
+  ///flutterwave virtual card
   static String cardInfoURL = '/user/my-card'.addBaseURl();
   static String cardDetailsURL = '/user/my-card/details?card_id='.addDBaseURl();
   static String cardBlockURL = '/user/my-card/block'.addBaseURl();
@@ -59,10 +57,11 @@ class ApiEndpoint {
       '/user/my-card/transaction?card_id='.addDBaseURl();
   static String flutterWaveCardMakeOrRemoveDefaultFundURL =
       '/user/my-card/make-remove/default'.addBaseURl();
-  //sudo virtual card
+
+  ///sudo virtual card
   static String sudoCardInfoURL = '/user/my-card/sudo'.addBaseURl();
   static String sudoCardDetailsURL =
-      '/user/my-card/sudo/details?card_id='.addBaseURl();
+      '/user/my-card/sudo/details?card_id='.addDBaseURl();
   static String sudoCardBlockURL = '/user/my-card/sudo/block'.addBaseURl();
   static String sudoCardUnBlockURL = '/user/my-card/sudo/unblock'.addBaseURl();
   static String sudoCardMakeOrRemoveDefaultFundURL =
@@ -70,6 +69,7 @@ class ApiEndpoint {
   static String sudoCreateCardURL = '/user/my-card/sudo/create'.addBaseURl();
   static String sudoCardTransactionURL =
       '/user/my-card/transaction?card_id='.addDBaseURl();
+
   static String receiveMoneyURL = '/user/receive-money'.addBaseURl();
   static String sendMoneyInfoURL = '/user/send-money/info'.addBaseURl();
   static String checkUserExistURL = '/user/send-money/exist'.addBaseURl();
@@ -81,6 +81,8 @@ class ApiEndpoint {
   static String withdrawInfoURL = '/user/withdraw/info'.addBaseURl();
   static String flutterWaveBanksURL =
       '/user/withdraw/get/flutterwave/banks?trx='.addDBaseURl();
+  static String flutterWaveBanksBranchURL =
+      '/user/withdraw/get/flutterwave/bank/branches?'.addDBaseURl();
   static String withdrawInsertURL = '/user/withdraw/insert'.addBaseURl();
   static String manualWithdrawConfirmURL =
       '/user/withdraw/manual/confirmed'.addBaseURl();
@@ -100,7 +102,8 @@ class ApiEndpoint {
       '/user/mobile-topup/automatic/pay'.addBaseURl();
   static String checkOperatorURL =
       '/user/mobile-topup/automatic/check-operator?'.addDBaseURl();
-  // recipient
+
+  /// recipient
   static String allRecipientURL = '/user/recipient/list'.addBaseURl();
   static String checkRecipientURL = '/user/recipient/check/user'.addBaseURl();
 
@@ -115,14 +118,14 @@ class ApiEndpoint {
   static String recipientDeleteURL = '/user/recipient/delete'.addBaseURl();
   static String recipientEditURL = '/user/recipient/edit?id='.addDBaseURl();
 
-  // remittance
+  /// remittance
   static String remittanceInfoURL = '/user/remittance/info'.addBaseURl();
   static String remittanceGetRecipientURL =
       '/user/remittance/get/recipient'.addBaseURl();
   static String remittanceConfirmedURL =
       '/user/remittance/confirmed'.addBaseURl();
 
-  // transactions
+  /// transactions
   static String transactionLogURL = '/user/transactions'.addBaseURl();
 
   //app settings
@@ -145,7 +148,7 @@ class ApiEndpoint {
   // language
   static String languagesURL = '/app-settings/languages'.addBaseURl();
 
-  //  =>>>>>>>>>> stripe virtual card
+  ///  =>>>>>>>>>> stripe virtual card
   static String stripeCardInfoURL = '/user/my-card/stripe'.addBaseURl();
   static String stripeCardDetailsURL =
       '/user/my-card/stripe/details?card_id='.addDBaseURl();
@@ -183,7 +186,7 @@ class ApiEndpoint {
   static String requestMoneyLogsURL = '/user/request-money/logs'.addBaseURl();
   static String addMoneySubmitData = '/user/add-money/submit-data'.addBaseURl();
 
-  // Strowallet
+  /// Strowallet
   static String strowalletCardURL = '/user/strowallet-card'.addBaseURl();
   static String strowalletCardChargeURL =
       '/user/strowallet-card/charges'.addBaseURl();
@@ -202,14 +205,14 @@ class ApiEndpoint {
   static String strowalletCardMakeOrRemoveDefaultFundURL =
       '/user/strowallet-card/make-remove/default'.addBaseURl();
 
-  //->>>>  Agent Money Out
+  ///->>>>  Agent Money Out
   static String agentMoneyOutInfoURL = '/user/money-out/info'.addBaseURl();
   static String agentMoneyCheckURL = '/user/money-out/check/agent'.addBaseURl();
   static String qrCodeScanAgentMoneyOutURL =
       '/user/money-out/qr/scan'.addBaseURl();
   static String agentMoneyOutConfirm = '/user/money-out/confirmed'.addBaseURl();
 
-  //->>>>  Pusher
+  ///->>>>  Pusher
   static String pusherBeamsAuthURL =
       '/user/pusher/beams-auth?user_id='.addDBaseURl();
   static String pusherBeamsAuthMain = '/user/pusher/beams-auth'.addDBaseURl();
@@ -222,4 +225,12 @@ class ApiEndpoint {
   static String giftCardDetailsURL =
       '/user/gift-card/details?product_id='.addDBaseURl();
   static String giftCardOrderURL = '/user/gift-card/order'.addBaseURl();
+
+  // Wallets
+  static String walletsURL = '/user/wallets'.addBaseURl();
+
+  // Money Exchange
+  static String moneyExchangeInfoURL = '/user/money-exchange'.addBaseURl();
+  static String moneyExchangeSubmitURL =
+      '/user/money-exchange/submit'.addBaseURl();
 }

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import '../../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
 import '../../../backend/model/common/common_success_model.dart';
+import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../backend/services/api_services.dart';
 import '../../../backend/utils/logger.dart';
 
@@ -18,12 +20,17 @@ class BillPayController extends GetxController {
 
   final billNumberController = TextEditingController();
   final amountController = TextEditingController();
+  final walletsController = Get.find<WalletsController>();
 
   RxDouble fee = 0.0.obs;
   RxDouble limitMin = 0.0.obs;
   RxDouble limitMax = 0.0.obs;
+  RxDouble automaticMin = 0.0.obs;
+  RxDouble automaticMax = 0.0.obs;
   RxDouble automaticLimitMin = 0.0.obs;
   RxDouble automaticLimitMax = 0.0.obs;
+  RxDouble manualLimitMin = 0.0.obs;
+  RxDouble manualLimitMax = 0.0.obs;
   RxDouble percentCharge = 0.0.obs;
   RxDouble automaticCharge = 0.0.obs;
   RxDouble fixedCharge = 0.0.obs;
@@ -36,6 +43,8 @@ class BillPayController extends GetxController {
   RxString automaticSelectedCurrency = "".obs;
   RxBool isAutomatic = false.obs;
 
+  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
   @override
   void onInit() {
     getBillPayInfoData();
@@ -66,6 +75,10 @@ class BillPayController extends GetxController {
       baseCurrency.value = data.baseCurr;
       limitMin.value = data.billPayCharge.minLimit;
       limitMax.value = data.billPayCharge.maxLimit;
+      automaticMin.value = data.billTypes.first.minLocalTransactionAmount;
+      automaticMax.value = data.billTypes.first.maxLocalTransactionAmount;
+      automaticLimitMin.value = data.billTypes.first.minLocalTransactionAmount;
+      automaticLimitMax.value = data.billTypes.first.maxLocalTransactionAmount;
       percentCharge.value = data.billPayCharge.percentCharge;
       fixedCharge.value = data.billPayCharge.fixedCharge;
       rate.value = data.baseCurrRate;
@@ -73,6 +86,18 @@ class BillPayController extends GetxController {
       automaticSelectedCurrency.value =
           data.billTypes.first.receiverCurrencyCode;
 
+      // Get wallet information
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
       if (data.billTypes.first.itemType == "AUTOMATIC") {
         isAutomatic.value = true;
       } else {
@@ -110,6 +135,18 @@ class BillPayController extends GetxController {
       for (var element in _billPayInfoData.data.billMonths) {
         billMonthsList.add(element.fieldName);
       }
+
+      automaticCharge.value = data.billTypes.first.localTransactionFee!;
+      // Rate & currency get
+      getExchangeRate(r: data.billTypes.first.receiverCurrencyRate);
+      if (data.billTypes.first.itemType == "AUTOMATIC") {
+        isAutomatic.value = true;
+        exchangeRateUpdate();
+        getAutomaticFee();
+      } else {
+        isAutomatic.value = false;
+        getFee(rate: rate.value);
+      }
       update();
     }).catchError((onError) {
       log.e(onError);
@@ -139,15 +176,13 @@ class BillPayController extends GetxController {
       'amount': amount,
       'bill_month': selectedBillMonths.value,
       'biller_item_type': 'AUTOMATIC',
+      'currency': selectMainWallet.value!.currency.code,
     };
     // calling login api from api service
     await ApiServices.billPayConfirmedApi(body: inputBody).then((value) {
       _successDatya = value!;
-
       _isInsertLoading.value = false;
       update();
-
-      // Get.offAllNamed(Routes.bottomNavBarScreen);
     }).catchError((onError) {
       log.e(onError);
     });
@@ -172,6 +207,8 @@ class BillPayController extends GetxController {
 
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
+
+    _updateLimit(value);
     value = value +
         (double.parse(
                 amountController.text.isEmpty ? '0.0' : amountController.text) *
@@ -187,8 +224,10 @@ class BillPayController extends GetxController {
     return totalFee;
   }
 
-  RxDouble getAutomaticFee({required double rate}) {
-    double value = automaticCharge.value * rate;
+  RxDouble getAutomaticFee() {
+    double value = fixedCharge.value * selectMainWallet.value!.currency.rate;
+
+    _updateLimit(value);
     value = value +
         (double.parse(
                 amountController.text.isEmpty ? '0.0' : amountController.text) *
@@ -212,5 +251,19 @@ class BillPayController extends GetxController {
       exchangeRate.value = value;
     }
     return exchangeRate;
+  }
+
+  void _updateLimit(double value) {
+    if (!isAutomatic.value) {
+      manualLimitMin.value = limitMin.value * value;
+      manualLimitMax.value = limitMax.value * value;
+    }
+  }
+
+  exchangeRateUpdate() {
+    exchangeRate.value =
+        automaticRate.value / selectMainWallet.value!.currency.rate;
+    automaticLimitMin.value = automaticMin.value / exchangeRate.value;
+    automaticLimitMax.value = automaticMax.value / exchangeRate.value;
   }
 }

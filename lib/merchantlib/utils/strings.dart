@@ -1,5 +1,5 @@
 class Strings {
-  static String appName = "QRPay Merchant";
+  static String appName = "ZERTH PAY Merchant";
   static const String appVersion = 'appVersion';
 
   static const String unsupportedCountry = "unsupportedCountry";
@@ -374,4 +374,51 @@ class Strings {
   static const String productsOrSubscriptions = "productsOrSubscriptionss";
   static const String createNewLink = "createNewLink";
   static const String createAnotherLink = "createAnotherLink";
+
+  static const String paymentType = 'paymenttype';
+  static const String paymentGateway = 'paymentgateway';
+  static const String senderEmail = 'senderemail';
+  static const String senderCardNumber = 'sendercardnumber';
+  static const String cardHolderName = 'cardHolderName';
+
+  // Update language key
+  static const String payLinkLogs = "Pay Link Logs";
+  static const String createNewApiKey = "Create New Api Keys";
+  static const String enterName = "Enter name";
+  static const String create = "Create";
+  static const String delete = "Delete";
+  static const String exchangeFrom = "Exchange From";
+  static const String exchangeTo = "Exchange To";
+  static const String moneyExchange = "Money Exchange";
+  static const String fromWallet = "From Wallet";
+  static const String toWallet = "To Wallet";
+  static const String deleteAlert =
+      "Are you sure you want to delete this API key?";
+
+  static const String viewAll = 'View All';
+  static const String userWallets = 'User Wallets';
+  static const String receiverAmount = 'Receiver Amount';
+  static const String enterRemark = 'Enter Remark';
+  static const String sendingWallet = 'Sending Wallet';
+  static const String receivingWallet = 'Receiving Wallet';
+  static const String pleaseSelectARecipient = 'Please select a recipient';
+
+  static const String totalExchangeAmount = 'Total Exchange Amount';
+  static const String convertedAmount = 'Converted Amount';
+  static const String myWallets = 'My Wallets';
+  static const String theSelectedWallet =
+      'The selected wallet cannot be the same as the "From" wallet.';
+  static const String exchange = "Exchange";
+  static const String fiatCurrency = "Fiat Currency";
+  static const String cryptoCurrency = "Crypto Currency";
+
+  static const String selectBranch = "selectBranch";
+  static const String search = "search";
+  static const String noBranchFound = "noBranchFound";
+  static const String enterBranchName = "enterBranchName";
+  static const String bankBranch = "bankBranch";
+  static const String beneficiaryName = 'Beneficiary Name';
+  static const String enterBeneficiaryName = 'Enter Beneficiary Name';
+  static const String selectBank = 'Select Bank';
+  static const String backtoHome = 'backtoHome';
 }

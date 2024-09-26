@@ -63,7 +63,7 @@ class RegistrationController extends GetxController {
     // check Exist User api from api service
     await ApiServices.checkRegisterApi(body: inputBody).then((value) {
       _checkRegisterUserModel = value!;
-      if (LocalStorages.isEmailVerification()) {
+      if (LocalStorages.isEmailVerification() == false) {
         Get.toNamed(Routes.emailOtpScreen);
         sendOTPEmailProcess(email: emailController.text);
       } else {

@@ -14,6 +14,7 @@ class RequestMoneyLogScreen extends StatelessWidget {
     Key? key,
   }) : super(key: key);
   final controller = Get.put(RequestMoneyLogsController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,6 +76,7 @@ class RequestMoneyLogScreen extends StatelessWidget {
           TransactionWidget(
             status: data[i].status.toString(),
             amount: data[i].requestAmount,
+            payableAmount: data[i].payable,
             title: data[i].requestType,
             dateText: DateFormat.d().format(data[i].createdAt),
             transaction: data[i].trx,

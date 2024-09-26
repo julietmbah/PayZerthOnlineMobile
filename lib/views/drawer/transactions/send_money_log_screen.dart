@@ -60,11 +60,12 @@ class SendMoneyLogScreen extends StatelessWidget {
         children: [
           TransactionWidget(
             status: data[i].status,
+            payableAmount: data[i].payable,
             amount: data[i].recipientReceived,
             title: data[i].transactionType,
             dateText: DateFormat.d().format(data[i].dateTime),
             transaction: data[i].trx,
-            monthText: DateFormat.MMMM().format(data[i].dateTime),
+            monthText: DateFormat.MMM().format(data[i].dateTime),
           ),
           Obx(() => Visibility(
                 visible: isExpansion.value,

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -68,22 +69,9 @@ class MoneyReceiveScreen extends StatelessWidget {
       child: SizedBox(
         width: Dimensions.widthSize * 24,
         height: Dimensions.heightSize * 22,
-        child: FadeInImage(
-          height: double.infinity,
-          width: double.infinity,
-          fit: BoxFit.cover,
-          image: NetworkImage(controller.receiveMoneyModel.data.qrCode),
-          placeholder: AssetImage(
-            Assets.qr.qRcode.path,
-          ),
-          imageErrorBuilder: (context, error, stackTrace) {
-            return Image.asset(
-              Assets.qr.qRcode.path,
-              height: double.infinity,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            );
-          },
+        child: CachedNetworkImage(
+          imageUrl: controller.receiveMoneyModel.data.qrCode,
+          placeholder: (context, url) => const CustomLoadingAPI(),
         ),
       ),
     );
@@ -110,7 +98,7 @@ class MoneyReceiveScreen extends StatelessWidget {
           hint: '7QRpdfhgb351gaj',
           label: Strings.qrAddress.tr,
         ),
-        verticalSpace(Dimensions.heightSize * 0.3),
+        verticalSpace(Dimensions.heightSize * 0.4),
         CustomTitleHeadingWidget(
           text: Strings.useAppForInstant.tr,
           textAlign: TextAlign.justify,
@@ -119,7 +107,7 @@ class MoneyReceiveScreen extends StatelessWidget {
             fontWeight: FontWeight.w500,
             color: Get.isDarkMode
                 ? CustomColor.whiteColor.withOpacity(0.5)
-                : Theme.of(context).primaryColor.withOpacity(0.4),
+                : Theme.of(context).primaryColor,
           ),
         )
       ],

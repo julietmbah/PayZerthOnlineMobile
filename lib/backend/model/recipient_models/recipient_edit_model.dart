@@ -120,8 +120,6 @@ class Bank {
         "alias": alias,
         "status": status,
         "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
-        "editData": editData,
       };
 }
 
@@ -132,11 +130,9 @@ class ReceiverCountry {
   String code;
   String mobileCode;
   String symbol;
-  String flag;
   double rate;
   int status;
   DateTime createdAt;
-  DateTime updatedAt;
 
   ReceiverCountry({
     required this.id,
@@ -145,11 +141,9 @@ class ReceiverCountry {
     required this.code,
     required this.mobileCode,
     required this.symbol,
-    required this.flag,
     required this.rate,
     required this.status,
     required this.createdAt,
-    required this.updatedAt,
   });
 
   factory ReceiverCountry.fromJson(Map<String, dynamic> json) =>
@@ -160,11 +154,9 @@ class ReceiverCountry {
         code: json["code"],
         mobileCode: json["mobile_code"],
         symbol: json["symbol"],
-        flag: json["flag"],
-        rate: json["rate"]?.toDouble(),
+        rate: double.parse(json["rate"] ?? '0.0'),
         status: json["status"],
         createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -174,11 +166,9 @@ class ReceiverCountry {
         "code": code,
         "mobile_code": mobileCode,
         "symbol": symbol,
-        "flag": flag,
         "rate": rate,
         "status": status,
         "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
       };
 }
 

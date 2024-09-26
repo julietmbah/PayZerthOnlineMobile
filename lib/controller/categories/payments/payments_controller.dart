@@ -105,12 +105,14 @@ class PaymentsController extends GetxController with PaymentLinkApiServices {
     defaultImage.value =
         "${_paymentLinkModel.data.baseUrl}/${_paymentLinkModel.data.defaultImage}";
     _paymentLinkModel.data.currencyData.forEach((element) {
-      currencyList.add(CurrencyDatum(
-        currencyName: element.currencyName,
-        currencyCode: element.currencyCode,
-        country: element.country,
-        currencySymbol: element.currencySymbol,
-      ));
+      currencyList.add(
+        CurrencyDatum(
+          currencyName: element.currencyName,
+          currencyCode: element.currencyCode,
+          country: element.country,
+          currencySymbol: element.currencySymbol,
+        ),
+      );
       currencySelection.value = currencyList.first.currencyCode +
           '-' +
           currencyList.first.currencyName!;

@@ -2,10 +2,9 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-// import '../../utils/custom_color.dart';
-import 'package:qrpay/agentlib/utils/custom_color.dart';
-import 'package:qrpay/agentlib/utils/dimensions.dart';
-import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
+import '../../utils/custom_color.dart';
+import '../../utils/dimensions.dart';
+import '../widgets/text_labels/title_heading4_widget.dart';
 import 'language_controller.dart';
 
 class ChangeLanguageWidget extends StatelessWidget {

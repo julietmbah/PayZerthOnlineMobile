@@ -3,11 +3,11 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
-import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.dart';
-import 'package:qrpay/agentlib/language/english.dart';
-import 'package:qrpay/agentlib/routes/routes.dart';
-import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import '../../../backend/utils/custom_loading_api.dart';
+import '../../../controller/categories/deposit/deposti_controller.dart';
+import '../../../language/english.dart';
+import '../../../routes/routes.dart';
+import '../../../widgets/appbar/appbar_widget.dart';
 
 class PagaditoWebPaymentScreen extends StatelessWidget {
   PagaditoWebPaymentScreen({super.key});
@@ -18,10 +18,8 @@ class PagaditoWebPaymentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvoked: (value) {
-        if (!value) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvokedWithResult: (isTrue, value) {
+        Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -32,7 +30,8 @@ class PagaditoWebPaymentScreen extends StatelessWidget {
           },
         ),
         body: Obx(
-          () => controller.isLoading
+              () =>
+          controller.isLoading
               ? const CustomLoadingAPI()
               : _bodyWidget(context),
         ),
@@ -45,7 +44,7 @@ class PagaditoWebPaymentScreen extends StatelessWidget {
     var paymentUrl = data.url;
 
     return InAppWebView(
-      initialUrlRequest: URLRequest(url: WebUri(paymentUrl)),
+      initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},
       onLoadStop: (controller, url) {

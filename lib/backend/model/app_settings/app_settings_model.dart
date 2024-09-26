@@ -79,7 +79,7 @@ class AppSettings {
       };
 }
 
-class Agent {  
+class Agent {
   SplashScreen splashScreen;
   List<OnboardScreen> onboardScreen;
   BasicSettings basicSettings;
@@ -89,7 +89,7 @@ class Agent {
     required this.onboardScreen,
     required this.basicSettings,
   });
-                                    
+
   factory Agent.fromJson(Map<String, dynamic> json) => Agent(
         splashScreen: SplashScreen.fromJson(json["splash_screen"]),
         onboardScreen: List<OnboardScreen>.from(
@@ -114,6 +114,8 @@ class BasicSettings {
   String siteFavDark;
   String siteFav;
   String timezone;
+  int fiatPrecision;
+  int cryptoPrecision;
 
   BasicSettings({
     required this.siteName,
@@ -124,6 +126,8 @@ class BasicSettings {
     required this.siteFavDark,
     required this.siteFav,
     required this.timezone,
+    required this.fiatPrecision,
+    required this.cryptoPrecision,
   });
 
   factory BasicSettings.fromJson(Map<String, dynamic> json) => BasicSettings(
@@ -135,6 +139,8 @@ class BasicSettings {
         siteFavDark: json["site_fav_dark"],
         siteFav: json["site_fav"],
         timezone: json["timezone"],
+        fiatPrecision: json['fiat_precision_value'],
+        cryptoPrecision: json['crypto_precision_value'],
       );
 
   Map<String, dynamic> toJson() => {
@@ -146,6 +152,8 @@ class BasicSettings {
         "site_fav_dark": siteFavDark,
         "site_fav": siteFav,
         "timezone": timezone,
+        "fiat_precision_value": fiatPrecision,
+        "crypto_precision_value": cryptoPrecision,
       };
 }
 

@@ -94,6 +94,7 @@ class _PrimaryInputWidgetState extends State<CopyInputWidget> {
             setState(() {
               focusNode!.unfocus();
             });
+            debugPrint("=========> user check working");
           },
           onTapOutside: (value) {
             if (widget

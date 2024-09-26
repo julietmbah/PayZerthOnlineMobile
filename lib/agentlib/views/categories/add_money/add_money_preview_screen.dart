@@ -89,7 +89,7 @@ class DepositPreviewScreen extends StatelessWidget {
                 controller.goToPerfectMoneyScreen();
               } else if (controller.selectedCurrencyAlias
                   .contains('paystack')) {
-                controller.goToPayStackScreen();
+                controller.gotoPaystackScreen();
               }
             } else if (controller.selectedCurrencyType.value
                 .contains("MANUAL")) {

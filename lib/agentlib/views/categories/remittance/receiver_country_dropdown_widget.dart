@@ -59,7 +59,8 @@ class ReceiverCountryDropDown extends StatelessWidget {
                     itemsList.map<DropdownMenuItem<ReceiverCountry>>((value) {
                   return DropdownMenuItem<ReceiverCountry>(
                     value: value,
-                    child: Text(value.name.toString(),
+                    child: Text(
+                        "${value.name.toString()} (${value.code.toString()})",
                         style: CustomStyle.lightHeading3TextStyle),
                   );
                 }).toList(),

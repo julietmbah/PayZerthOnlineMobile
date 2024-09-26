@@ -205,8 +205,9 @@ class StrowalletCardScreen extends StatelessWidget {
                     itemCount: data.length,
                     itemBuilder: (context, index) {
                       return TransactionWidget(
+                        payableAmount: data[index].payable,
                         amount: data[index].requestAmount,
-                        title: data[index].transactinType,
+                        title: data[index].transactionType,
                         dateText:
                             controller.getDay(data[index].dateTime.toString()),
                         transaction: data[index].trx,

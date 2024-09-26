@@ -23,6 +23,7 @@ class CustomDropDown<T extends DropdownModel> extends StatefulWidget {
   final TextStyle? titleStyle;
   final BorderRadiusGeometry? customBorderRadius;
   final bool? isCurrencyDropDown;
+  final double? dropDownHeight;
 
   const CustomDropDown({
     super.key,
@@ -40,6 +41,7 @@ class CustomDropDown<T extends DropdownModel> extends StatefulWidget {
     this.borderColor,
     this.dropDownColor,
     this.hint,
+    this.dropDownHeight,
     this.borderEnable = true,
     this.title = '',
     this.customBorderRadius,
@@ -77,11 +79,10 @@ class _CustomDropDownState<T extends DropdownModel>
 
   _dropDown() {
     return Container(
-      height: Dimensions.inputBoxHeight * 0.69,
+      height: widget.dropDownHeight ?? Dimensions.inputBoxHeight * 0.69,
       padding: widget.padding ?? EdgeInsets.only(left: Dimensions.widthSize),
       margin: widget.margin,
       decoration: BoxDecoration(
-        //color: widget.dropDownFieldColor,
         border: widget.borderEnable
             ? widget.border ??
                 Border.all(

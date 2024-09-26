@@ -45,7 +45,7 @@ class StrowalletTransactionHistoryScreen extends StatelessWidget {
                     title: '${'Trx'} ${data[index].cardId}',
                     dateText: DateFormat.M().format(data[index].createdAt),
                     transaction: data[index].status,
-                    monthText: DateFormat.MMMM().format(data[index].createdAt),
+                    monthText: DateFormat.MMM().format(data[index].createdAt),
                   );
                 }),
           )

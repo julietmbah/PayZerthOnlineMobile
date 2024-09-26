@@ -71,8 +71,7 @@ class Bank {
   final String name;
   final String alias;
   final int status;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+
   final String editData;
 
   Bank({
@@ -81,8 +80,7 @@ class Bank {
     required this.name,
     required this.alias,
     required this.status,
-    required this.createdAt,
-    required this.updatedAt,
+
     required this.editData,
   });
 
@@ -92,8 +90,7 @@ class Bank {
         name: json["name"],
         alias: json["alias"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+
         editData: json["editData"],
       );
 
@@ -103,8 +100,7 @@ class Bank {
         "name": name,
         "alias": alias,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+
         "editData": editData,
       };
 }
@@ -114,13 +110,13 @@ class ReceiverCountry {
   final String country;
   final String name;
   final String code;
-  final String mobileCode;
+  final dynamic mobileCode;
   final String symbol;
   final dynamic flag;
   final double rate;
   final int status;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+
+
 
   ReceiverCountry({
     required this.id,
@@ -132,8 +128,8 @@ class ReceiverCountry {
     this.flag,
     required this.rate,
     required this.status,
-    required this.createdAt,
-    required this.updatedAt,
+
+
   });
 
   factory ReceiverCountry.fromJson(Map<String, dynamic> json) =>
@@ -142,13 +138,13 @@ class ReceiverCountry {
         country: json["country"],
         name: json["name"],
         code: json["code"],
-        mobileCode: json["mobile_code"],
+        mobileCode: json["mobile_code"] ?? '',
         symbol: json["symbol"],
         flag: json["flag"] ?? "",
-        rate: json["rate"]?.toDouble(),
+        rate: double.parse(json["rate"] ?? "0.0"),
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+
+
       );
 
   Map<String, dynamic> toJson() => {
@@ -161,8 +157,8 @@ class ReceiverCountry {
         "flag": flag,
         "rate": rate,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+
+
       };
 }
 

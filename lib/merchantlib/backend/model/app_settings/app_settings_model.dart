@@ -122,6 +122,8 @@ class BasicSettings {
   final String siteFavDark;
   final String siteFav;
   final String timezone;
+  final int fiatPrecisionValue;
+  final int cryptoPrecisionValue;
 
   BasicSettings({
     required this.siteName,
@@ -132,6 +134,8 @@ class BasicSettings {
     required this.siteFavDark,
     required this.siteFav,
     required this.timezone,
+    required this.fiatPrecisionValue,
+    required this.cryptoPrecisionValue,
   });
 
   factory BasicSettings.fromJson(Map<String, dynamic> json) => BasicSettings(
@@ -143,6 +147,8 @@ class BasicSettings {
         siteFavDark: json["site_fav_dark"],
         siteFav: json["site_fav"],
         timezone: json["timezone"],
+        fiatPrecisionValue: json["fiat_precision_value"],
+        cryptoPrecisionValue: json["crypto_precision_value"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -154,6 +160,8 @@ class BasicSettings {
         "site_fav_dark": siteFavDark,
         "site_fav": siteFav,
         "timezone": timezone,
+        "fiat_precision_value": fiatPrecisionValue,
+        "crypto_precision_value": cryptoPrecisionValue,
       };
 }
 

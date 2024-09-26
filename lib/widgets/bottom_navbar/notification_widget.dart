@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:qrpay/utils/custom_style.dart';
 import 'package:qrpay/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading3_widget.dart';
@@ -27,7 +28,9 @@ class NotificationWidget extends StatelessWidget {
             horizontal: Dimensions.marginSizeVertical * 0.7),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radius),
-          color: CustomColor.primaryLightColor.withOpacity(0.05),
+          color: Get.isDarkMode
+              ? CustomColor.whiteColor.withOpacity(0.06)
+              : CustomColor.whiteColor,
         ),
         padding: EdgeInsets.only(right: Dimensions.paddingSize * 0.2),
         height: Dimensions.heightSize * 6,
@@ -78,15 +81,18 @@ class NotificationWidget extends StatelessWidget {
                   TitleHeading3Widget(
                     text: title,
                   ),
-                  verticalSpace(Dimensions.widthSize * 0.5),
                   CustomTitleHeadingWidget(
                     text: subtitle,
-                    maxLines: 2,
-                    textOverflow: TextOverflow.ellipsis,
-                    style: CustomStyle.darkHeading4TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize5,
-                        fontWeight: FontWeight.w400,
-                        color: CustomColor.primaryLightColor),
+                    style: Get.isDarkMode
+                        ? CustomStyle.darkHeading4TextStyle.copyWith(
+                            fontSize: Dimensions.headingTextSize5,
+                            fontWeight: FontWeight.w400,
+                          )
+                        : CustomStyle.lightHeading4TextStyle.copyWith(
+                            fontSize: Dimensions.headingTextSize5,
+                            fontWeight: FontWeight.w400,
+                          ),
+                    opacity: 0.8,
                   ),
                 ],
               ),

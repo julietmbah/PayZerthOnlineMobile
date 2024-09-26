@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/sender/add_my_sender_recipient_controller.dart';
 
 import '../../../controller/categories/remittance/add_recipient_controller.dart';
 import '../../../language/language_controller.dart';
@@ -17,6 +18,8 @@ class RecipientEmailInputWidget extends StatefulWidget {
   final ValueChanged? onFieldSubmitted;
   final bool? readOnly;
   final recipientController = Get.put(AddRecipientController());
+  final addMySenderRecipientController =
+      Get.put(AddMySenderRecipientController());
 
   RecipientEmailInputWidget({
     Key? key,
@@ -54,6 +57,7 @@ class _PrimaryInputWidgetState extends State<RecipientEmailInputWidget> {
   }
 
   final languageController = Get.put(LanguageController());
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -90,6 +94,13 @@ class _PrimaryInputWidgetState extends State<RecipientEmailInputWidget> {
                     widget.recipientController.transactionTypeFieldName.value ==
                         'wallet-to-wallet-transfer') {
                   widget.recipientController.recipientCheckApiProcess();
+                } else if (widget.addMySenderRecipientController.emailController
+                        .text.isNotEmpty &&
+                    widget.addMySenderRecipientController
+                            .transactionTypeFieldName.value ==
+                        'wallet-to-wallet-transfer') {
+                  widget.addMySenderRecipientController
+                      .recipientCheckApiProcess();
                 }
                 setState(() {
                   focusNode!.unfocus();

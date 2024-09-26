@@ -20,9 +20,9 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: true,
-      onPopInvoked: (value) {
-        Get.offAllNamed(Routes.bottomNavBarScreen);
+      canPop: false,
+      onPopInvokedWithResult: (isTrue, value) {
+        // Get.offAllNamed(Routes.bottomNavBarScreen); todo check and update
       },
       child: Scaffold(
         appBar: const AppBarWidget(text: Strings.preview),
@@ -69,6 +69,7 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
                   controller
                       .manualPaymentProcess()
                       .then((value) => StatusScreen.show(
+                          // ignore: use_build_context_synchronously
                           context: context,
                           subTitle: Strings.yourmoneyWithdrawSuccess.tr,
                           onPressed: () {

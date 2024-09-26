@@ -94,12 +94,15 @@ class Otp2FaScreen extends StatelessWidget {
     return PrimaryButton(
       title: Strings.submit.tr,
       onPressed: () {
-        controller.twoFAEnabledProcess().then((value) => StatusScreen.show(
-            context: context,
-            subTitle: Strings.yourTwoSecurityHAsBeenActive.tr,
-            onPressed: () {
-              Get.offAllNamed(Routes.bottomNavBarScreen);
-            }));
+        controller.twoFAEnabledProcess().then(
+              (value) => StatusScreen.show(
+                context: context,
+                subTitle: Strings.yourTwoSecurityHAsBeenActive.tr,
+                onPressed: () {
+                  Get.offAllNamed(Routes.bottomNavBarScreen);
+                },
+              ),
+            );
       },
     );
   }

@@ -14,6 +14,7 @@ import 'transactions/add_money_log_screen.dart';
 import 'transactions/add_sub_balance_log_screen.dart';
 import 'transactions/agent_moneyout_transaction.dart';
 import 'transactions/bill_pay_log_screen.dart';
+import 'transactions/exchange_money_log_screen.dart';
 import 'transactions/make_payment_log_screen.dart';
 import 'transactions/merchant_payment_log_screen.dart';
 import 'transactions/mobile_top_up_log_screen.dart';
@@ -33,7 +34,7 @@ class TransactionLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: DefaultTabController(
-        length: 13,
+        length: 14,
         child: Scaffold(
           appBar: TransactionAppBarWidget(
               text: Strings.transactionLog,
@@ -90,6 +91,12 @@ class TransactionLogScreen extends StatelessWidget {
           Tab(
             child: _textWidget(
               Strings.sendMoneyLog,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: _textWidget(
+              'Exchange Money Log',
               textAlign: TextAlign.center,
             ),
           ),
@@ -177,6 +184,7 @@ class TransactionLogScreen extends StatelessWidget {
           AddMoneyLogScreen(controller: controller),
           WithdrawLogScreen(controller: controller),
           SendMoneyLogScreen(controller: controller),
+          ExchangeMoneyLogScreen(controller: controller),
           BillPayLogScreen(controller: controller),
           MobileTopUpLogScreen(controller: controller),
           VirtualCardLogScreen(controller: controller),

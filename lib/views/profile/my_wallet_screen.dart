@@ -25,7 +25,7 @@ class MyWalletScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
         appBar: const AppBarWidget(
-          text: Strings.myWallet,
+          text: Strings.myWallets,
         ),
         body: _bodyWidget(context),
       ),

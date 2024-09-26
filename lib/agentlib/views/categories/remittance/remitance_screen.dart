@@ -8,6 +8,7 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
 
+import '../../../backend/local_storage/local_storage.dart';
 import '../../../controller/categories/remittance/remitance_controller.dart';
 import '../../../language/english.dart';
 import '../../../routes/routes.dart';
@@ -64,7 +65,7 @@ class RemittanceScreen extends StatelessWidget {
         crossAxisAlignment: crossStart,
         children: [
           CustomTitleHeadingWidget(
-            text: Strings.sendingCountry,
+            text: Strings.fromCountry,
             style: CustomStyle.darkHeading4TextStyle.copyWith(
               fontWeight: FontWeight.w600,
               color: Get.isDarkMode
@@ -74,19 +75,24 @@ class RemittanceScreen extends StatelessWidget {
           ),
           verticalSpace(Dimensions.heightSize * 0.8),
           CountryDropDown(
-            selectMethod: controller.selectedSendingCountry,
-            itemsList: controller.sendingCountryList,
+            selectMethod: controller.selectedSendingCountryCurrency,
+            itemsList: controller.sendingCountryCurrencyList,
             onChanged: (value) {
-              controller.selectedSendingCountry.value = value!.country;
+              controller.selectedSendingCountryCurrency.value =
+                  "${value!.name} (${value.code})";
               controller.sendingCountryId.value = value.id;
               controller.selectedSendingCountryCode.value = value.code;
               controller.fromCountriesRate.value = value.rate;
+              controller.isCrypto.value = value.type == "CRYPTO";
+              debugPrint("=======> ${value.type}");
               controller.recipientGet;
+              controller.remittanceGetRecipientProcess();
+              controller.remittanceSenderRecipientProcess();
             },
           ),
           verticalSpace(Dimensions.heightSize * 0.5),
           CustomTitleHeadingWidget(
-            text: Strings.receivingCountry,
+            text: Strings.toCountry,
             style: CustomStyle.darkHeading4TextStyle.copyWith(
               fontWeight: FontWeight.w600,
               color: Get.isDarkMode
@@ -96,10 +102,11 @@ class RemittanceScreen extends StatelessWidget {
           ),
           verticalSpace(Dimensions.heightSize * 0.8),
           CountryDropDown(
-            selectMethod: controller.selectedReceivingCountry,
-            itemsList: controller.receivingCountryList,
+            selectMethod: controller.selectedReceivingCountryCurrency,
+            itemsList: controller.receivingCountryCurrencyList,
             onChanged: (value) {
-              controller.selectedReceivingCountry.value = value!.country;
+              controller.selectedReceivingCountryCurrency.value =
+                  "${value!.name} (${value.code})";
               controller.receivingCountryId.value = value.id;
               controller.selectedReceivingCountryCode.value = value.code;
               controller.toCountriesRate.value = value.rate;
@@ -120,7 +127,7 @@ class RemittanceScreen extends StatelessWidget {
         verticalSpace(Dimensions.heightSize * 0.5),
         //!receiving method
         CustomTitleHeadingWidget(
-          text: Strings.receivingMethod,
+          text: Strings.transactionType,
           style: CustomStyle.labelTextStyle.copyWith(
             color: Get.isDarkMode
                 ? CustomColor.primaryDarkTextColor
@@ -141,7 +148,7 @@ class RemittanceScreen extends StatelessWidget {
         verticalSpace(Dimensions.heightSize * 0.8),
 
         CustomTitleHeadingWidget(
-          text: Strings.sender,
+          text: Strings.senderRecipient,
           style: CustomStyle.labelTextStyle.copyWith(
             color: Get.isDarkMode
                 ? CustomColor.primaryDarkTextColor
@@ -160,6 +167,7 @@ class RemittanceScreen extends StatelessWidget {
                   controller.selectedSenderRecipient.value =
                       "${value!.firstname} ${value.lastname}";
                   controller.selectedSenderRecipientId.value = value.id;
+                  // controller.getBankMethodInfo(value.alias);
                 },
                 itemsList: controller.senderRecipientList,
                 selectMethod: controller.selectedSenderRecipient,
@@ -196,7 +204,7 @@ class RemittanceScreen extends StatelessWidget {
         ),
         verticalSpace(Dimensions.heightSize * 0.5),
         CustomTitleHeadingWidget(
-            text: Strings.recipient,
+            text: Strings.receiverRecipient,
             style: CustomStyle.labelTextStyle.copyWith(
               color: Get.isDarkMode
                   ? CustomColor.primaryDarkTextColor
@@ -255,6 +263,9 @@ class RemittanceScreen extends StatelessWidget {
 
   _selectedInputWidget(BuildContext context) {
     var currency = controller.baseCurrency.value;
+    int precision = !controller.isCrypto.value
+        ? LocalStorage.getFiatPrecision()
+        : LocalStorage.getCryptoPrecision();
     return Column(
       crossAxisAlignment: crossStart,
       children: [
@@ -262,23 +273,33 @@ class RemittanceScreen extends StatelessWidget {
           hint: Strings.zero00,
           suffixText: controller.selectedSendingCountryCode.value.toString(),
           controller: controller.amountController,
-          label: Strings.amount,
+          label: Strings.sendingAmount,
           onChanged: (amount) {
             controller.recipientGet;
             controller.getFee(rate: controller.fromCountriesRate.value);
           },
         ),
         verticalSpace(Dimensions.heightSize * 0.3),
-        LimitWidget(
-            fee: "${controller.totalFee.value.toStringAsFixed(4)} $currency",
+        if (controller.selectedTrxType.value == 'bank-transfer') ...[
+          LimitWidget(
+              fee:
+                  "${controller.totalFee.value.toStringAsFixed(precision)} $currency",
+              limit:
+                  "${controller.minLimit.value.toStringAsFixed(precision)} $currency - ${controller.maxLimit.value.toStringAsFixed(precision)} $currency "),
+        ] else ...[
+          LimitWidget(
+            fee:
+                "${controller.totalFee.value.toStringAsFixed(precision)} $currency",
             limit:
-                "${controller.minLimit.value.toString()} $currency - ${controller.maxLimit.value.toString()} $currency "),
+                "${controller.minLimit.value.toStringAsFixed(precision)} $currency - ${controller.maxLimit.value.toStringAsFixed(precision)} $currency ",
+          ),
+        ],
         verticalSpace(Dimensions.heightSize * 0.5),
         InputWithText(
           hint: Strings.zero00,
           suffixText: controller.selectedReceivingCountryCode.value.toString(),
           controller: controller.recipientGetController,
-          label: Strings.recipientGet,
+          label: Strings.recipientAmount,
           onChanged: (amount) {
             controller.senderSendAmount;
           },
