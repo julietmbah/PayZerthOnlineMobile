@@ -66,7 +66,7 @@ class _SignInScreenState extends State<SignInScreen> {
           children: [
             _logoWidget(
               context,
-              logoHeight: height * 0.27,
+              logoHeight: height * 0.07,
             ),
             _bottomContainerWidget(
               context,
