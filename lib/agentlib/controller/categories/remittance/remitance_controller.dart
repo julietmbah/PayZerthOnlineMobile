@@ -170,7 +170,7 @@ class RemittanceController extends GetxController {
           // NotificationService.showLocalNotification(
           //   title: 'Success',
           //   body:
-          //       'Your money has been send Successfully. Thanks for using QRPAY',
+          //       'Your money has been send Successfully. Thanks for using ZERTH PAY',
           // );
           Get.offAllNamed(
             Routes.bottomNavBarScreen,

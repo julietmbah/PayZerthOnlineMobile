@@ -52,7 +52,7 @@ class RegistrationScreen extends StatelessWidget {
           children: [
             _logoWidget(
               context,
-              logoHeight: height * 0.3,
+              logoHeight: height * 0.07,
             ),
             _bottomContainerWidget(
               context,

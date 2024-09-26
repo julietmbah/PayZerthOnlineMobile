@@ -71,7 +71,7 @@ class _SignInScreenState extends State<SignInScreen> {
           physics: const NeverScrollableScrollPhysics(),
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -80,7 +80,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       changeApp(AppType.MyAgentApp);
                     },
                     child: const Text(
-                      'Agents',
+                      'Agency Partner',
                     ),
                   ),
                   ElevatedButton(
@@ -88,7 +88,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       changeApp(AppType.MyMerchantApp);
                     },
                     child: const Text(
-                      'Merchants',
+                      'Online Merchants',
                     ),
                   ),
                 ],
@@ -96,7 +96,7 @@ class _SignInScreenState extends State<SignInScreen> {
             ),
             _logoWidget(
               context,
-              logoHeight: height * 0.27,
+              logoHeight: height * 0.07,
             ),
             _bottomContainerWidget(
               context,

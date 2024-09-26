@@ -182,7 +182,8 @@ class DashboardScreen extends StatelessWidget {
                 );
               },
               icon: Assets.icon.more,
-              text: Strings.more,
+              // text: Strings.more,
+              text: "Top Up!",
             );
           }
           return CategoriesWidget(

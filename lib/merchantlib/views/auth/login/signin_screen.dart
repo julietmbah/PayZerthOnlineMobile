@@ -69,10 +69,10 @@ class _SignInScreenState extends State<SignInScreen> {
           children: [
             _logoWidget(
               context,
-              logoHeight: height * 0.27,
+              logoHeight: height * 0.07,
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -81,7 +81,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       changeApp(AppType.MyApp);
                     },
                     child: const Text(
-                      'Customers',
+                      'For Customers',
                     ),
                   ),
                   ElevatedButton(
@@ -89,7 +89,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       changeApp(AppType.MyAgentApp);
                     },
                     child: const Text(
-                      'Agents',
+                      'Agency Partner',
                     ),
                   ),
                 ],
