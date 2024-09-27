@@ -6,11 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../controller/profile/update_kyc_controller.dart';
-import '../../../custom_assets/assets.gen.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../views/others/custom_image_widget.dart';
+import 'package:qrpay/merchantlib/controller/profile/update_kyc_controller.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
 
 File? imageFile;
 

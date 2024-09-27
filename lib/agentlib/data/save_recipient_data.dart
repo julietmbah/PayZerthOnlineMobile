@@ -1,7 +1,7 @@
 import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
 
-import '../language/english.dart';
-import '../model/save_recipients_model.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/model/save_recipients_model.dart';
 
 List<SaveRecipientModel> saveRecipientData = [
   SaveRecipientModel(

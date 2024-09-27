@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import '../../backend/model/transaction_log/transaction_log_model.dart';
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/backend/model/transaction_log/transaction_log_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 
 class TransactionController extends GetxController {
   @override

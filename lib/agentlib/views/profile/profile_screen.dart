@@ -8,15 +8,15 @@ import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 
-import '../../backend/services/api_endpoint.dart';
-import '../../custom_assets/assets.gen.dart';
-import '../../language/english.dart';
-import '../../routes/routes.dart';
-import '../../utils/custom_color.dart';
-import '../../widgets/appbar/appbar_widget.dart';
-import '../../widgets/others/profile_row_widget.dart';
-import '../../widgets/text_labels/title_heading1_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/others/profile_row_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading1_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});

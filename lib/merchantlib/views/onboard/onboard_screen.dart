@@ -10,10 +10,10 @@ import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
 
-import '../../backend/services/api_endpoint.dart';
-import '../../controller/app_settings/app_settings_controller.dart';
-import '../../controller/splash_onboard/onboard_controller.dart';
-import '../../utils/strings.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/merchantlib/controller/splash_onboard/onboard_controller.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
 
 class OnboardScreen extends StatelessWidget {
   OnboardScreen({Key? key}) : super(key: key);

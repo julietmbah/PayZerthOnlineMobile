@@ -5,12 +5,12 @@ import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/views/drawer/transactions/withdraw_log_screen.dart';
 
-import '../../controller/drawer/transaction_controller.dart';
-import '../../language/language_controller.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/strings.dart';
-import '../../widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/merchantlib/controller/drawer/transaction_controller.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/custom_style.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'pay_link_log_screen.dart';
 import 'transactions/add_sub_balance_log_screen.dart';
 import 'transactions/make_payment_log_screen.dart';

@@ -64,7 +64,7 @@ class _SignInScreenState extends State<SignInScreen> {
           children: [
             _logoWidget(
               context,
-              logoHeight: height * 0.07,
+              logoHeight: height * 0.05,
             ),
             _bottomContainerWidget(
               context,
@@ -109,7 +109,7 @@ class _SignInScreenState extends State<SignInScreen> {
             ? CustomColor.primaryBGDarkColor
             : CustomColor.primaryBGLightColor,
         borderRadius:
-            BorderRadius.only(topLeft: borderRadius, topRight: borderRadius),
+        BorderRadius.only(topLeft: borderRadius, topRight: borderRadius),
         boxShadow: [
           BoxShadow(
             color: CustomColor.primaryLightColor.withOpacity(0.015),
@@ -191,28 +191,28 @@ class _SignInScreenState extends State<SignInScreen> {
         mainAxisAlignment: mainCenter,
         children: [
           Obx(
-            () => controller.isLoading
+                () => controller.isLoading
                 ? const CustomLoadingAPI()
                 : PrimaryButton(
-                    title: Strings.signIn.tr,
-                    onPressed: () {
-                      if (signInFormKey.currentState!.validate()) {
-                        controller.loginProcess();
-                      }
-                    },
-                    buttonTextColor: CustomColor.whiteColor,
-                  ),
+              title: Strings.signIn.tr,
+              onPressed: () {
+                if (signInFormKey.currentState!.validate()) {
+                  controller.loginProcess();
+                }
+              },
+              buttonTextColor: CustomColor.whiteColor,
+            ),
           ),
           verticalSpace(Dimensions.heightSize),
           Visibility(
             visible:
-                fingerprintController.supportState == SupportState.supported &&
-                    LocalStorages.isLoggedIn(),
+            fingerprintController.supportState == SupportState.supported &&
+                LocalStorages.isLoggedIn(),
             child: PrimaryButton(
               title: Strings.signInWithTouchId.tr,
               onPressed: () async {
                 bool isAuthenticated =
-                    await Authentication.authenticateWithBiometrics();
+                await Authentication.authenticateWithBiometrics();
 
                 if (isAuthenticated) {
                   Get.offAndToNamed(Routes.bottomNavBarScreen);
@@ -225,7 +225,7 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           verticalSpace(Dimensions.heightSize * 3.5),
           Obx(
-            () => RichText(
+                () => RichText(
               text: TextSpan(
                 text: languageController.getTranslation(Strings.haveAccount),
                 style: GoogleFonts.inter(
@@ -260,8 +260,8 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   _openDialogue(
-    BuildContext context,
-  ) {
+      BuildContext context,
+      ) {
     return showDialog(
       context: context,
       builder: (_) => AlertDialog(
@@ -285,7 +285,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         ? CustomColor.primaryBGDarkColor
                         : CustomColor.whiteColor,
                     borderRadius:
-                        BorderRadius.circular(Dimensions.radius * 1.4),
+                    BorderRadius.circular(Dimensions.radius * 1.4),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -307,18 +307,18 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       verticalSpace(Dimensions.heightSize * 0.5),
                       Obx(
-                        () => controller.isLoading2
+                            () => controller.isLoading2
                             ? const CustomLoadingAPI()
                             : PrimaryButton(
-                                title: Strings.forgotPassword.tr,
-                                onPressed: () {
-                                  if (forgotPasswordFormKey.currentState!
-                                      .validate()) {
-                                    controller.goToForgotEmailVerification();
-                                  }
-                                },
-                                borderColor: CustomColor.primaryLightColor,
-                              ),
+                          title: Strings.forgotPassword.tr,
+                          onPressed: () {
+                            if (forgotPasswordFormKey.currentState!
+                                .validate()) {
+                              controller.goToForgotEmailVerification();
+                            }
+                          },
+                          borderColor: CustomColor.primaryLightColor,
+                        ),
                       ),
                     ],
                   ),

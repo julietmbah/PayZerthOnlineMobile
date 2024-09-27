@@ -1,15 +1,15 @@
-import '../../../../utils/basic_screen_imports.dart';
-import '../../../backend/model/payment_link/payment_link_model.dart';
-import '../../../backend/model/payment_link/type_selection_drop_down.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/categories/payments/payments_controller.dart';
-import '../../../controller/categories/payments/upload_image_controller/upload_image_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../widgets/appbar/appbar_widget.dart';
-import '../../../widgets/payment_link/custom_drop_down.dart';
-import '../../../widgets/payment_link/image_picker_sheet.dart';
-import '../../../widgets/payment_link/upload_image_widget.dart';
-import '../../../widgets/text_labels/title_heading5_widget.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/backend/model/payment_link/payment_link_model.dart';
+import 'package:qrpay/agentlib/backend/model/payment_link/type_selection_drop_down.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/categories/payments/payments_controller.dart';
+import 'package:qrpay/agentlib/controller/categories/payments/upload_image_controller/upload_image_controller.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/payment_link/custom_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/payment_link/image_picker_sheet.dart';
+import 'package:qrpay/agentlib/widgets/payment_link/upload_image_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 
 class PaymentsScreenMobile extends StatelessWidget {
   PaymentsScreenMobile({super.key});

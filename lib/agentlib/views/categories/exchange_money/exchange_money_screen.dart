@@ -5,10 +5,10 @@ import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
-import '../../../controller/app_settings/app_settings_controller.dart';
-import '../../../controller/categories/money_exchange/money_exchange_controller.dart';
-import '../../../widgets/inputs/exchange_money_input.dart';
-import '../../../widgets/others/limit_widget.dart';
+import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/agentlib/controller/categories/money_exchange/money_exchange_controller.dart';
+import 'package:qrpay/agentlib/widgets/inputs/exchange_money_input.dart';
+import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
 
 class ExchangeMoneyScreen extends StatelessWidget {
   ExchangeMoneyScreen({super.key});

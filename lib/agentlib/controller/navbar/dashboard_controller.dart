@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pusher_beams/pusher_beams.dart';
 
-import '../../backend/local_storage/local_storage.dart';
-import '../../backend/model/bottom_navbar_model/dashboard_model.dart';
-import '../../backend/model/pusher/pusher_beams_model.dart';
-import '../../backend/services/api_endpoint.dart';
-import '../../backend/services/api_services.dart';
-import '../../backend/services/pusher/pusher_api_services.dart';
-import '../../custom_assets/assets.gen.dart';
-import '../../language/english.dart';
-import '../../model/categories_model.dart';
-import '../../routes/routes.dart';
-import '../wallet/wallets_controller.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/model/bottom_navbar_model/dashboard_model.dart';
+import 'package:qrpay/agentlib/backend/model/pusher/pusher_beams_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/services/pusher/pusher_api_services.dart';
+import 'package:qrpay/agentlib/controller/wallet/wallets_controller.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/model/categories_model.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
 
 class DashBoardController extends GetxController {
   List<CategoriesModel> categoriesData = [];

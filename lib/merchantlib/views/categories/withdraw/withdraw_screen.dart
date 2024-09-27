@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/others/customInput_widget.dart/withdraw_keyboard_widget.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/others/customInput_widget.dart/withdraw_keyboard_widget.dart';
 
 class WithdrawScreen extends StatelessWidget {
   WithdrawScreen({super.key});

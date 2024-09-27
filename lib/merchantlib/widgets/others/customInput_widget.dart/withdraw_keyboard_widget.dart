@@ -5,18 +5,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../backend/model/wallets/wallets_model.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/app_settings/app_settings_controller.dart';
-import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/strings.dart';
-import '../../buttons/primary_button.dart';
-import '../../text_labels/custom_title_heading_widget.dart';
-import '../../text_labels/title_heading4_widget.dart';
-import '../limit_with_exchange_rate_widget.dart';
+import 'package:qrpay/merchantlib/backend/model/wallets/wallets_model.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/merchantlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/custom_style.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/others/limit_with_exchange_rate_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class WithdrawKeyboardWidget extends StatelessWidget {
   WithdrawKeyboardWidget({

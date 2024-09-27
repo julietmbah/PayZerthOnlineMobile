@@ -1,6 +1,6 @@
-import '../../language/english.dart';
-import '../custom_assets/assets.gen.dart';
-import '../routes/routes.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
 
 class DrawerUtils {
   static List items = [

@@ -10,15 +10,15 @@ import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/utils/custom_snackbar.dart';
-import '../../../controller/categories/money_in/money_in_controller.dart';
-import '../../../language/english.dart';
-import '../../../widgets/inputs/money_in_copy_with_input.dart';
-import '../../../widgets/inputs/money_in_drop_down.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/others/limit_widget.dart';
-import '../../../widgets/text_labels/title_heading5_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/categories/money_in/money_in_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/inputs/money_in_copy_with_input.dart';
+import 'package:qrpay/agentlib/widgets/inputs/money_in_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 
 class MoneyInScreen extends StatelessWidget {
   MoneyInScreen({super.key});

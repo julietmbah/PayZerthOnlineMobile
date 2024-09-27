@@ -3,12 +3,12 @@ import 'package:get/get.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 
-import '../../backend/utils/custom_loading_api.dart';
-import '../../backend/utils/status_data_widget.dart';
-import '../../controller/profile/update_kyc_controller.dart';
-import '../../language/english.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/backend/utils/status_data_widget.dart';
+import 'package:qrpay/agentlib/controller/profile/update_kyc_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
 
 class UpdateKycScreen extends StatelessWidget {
   UpdateKycScreen({super.key});

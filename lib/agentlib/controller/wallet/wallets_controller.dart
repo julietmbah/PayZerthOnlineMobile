@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 
-import '../../backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
 
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
 
 class WalletsController extends GetxController {
   RxDouble exchangeRate = 0.0.obs;

@@ -1,11 +1,11 @@
+import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/agentlib/controller/wallet/wallets_controller.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/model/money_exchange/money_exchange_info_model.dart';
-import '../../../backend/model/wallet/wallets_model.dart';
-import '../../../backend/services/money_exchange_api_services.dart';
-import '../../app_settings/app_settings_controller.dart';
-import '../../wallet/wallets_controller.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/money_exchange/money_exchange_info_model.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/backend/services/money_exchange_api_services.dart';
 
 class MoneyExchangeController extends GetxController
     with MoneyExchangeApiServices {

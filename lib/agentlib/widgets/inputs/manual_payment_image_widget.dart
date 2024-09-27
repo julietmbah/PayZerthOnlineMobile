@@ -6,8 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../backend/utils/custom_snackbar.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 File? imageFile;
 

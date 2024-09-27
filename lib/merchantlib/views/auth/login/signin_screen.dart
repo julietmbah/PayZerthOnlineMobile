@@ -12,16 +12,16 @@ import 'package:qrpay/merchantlib/widgets/others/glass_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/auth/login/signin_controller.dart';
-import '../../../controller/fingerprint/fingerprint_controller.dart';
-import '../../../language/language_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/inputs/password_input_widget.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/auth/login/signin_controller.dart';
+import 'package:qrpay/merchantlib/controller/fingerprint/fingerprint_controller.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/password_input_widget.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});

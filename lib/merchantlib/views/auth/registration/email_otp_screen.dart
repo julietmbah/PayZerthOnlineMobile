@@ -6,17 +6,17 @@ import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../backend/utils/custom_snackbar.dart';
-import '../../../controller/auth/registration/otp_email_controoler.dart';
-import '../../../controller/auth/registration/registration_controller.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/responsive_layout.dart';
-import '../../../utils/size.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/appbar/back_button.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/merchantlib/controller/auth/registration/otp_email_controoler.dart';
+import 'package:qrpay/merchantlib/controller/auth/registration/registration_controller.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/back_button.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class EmailOtpScreen extends StatelessWidget {
   EmailOtpScreen({Key? key}) : super(key: key);

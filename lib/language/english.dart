@@ -602,6 +602,8 @@ class Strings {
   static const String trxId = 'trxId';
   static const String billingAddress = 'billingAddress';
 
+  static const String payStack = "payStack";
+
   static const String viewAll = "applViewAll";
   static const String fiatCurrency = "applFiatCurrency";
   static const String cryptoCurrency = "applCryptoCurrency";

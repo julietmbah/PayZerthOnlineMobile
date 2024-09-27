@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/categories/deposit/deposti_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../widgets/appbar/appbar_widget.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class PaystackWebPaymentScreen extends StatelessWidget {
   PaystackWebPaymentScreen({super.key});
@@ -43,7 +43,8 @@ class PaystackWebPaymentScreen extends StatelessWidget {
     var paymentUrl = data.url;
 
     return InAppWebView(
-      initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
+      // initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
+      initialUrlRequest: URLRequest(url: WebUri(paymentUrl)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},
       onLoadStop: (controller, url) {

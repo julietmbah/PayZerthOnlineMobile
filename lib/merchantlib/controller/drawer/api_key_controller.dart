@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../backend/model/api_key/api_key_model.dart';
-import '../../backend/model/common/common_success_model.dart';
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/backend/model/api_key/api_key_model.dart';
+import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 
 class ApiKeyController extends GetxController {
   final primaryKeyController = TextEditingController();

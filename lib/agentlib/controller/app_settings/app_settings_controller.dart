@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
-import '../../backend/model/app_settings/app_settings_model.dart';
-import '../../backend/services/api_endpoint.dart';
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/model/app_settings/app_settings_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
 
 class AppSettingsController extends GetxController {
   final List<OnboardScreen> onboardScreen = [];

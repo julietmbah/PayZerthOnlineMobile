@@ -8,10 +8,10 @@ import 'package:qrpay/agentlib/widgets/others/preview/amount_preview_widget.dart
 import 'package:qrpay/agentlib/widgets/others/preview/information_amount_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/recipient_preview_widget.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/categories/remittance/remitance_controller.dart';
-import '../../../language/english.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/remitance_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
 
 class RemittancePreviewScreen extends StatelessWidget {
   RemittancePreviewScreen({super.key});

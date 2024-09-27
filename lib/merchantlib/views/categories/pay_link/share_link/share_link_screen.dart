@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../utils/responsive_layout.dart';
+import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'share_link_screen_mobile.dart';
 
 class ShareLinkScreen extends StatelessWidget {

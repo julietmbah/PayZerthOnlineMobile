@@ -3,11 +3,11 @@ import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../text_labels/custom_title_heading_widget.dart';
-import '../../text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
 
 extension AmountInformation on Widget {
   Widget amountInformationWidget({

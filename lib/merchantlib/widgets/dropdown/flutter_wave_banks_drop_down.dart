@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../language/language_controller.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
-import '../../utils/strings.dart';
-import '../inputs/primary_input_filed.dart';
-import '../text_labels/custom_title_heading_widget.dart';
-import '../text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/custom_style.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
+
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
+
 
 class FlutterWaveBanksDropDown extends StatefulWidget {
   const FlutterWaveBanksDropDown({super.key});

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import '../../backend/model/common/common_success_model.dart';
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 
 
 class LogOutController extends GetxController {

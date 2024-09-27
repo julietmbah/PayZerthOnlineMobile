@@ -11,12 +11,12 @@ import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/auth/registration/registration_controller.dart';
-import '../../../language/language_controller.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/auth/registration/registration_controller.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
 
 final phoneNumberFormKey = GlobalKey<FormState>();
 

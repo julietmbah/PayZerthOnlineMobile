@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
 
 class CustomDivider extends StatelessWidget {
   const CustomDivider({super.key});

@@ -5,17 +5,17 @@ import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
-import '../../controller/drawer/setting_controller.dart';
-import '../../language/english.dart';
-import '../../language/language_drop_down.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/responsive_layout.dart';
-import '../../utils/size.dart';
-import '../../utils/theme.dart';
-import '../../widgets/buttons/primary_button.dart';
-import '../../widgets/text_labels/title_heading2_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/controller/drawer/setting_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/language/language_drop_down.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/utils/theme.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class SettingScreen extends StatelessWidget {
   SettingScreen({super.key});

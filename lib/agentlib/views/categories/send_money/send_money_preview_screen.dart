@@ -4,10 +4,10 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/information_amount_widget.dart';
 
-import '../../../controller/categories/send_money/send_money_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/basic_screen_imports.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/controller/categories/send_money/send_money_controller.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class SendMoneyPreviewScreen extends StatelessWidget {
   SendMoneyPreviewScreen({super.key});

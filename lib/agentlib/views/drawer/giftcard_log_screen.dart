@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 
-import '../../data/recent_transaction_data.dart';
-import '../../language/english.dart';
-import '../../widgets/appbar/appbar_widget.dart';
-import '../../widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/agentlib/data/recent_transaction_data.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.dart';
 
 class GiftCardLogScreen extends StatelessWidget {
   const GiftCardLogScreen({super.key});

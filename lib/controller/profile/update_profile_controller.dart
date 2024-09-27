@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:qrpay/backend/model/profile/profile_model.dart';
 
 import '../../backend/model/common/common_success_model.dart';
-import '../../backend/model/profile/profile_model.dart';
 import '../../backend/services/api_services.dart';
 import '../others/image_picker_controller.dart';
 

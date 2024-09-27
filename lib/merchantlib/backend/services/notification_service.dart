@@ -3,8 +3,8 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
-import '../../language/language_controller.dart';
-import '../../utils/strings.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
 
 class NotificationService {
   /// set channel info

@@ -5,13 +5,13 @@ import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 
-import '../../../controller/categories/money_exchange/money_exchange_controller.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/inputs/exchange_money_input.dart';
-import '../../../widgets/others/limit_widget.dart';
+import 'package:qrpay/merchantlib/controller/categories/money_exchange/money_exchange_controller.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/exchange_money_input.dart';
+import 'package:qrpay/merchantlib/widgets/others/limit_widget.dart';
 
 class ExchangeMoneyScreen extends StatelessWidget {
   ExchangeMoneyScreen({super.key});

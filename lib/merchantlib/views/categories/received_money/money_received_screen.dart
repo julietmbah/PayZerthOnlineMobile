@@ -13,10 +13,10 @@ import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../controller/money_receiver_controller/money_receiver_controller.dart';
-import '../../../custom_assets/assets.gen.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/inputs/copy_with_input.dart';
+import 'package:qrpay/merchantlib/controller/money_receiver_controller/money_receiver_controller.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/copy_with_input.dart';
 
 class MoneyReceiveScreen extends StatelessWidget {
   MoneyReceiveScreen({super.key});

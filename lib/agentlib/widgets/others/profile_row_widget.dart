@@ -3,7 +3,9 @@ import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
-import '../text_labels/title_heading3_widget.dart';
+import '../../../agentlib/widgets/text_labels/title_heading3_widget.dart';
+
+// import 'package:qrpay/agentlib/text_labels/title_heading3_widget.dart';
 
 class TileWidget extends StatelessWidget {
   const TileWidget(

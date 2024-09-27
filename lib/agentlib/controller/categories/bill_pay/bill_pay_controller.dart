@@ -4,13 +4,13 @@
 // //
 // // import 'package:qrpay/agentlib/routes/routes.dart';
 // //
-// // import '../../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
-// // import '../../../backend/model/common/common_success_model.dart';
+// // import 'package:qrpay/agentlib/backend/model/categories/bill_pay_model/bill_pay_model.dart';
+// // import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
 // //
-// // import '../../../backend/model/wallet/wallets_model.dart';
-// // import '../../../backend/services/api_services.dart';
-// // import '../../../backend/utils/logger.dart';
-// // import '../../wallet/wallets_controller.dart';
+// // import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+// // import 'package:qrpay/agentlib/backend/services/api_services.dart';
+// // import 'package:qrpay/agentlib/backend/utils/logger.dart';
+// // import 'package:qrpay/agentlib/wallet/wallets_controller.dart';
 // //
 // // final log = logger(BillPayController);
 // //
@@ -253,13 +253,13 @@
 //
 // import 'package:qrpay/agentlib/routes/routes.dart';
 //
-// import '../../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
-// import '../../../backend/model/common/common_success_model.dart';
-// import '../../../backend/model/wallet/wallets_model.dart';
+// import 'package:qrpay/agentlib/backend/model/categories/bill_pay_model/bill_pay_model.dart';
+// import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+// import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
 //
-// import '../../../backend/services/api_services.dart';
-// import '../../../backend/utils/logger.dart';
-// import '../../wallet/wallets_controller.dart';
+// import 'package:qrpay/agentlib/backend/services/api_services.dart';
+// import 'package:qrpay/agentlib/backend/utils/logger.dart';
+// import 'package:qrpay/agentlib/wallet/wallets_controller.dart';
 //
 // final log = logger(BillPayController);
 //
@@ -510,14 +510,14 @@
 // }
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/agentlib/controller/wallet/wallets_controller.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-import '../../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/model/wallet/wallets_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../backend/utils/logger.dart';
-import '../../wallet/wallets_controller.dart';
+import 'package:qrpay/agentlib/backend/model/categories/bill_pay_model/bill_pay_model.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
 
 final log = logger(BillPayController);
 

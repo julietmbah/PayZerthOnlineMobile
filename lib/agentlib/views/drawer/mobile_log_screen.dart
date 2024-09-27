@@ -4,11 +4,11 @@ import 'package:qrpay/agentlib/backend/utils/no_data_widget.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 
-import '../../backend/utils/custom_loading_api.dart';
-import '../../controller/drawer/mobile_topup_controller.dart';
-import '../../language/english.dart';
-import '../../widgets/appbar/appbar_widget.dart';
-import '../../widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/drawer/mobile_topup_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.dart';
 
 class MobileLogScreen extends StatelessWidget {
   MobileLogScreen({super.key});

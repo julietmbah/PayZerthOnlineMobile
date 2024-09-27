@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/model/auth/login/login_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../routes/routes.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/model/auth/login/login_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
 
 class SignInController extends GetxController {
   final emailController = TextEditingController();

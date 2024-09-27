@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../controller/wallets/wallets_controller.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/responsive_layout.dart';
-import '../../utils/size.dart';
-import '../../utils/strings.dart';
-import '../../widgets/appbar/appbar_widget.dart';
-import '../../widgets/text_labels/title_heading3_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/controller/wallets/wallets_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class WalletsScreen extends StatelessWidget {
   WalletsScreen({super.key});

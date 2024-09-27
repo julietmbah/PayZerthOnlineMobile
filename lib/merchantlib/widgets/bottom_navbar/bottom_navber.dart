@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
-import '../../custom_assets/assets.gen.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
 
 buildBottomNavigationMenu(context, bottomNavBarController) {
   return BottomAppBar(

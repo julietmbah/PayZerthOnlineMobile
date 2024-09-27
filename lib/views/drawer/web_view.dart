@@ -33,7 +33,8 @@ class WebScreen extends StatelessWidget {
     return Stack(
       children: [
         InAppWebView(
-          initialUrlRequest: URLRequest(url: Uri.parse(url)),
+          // initialUrlRequest: URLRequest(url: Uri.parse(url)),
+          initialUrlRequest: URLRequest(url: WebUri(url)),
           onWebViewCreated: (controller) {
             webViewController = controller;
             controller.addJavaScriptHandler(

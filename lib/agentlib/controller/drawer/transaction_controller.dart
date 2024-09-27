@@ -1,10 +1,10 @@
-import '../../backend/model/common/common_success_model.dart';
-import '../../backend/model/transaction_log/transaction_log_model.dart';
-import '../../backend/services/api_services.dart';
-import '../../backend/utils/logger.dart';
-import '../../routes/routes.dart';
-import '../../utils/basic_screen_imports.dart';
-import '../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/transaction_log/transaction_log_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 final log = logger(TransactionController);
 

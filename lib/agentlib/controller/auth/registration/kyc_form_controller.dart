@@ -4,18 +4,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/controller/auth/registration/registration_controller.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/model/auth/registation/basic_data_model.dart';
-import '../../../backend/model/auth/registation/registration_with_kyc_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../backend/utils/logger.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/others/update_kyc_widget/kyc_image_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/model/auth/registation/basic_data_model.dart';
+import 'package:qrpay/agentlib/backend/model/auth/registation/registration_with_kyc_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/others/update_kyc_widget/kyc_image_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 final log = logger(BasicDataController);
 

@@ -3,10 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
 
 class TransactionItemTileWidget extends StatelessWidget {
   const TransactionItemTileWidget(

@@ -6,21 +6,21 @@ import 'package:qrpay/merchantlib/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 
-import '../../backend/local_storage/local_storage.dart';
-import '../../backend/services/api_endpoint.dart';
-import '../../backend/utils/custom_loading_api.dart';
-import '../../controller/others/log_out_controller.dart';
-import '../../controller/profile/update_profile_controller.dart';
-import '../../custom_assets/assets.gen.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/drawer_utils.dart';
-import '../../utils/size.dart';
-import '../../views/others/custom_image_widget.dart';
-import '../buttons/primary_button.dart';
-import '../text_labels/title_heading2_widget.dart';
-import '../text_labels/title_heading3_widget.dart';
-import '../text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/others/log_out_controller.dart';
+import 'package:qrpay/merchantlib/controller/profile/update_profile_controller.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/drawer_utils.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class CustomDrawer extends StatelessWidget {
   CustomDrawer({Key? key}) : super(key: key);

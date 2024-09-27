@@ -19,7 +19,7 @@ class DefaultFirebaseOptions {
     if (kIsWeb) {
       throw UnsupportedError(
         'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
+            'you can reconfigure this by running the FlutterFire CLI again.',
       );
     }
     switch (defaultTargetPlatform) {
@@ -30,17 +30,17 @@ class DefaultFirebaseOptions {
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
+              'you can reconfigure this by running the FlutterFire CLI again.',
         );
       case TargetPlatform.windows:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
+              'you can reconfigure this by running the FlutterFire CLI again.',
         );
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
+              'you can reconfigure this by running the FlutterFire CLI again.',
         );
       default:
         throw UnsupportedError(
@@ -50,25 +50,25 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAlIsqDqL_eLLRNsj2yTZpaMib1czfoVCU',
-    appId: '1:853399373310:android:a6bebba9b8132da09facaf',
-    messagingSenderId: '853399373310',
-    projectId: 'njangi-6e1ea',
-    databaseURL: 'https://njangi-6e1ea-default-rtdb.firebaseio.com',
-    storageBucket: 'njangi-6e1ea.appspot.com',
+    apiKey: 'AIzaSyASq9QtABOm6pGoTLk5jEi4IsTeVH3KUzY',
+    appId: '1:842053453221:web:55eb1bd27297a487a2944c',
+    messagingSenderId: '842053453221',
+    projectId: 'keke-napep-bcb48',
+    databaseURL: 'https://keke-napep-bcb48-default-rtdb.firebaseio.com',
+    storageBucket: 'keke-napep-bcb48.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAZtwEipNIWXzL8mgQIE_mi3fMzqpjL1EY',
-    appId: '1:853399373310:ios:6d7b2ebbc77efa579facaf',
-    messagingSenderId: '853399373310',
-    projectId: 'njangi-6e1ea',
-    databaseURL: 'https://njangi-6e1ea-default-rtdb.firebaseio.com',
-    storageBucket: 'njangi-6e1ea.appspot.com',
+    apiKey: 'AIzaSyASq9QtABOm6pGoTLk5jEi4IsTeVH3KUzY',
+    appId: '1:842053453221:web:55eb1bd27297a487a2944c',
+    messagingSenderId: '842053453221',
+    projectId: 'keke-napep-bcb48',
+    databaseURL: 'https://keke-napep-bcb48-default-rtdb.firebaseio.com',
+    storageBucket: 'keke-napep-bcb48.appspot.com',
     androidClientId:
-        '853399373310-1fb536vu7jargtrv73tm13jste9bhr0p.apps.googleusercontent.com',
+    '842053453221-fiq0ltnnqflhn7pa5vnt78a7nsg136iv.apps.googleusercontent.com',
     iosClientId:
-        '853399373310-slujki5ukibt11nij4ktj1cqs301sooa.apps.googleusercontent.com',
-    iosBundleId: 'net.appdevs.qrpayuser',
+    '842053453221-9kcaeqc76ist4p47d3i00p3dh8fqrsdo.apps.googleusercontent.com',
+    iosBundleId: 'com.kpie.zerthonline',
   );
 }

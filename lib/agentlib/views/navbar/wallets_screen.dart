@@ -1,8 +1,8 @@
-import '../../backend/local_storage/local_storage.dart';
-import '../../controller/wallet/wallets_controller.dart';
-import '../../utils/basic_screen_imports.dart';
-import '../../utils/responsive_layout.dart';
-import '../../widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/controller/wallet/wallets_controller.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
 class WalletsScreen extends StatelessWidget {
   WalletsScreen({super.key});

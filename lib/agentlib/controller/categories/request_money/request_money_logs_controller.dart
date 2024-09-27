@@ -1,8 +1,8 @@
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/model/request_money/request_money_log_model.dart';
-import '../../../backend/services/request_money_api_services.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/request_money/request_money_log_model.dart';
+import 'package:qrpay/agentlib/backend/services/request_money_api_services.dart';
 
 class RequestMoneyLogsController extends GetxController
     with RequestMoneyApiServices {

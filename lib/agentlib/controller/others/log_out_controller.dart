@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
 
-import '../../backend/local_storage/local_storage.dart';
-import '../../backend/services/api_services.dart';
-import '../../routes/routes.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
 
 class LogOutController extends GetxController {
   final _isLoading = false.obs;

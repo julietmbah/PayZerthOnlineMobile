@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 
-import '../../custom_assets/assets.gen.dart';
-import '../../language/english.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
 
 class BuyGiftCardWidget extends StatelessWidget {
   const BuyGiftCardWidget({super.key});

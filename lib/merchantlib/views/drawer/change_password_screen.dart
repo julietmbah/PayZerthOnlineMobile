@@ -8,8 +8,8 @@ import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/merchantlib/widgets/inputs/password_input_widget.dart';
 
-import '../../backend/utils/custom_loading_api.dart';
-import '../../controller/drawer/change_password_controller.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/drawer/change_password_controller.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   ChangePasswordScreen({super.key});

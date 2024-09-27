@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
 
 class TwoFaOtpController extends GetxController {
   final emailOtpInputController = TextEditingController();

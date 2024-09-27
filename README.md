@@ -15,3 +15,8 @@ For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
 
+
+ERRORs Found
+lib/agentlib/views/drawer/transaction_logs_screen.dart
+This screen had ExchangMoneyLogScreen Issues where I commented it out on line 163. Just uncomment it and fix error
+

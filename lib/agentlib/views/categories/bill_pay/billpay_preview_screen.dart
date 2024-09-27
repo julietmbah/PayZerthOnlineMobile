@@ -6,11 +6,11 @@ import 'package:qrpay/agentlib/widgets/others/preview/amount_preview_widget.dart
 import 'package:qrpay/agentlib/widgets/others/preview/information_amount_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/recipient_preview_widget.dart';
 
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class BillpayPreviewScreen extends StatelessWidget {
   const BillpayPreviewScreen({super.key});

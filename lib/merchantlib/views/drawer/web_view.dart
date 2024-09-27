@@ -5,8 +5,8 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/routes/routes.dart';
 
-import '../../../widgets/appbar/appbar_widget.dart';
-import '../../backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
 
 class WebScreen extends StatelessWidget {
   const WebScreen({super.key, required this.url, required this.title});
@@ -38,7 +38,8 @@ class WebScreen extends StatelessWidget {
 
   _bodyWidget(BuildContext context) {
     return InAppWebView(
-      initialUrlRequest: URLRequest(url: Uri.parse(url)),
+      // initialUrlRequest: URLRequest(url: Uri.parse(url)),
+      initialUrlRequest: URLRequest(url: WebUri(url)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},
     );

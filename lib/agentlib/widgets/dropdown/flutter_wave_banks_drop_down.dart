@@ -1,8 +1,8 @@
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../language/language_controller.dart';
-import '../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class FlutterWaveBanksDropDown extends StatefulWidget {
   const FlutterWaveBanksDropDown({super.key});

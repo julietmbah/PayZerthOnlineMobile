@@ -4,17 +4,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/controller/auth/registration/registration_controller.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/model/auth/registation/basic_data_model.dart';
-import '../../../backend/model/auth/registation/registration_with_kyc_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/others/update_kyc_widget/kyc_image_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/backend/model/auth/registation/basic_data_model.dart';
+import 'package:qrpay/merchantlib/backend/model/auth/registation/registration_with_kyc_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/widgets/others/update_kyc_widget/kyc_image_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class BasicDataController extends GetxController {
   // keyc from field

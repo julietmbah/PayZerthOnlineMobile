@@ -5,8 +5,8 @@ import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
-import '../../../language/english.dart';
-import '../../../widgets/others/customInput_widget.dart/deposit_keyboard.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/others/customInput_widget.dart/deposit_keyboard.dart';
 
 class DepositScreen extends StatelessWidget {
   DepositScreen({super.key});

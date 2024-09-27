@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '/views/drawer/transactions/exchange_money_log_screen.dart';
-import '../../backend/utils/custom_loading_api.dart';
-import '../../controller/drawer/transaction_controller.dart';
-import '../../language/english.dart';
-import '../../language/language_controller.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/responsive_layout.dart';
-import '../../widgets/appbar/transaction_appbar.dart';
+import 'package:qrpay/agentlib/views/drawer/transactions/exchange_money_log_screen.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/drawer/transaction_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/widgets/appbar/transaction_appbar.dart';
 import 'transactions/add_money_log_screen.dart';
 import 'transactions/add_sub_balance_log_screen.dart';
 import 'transactions/bill_pay_log_screen.dart';

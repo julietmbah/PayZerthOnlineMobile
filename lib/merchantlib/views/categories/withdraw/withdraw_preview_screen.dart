@@ -4,11 +4,11 @@ import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/merchantlib/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/merchantlib/widgets/others/preview/information_amount_widget.dart';
-import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 
 class WithdrawPreviewScreen extends StatelessWidget {
   WithdrawPreviewScreen({super.key});

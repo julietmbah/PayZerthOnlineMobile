@@ -1,5 +1,6 @@
-import '../../utils/basic_screen_imports.dart';
-import '../text_labels/title_heading5_widget.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+// import 'package:qrpay/agentlib/text_labels/title_heading5_widget.dart';
+import '../../../agentlib/widgets/text_labels/title_heading5_widget.dart';
 import 'custom_divider.dart';
 
 class PaymentLogWidget extends StatelessWidget {

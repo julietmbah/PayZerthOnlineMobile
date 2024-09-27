@@ -4,15 +4,15 @@ import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 
-import '../../backend/utils/custom_loading_api.dart';
-import '../../controller/drawer/gateway_settings_controller.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/strings.dart';
-import '../../widgets/appbar/appbar_widget.dart';
-import '../../widgets/buttons/primary_button.dart';
-import '../../widgets/inputs/primary_input_filed.dart';
-import '../../widgets/text_labels/title_heading3_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/drawer/gateway_settings_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class GatewaySettingsScreen extends StatelessWidget {
   GatewaySettingsScreen({super.key});

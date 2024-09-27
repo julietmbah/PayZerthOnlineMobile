@@ -3,9 +3,9 @@ import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading1_widget.dart';
 
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/strings.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
 
 class NoDataWidget extends StatelessWidget {
   const NoDataWidget({Key? key, this.title}) : super(key: key);

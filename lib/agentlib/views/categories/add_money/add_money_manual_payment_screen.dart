@@ -3,12 +3,12 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../language/english.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/appbar/appbar_widget.dart';
-import '../../../widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 
 class AddMoneyManualPaymentScreen extends StatelessWidget {
   AddMoneyManualPaymentScreen({super.key});

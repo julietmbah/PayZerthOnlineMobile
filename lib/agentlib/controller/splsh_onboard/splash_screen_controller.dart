@@ -2,9 +2,9 @@
 //
 // import 'package:get/get.dart';
 //
-// import '../../backend/local_storage/local_storage.dart';
-// import '../../language/language_controller.dart';
-// import '../../routes/routes.dart';
+// import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+// import 'package:qrpay/agentlib/language/language_controller.dart';
+// import 'package:qrpay/agentlib/routes/routes.dart';
 //
 // final languageController = Get.find<LanguageController>();
 //
@@ -34,9 +34,9 @@
 // }
 import 'package:get/get.dart';
 
-import '../../backend/local_storage/local_storage.dart';
-import '../../backend/services/navigator_plug.dart';
-import '../../routes/routes.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/services/navigator_plug.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
 
 
 class SplashController extends GetxController {

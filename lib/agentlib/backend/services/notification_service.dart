@@ -1,7 +1,7 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class NotificationService {
   /// set channel info

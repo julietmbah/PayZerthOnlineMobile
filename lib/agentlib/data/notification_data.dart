@@ -1,4 +1,4 @@
-import '../model/notification_model.dart';
+import 'package:qrpay/agentlib/model/notification_model.dart';
 
 List<NotificationModel> notificationData = [
   NotificationModel("More Offer", "February", "22",

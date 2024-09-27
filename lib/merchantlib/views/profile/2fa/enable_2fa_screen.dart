@@ -10,8 +10,8 @@ import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
 
-import '../../../controller/profile/twoFa/enable_twofa_controller.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/controller/profile/twoFa/enable_twofa_controller.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class Enable2FaScreen extends StatelessWidget {
   Enable2FaScreen({super.key});

@@ -3,13 +3,13 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 
-import '../../controller/auth/registration/kyc_form_controller.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/strings.dart';
-import '../text_labels/title_heading3_widget.dart';
-import '../text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/controller/auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/custom_style.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 final basicController = Get.put(BasicDataController(), permanent: true);
 

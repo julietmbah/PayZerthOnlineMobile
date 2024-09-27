@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-import '../backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
 import 'language_model.dart';
 
 class LanguageService {

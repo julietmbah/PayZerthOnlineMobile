@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/merchantlib/widgets/bottom_navbar/notification_widget.dart';
-import '../../backend/utils/no_data_widget.dart';
-import '../../controller/navbar/notification_controller.dart';
-import '../../utils/responsive_layout.dart';
+import 'package:qrpay/merchantlib/backend/utils/no_data_widget.dart';
+import 'package:qrpay/merchantlib/controller/navbar/notification_controller.dart';
+import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 
 class NotificationScreen extends StatelessWidget {
   NotificationScreen({super.key});

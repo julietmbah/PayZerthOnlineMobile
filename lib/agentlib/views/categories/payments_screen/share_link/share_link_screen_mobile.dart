@@ -1,9 +1,9 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:qrpay/agentlib/widgets/payment_link/primary_input_widget.dart';
 
-import '../../../../custom_assets/assets.gen.dart';
-import '../../../../routes/routes.dart';
-import '../../../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class ShareLinkScreenMobile extends StatelessWidget {
   const ShareLinkScreenMobile({

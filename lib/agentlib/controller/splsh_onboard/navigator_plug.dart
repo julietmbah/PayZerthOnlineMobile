@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import '../../language/language_controller.dart';
-import '../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class NavigatorPlug {
   StreamSubscription<bool>? _subscription;

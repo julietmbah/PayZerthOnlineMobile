@@ -5,7 +5,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/widgets/others/congratulation_widget.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
+import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../controller/categories/deposit/deposti_controller.dart';
 import '../../../language/english.dart';
 import '../../../routes/routes.dart';
@@ -45,7 +45,8 @@ class PagaditoWebPaymentScreen extends StatelessWidget {
     var paymentUrl = data.url;
 
     return InAppWebView(
-      initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
+      // initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
+      initialUrlRequest: URLRequest(url: WebUri(paymentUrl)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},
       onLoadStop: (controller, url) {

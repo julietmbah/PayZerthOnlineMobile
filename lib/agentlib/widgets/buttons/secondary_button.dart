@@ -1,8 +1,8 @@
 
 import 'package:flutter/material.dart';
 
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({

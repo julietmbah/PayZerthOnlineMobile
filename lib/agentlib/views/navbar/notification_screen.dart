@@ -5,9 +5,9 @@ import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/widgets/animation/lottie.dart';
 import 'package:qrpay/agentlib/widgets/bottom_navbar/notification_widget.dart';
 
-import '../../backend/utils/custom_loading_api.dart';
-import '../../controller/navbar/notification_controller.dart';
-import '../../utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/navbar/notification_controller.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 
 class NotificationScreen extends StatelessWidget {
   NotificationScreen({super.key});

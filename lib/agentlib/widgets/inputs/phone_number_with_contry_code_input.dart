@@ -1,7 +1,7 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
-import '../../language/language_controller.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
 
 class PhoneNumberInputWidget extends StatefulWidget {
   final String hint, label;

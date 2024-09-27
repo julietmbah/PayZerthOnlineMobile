@@ -1,5 +1,5 @@
-import '../../../../../utils/basic_screen_imports.dart';
-import '../../../../../utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'payments_edit_mobile_screen.dart';
 
 class PaymentsEditScreen extends StatelessWidget {

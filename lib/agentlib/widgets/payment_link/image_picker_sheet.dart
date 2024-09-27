@@ -1,7 +1,9 @@
 import 'package:flutter_animate/flutter_animate.dart';
 
-import '../../utils/basic_screen_imports.dart';
-import '../text_labels/title_heading5_widget.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+
+import '../../../agentlib/widgets/text_labels/title_heading5_widget.dart';
+// import 'package:qrpay/agentlib/text_labels/title_heading5_widget.dart';
 
 class ImagePickerSheet extends StatelessWidget {
   final VoidCallback fromCamera, fromGallery;

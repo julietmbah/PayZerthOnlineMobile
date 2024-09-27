@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../custom_assets/assets.gen.dart';
-import '../../../language/english.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../../views/others/custom_image_widget.dart';
-import '../../text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
+
+import '../../../../agentlib/widgets/text_labels/title_heading4_widget.dart';
+// import 'package:qrpay/agentlib/text_labels/title_heading4_widget.dart';
 
 // ignore: must_be_immutable
 class DropFile extends StatefulWidget {

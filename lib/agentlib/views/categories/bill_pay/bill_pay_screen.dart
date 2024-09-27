@@ -13,17 +13,17 @@ import 'package:qrpay/agentlib/widgets/dropdown/input_dropdown.dart';
 import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
 import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
 
-import '../../../backend/model/wallet/wallets_model.dart';
-import '../../../backend/utils/custom_snackbar.dart';
-import '../../../controller/categories/bill_pay/bill_pay_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../widgets/dropdown/custom_input_drop_down.dart';
-import '../../../widgets/inputs/primary_text_input_widget.dart';
-import '../../../widgets/others/congratulation_widget.dart';
-import '../../../widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/categories/bill_pay/bill_pay_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/widgets/dropdown/custom_input_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_text_input_widget.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
 class BillPayScreen extends StatelessWidget {
   BillPayScreen({super.key});

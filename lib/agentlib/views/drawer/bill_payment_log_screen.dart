@@ -3,12 +3,12 @@ import 'package:get/get.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 
-import '../../backend/utils/custom_loading_api.dart';
-import '../../backend/utils/no_data_widget.dart';
-import '../../controller/drawer/pay_bil_controller.dart';
-import '../../language/english.dart';
-import '../../widgets/appbar/appbar_widget.dart';
-import '../../widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/backend/utils/no_data_widget.dart';
+import 'package:qrpay/agentlib/controller/drawer/pay_bil_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.dart';
 
 class BillPaymentLogScreen extends StatelessWidget {
   BillPaymentLogScreen({super.key});

@@ -8,9 +8,11 @@ import 'package:qrpay/agentlib/widgets/others/custom_glass/custom_glass_widget.d
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading3_widget.dart';
 
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
-import '../text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+
+import '../../../agentlib/widgets/text_labels/title_heading4_widget.dart';
+//import 'package:qrpay/agentlib/text_labels/title_heading4_widget.dart';
 
 class SaveRecipientWidget extends StatelessWidget {
   SaveRecipientWidget({

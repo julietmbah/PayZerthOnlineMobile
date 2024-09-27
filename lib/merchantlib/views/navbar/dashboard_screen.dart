@@ -12,11 +12,12 @@ import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
-import '../../backend/utils/no_data_widget.dart';
-import '../../widgets/bottom_navbar/transaction_history_widget.dart';
-import '../../widgets/text_labels/title_heading3_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
-import '../../widgets/text_labels/title_heading5_widget.dart';
+import 'package:qrpay/merchantlib/backend/utils/no_data_widget.dart';
+import 'package:qrpay/merchantlib/widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading5_widget.dart';
+
 import '../others/custom_image_widget.dart';
 
 class DashboardScreen extends StatelessWidget {

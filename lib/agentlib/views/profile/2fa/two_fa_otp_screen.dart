@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/profile/twoFa/two_fa_otp_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/responsive_layout.dart';
-import '../../../utils/size.dart';
-import '../../../widgets/appbar/back_button.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/inputs/otp_input_widget.dart';
-import '../../../widgets/others/congratulation_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/profile/twoFa/two_fa_otp_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/appbar/back_button.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/widgets/inputs/otp_input_widget.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class Otp2FaScreen extends StatelessWidget {
   Otp2FaScreen({Key? key}) : super(key: key);

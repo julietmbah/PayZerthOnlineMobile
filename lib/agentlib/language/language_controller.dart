@@ -1,6 +1,6 @@
 // import 'package:get_storage/get_storage.dart';
 //
-// import '../utils/basic_screen_imports.dart';
+// import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 // import 'language_model.dart';
 // import 'language_service.dart';
 //
@@ -105,8 +105,8 @@
 // }
 import 'package:get_storage/get_storage.dart';
 
-import '../backend/local_storage/local_storage.dart';
-import '../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'language_model.dart';
 import 'language_service.dart';
 

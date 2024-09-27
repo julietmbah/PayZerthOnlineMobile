@@ -2,8 +2,8 @@
 
 import 'package:get/get.dart';
 
-import '../../backend/model/bottom_navbar_model/notification_model.dart';
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/model/bottom_navbar_model/notification_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
 
 class NotificationController extends GetxController{
 

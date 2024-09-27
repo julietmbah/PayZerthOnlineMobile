@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/backend/model/categories/send_money/send_money_info_model.dart';
+import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/agentlib/controller/wallet/wallets_controller.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-import '../../../backend/model/categories/send_money/check_user_with_qr_code.dart';
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/model/wallet/wallets_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../language/english.dart';
-import '../../app_settings/app_settings_controller.dart';
-import '../../wallet/wallets_controller.dart';
+import 'package:qrpay/agentlib/backend/model/categories/send_money/check_user_with_qr_code.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/language/english.dart';
 
 class SendMoneyController extends GetxController {
   final copyInputController = TextEditingController();

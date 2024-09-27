@@ -1,4 +1,4 @@
-import '../../../widgets/pay_link/custom_drop_down.dart';
+import 'package:qrpay/merchantlib/widgets/pay_link/custom_drop_down.dart';
 
 class PaymentLinkModel {
   final Message message;

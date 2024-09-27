@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
-import '../../backend/model/bottom_navbar_model/dashboard_model.dart';
-import '../../backend/model/pusher/pusher_beams_model.dart';
-import '../../backend/services/api_endpoint.dart';
-import '../../backend/services/api_services.dart';
-import '../../backend/services/pusher/pusher_api_services.dart';
+import 'package:qrpay/merchantlib/backend/model/bottom_navbar_model/dashboard_model.dart';
+import 'package:qrpay/merchantlib/backend/model/pusher/pusher_beams_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/backend/services/pusher/pusher_api_services.dart';
 import 'package:pusher_beams/pusher_beams.dart';
 
 import '../wallets/wallets_controller.dart';
+
 
 class DashBoardController extends GetxController {
   RxBool receiveMoney = false.obs;

@@ -12,12 +12,12 @@ import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/inputs/input_with_dropdown.dart';
 import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
 
-import '../../../backend/utils/custom_snackbar.dart';
-import '../../../controller/categories/send_money/send_money_controller.dart';
-import '../../../language/english.dart';
-import '../../../widgets/inputs/copy_with_input.dart';
-import '../../../widgets/others/limit_widget.dart';
-import '../../../widgets/text_labels/title_heading5_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/categories/send_money/send_money_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/inputs/copy_with_input.dart';
+import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 
 class MoneyTransferScreen extends StatelessWidget {
   MoneyTransferScreen({super.key});

@@ -3,13 +3,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../custom_assets/assets.gen.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
-import '../../utils/strings.dart';
-import '../../views/others/custom_image_widget.dart';
-import '../buttons/primary_button.dart';
-import '../text_labels/title_subtitle_widget.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_subtitle_widget.dart';
 
 class StatusScreen {
   static show(

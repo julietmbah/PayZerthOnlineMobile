@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../backend/model/categories/receive_money/receive_money_model.dart';
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/backend/model/categories/receive_money/receive_money_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 
 class MoneyReceiverController extends GetxController {
   final inputController = TextEditingController();

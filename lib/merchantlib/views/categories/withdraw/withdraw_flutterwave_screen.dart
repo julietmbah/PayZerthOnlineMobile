@@ -7,12 +7,12 @@ import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
-import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/dropdown/dropdown_widget.dart';
-import '../../../widgets/dropdown/flutter_wave_banks_drop_down.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/merchantlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/dropdown/dropdown_widget.dart';
+import 'package:qrpay/merchantlib/widgets/dropdown/flutter_wave_banks_drop_down.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/widgets/others/congratulation_widget.dart';
 
 class WithdrawFlutterWaveScreen extends StatelessWidget {
   WithdrawFlutterWaveScreen({super.key});

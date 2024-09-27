@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../routes/routes.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
 
 class SMSVerificationController extends GetxController {
   final otpController = TextEditingController();

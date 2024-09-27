@@ -1,6 +1,6 @@
 import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
 
-import '../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class BasicLogoWidget extends StatelessWidget {
   final bool isWhite, isDashBoard;

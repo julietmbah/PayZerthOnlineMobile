@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 
-import '../../backend/local_storage/local_storage.dart';
-import '../../language/language_controller.dart';
-import '../../routes/routes.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'navigator_plug.dart';
 
 final languageController = Get.find<LanguageController>();

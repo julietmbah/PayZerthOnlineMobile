@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../utils/responsive_layout.dart';
+import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'payments_edit_mobile_screen.dart';
 
 class PaymentsEditScreen extends StatelessWidget {

@@ -1,5 +1,5 @@
-import 'package:qrpay/merchantlib/backend/model/pusher/pusher_beams_model.dart';
 
+import '../../model/pusher/pusher_beams_model.dart';
 import '../../utils/api_method.dart';
 import '../../utils/custom_snackbar.dart';
 import '../api_endpoint.dart';

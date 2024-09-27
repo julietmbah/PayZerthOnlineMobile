@@ -6,16 +6,16 @@ import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/merchantlib/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/merchantlib/widgets/others/preview/information_amount_widget.dart';
 
-import '../../../controller/categories/money_exchange/money_exchange_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/others/congratulation_widget.dart';
-import '../../../widgets/text_labels/title_heading3_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/controller/categories/money_exchange/money_exchange_controller.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/others/congratulation_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class ExchangeMoneyPreviewScreen extends StatelessWidget {
   ExchangeMoneyPreviewScreen({super.key});

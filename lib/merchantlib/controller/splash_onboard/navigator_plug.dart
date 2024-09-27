@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
-import '../../language/language_controller.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
 
 class NavigatorPlug {
   StreamSubscription<bool>? _subscription;

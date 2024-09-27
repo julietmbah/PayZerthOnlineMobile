@@ -5,15 +5,16 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
-import '../../../controller/categories/request_money/request_money_controller.dart';
-import '../../../custom_assets/assets.gen.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/responsive_layout.dart';
-import '../../../widgets/appbar/appbar_widget.dart';
-import '../../others/custom_image_widget.dart';
+import 'package:qrpay/agentlib/controller/categories/request_money/request_money_controller.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+
 
 class RequestMoneyQRCodeScreen extends StatefulWidget {
   const RequestMoneyQRCodeScreen({Key? key}) : super(key: key);

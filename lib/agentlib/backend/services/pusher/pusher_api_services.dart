@@ -1,8 +1,8 @@
 import 'package:qrpay/agentlib/backend/model/pusher/pusher_beams_model.dart';
 
-import '../../utils/api_method.dart';
-import '../../utils/custom_snackbar.dart';
-import '../api_endpoint.dart';
+import '../../../../agentlib/backend/services/api_endpoint.dart';
+import '../../../../agentlib/backend/utils/api_method.dart';
+import '../../../../agentlib/backend/utils/custom_snackbar.dart';
 
 class PusherApiServices {
   // Get Pusher Beams Auth

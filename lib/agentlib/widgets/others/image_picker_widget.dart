@@ -1,8 +1,8 @@
 
 import 'package:flutter/material.dart';
 
-import '../../controller/profile/update_profile_controller.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/controller/profile/update_profile_controller.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 openImageSourceOptions(
     BuildContext context, UpdateProfileController controller) {

@@ -4,7 +4,7 @@ import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading5_widget.dart';
 
-import '../../utils/strings.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
 
 class LimitWithExchangeRateWidget extends StatelessWidget {
   const LimitWithExchangeRateWidget(

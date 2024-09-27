@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 
-import '../../../backend/model/auth/login/reset_password.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../routes/routes.dart';
+import 'package:qrpay/merchantlib/backend/model/auth/login/reset_password.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
 
 class ResetPasswordController extends GetxController {
   final newPasswordController = TextEditingController();

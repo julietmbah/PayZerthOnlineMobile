@@ -2,9 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/agentlib/controller/categories/remittance/sender/add_my_sender_recipient_controller.dart';
 
-import '../../../controller/categories/remittance/add_recipient_controller.dart';
-import '../../../language/language_controller.dart';
-import '../../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/add_recipient_controller.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class RecipientEmailInputWidget extends StatefulWidget {
   final String hint, icon, label;

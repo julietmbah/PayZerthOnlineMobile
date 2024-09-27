@@ -5,9 +5,9 @@ import 'package:get/get.dart';
 import 'package:qrpay/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading2_widget.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
 import '../../../controller/auth/login/reset_password_controller.dart';
 import '../../../language/english.dart';
+import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/responsive_layout.dart';

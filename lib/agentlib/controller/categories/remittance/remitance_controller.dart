@@ -3,11 +3,11 @@ import 'package:get/get.dart';
 import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-import '../../../backend/model/remittance/remittance_info_model.dart';
-import '../../../backend/model/remittance/remittance_sender_recipient_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../language/english.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/backend/model/remittance/remittance_info_model.dart';
+import 'package:qrpay/agentlib/backend/model/remittance/remittance_sender_recipient_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class RemittanceController extends GetxController {
   final sendingCountryController = TextEditingController();

@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
 
-import '/backend/utils/custom_loading_api.dart';
-import '/controller/navbar/dashboard_controller.dart';
-import '/utils/custom_color.dart';
-import '/utils/custom_style.dart';
-import '/utils/dimensions.dart';
-import '/utils/responsive_layout.dart';
-import '/utils/size.dart';
-import '/widgets/bottom_navbar/categorie_widget.dart';
-import '/widgets/others/glass_widget.dart';
+import 'package:qrpay/agentlib/controller/navbar/dashboard_controller.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/categorie_widget.dart';
+import 'package:qrpay/agentlib/widgets/others/glass_widget.dart';
 import '/widgets/text_labels/custom_title_heading_widget.dart';
-import '../../backend/local_storage/local_storage.dart';
-import '../../language/english.dart';
-import '../../widgets/animation/lottie.dart';
-import '../../widgets/bottom_navbar/transaction_history_widget.dart';
-import '../../widgets/text_labels/title_heading3_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/animation/lottie.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class DashboardScreen extends StatelessWidget {
   DashboardScreen({super.key});

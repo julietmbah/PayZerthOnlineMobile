@@ -8,11 +8,11 @@ import 'package:image_picker/image_picker.dart';
 import 'package:qrpay/merchantlib/controller/profile/update_profile_controller.dart';
 import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
 
-import '../../../backend/services/api_endpoint.dart';
-import '../../../controller/others/image_picker_controller.dart';
-import '../../../custom_assets/assets.gen.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/controller/others/image_picker_controller.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
 
 //
 File? imageFile;

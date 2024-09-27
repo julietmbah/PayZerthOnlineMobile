@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/model/categories/money_exchange/money_exchange_info_model.dart';
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/model/wallets/wallets_model.dart';
-import '../../../backend/services/money_exchange_api_services.dart';
+import 'package:qrpay/merchantlib/backend/model/categories/money_exchange/money_exchange_info_model.dart';
+import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/merchantlib/backend/model/wallets/wallets_model.dart';
+import 'package:qrpay/merchantlib/backend/services/money_exchange_api_services.dart';
+
 import '../../wallets/wallets_controller.dart';
 
 class MoneyExchangeController extends GetxController

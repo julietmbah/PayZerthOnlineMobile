@@ -3,7 +3,8 @@ import 'package:get/get.dart';
 import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 
-import '../text_labels/title_heading4_widget.dart';
+//import 'package:qrpay/agentlib/text_labels/title_heading4_widget.dart';
+import '../../../agentlib/widgets/text_labels/title_heading4_widget.dart';
 import 'back_button.dart';
 
 class TransactionAppBarWidget extends AppBar {

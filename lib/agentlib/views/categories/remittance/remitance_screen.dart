@@ -8,17 +8,17 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../controller/categories/remittance/remitance_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../widgets/inputs/country_dropdown.dart';
-import '../../../widgets/inputs/input_with_text.dart';
-import '../../../widgets/inputs/receiving_method_drop_down.dart';
-import '../../../widgets/inputs/recipient_drop_down.dart';
-import '../../../widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/remitance_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/widgets/inputs/country_dropdown.dart';
+import 'package:qrpay/agentlib/widgets/inputs/input_with_text.dart';
+import 'package:qrpay/agentlib/widgets/inputs/receiving_method_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/inputs/recipient_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
 class RemittanceScreen extends StatelessWidget {
   RemittanceScreen({super.key});

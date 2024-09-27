@@ -1,5 +1,5 @@
-import '../../../../utils/basic_screen_imports.dart';
-import '../../../../utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'share_link_screen_mobile.dart';
 
 class ShareLinkScreen extends StatelessWidget {

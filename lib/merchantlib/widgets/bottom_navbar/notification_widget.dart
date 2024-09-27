@@ -5,9 +5,9 @@ import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widge
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
 import 'package:flutter/material.dart';
 
-import '../../language/language_controller.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
 
 class NotificationWidget extends StatelessWidget {
   const NotificationWidget({

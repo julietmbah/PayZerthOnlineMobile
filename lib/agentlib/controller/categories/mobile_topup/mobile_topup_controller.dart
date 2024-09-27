@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/wallet/wallets_controller.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-import '../../../backend/model/auth/registation/basic_data_model.dart';
-import '../../../backend/model/categories/topup/detect_operator_model.dart';
-import '../../../backend/model/categories/topup/topup_info_model.dart';
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/model/wallet/wallets_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../wallet/wallets_controller.dart';
+import 'package:qrpay/agentlib/backend/model/auth/registation/basic_data_model.dart';
+import 'package:qrpay/agentlib/backend/model/categories/topup/detect_operator_model.dart';
+import 'package:qrpay/agentlib/backend/model/categories/topup/topup_info_model.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
 
 class MobileTopupController extends GetxController {
   final walletsController = Get.find<WalletsController>();

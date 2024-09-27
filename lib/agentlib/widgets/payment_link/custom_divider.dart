@@ -1,4 +1,4 @@
-import '../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class CustomDivider extends StatelessWidget {
   const CustomDivider({super.key});

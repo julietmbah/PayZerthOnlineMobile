@@ -8,11 +8,11 @@
 // import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 // import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 //
-// import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
-// import '../../../language/english.dart';
-// import '../../../widgets/dropdown/flutter_wave_banks_drop_down.dart';
-// import '../../../widgets/inputs/primary_input_filed.dart';
-// import '../../../widgets/others/congratulation_widget.dart';
+// import 'package:qrpay/agentlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+// import 'package:qrpay/agentlib/language/english.dart';
+// import 'package:qrpay/agentlib/widgets/dropdown/flutter_wave_banks_drop_down.dart';
+// import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+// import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 //
 // class WithdrawFlutterWaveScreen extends StatelessWidget {
 //   WithdrawFlutterWaveScreen({super.key});
@@ -117,12 +117,12 @@ import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 
-import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../../language/english.dart';
-import '../../../widgets/dropdown/flutter_wave_banks_drop_down.dart';
-import '../../../widgets/dropdown/flutter_wave_branch_dropdown.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/dropdown/flutter_wave_banks_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/dropdown/flutter_wave_branch_dropdown.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class WithdrawFlutterWaveScreen extends StatelessWidget {
   WithdrawFlutterWaveScreen({super.key});

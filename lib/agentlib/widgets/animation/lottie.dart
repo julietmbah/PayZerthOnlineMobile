@@ -1,6 +1,6 @@
 import 'package:lottie/lottie.dart';
 
-import '../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class LottieAnimation extends StatelessWidget {
   const LottieAnimation({super.key});

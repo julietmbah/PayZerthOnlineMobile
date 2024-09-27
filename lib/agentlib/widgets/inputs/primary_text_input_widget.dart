@@ -1,5 +1,5 @@
-import '../../language/language_controller.dart';
-import '../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class PrimaryTextInputWidget extends StatelessWidget {
   final TextEditingController controller;

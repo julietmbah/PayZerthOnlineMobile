@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/merchantlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
 
 File? imageFile;
 

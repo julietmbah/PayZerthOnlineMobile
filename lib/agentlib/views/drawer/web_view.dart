@@ -5,8 +5,8 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-import '../../backend/utils/custom_loading_api.dart';
-import '../../widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
 class WebScreen extends StatelessWidget {
   final String url, title;
@@ -33,7 +33,8 @@ class WebScreen extends StatelessWidget {
     return Stack(
       children: [
         InAppWebView(
-          initialUrlRequest: URLRequest(url: Uri.parse(url)),
+          // initialUrlRequest: URLRequest(url: Uri.parse(url)),
+          initialUrlRequest: URLRequest(url: WebUri(url)),
           onWebViewCreated: (controller) {
             webViewController = controller;
             controller.addJavaScriptHandler(

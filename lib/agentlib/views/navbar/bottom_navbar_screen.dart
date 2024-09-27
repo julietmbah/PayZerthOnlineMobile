@@ -8,12 +8,12 @@ import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
-import '../../language/english.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../widgets/bottom_navbar/bottom_navber.dart';
-import '../../widgets/drawer/drawer_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/bottom_navber.dart';
+import 'package:qrpay/agentlib/widgets/drawer/drawer_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class BottomNavBarScreen extends StatelessWidget {
   final bottomNavBarController = Get.put(NavbarController(), permanent: false);

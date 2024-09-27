@@ -5,7 +5,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/controller/categories/deposit/deposti_controller.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
+import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../language/english.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/custom_color.dart';

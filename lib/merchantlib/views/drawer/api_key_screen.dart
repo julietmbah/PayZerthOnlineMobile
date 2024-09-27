@@ -8,14 +8,14 @@ import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading5_widget.dart';
-import '../../backend/model/api_key/api_key_model.dart';
-import '../../controller/drawer/api_key_controller.dart';
-import '../../custom_assets/assets.gen.dart';
-import '../../utils/size.dart';
-import '../../utils/strings.dart';
-import '../../widgets/appbar/appbar_widget.dart';
-import '../../widgets/inputs/copy_with_input.dart';
-import '../../widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/backend/model/api_key/api_key_model.dart';
+import 'package:qrpay/merchantlib/controller/drawer/api_key_controller.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/copy_with_input.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
 
 class APIKeyScreen extends StatelessWidget {
   APIKeyScreen({super.key});

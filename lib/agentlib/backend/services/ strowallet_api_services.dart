@@ -1,12 +1,19 @@
 // ignore_for_file: file_names
 
-import '../model/categories/virtual_card/strowallet_models/charge_strowallet_model.dart';
-import '../model/categories/virtual_card/strowallet_models/strowallet_card_model.dart';
-import '../model/categories/virtual_card/strowallet_models/strowallet_details_controller.dart';
-import '../model/categories/virtual_card/strowallet_models/strowallet_transaction_model.dart';
-import '../model/common/common_success_model.dart';
-import '../utils/api_method.dart';
-import '../utils/custom_snackbar.dart';
+// import 'package:qrpay/agentlib/model/categories/virtual_card/strowallet_models/charge_strowallet_model.dart';
+// import 'package:qrpay/agentlib/model/categories/virtual_card/strowallet_models/strowallet_card_model.dart';
+// import 'package:qrpay/agentlib/model/categories/virtual_card/strowallet_models/strowallet_details_controller.dart';
+// import 'package:qrpay/agentlib/model/categories/virtual_card/strowallet_models/strowallet_transaction_model.dart';
+// import 'package:qrpay/agentlib/model/common/common_success_model.dart';
+// import 'package:qrpay/agentlib/utils/api_method.dart';
+// import 'package:qrpay/agentlib/utils/custom_snackbar.dart';
+import '../../../agentlib/backend/model/categories/virtual_card/strowallet_models/charge_strowallet_model.dart';
+import '../../../agentlib/backend/model/categories/virtual_card/strowallet_models/strowallet_card_model.dart';
+import '../../../agentlib/backend/model/categories/virtual_card/strowallet_models/strowallet_details_controller.dart';
+import '../../../agentlib/backend/model/categories/virtual_card/strowallet_models/strowallet_transaction_model.dart';
+import '../../../agentlib/backend/model/common/common_success_model.dart';
+import '../../../agentlib/backend/utils/api_method.dart';
+import '../../../agentlib/backend/utils/custom_snackbar.dart';
 import 'api_endpoint.dart';
 
 class StrowalletApiServices {

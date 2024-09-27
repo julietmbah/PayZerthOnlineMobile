@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:qrpay/backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/views/auth/kyc_from/wait_for_approval_screen.dart';
 import 'package:qrpay/views/auth/login/otp_verification_screen.dart';

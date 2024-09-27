@@ -4,10 +4,10 @@ import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/model/auth/registation/check_register_user_model.dart';
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/backend/model/auth/registation/check_register_user_model.dart';
+import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 
 class RegistrationController extends GetxController {
   final emailController = TextEditingController();

@@ -1,6 +1,6 @@
-import '../../../language/language_controller.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

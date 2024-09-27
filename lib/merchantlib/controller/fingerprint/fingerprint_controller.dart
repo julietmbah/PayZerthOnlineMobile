@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:local_auth/local_auth.dart';
-import '../../backend/local_storage/local_storage.dart';
-import '../../routes/routes.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
 
 class FingerprintController extends GetxController {
   final LocalAuthentication auth = LocalAuthentication();

@@ -1,4 +1,4 @@
-import '../widgets/payment_link/custom_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/payment_link/custom_drop_down.dart';
 
 class IdTypeModel implements DropdownModel {
   final String mId;

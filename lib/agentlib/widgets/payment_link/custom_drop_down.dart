@@ -1,4 +1,4 @@
-import '../../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 abstract class DropdownModel {
   String get title;

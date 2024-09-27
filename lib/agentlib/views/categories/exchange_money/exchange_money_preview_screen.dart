@@ -4,11 +4,11 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/information_amount_widget.dart';
 
-import '../../../controller/app_settings/app_settings_controller.dart';
-import '../../../controller/categories/money_exchange/money_exchange_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/basic_screen_imports.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/agentlib/controller/categories/money_exchange/money_exchange_controller.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class ExchangeMoneyPreviewScreen extends StatelessWidget {
   ExchangeMoneyPreviewScreen({super.key});

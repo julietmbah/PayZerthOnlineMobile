@@ -2,14 +2,14 @@
 
 import 'package:flutter/services.dart';
 
-import '../../../backend/model/payment_link/payment_edit_link_model.dart';
-import '../../../backend/model/payment_link/payment_update_model.dart';
-import '../../../backend/model/payment_link/type_selection_drop_down.dart';
-import '../../../backend/services/payment_link_services.dart';
-import '../../../backend/utils/custom_snackbar.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/basic_screen_imports.dart';
-import '../../../views/categories/payments_screen/share_link/share_link_screen.dart';
+import 'package:qrpay/agentlib/backend/model/payment_link/payment_edit_link_model.dart';
+import 'package:qrpay/agentlib/backend/model/payment_link/payment_update_model.dart';
+import 'package:qrpay/agentlib/backend/model/payment_link/type_selection_drop_down.dart';
+import 'package:qrpay/agentlib/backend/services/payment_link_services.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/views/categories/payments_screen/share_link/share_link_screen.dart';
 import 'upload_image_controller/upload_image_controller.dart';
 
 class PaymentsEditController extends GetxController

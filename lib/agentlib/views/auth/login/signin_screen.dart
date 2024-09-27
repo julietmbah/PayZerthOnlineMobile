@@ -11,16 +11,16 @@ import 'package:qrpay/agentlib/widgets/others/glass_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../controller/auth/login/signin_controller.dart';
-import '../../../controller/fingerprint/fingerprint_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/inputs/password_input_widget.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/logo/basic_logo_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/controller/auth/login/signin_controller.dart';
+import 'package:qrpay/agentlib/controller/fingerprint/fingerprint_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/widgets/inputs/password_input_widget.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/logo/basic_logo_widget.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});

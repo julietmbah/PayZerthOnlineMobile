@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../backend/utils/custom_snackbar.dart';
-import '../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 File? imageFile;
 

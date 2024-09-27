@@ -10,16 +10,16 @@ import 'package:qrpay/merchantlib/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/merchantlib/widgets/inputs/phone_number_with_contry_code_input.dart';
 import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/auth/registration/kyc_form_controller.dart';
-import '../../../controller/auth/registration/otp_email_controoler.dart';
-import '../../../controller/auth/registration/registration_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/size.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/inputs/country_with_country_code_input_widget.dart';
-import '../../../widgets/text_labels/title_heading2_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/merchantlib/controller/auth/registration/otp_email_controoler.dart';
+import 'package:qrpay/merchantlib/controller/auth/registration/registration_controller.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/country_with_country_code_input_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class KycFromScreen extends StatelessWidget {
   KycFromScreen({super.key});

@@ -1,8 +1,8 @@
-import '../model/common/common_success_model.dart';
-import '../model/money_exchange/money_exchange_info_model.dart';
-import '../utils/api_method.dart';
-import '../utils/custom_snackbar.dart';
-import '../utils/logger.dart';
+import '../../../agentlib/backend/model/common/common_success_model.dart';
+import '../../../agentlib/backend/model/money_exchange/money_exchange_info_model.dart';
+import '../../../agentlib/backend/utils/api_method.dart';
+import '../../../agentlib/backend/utils/custom_snackbar.dart';
+import '../../../agentlib/backend/utils/logger.dart';
 import 'api_endpoint.dart';
 
 final log = logger(MoneyExchangeApiServices);
