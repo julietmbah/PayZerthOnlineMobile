@@ -76,7 +76,7 @@ class _FlutterWaveBanksBranchesDropDownState
               ),
               PrimaryInputWidget(
                 controller: controller.branchNameController,
-                hint: Get.find<LanguageController>()
+                hint: Get.find<AgentLanguageController>()
                     .getTranslation(Strings.search),
                 label: '',
                 prefixIcon: const Icon(Icons.search),
@@ -150,7 +150,7 @@ class _FlutterWaveBanksBranchesDropDownState
                   readOnly: true,
                   onTap: _openBankSearch,
                   decoration: InputDecoration(
-                    hintText: Get.find<LanguageController>()
+                    hintText: Get.find<AgentLanguageController>()
                         .getTranslation(Strings.enterBranchName),
                     hintStyle: GoogleFonts.inter(
                       fontSize: Dimensions.headingTextSize3,

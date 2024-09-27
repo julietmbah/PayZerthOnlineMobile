@@ -56,7 +56,7 @@ class _PrimaryInputWidgetState extends State<RecipientEmailInputWidget> {
     super.dispose();
   }
 
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   @override
   Widget build(BuildContext context) {

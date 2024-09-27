@@ -31,7 +31,7 @@ class TitleHeading3Widget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageController = Get.put(LanguageController());
+    final languageController = Get.put(MerchantLanguageController());
     return Obx(
       () => Opacity(
         opacity: opacity,

@@ -137,7 +137,7 @@ class TransactionLogScreen extends StatelessWidget {
       );
 
   _textWidget(text, {required TextAlign textAlign}) {
-    final languageController = Get.put(LanguageController());
+    final languageController = Get.put(AgentLanguageController());
     return Obx(
       () => Text(
         languageController.getTranslation(text),

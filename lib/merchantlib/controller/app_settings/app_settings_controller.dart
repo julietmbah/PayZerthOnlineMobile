@@ -7,7 +7,7 @@ import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 
-class AppSettingsController extends GetxController {
+class MerchantAppSettingsController extends GetxController {
   final List<OnboardScreen> onboardScreen = [];
 
   RxString splashImagePath = ''.obs;

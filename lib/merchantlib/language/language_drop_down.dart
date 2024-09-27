@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 class ChangeLanguageWidget extends StatelessWidget {
   ChangeLanguageWidget({super.key, this.isOnboard = false});
   final bool isOnboard;
-  final _languageController = Get.put(LanguageController());
+  final _languageController = Get.put(MerchantLanguageController());
   @override
   Widget build(BuildContext context) {
     return Obx(

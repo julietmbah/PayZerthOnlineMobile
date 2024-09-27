@@ -222,11 +222,11 @@ class CustomDrawer extends StatelessWidget {
       barrierColor: Colors.transparent,
       context: context,
       builder: (context) {
-        bool isBigText = Get.find<LanguageController>()
+        bool isBigText = Get.find<AgentLanguageController>()
                 .getTranslation(Strings.signOut)
                 .length >
             8;
-        bool isBigText2 = Get.find<LanguageController>()
+        bool isBigText2 = Get.find<AgentLanguageController>()
                 .getTranslation(Strings.cancel)
                 .length >
             8;

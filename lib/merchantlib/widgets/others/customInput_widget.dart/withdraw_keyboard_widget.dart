@@ -28,7 +28,7 @@ class WithdrawKeyboardWidget extends StatelessWidget {
   final String buttonText;
   final VoidCallback onTap;
   final controller = Get.put(WithdrawController());
-  final appSettingController = Get.put(AppSettingsController());
+  final appSettingController = Get.put(MerchantAppSettingsController());
   final RxBool isLoading;
 
   @override

@@ -84,7 +84,7 @@ class NotificationWidget extends StatelessWidget {
                 mainAxisAlignment: mainCenter,
                 children: [
                   TitleHeading3Widget(
-                    text: Get.find<LanguageController>()
+                    text: Get.find<MerchantLanguageController>()
                         .getTranslation(snakeCaseToCamelCase(title)),
                     color: Get.isDarkMode
                         ? CustomColor.primaryDarkTextColor

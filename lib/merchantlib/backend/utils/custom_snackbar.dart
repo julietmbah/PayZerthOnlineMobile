@@ -8,8 +8,8 @@ import 'package:qrpay/merchantlib/utils/strings.dart';
 class CustomSnackBar {
   static success(String message) {
     return Get.snackbar(
-      Get.find<LanguageController>().getTranslation(Strings.success),
-      Get.find<LanguageController>().getTranslation(message),
+      Get.find<MerchantLanguageController>().getTranslation(Strings.success),
+      Get.find<MerchantLanguageController>().getTranslation(message),
       icon: Icon(
         Icons.check_circle,
         color: CustomColor.greenColor,
@@ -27,8 +27,8 @@ class CustomSnackBar {
 
   static error(String message) {
     return Get.snackbar(
-      Get.find<LanguageController>().getTranslation(Strings.alert),
-      Get.find<LanguageController>().getTranslation(message),
+      Get.find<MerchantLanguageController>().getTranslation(Strings.alert),
+      Get.find<MerchantLanguageController>().getTranslation(message),
       icon: Icon(
         Icons.error,
         color: CustomColor.redColor,

@@ -13,8 +13,6 @@ import 'backend/services/notification_service.dart';
 import 'language/language_controller.dart';
 import 'utils/theme.dart';
 import 'package:pusher_beams/pusher_beams.dart';
-   
-  
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -87,12 +85,12 @@ class _MyAppState extends State<MyApp> {
         getPages: Routes.list,
         initialBinding: BindingsBuilder(
           () {
-            Get.put(LanguageController());
+            Get.put(MerchantLanguageController());
           },
         ),
         builder: (context, widget) {
           ScreenUtil.init(context);
-          final languageController = Get.find<LanguageController>();
+          final languageController = Get.find<MerchantLanguageController>();
           return Obx(
             () => MediaQuery(
               data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),

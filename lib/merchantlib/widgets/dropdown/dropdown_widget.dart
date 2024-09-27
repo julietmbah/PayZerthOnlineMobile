@@ -17,7 +17,6 @@ import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widge
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
-
 class FlutterWaveBanksBranchesDropDown extends StatefulWidget {
   const FlutterWaveBanksBranchesDropDown({super.key});
 
@@ -74,7 +73,7 @@ class _FlutterWaveBanksBranchesDropDownState
               ),
               PrimaryInputWidget(
                 controller: controller.branchNameController,
-                hint: Get.find<LanguageController>()
+                hint: Get.find<MerchantLanguageController>()
                     .getTranslation(Strings.search),
                 label: '',
                 prefixIcon: const Icon(Icons.search),
@@ -90,7 +89,7 @@ class _FlutterWaveBanksBranchesDropDownState
                           margin: EdgeInsets.symmetric(
                             vertical: Dimensions.marginSizeVertical * 0.4,
                           ),
-                          child:  const Center(
+                          child: const Center(
                             child: TitleHeading4Widget(
                               text: Strings.noBranchFound,
                             ),
@@ -148,7 +147,7 @@ class _FlutterWaveBanksBranchesDropDownState
                   readOnly: true,
                   onTap: _openBankSearch,
                   decoration: InputDecoration(
-                    hintText: Get.find<LanguageController>()
+                    hintText: Get.find<MerchantLanguageController>()
                         .getTranslation(Strings.enterBranchName),
                     hintStyle: GoogleFonts.inter(
                       fontSize: Dimensions.headingTextSize3,

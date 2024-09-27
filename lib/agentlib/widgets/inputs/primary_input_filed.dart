@@ -70,7 +70,7 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
     super.dispose();
   }
 
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   @override
   Widget build(BuildContext context) {
@@ -185,5 +185,5 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
 }
 
 extension SuperLanguage on String {
-  get translation => Get.find<LanguageController>().getTranslation(this);
+  get translation => Get.find<AgentLanguageController>().getTranslation(this);
 }

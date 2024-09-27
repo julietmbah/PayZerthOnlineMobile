@@ -10,7 +10,6 @@ import 'package:qrpay/merchantlib/utils/size.dart';
 
 import '../text_labels/title_heading5_widget.dart';
 
-
 class TransactionWidget extends StatelessWidget {
   const TransactionWidget({
     super.key,
@@ -43,39 +42,40 @@ class TransactionWidget extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-              flex: 2,
+                flex: 2,
                 child: Container(
-              margin: EdgeInsets.only(
-                left: Dimensions.marginSizeVertical * 0.4,
-                top: Dimensions.marginSizeVertical * 0.5,
-                bottom: Dimensions.marginSizeVertical * 0.4,
-                right: Dimensions.marginSizeVertical * 0.2,
-              ),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: CustomColor.primaryLightColor.withOpacity(0.04),
-                borderRadius: BorderRadius.circular(Dimensions.radius * 0.6),
-              ),
-              child: Column(
-                mainAxisAlignment: mainCenter,
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: crossCenter,
-                children: [
-                  TitleHeading4Widget(
-                    text: dateText,
-                    fontSize: Dimensions.headingTextSize3 * 2,
-                    fontWeight: FontWeight.w800,
-                    color: CustomColor.primaryLightColor,
+                  margin: EdgeInsets.only(
+                    left: Dimensions.marginSizeVertical * 0.4,
+                    top: Dimensions.marginSizeVertical * 0.5,
+                    bottom: Dimensions.marginSizeVertical * 0.4,
+                    right: Dimensions.marginSizeVertical * 0.2,
                   ),
-                  TitleHeading4Widget(
-                    text: monthText,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w500,
-                    color: CustomColor.primaryLightColor,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: CustomColor.primaryLightColor.withOpacity(0.04),
+                    borderRadius:
+                        BorderRadius.circular(Dimensions.radius * 0.6),
                   ),
-                ],
-              ),
-            )),
+                  child: Column(
+                    mainAxisAlignment: mainCenter,
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: crossCenter,
+                    children: [
+                      TitleHeading4Widget(
+                        text: dateText,
+                        fontSize: Dimensions.headingTextSize3 * 2,
+                        fontWeight: FontWeight.w800,
+                        color: CustomColor.primaryLightColor,
+                      ),
+                      TitleHeading4Widget(
+                        text: monthText,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                        color: CustomColor.primaryLightColor,
+                      ),
+                    ],
+                  ),
+                )),
             Expanded(
               flex: 4,
               child: Column(
@@ -83,7 +83,7 @@ class TransactionWidget extends StatelessWidget {
                 mainAxisAlignment: mainCenter,
                 children: [
                   TitleHeading3Widget(
-                    text: Get.find<LanguageController>().getTranslation(
+                    text: Get.find<MerchantLanguageController>().getTranslation(
                       snakeCaseToCamelCase(title),
                     ),
                     fontSize: Dimensions.headingTextSize4,
@@ -156,7 +156,6 @@ class TransactionWidget extends StatelessWidget {
                     fontSize: Dimensions.headingTextSize6,
                     color: CustomColor.primaryLightColor,
                     maxLines: 1,
-
                   ),
                   TitleHeading3Widget(
                     text: payableAmount,

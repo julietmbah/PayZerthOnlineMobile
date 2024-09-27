@@ -83,18 +83,18 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         initialBinding: BindingsBuilder(
           () {
             Get.put(
-              LanguageController(),
+              AgentLanguageController(),
               permanent: true,
             );
             Get.put(
-              AppSettingsController(),
+              AgentAppSettingsController(),
               permanent: true,
             );
           },
         ),
         builder: (context, widget) {
           ScreenUtil.init(context);
-          final languageController = Get.find<LanguageController>();
+          final languageController = Get.find<AgentLanguageController>();
 
           return Obx(
             () => MediaQuery(

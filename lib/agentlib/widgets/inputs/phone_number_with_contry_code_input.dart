@@ -48,7 +48,7 @@ class _PrimaryInputWidgetState extends State<PhoneNumberInputWidget> {
     super.dispose();
   }
 
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   @override
   Widget build(BuildContext context) {

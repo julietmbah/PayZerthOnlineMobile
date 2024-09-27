@@ -83,7 +83,7 @@ class TransactionWidget extends StatelessWidget {
                 mainAxisAlignment: mainCenter,
                 children: [
                   TitleHeading3Widget(
-                    text: Get.find<LanguageController>().getTranslation(
+                    text: Get.find<AgentLanguageController>().getTranslation(
                       snakeCaseToCamelCase(title) == 'transferMoney'
                           ? Strings.transferMoneyAppL
                           : snakeCaseToCamelCase(title),

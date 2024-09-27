@@ -12,7 +12,7 @@ import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
 class OnBoardController extends GetxController {
   var selectedIndex = 0.obs;
   var pageController = PageController();
-  final controller = Get.put(AppSettingsController());
+  final controller = Get.put(AgentAppSettingsController());
 
   bool get isLastPage =>
       selectedIndex.value ==

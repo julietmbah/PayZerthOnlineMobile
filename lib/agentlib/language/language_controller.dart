@@ -110,7 +110,7 @@ import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'language_model.dart';
 import 'language_service.dart';
 
-class LanguageController extends GetxController {
+class AgentLanguageController extends GetxController {
   RxString selectedLanguage = "".obs; // Selected language is English
   RxString defLangKey = "".obs; // Default language is English
 

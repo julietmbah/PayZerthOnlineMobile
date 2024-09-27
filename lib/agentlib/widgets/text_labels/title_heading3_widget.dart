@@ -31,27 +31,31 @@ class TitleHeading3Widget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageController = Get.put(LanguageController());
+    final languageController = Get.put(AgentLanguageController());
     return Obx(
       () => languageController.isLoading
           ? const Text('')
           : Opacity(
-        opacity: opacity,
-        child: Padding(
-          padding: padding,
-          child: Text(
-            languageController.getTranslation(text),
-            style: Get.isDarkMode
-                ? CustomStyle.darkHeading3TextStyle.copyWith(
-                    fontSize: fontSize, fontWeight: fontWeight, color: color)
-                : CustomStyle.lightHeading3TextStyle.copyWith(
-                    fontSize: fontSize, fontWeight: fontWeight, color: color),
-            textAlign: textAlign,
-            overflow: textOverflow,
-            maxLines: maxLines,
-          ),
-        ),
-      ),
+              opacity: opacity,
+              child: Padding(
+                padding: padding,
+                child: Text(
+                  languageController.getTranslation(text),
+                  style: Get.isDarkMode
+                      ? CustomStyle.darkHeading3TextStyle.copyWith(
+                          fontSize: fontSize,
+                          fontWeight: fontWeight,
+                          color: color)
+                      : CustomStyle.lightHeading3TextStyle.copyWith(
+                          fontSize: fontSize,
+                          fontWeight: fontWeight,
+                          color: color),
+                  textAlign: textAlign,
+                  overflow: textOverflow,
+                  maxLines: maxLines,
+                ),
+              ),
+            ),
     );
   }
 }

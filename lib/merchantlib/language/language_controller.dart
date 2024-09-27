@@ -5,7 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'language_model.dart';
 import 'language_service.dart';
 
-class LanguageController extends GetxController {
+class MerchantLanguageController extends GetxController {
   RxString selectedLanguage = "".obs; // Selected language is English
   RxString defLangKey = "".obs; // Default language is English
 

@@ -10,7 +10,6 @@ import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
-
 class PrimaryInputWidget extends StatefulWidget {
   final String hint, icon, label;
   final int maxLines;
@@ -68,7 +67,7 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
     super.dispose();
   }
 
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(MerchantLanguageController());
 
   @override
   Widget build(BuildContext context) {
@@ -183,5 +182,6 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
 }
 
 extension SuperLanguage on String {
-  get translation => Get.find<LanguageController>().getTranslation(this);
+  get translation =>
+      Get.find<MerchantLanguageController>().getTranslation(this);
 }

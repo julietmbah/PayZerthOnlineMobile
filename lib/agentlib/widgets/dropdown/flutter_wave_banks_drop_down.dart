@@ -58,7 +58,7 @@ class _FlutterWaveBanksDropDownState extends State<FlutterWaveBanksDropDown> {
               ),
               PrimaryInputWidget(
                 controller: controller.branchNameController,
-                hint: Get.find<LanguageController>()
+                hint: Get.find<AgentLanguageController>()
                     .getTranslation(Strings.search),
                 label: '',
                 // prefixIcon: const Icon(Icons.search),
@@ -116,7 +116,7 @@ class _FlutterWaveBanksDropDownState extends State<FlutterWaveBanksDropDown> {
           readOnly: true,
           onTap: _openBankSearch,
           decoration: InputDecoration(
-            hintText: Get.find<LanguageController>()
+            hintText: Get.find<AgentLanguageController>()
                 .getTranslation(Strings.enterBankName),
             hintStyle: GoogleFonts.inter(
               fontSize: Dimensions.headingTextSize3,

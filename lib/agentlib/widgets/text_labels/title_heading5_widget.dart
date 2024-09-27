@@ -28,7 +28,7 @@ class TitleHeading5Widget extends StatelessWidget {
   final FontWeight? fontWeight;
   final Color? color;
   static const paddingValue = EdgeInsets.all(0.0);
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   @override
   Widget build(BuildContext context) {

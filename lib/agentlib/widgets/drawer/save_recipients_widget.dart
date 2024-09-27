@@ -72,7 +72,8 @@ class SaveRecipientWidget extends StatelessWidget {
                           color: CustomColor.yellowColor,
                         ),
                         child: TitleHeading4Widget(
-                          text: Get.find<LanguageController>().getTranslation(
+                          text: Get.find<AgentLanguageController>()
+                              .getTranslation(
                             convertToCamelCase(type),
                           ),
                           color: CustomColor.blackColor,
