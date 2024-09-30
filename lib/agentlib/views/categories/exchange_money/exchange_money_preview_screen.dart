@@ -46,14 +46,14 @@ class ExchangeMoneyPreviewScreen extends StatelessWidget {
   _amountInformationWidget(BuildContext context) {
     var senderCurrency = controller.selectFromWallet.value!.currency;
     var receiverCurrency = controller.selectToWallet.value!.currency;
-    int cryptoPrecision = Get.find<AppSettingsController>()
+    int cryptoPrecision = Get.find<AgentAppSettingsController>()
         .appSettingsModel
         .data
         .appSettings
         .agent
         .basicSettings
         .cryptoPrecisionValue;
-    int fiatPrecision = Get.find<AppSettingsController>()
+    int fiatPrecision = Get.find<AgentAppSettingsController>()
         .appSettingsModel
         .data
         .appSettings

@@ -23,7 +23,7 @@ class CopyInputWidget extends StatefulWidget {
   final VoidCallback? onTap;
   final Color? suffixColor;
   final sendMoneyController = Get.put(SendMoneyController());
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   CopyInputWidget({
     Key? key,

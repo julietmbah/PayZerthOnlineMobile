@@ -72,35 +72,35 @@ class TransactionLogScreen extends StatelessWidget {
         tabs: [
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.withdrawLog),
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.merchantPaymentLog),
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.receivedPaymentLog),
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.addSubBalanceLog),
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.payLinkLogs),
               textAlign: TextAlign.center,
             ),

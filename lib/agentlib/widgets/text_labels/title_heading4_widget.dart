@@ -30,28 +30,32 @@ class TitleHeading4Widget extends StatelessWidget {
   static const paddingValue = EdgeInsets.all(0.0);
   @override
   Widget build(BuildContext context) {
-    final languageController = Get.put(LanguageController());
+    final languageController = Get.put(AgentLanguageController());
 
     return Obx(
-      () =>languageController.isLoading
+      () => languageController.isLoading
           ? const Text('')
-          :  Opacity(
-        opacity: opacity,
-        child: Padding(
-          padding: padding,
-          child: Text(
-            languageController.getTranslation(text),
-            style: Get.isDarkMode
-                ? CustomStyle.darkHeading4TextStyle.copyWith(
-                    fontSize: fontSize, fontWeight: fontWeight, color: color)
-                : CustomStyle.lightHeading4TextStyle.copyWith(
-                    fontSize: fontSize, fontWeight: fontWeight, color: color),
-            textAlign: textAlign,
-            overflow: textOverflow,
-            maxLines: maxLines,
-          ),
-        ),
-      ),
+          : Opacity(
+              opacity: opacity,
+              child: Padding(
+                padding: padding,
+                child: Text(
+                  languageController.getTranslation(text),
+                  style: Get.isDarkMode
+                      ? CustomStyle.darkHeading4TextStyle.copyWith(
+                          fontSize: fontSize,
+                          fontWeight: fontWeight,
+                          color: color)
+                      : CustomStyle.lightHeading4TextStyle.copyWith(
+                          fontSize: fontSize,
+                          fontWeight: fontWeight,
+                          color: color),
+                  textAlign: textAlign,
+                  overflow: textOverflow,
+                  maxLines: maxLines,
+                ),
+              ),
+            ),
     );
   }
 }

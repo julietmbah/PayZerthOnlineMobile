@@ -18,7 +18,7 @@ import 'package:qrpay/agentlib/language/english.dart';
 class OnboardScreen extends StatelessWidget {
   OnboardScreen({Key? key}) : super(key: key);
   final controller = Get.put(OnBoardController());
-  final appSettingsController = Get.put(AppSettingsController());
+  final appSettingsController = Get.put(AgentAppSettingsController());
 
   @override
   Widget build(BuildContext context) {

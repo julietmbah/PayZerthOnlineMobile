@@ -8,7 +8,7 @@ class CustomSnackBar {
   static success(String message) {
     return Get.snackbar(
       'Success',
-      Get.find<LanguageController>().getTranslation(message),
+      Get.find<AgentLanguageController>().getTranslation(message),
       icon: Icon(
         Icons.check_circle,
         color: CustomColor.greenColor,
@@ -27,7 +27,7 @@ class CustomSnackBar {
   static error(String message) {
     return Get.snackbar(
       'Alert',
-      Get.find<LanguageController>().getTranslation(message),
+      Get.find<AgentLanguageController>().getTranslation(message),
       icon: Icon(
         Icons.error,
         color: CustomColor.redColor,

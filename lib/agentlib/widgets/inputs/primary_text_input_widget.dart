@@ -67,9 +67,9 @@ class PrimaryTextInputWidget extends StatelessWidget {
           keyboardType: keyboardType,
           validator: (String? value) {
             if (value!.isEmpty && maxLine == 1) {
-              return Get.find<LanguageController>().isLoading
+              return Get.find<AgentLanguageController>().isLoading
                   ? ""
-                  : Get.find<LanguageController>()
+                  : Get.find<AgentLanguageController>()
                       .getTranslation(Strings.pleaseFillOutTheField);
             } else {
               return null;
@@ -100,9 +100,9 @@ class PrimaryTextInputWidget extends StatelessWidget {
             fillColor: color,
             contentPadding:
                 const EdgeInsets.only(left: 16, right: 10, top: 10, bottom: 10),
-            hintText: Get.find<LanguageController>().isLoading
+            hintText: Get.find<AgentLanguageController>().isLoading
                 ? ""
-                : "${Get.find<LanguageController>().getTranslation(Strings.enter)} ${Get.find<LanguageController>().getTranslation(labelText)}",
+                : "${Get.find<AgentLanguageController>().getTranslation(Strings.enter)} ${Get.find<AgentLanguageController>().getTranslation(labelText)}",
             hintStyle: Get.isDarkMode
                 ? CustomStyle.darkHeading3TextStyle.copyWith(
                     color: CustomColor.primaryDarkTextColor.withOpacity(0.2),

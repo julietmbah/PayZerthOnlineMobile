@@ -23,7 +23,7 @@ class CustomTitleHeadingWidget extends StatelessWidget {
   final TextStyle style;
   final int? maxLines;
   static const paddingValue = EdgeInsets.all(0.0);
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(MerchantLanguageController());
 
   @override
   Widget build(BuildContext context) {

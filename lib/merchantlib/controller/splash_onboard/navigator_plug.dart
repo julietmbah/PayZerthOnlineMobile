@@ -13,14 +13,17 @@ class NavigatorPlug {
     required int seconds,
     required VoidCallback onChanged,
   }) {
-    _subscription = Get.find<LanguageController>().isLoadingValue.stream.listen(
+    _subscription =
+        Get.find<MerchantLanguageController>().isLoadingValue.stream.listen(
       (isLoading) {
         if (!_timerStarted) {
           _timerStarted = true;
           Timer(
             Duration(seconds: seconds),
             () {
-              if (!Get.find<LanguageController>().isLoadingValue.value) {
+              if (!Get.find<MerchantLanguageController>()
+                  .isLoadingValue
+                  .value) {
                 _subscription?.cancel();
                 onChanged();
               } else {

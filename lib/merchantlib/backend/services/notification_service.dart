@@ -54,7 +54,7 @@ class NotificationService {
     flutterLocalNotificationsPlugin.show(
       const Uuid().v4().hashCode, // Use the unique ID as the notification ID
       title,
-      Get.find<LanguageController>().getTranslation(body),
+      Get.find<MerchantLanguageController>().getTranslation(body),
       notificationDetails,
     );
   }

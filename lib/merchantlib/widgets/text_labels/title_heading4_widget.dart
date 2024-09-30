@@ -30,7 +30,7 @@ class TitleHeading4Widget extends StatelessWidget {
   static const paddingValue = EdgeInsets.all(0.0);
   @override
   Widget build(BuildContext context) {
-    final languageController = Get.put(LanguageController());
+    final languageController = Get.put(MerchantLanguageController());
 
     return Obx(
       () => Opacity(

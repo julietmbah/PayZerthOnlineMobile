@@ -7,7 +7,7 @@ import 'package:qrpay/agentlib/backend/model/app_settings/app_settings_model.dar
 import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/agentlib/backend/services/api_services.dart';
 
-class AppSettingsController extends GetxController {
+class AgentAppSettingsController extends GetxController {
   final List<OnboardScreen> onboardScreen = [];
 
   RxString splashImagePath = ''.obs;

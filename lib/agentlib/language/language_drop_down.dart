@@ -53,14 +53,14 @@ class ChangeLanguageWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(Dimensions.radius),
           ),
         ),
-        value: Get.find<LanguageController>().selectedLanguage.value,
+        value: Get.find<AgentLanguageController>().selectedLanguage.value,
         underline: Container(),
         onChanged: (String? newValue) {
           if (newValue != null) {
-            Get.find<LanguageController>().changeLanguage(newValue);
+            Get.find<AgentLanguageController>().changeLanguage(newValue);
           }
         },
-        items: Get.find<LanguageController>()
+        items: Get.find<AgentLanguageController>()
             .languages
             .map<DropdownMenuItem<String>>(
           (language) {

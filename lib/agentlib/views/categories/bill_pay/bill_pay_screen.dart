@@ -178,14 +178,14 @@ class BillPayScreen extends StatelessWidget {
 
           Obx(
             () {
-              int cryptoPrecision = Get.find<AppSettingsController>()
+              int cryptoPrecision = Get.find<AgentAppSettingsController>()
                   .appSettingsModel
                   .data
                   .appSettings
                   .agent
                   .basicSettings
                   .cryptoPrecisionValue;
-              int fiatPrecision = Get.find<AppSettingsController>()
+              int fiatPrecision = Get.find<AgentAppSettingsController>()
                   .appSettingsModel
                   .data
                   .appSettings

@@ -1,13 +1,21 @@
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart'
+    as agent_splashscreen;
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/language/language_controller.dart';
+import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart'
+    as merchant_splashscreen;
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/buttons/custom_text_button.dart';
 import 'package:qrpay/widgets/others/glass_widget.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../controller/auth/login/signin_controller.dart';
+import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/controller/auth/login/signin_controller.dart';
 import '../../../controller/fingerprint/fingerprint_controller.dart';
 import '../../../routes/routes.dart';
 import '../../../widgets/inputs/password_input_widget.dart';
@@ -31,6 +39,10 @@ class _SignInScreenState extends State<SignInScreen> {
 
   final fingerprintController = Get.put(FingerprintController());
   final languageController = Get.put(LanguageController());
+  final agentLanguageController  = Get.put(AgentLanguageController());
+  final agentController = Get.put(AgentAppSettingsController());
+  final merchantController = Get.put(MerchantAppSettingsController());
+  final merchantLanguageController  = Get.put(MerchantLanguageController());
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +74,30 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Get.to(()=>agent_splashscreen.SplashScreen());
+                    },
+                    child: const Text(
+                      'Agents',
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Get.to(()=>merchant_splashscreen.SplashScreen());
+                    },
+                    child: const Text(
+                      'Merchants',
+                    ),
+                  ),
+                ],
+              ),
+            ),
             _logoWidget(
               context,
               logoHeight: height * 0.05,
@@ -109,7 +145,7 @@ class _SignInScreenState extends State<SignInScreen> {
             ? CustomColor.primaryBGDarkColor
             : CustomColor.primaryBGLightColor,
         borderRadius:
-        BorderRadius.only(topLeft: borderRadius, topRight: borderRadius),
+            BorderRadius.only(topLeft: borderRadius, topRight: borderRadius),
         boxShadow: [
           BoxShadow(
             color: CustomColor.primaryLightColor.withOpacity(0.015),
@@ -191,28 +227,28 @@ class _SignInScreenState extends State<SignInScreen> {
         mainAxisAlignment: mainCenter,
         children: [
           Obx(
-                () => controller.isLoading
+            () => controller.isLoading
                 ? const CustomLoadingAPI()
                 : PrimaryButton(
-              title: Strings.signIn.tr,
-              onPressed: () {
-                if (signInFormKey.currentState!.validate()) {
-                  controller.loginProcess();
-                }
-              },
-              buttonTextColor: CustomColor.whiteColor,
-            ),
+                    title: Strings.signIn.tr,
+                    onPressed: () {
+                      if (signInFormKey.currentState!.validate()) {
+                        controller.loginProcess();
+                      }
+                    },
+                    buttonTextColor: CustomColor.whiteColor,
+                  ),
           ),
           verticalSpace(Dimensions.heightSize),
           Visibility(
             visible:
-            fingerprintController.supportState == SupportState.supported &&
-                LocalStorages.isLoggedIn(),
+                fingerprintController.supportState == SupportState.supported &&
+                    LocalStorages.isLoggedIn(),
             child: PrimaryButton(
               title: Strings.signInWithTouchId.tr,
               onPressed: () async {
                 bool isAuthenticated =
-                await Authentication.authenticateWithBiometrics();
+                    await Authentication.authenticateWithBiometrics();
 
                 if (isAuthenticated) {
                   Get.offAndToNamed(Routes.bottomNavBarScreen);
@@ -225,7 +261,7 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           verticalSpace(Dimensions.heightSize * 3.5),
           Obx(
-                () => RichText(
+            () => RichText(
               text: TextSpan(
                 text: languageController.getTranslation(Strings.haveAccount),
                 style: GoogleFonts.inter(
@@ -260,8 +296,8 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   _openDialogue(
-      BuildContext context,
-      ) {
+    BuildContext context,
+  ) {
     return showDialog(
       context: context,
       builder: (_) => AlertDialog(
@@ -285,7 +321,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         ? CustomColor.primaryBGDarkColor
                         : CustomColor.whiteColor,
                     borderRadius:
-                    BorderRadius.circular(Dimensions.radius * 1.4),
+                        BorderRadius.circular(Dimensions.radius * 1.4),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -307,18 +343,18 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       verticalSpace(Dimensions.heightSize * 0.5),
                       Obx(
-                            () => controller.isLoading2
+                        () => controller.isLoading2
                             ? const CustomLoadingAPI()
                             : PrimaryButton(
-                          title: Strings.forgotPassword.tr,
-                          onPressed: () {
-                            if (forgotPasswordFormKey.currentState!
-                                .validate()) {
-                              controller.goToForgotEmailVerification();
-                            }
-                          },
-                          borderColor: CustomColor.primaryLightColor,
-                        ),
+                                title: Strings.forgotPassword.tr,
+                                onPressed: () {
+                                  if (forgotPasswordFormKey.currentState!
+                                      .validate()) {
+                                    controller.goToForgotEmailVerification();
+                                  }
+                                },
+                                borderColor: CustomColor.primaryLightColor,
+                              ),
                       ),
                     ],
                   ),

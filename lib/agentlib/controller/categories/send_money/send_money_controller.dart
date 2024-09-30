@@ -38,14 +38,14 @@ class SendMoneyController extends GetxController {
   Rxn<MainUserWallet> selectReceiverWallet = Rxn<MainUserWallet>();
   Rxn<MainUserWallet> selectSenderWallet = Rxn<MainUserWallet>();
   List<MainUserWallet> walletsList = [];
-  int cryptoPrecision = Get.find<AppSettingsController>()
+  int cryptoPrecision = Get.find<AgentAppSettingsController>()
       .appSettingsModel
       .data
       .appSettings
       .agent
       .basicSettings
       .cryptoPrecisionValue;
-  int fiatPrecision = Get.find<AppSettingsController>()
+  int fiatPrecision = Get.find<AgentAppSettingsController>()
       .appSettingsModel
       .data
       .appSettings

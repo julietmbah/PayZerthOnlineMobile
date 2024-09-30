@@ -48,7 +48,7 @@ class _PrimaryInputWidgetState extends State<PasswordInputWidget> {
     super.dispose();
   }
 
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(MerchantLanguageController());
   @override
   Widget build(BuildContext context) {
     return Column(

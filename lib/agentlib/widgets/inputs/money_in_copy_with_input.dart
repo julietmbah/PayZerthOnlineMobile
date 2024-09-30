@@ -23,7 +23,7 @@ class MoneyInCopyWithInput extends StatefulWidget {
   final VoidCallback? onTap;
   final Color? suffixColor;
   final sendMoneyController = Get.put(MoneyInController());
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   MoneyInCopyWithInput({
     Key? key,

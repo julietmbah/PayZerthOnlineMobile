@@ -5,7 +5,7 @@ import 'package:qrpay/merchantlib/language/language_controller.dart';
 import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'navigator_plug.dart';
 
-final languageController = Get.find<LanguageController>();
+final languageController = Get.find<MerchantLanguageController>();
 
 class SplashController extends GetxController {
   final navigatorPlug = NavigatorPlug();

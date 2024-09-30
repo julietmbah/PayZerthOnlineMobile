@@ -1,0 +1,26 @@
+[GETX] "BasicDataController" deleted from memory
+[ERROR:flutter/runtime/dart_vm_initializer.cc(41)] Unhandled Exception: PlatformException(NotAvailable, Authentication canceled., com.apple.LocalAuthentication, null)
+#0      LocalAuthDarwin.authenticate (package:local_auth_darwin/local_auth_darwin.dart:64:9)
+<asynchronous suspension>
+#1      Authentication.authenticateWithBiometrics (package:qrpay/controller/fingerprint/fingerprint_controller.dart:48:25)
+<asynchronous suspension>
+#2      FingerprintController.onInit (package:qrpay/controller/fingerprint/fingerprint_controller.dart:21:30)
+<asynchronous suspension>
+
+
+flutter: \^[[38;5;12m💡 ApiMethod : 200<…>
+flutter: \^[[38;5;12m💡 ApiMethod : |📒📒📒|-----------------[[ GET ]] method response end -----------------|📒📒📒|<…>
+flutter: \^[[38;5;196m⛔ ApiServices : 🐞🐞🐞 err from basic data Api service ==> type 'Null' is not a subtype of type 'Map<String, dynamic>' 🐞🐞🐞<…>
+flutter: \^[[38;5;196m⛔ BasicDataController : Null check operator used on a null value<…>
+[ERROR:flutter/runtime/dart_vm_initializer.cc(41)] Unhandled Exception: LateInitializationError: Field '_basicDataModel@810370314' has not been initialized.
+#0      BasicDataController._basicDataModel (package:qrpay/controller/auth/registration/kyc_form_controller.dart)
+#1      BasicDataController.getBasicData (package:qrpay/controller/auth/registration/kyc_form_controller.dart:213:12)
+<asynchronous suspension>
+[GETX] CLOSE TO ROUTE /splashScreen
+
+
+flutter: \^[[38;5;196m⛔ ApiServices : Null check operator used on a null value<…>
+[ERROR:flutter/runtime/dart_vm_initializer.cc(41)] Unhandled Exception: LateInitializationError: Field '_addMoneyPerfectMoneyInsertModel@826237591' has not been initialized.
+#0      DepositController._addMoneyPerfectMoneyInsertModel (package:qrpay/controller/categories/deposit/deposti_controller.dart)
+#1      DepositController.addMoneyPerfectMoneyInsertProcess (package:qrpay/controller/categories/deposit/deposti_controller.dart:419:12)
+<asynchronous suspension>
