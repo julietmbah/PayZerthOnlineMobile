@@ -2,7 +2,6 @@ import 'package:qrpay/merchantlib/controller/auth/login/signin_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
 import 'package:qrpay/merchantlib/backend/model/auth/login/reset_password.dart';
 import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 import 'package:qrpay/merchantlib/routes/routes.dart';
@@ -10,7 +9,7 @@ import 'package:qrpay/merchantlib/routes/routes.dart';
 class ResetPasswordController extends GetxController {
   final newPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-  final controller = Get.put(SignInController());
+  final controller = Get.put(MerchantSignInController());
   final _isLoading = false.obs;
 
   bool get isLoading => _isLoading.value;

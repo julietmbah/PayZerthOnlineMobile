@@ -7,7 +7,7 @@ import 'package:qrpay/agentlib/backend/model/auth/login/login_model.dart';
 import 'package:qrpay/agentlib/backend/services/api_services.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-class SignInController extends GetxController {
+class AgentSignInController extends GetxController {
   final emailController = TextEditingController();
   final emailForgotController = TextEditingController();
 

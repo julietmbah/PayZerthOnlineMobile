@@ -9,7 +9,7 @@ import 'package:qrpay/agentlib/routes/routes.dart';
 class ResetPasswordController extends GetxController {
   final newPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-  final controller = Get.put(SignInController());
+  final controller = Get.put(AgentSignInController());
   final _isLoading = false.obs;
 
   bool get isLoading => _isLoading.value;

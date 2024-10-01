@@ -4,7 +4,7 @@ import 'package:local_auth/local_auth.dart';
 import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
 import 'package:qrpay/merchantlib/routes/routes.dart';
 
-class FingerprintController extends GetxController {
+class MerchantFingerprintController extends GetxController {
   final LocalAuthentication auth = LocalAuthentication();
   SupportState supportState = SupportState.unknown;
 

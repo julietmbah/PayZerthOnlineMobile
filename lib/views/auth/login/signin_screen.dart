@@ -3,12 +3,16 @@ import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.d
 import 'package:qrpay/agentlib/language/language_controller.dart';
 import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart'
     as agent_splashscreen;
+import 'package:qrpay/agentlib/views/auth/login/signin_screen.dart'
+    as agent_signin;
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/language/language_controller.dart';
 import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart';
 import 'package:qrpay/merchantlib/language/language_controller.dart';
 import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart'
     as merchant_splashscreen;
+import 'package:qrpay/merchantlib/views/auth/login/signin_screen.dart'
+    as merchant_signin;
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/buttons/custom_text_button.dart';
@@ -41,8 +45,8 @@ class _SignInScreenState extends State<SignInScreen> {
   final languageController = Get.put(LanguageController());
   final agentLanguageController = Get.put(AgentLanguageController());
   final agentController = Get.put(AgentAppSettingsController());
-  final merchantController = Get.put(MerchantAppSettingsController());
   final merchantLanguageController = Get.put(MerchantLanguageController());
+  final merchantController = Get.put(MerchantAppSettingsController());
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +86,10 @@ class _SignInScreenState extends State<SignInScreen> {
                   ElevatedButton(
                     onPressed: () {
                       Get.to(() => agent_splashscreen.SplashScreen());
+                      Future.delayed(Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => agent_signin.SignInScreen());
+                      });
                     },
                     child: const Text(
                       'Agents',
@@ -90,6 +98,10 @@ class _SignInScreenState extends State<SignInScreen> {
                   ElevatedButton(
                     onPressed: () {
                       Get.to(() => merchant_splashscreen.SplashScreen());
+                      Future.delayed(Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => merchant_signin.SignInScreen());
+                      });
                     },
                     child: const Text(
                       'Merchants',
@@ -234,7 +246,6 @@ class _SignInScreenState extends State<SignInScreen> {
                     onPressed: () {
                       if (signInFormKey.currentState!.validate()) {
                         controller.loginProcess();
-                        
                       }
                     },
                     buttonTextColor: CustomColor.whiteColor,

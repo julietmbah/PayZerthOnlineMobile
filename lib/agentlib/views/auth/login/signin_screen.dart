@@ -30,7 +30,7 @@ class SignInScreen extends StatefulWidget {
 }
 
 class _SignInScreenState extends State<SignInScreen> {
-  final controller = Get.put(SignInController());
+  final controller = Get.put(AgentSignInController());
 
   final phoneNumberFormKey = GlobalKey<FormState>();
 
@@ -38,7 +38,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
   final forgotPasswordFormKey = GlobalKey<FormState>();
 
-  final fingerprintController = Get.put(FingerprintController());
+  final fingerprintController = Get.put(AgentFingerprintController());
   final languageController = Get.put(AgentLanguageController());
 
   @override

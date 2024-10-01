@@ -24,7 +24,7 @@ class EmailVerificationScreen extends StatelessWidget {
   EmailVerificationScreen({Key? key}) : super(key: key);
   final controller = Get.put(SMSVerificationController());
   final _otpFormKey = GlobalKey<FormState>();
-  final signInController = Get.put(SignInController());
+  final signInController = Get.put(MerchantSignInController());
 
   @override
   Widget build(BuildContext context) {

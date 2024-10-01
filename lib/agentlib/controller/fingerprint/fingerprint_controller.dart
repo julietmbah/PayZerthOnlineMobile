@@ -7,21 +7,18 @@ import 'package:local_auth/local_auth.dart';
 import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-class FingerprintController extends GetxController {
+class AgentFingerprintController extends GetxController {
   final LocalAuthentication auth = LocalAuthentication();
   SupportState supportState = SupportState.unknown;
 
   @override
   void onInit() async {
     auth.isDeviceSupported().then(
-          (bool isSupported) =>
-      supportState =
-      isSupported ? SupportState.supported : SupportState.unsupported,
-    );
+          (bool isSupported) => supportState =
+              isSupported ? SupportState.supported : SupportState.unsupported,
+        );
     if (LocalStorage.isLoggedIn()) {
-      bool isAuthenticated = await Authentication.authenticateWithBiometrics(
-
-      );
+      bool isAuthenticated = await Authentication.authenticateWithBiometrics();
 
       if (isAuthenticated) {
         Get.offAndToNamed(Routes.bottomNavBarScreen);

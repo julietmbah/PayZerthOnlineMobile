@@ -7,7 +7,7 @@ import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart
 import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 import 'package:qrpay/merchantlib/routes/routes.dart';
 
-class SignInController extends GetxController {
+class MerchantSignInController extends GetxController {
   final emailController = TextEditingController();
   final emailForgotController = TextEditingController();
 
