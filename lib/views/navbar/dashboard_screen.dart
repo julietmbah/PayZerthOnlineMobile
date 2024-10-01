@@ -12,33 +12,13 @@ import '../../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../../backend/utils/no_data_widget.dart';
 import '../../widgets/bottom_navbar/transaction_history_widget.dart';
 
-class DashboardScreen extends StatefulWidget {
+class DashboardScreen extends StatelessWidget {
   DashboardScreen({super.key});
 
-  @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
-}
-
-class _DashboardScreenState extends State<DashboardScreen> {
   final controller = Get.find<DashBoardController>();
-  late final InterstitialAdWidget _interstitialAd;
-
-  @override
-  void initState() {
-    super.initState();
-    _interstitialAd = InterstitialAdWidget();
-    _interstitialAd.loadAd(); // Load the ad when the widget is initialized
-  }
-
-  @override
-  void dispose() {
-    _interstitialAd.dispose(); // Dispose of the ad when the widget is disposed
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
-    _interstitialAd.showAd(); // Show ad when build runs.
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
         body: _bodyWidget(context),

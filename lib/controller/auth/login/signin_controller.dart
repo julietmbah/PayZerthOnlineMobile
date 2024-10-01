@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
+import 'package:qrpay/widgets/admob/interstitial_ad_widget.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
 import '../../../backend/model/auth/login/login_model.dart';
@@ -12,11 +13,20 @@ class SignInController extends GetxController {
   final emailForgotController = TextEditingController();
 
   final passwordController = TextEditingController();
+  // Add InterstitialAdWidget instance
+  final _interstitialAd = InterstitialAdWidget();
+
+  @override
+  void onInit() {
+    super.onInit();
+    _interstitialAd.loadAd(); // Load the ad when the controller is initialized
+  }
 
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
+    _interstitialAd.dispose();
     super.dispose();
   }
 
@@ -77,6 +87,9 @@ class SignInController extends GetxController {
     // calling login api from api service
     await ApiServices.loginApi(body: inputBody).then((value) {
       _loginModel = value!;
+
+      // Show interstitial ad after successful login
+      _interstitialAd.showAd();
 
       debugPrint("Email Verified => Login Process");
 
