@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:pusher_beams/pusher_beams.dart';
 import 'package:qrpay/routes/routes.dart';
 
@@ -15,6 +16,7 @@ import 'utils/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  MobileAds.instance.initialize();
   await ScreenUtil.ensureScreenSize();
   // Locking Device Orientation
   SystemChrome.setPreferredOrientations([

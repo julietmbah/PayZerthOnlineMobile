@@ -3,6 +3,7 @@ import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/admob/native_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 
 import '../../../controller/categories/money_exchange/money_exchange_controller.dart';
@@ -49,6 +50,7 @@ class ExchangeMoneyScreen extends StatelessWidget {
           },
         ),
         _buttonWidget(context),
+        NativeAdWidget(),
       ],
     );
   }
