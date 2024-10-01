@@ -39,10 +39,10 @@ class _SignInScreenState extends State<SignInScreen> {
 
   final fingerprintController = Get.put(FingerprintController());
   final languageController = Get.put(LanguageController());
-  final agentLanguageController  = Get.put(AgentLanguageController());
+  final agentLanguageController = Get.put(AgentLanguageController());
   final agentController = Get.put(AgentAppSettingsController());
   final merchantController = Get.put(MerchantAppSettingsController());
-  final merchantLanguageController  = Get.put(MerchantLanguageController());
+  final merchantLanguageController = Get.put(MerchantLanguageController());
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +81,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      Get.to(()=>agent_splashscreen.SplashScreen());
+                      Get.to(() => agent_splashscreen.SplashScreen());
                     },
                     child: const Text(
                       'Agents',
@@ -89,7 +89,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      Get.to(()=>merchant_splashscreen.SplashScreen());
+                      Get.to(() => merchant_splashscreen.SplashScreen());
                     },
                     child: const Text(
                       'Merchants',

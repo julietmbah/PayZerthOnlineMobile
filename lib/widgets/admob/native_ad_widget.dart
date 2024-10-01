@@ -13,7 +13,6 @@ class _NativeAdWidgetState extends State<NativeAdWidget> {
   NativeAd? _nativeAd;
   bool _nativeAdIsLoaded = false;
 
-  // Replace this test ad unit with your own ad unit.
   final String _adUnitId = AdmobService.nativeAdUnitId;
 
   /// Loads a native ad.

@@ -4,6 +4,7 @@ import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/admob/interstitial_ad_widget.dart';
 import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
@@ -11,13 +12,33 @@ import '../../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../../backend/utils/no_data_widget.dart';
 import '../../widgets/bottom_navbar/transaction_history_widget.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   DashboardScreen({super.key});
 
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
   final controller = Get.find<DashBoardController>();
+  late final InterstitialAdWidget _interstitialAd;
+
+  @override
+  void initState() {
+    super.initState();
+    _interstitialAd = InterstitialAdWidget();
+    _interstitialAd.loadAd(); // Load the ad when the widget is initialized
+  }
+
+  @override
+  void dispose() {
+    _interstitialAd.dispose(); // Dispose of the ad when the widget is disposed
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    _interstitialAd.showAd(); // Show ad when build runs.
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
         body: _bodyWidget(context),
@@ -97,67 +118,66 @@ class DashboardScreen extends StatelessWidget {
                 : controller.categoriesData.length, (index) {
           if (controller.categoriesData.length > 8 && index == 7) {
             return CategoriesWidget(
-              onTap: () {
-                showModalBottomSheet(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        left: Dimensions.marginSizeHorizontal,
-                        right: Dimensions.marginSizeVertical,
-                      ),
-                      child: Column(
-                        mainAxisSize: mainMin,
-                        children: [
-                          Container(
-                            width: Dimensions.widthSize * 4.5,
-                            height: Dimensions.heightSize * 0.55,
-                            margin: EdgeInsets.only(
-                              top: Dimensions.heightSize,
-                              bottom: Dimensions.heightSize * 1.5,
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                Dimensions.radius,
+                onTap: () {
+                  showModalBottomSheet(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return Padding(
+                        padding: EdgeInsets.only(
+                          left: Dimensions.marginSizeHorizontal,
+                          right: Dimensions.marginSizeVertical,
+                        ),
+                        child: Column(
+                          mainAxisSize: mainMin,
+                          children: [
+                            Container(
+                              width: Dimensions.widthSize * 4.5,
+                              height: Dimensions.heightSize * 0.55,
+                              margin: EdgeInsets.only(
+                                top: Dimensions.heightSize,
+                                bottom: Dimensions.heightSize * 1.5,
                               ),
-                              color: Colors.grey.shade400,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(
+                                  Dimensions.radius,
+                                ),
+                                color: Colors.grey.shade400,
+                              ),
                             ),
-                          ),
-                          GridView.count(
-                            padding: const EdgeInsets.only(),
-                            physics: const NeverScrollableScrollPhysics(),
-                            scrollDirection: Axis.vertical,
-                            crossAxisCount: 4,
-                            crossAxisSpacing: 4.0,
-                            mainAxisSpacing: 10.0,
-                            childAspectRatio: 0.8,
-                            shrinkWrap: true,
-                            children: List.generate(
-                              controller.categoriesData.length - 7,
-                              (index) {
-                                final adjustedIndex = index + 7;
-                                return CategoriesWidget(
-                                  onTap: controller
-                                      .categoriesData[adjustedIndex].onTap,
-                                  icon: controller
-                                      .categoriesData[adjustedIndex].icon,
-                                  text: controller
-                                      .categoriesData[adjustedIndex].text,
-                                );
-                              },
+                            GridView.count(
+                              padding: const EdgeInsets.only(),
+                              physics: const NeverScrollableScrollPhysics(),
+                              scrollDirection: Axis.vertical,
+                              crossAxisCount: 4,
+                              crossAxisSpacing: 4.0,
+                              mainAxisSpacing: 10.0,
+                              childAspectRatio: 0.8,
+                              shrinkWrap: true,
+                              children: List.generate(
+                                controller.categoriesData.length - 7,
+                                (index) {
+                                  final adjustedIndex = index + 7;
+                                  return CategoriesWidget(
+                                    onTap: controller
+                                        .categoriesData[adjustedIndex].onTap,
+                                    icon: controller
+                                        .categoriesData[adjustedIndex].icon,
+                                    text: controller
+                                        .categoriesData[adjustedIndex].text,
+                                  );
+                                },
+                              ),
                             ),
-                          ),
-                          verticalSpace(Dimensions.heightSize)
-                        ],
-                      ),
-                    );
-                  },
-                );
-              },
-              icon: Assets.icon.more,
-              // text: Strings.more,
-              text: "Top Up!"
-            );
+                            verticalSpace(Dimensions.heightSize)
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
+                icon: Assets.icon.more,
+                // text: Strings.more,
+                text: "Top Up!");
           }
           return CategoriesWidget(
             onTap: controller.categoriesData[index].onTap,
