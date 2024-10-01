@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading4_widget.dart';
 
@@ -44,7 +45,8 @@ class WithdrawKeyboardWidget extends StatelessWidget {
         _minMaxWidget(),
         _walletDropDownWidget(context),
         _customNumKeyBoardWidget(context),
-        _buttonWidget(context)
+        _buttonWidget(context),
+        const BannerAdWidget(),
       ],
     );
   }
@@ -143,7 +145,9 @@ class WithdrawKeyboardWidget extends StatelessWidget {
       margin: EdgeInsets.only(
         left: Dimensions.marginSizeHorizontal * 0.8,
         right: Dimensions.marginSizeHorizontal * 0.8,
-        top: Platform.isAndroid ? Dimensions.marginSizeVertical * 1.8 : 0.0,
+        top: Platform.isAndroid
+            ? Dimensions.marginSizeVertical * 1
+            : 0.0, // down from 1.8 to 1
       ),
       child: Row(
         children: [

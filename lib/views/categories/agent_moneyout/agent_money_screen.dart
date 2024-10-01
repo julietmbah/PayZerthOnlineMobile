@@ -9,6 +9,7 @@ import 'package:qrpay/utils/custom_color.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
@@ -57,6 +58,7 @@ class AgentMoneyOutScreen extends StatelessWidget {
                   '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectReceiverWallet.value!.currency.code}');
         }),
         _buttonWidget(context),
+        const BannerAdWidget(),
       ],
     );
   }
@@ -123,8 +125,8 @@ class AgentMoneyOutScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 2,
-        bottom: Dimensions.marginSizeVertical,
+        top: Dimensions.marginSizeVertical * 0.8, // from 2 to 0.8
+        // bottom: Dimensions.marginSizeVertical,
       ),
       child: Obx(
         () => controller.isSendMoneyLoading

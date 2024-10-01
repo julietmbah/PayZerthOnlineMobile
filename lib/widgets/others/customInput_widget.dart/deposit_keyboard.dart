@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/backend/model/wallets/wallets_model.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/categories/deposit/deposti_controller.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading4_widget.dart';
 
@@ -44,6 +45,7 @@ class CustomAmountWidget extends StatelessWidget {
         _walletDropDownWidget(context),
         _customNumKeyBoardWidget(context),
         _buttonWidget(context),
+        const BannerAdWidget(),
       ],
     );
   }
@@ -139,8 +141,8 @@ class CustomAmountWidget extends StatelessWidget {
       margin: EdgeInsets.only(
         left: Dimensions.marginSizeHorizontal * 0.8,
         right: Dimensions.marginSizeHorizontal * 0.8,
-        top: Platform.isAndroid ? Dimensions.marginSizeVertical * 1.8 : 0.0,
-      ),
+        top: Platform.isAndroid ? Dimensions.marginSizeVertical * 1 : 0.0,
+      ), // down from 1.8 to 1
       child: Row(
         children: [
           Expanded(

@@ -82,7 +82,7 @@ class ExchangeMoneyScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 4,
+        top: Dimensions.marginSizeVertical * 1, //down from 4 to 1
         bottom: Dimensions.marginSizeVertical,
       ),
       child: Obx(

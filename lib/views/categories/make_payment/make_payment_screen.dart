@@ -5,6 +5,7 @@ import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 
 import '../../../controller/categories/make_payment/make_payment_controller.dart';
@@ -55,6 +56,7 @@ class MakePaymentScreen extends StatelessWidget {
           },
         ),
         _buttonWidget(context),
+        const BannerAdWidget(),
       ],
     );
   }
@@ -121,8 +123,8 @@ class MakePaymentScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 2,
-        bottom: Dimensions.marginSizeVertical,
+        top: Dimensions.marginSizeVertical * 0.8, // down from 2 to 0.8
+        // bottom: Dimensions.marginSizeVertical, // also this to 0
       ),
       child: Obx(
         () => controller.isSendMoneyLoading

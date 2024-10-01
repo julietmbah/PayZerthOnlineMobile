@@ -8,6 +8,7 @@ import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/dropdown/input_dropdown.dart';
@@ -55,6 +56,7 @@ class BillPayScreen extends StatelessWidget {
         children: [
           _inputWidget(context),
           _buttonWidget(context),
+          const BannerAdWidget(),
         ],
       ),
     );

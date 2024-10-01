@@ -3,6 +3,7 @@ import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
@@ -57,6 +58,7 @@ class RequestMoneyScreen extends StatelessWidget {
           maxLines: 5,
         ),
         _buttonWidget(context),
+        const BannerAdWidget(),
       ],
     );
   }
@@ -106,7 +108,7 @@ class RequestMoneyScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 4,
+        top: Dimensions.marginSizeVertical * 2, // from 4 to 2
         bottom: Dimensions.marginSizeVertical,
       ),
       child: Obx(

@@ -3,6 +3,7 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/utils/custom_switch_loading_api.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
 
@@ -53,7 +54,8 @@ class MobileTopUpScreen extends StatelessWidget {
         if (controller.selectTopUpType.value == "MANUAL" ||
             controller.selectTopUpType.value == "AUTOMATIC") ...[
           _buttonWidget(context),
-        ]
+        ],
+        const BannerAdWidget(),
       ],
     );
   }

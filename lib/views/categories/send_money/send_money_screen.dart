@@ -4,14 +4,17 @@ import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/services/admob_service.dart';
 import 'package:qrpay/utils/custom_color.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/inputs/input_with_dropdown.dart';
 import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../../controller/categories/send_money/send_money_controller.dart';
 import '../../../language/english.dart';
@@ -23,6 +26,7 @@ class MoneyTransferScreen extends StatelessWidget {
   MoneyTransferScreen({super.key});
 
   final controller = Get.put(SendMoneyController());
+
   final formKey = GlobalKey<FormState>();
 
   @override
@@ -55,6 +59,7 @@ class MoneyTransferScreen extends StatelessWidget {
               limit:
                   '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}');
         }),
+        const BannerAdWidget(),
         _buttonWidget(context),
       ],
     );
@@ -122,7 +127,7 @@ class MoneyTransferScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 2,
+        top: Dimensions.marginSizeVertical, // down from 2 to 1
         bottom: Dimensions.marginSizeVertical,
       ),
       child: Obx(

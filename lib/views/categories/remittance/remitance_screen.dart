@@ -5,6 +5,7 @@ import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
@@ -53,6 +54,7 @@ class RemittanceScreen extends StatelessWidget {
           _dropdownInput(context),
           _selectedInputWidget(context),
           _buttonWidget(context),
+          const BannerAdWidget(),
         ],
       ),
     );

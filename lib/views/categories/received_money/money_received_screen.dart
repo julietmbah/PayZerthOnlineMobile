@@ -3,6 +3,7 @@
 import 'package:flutter/services.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/inputs/copy_with_input.dart';
 import 'package:qrpay/widgets/text_labels/title_heading5_widget.dart';
@@ -38,6 +39,7 @@ class MoneyReceiveScreen extends StatelessWidget {
       children: [
         _imgWidget(context),
         _inputWidget(context),
+        const BannerAdWidget(),
         _buttonWidget(context),
       ],
     );
@@ -106,7 +108,7 @@ class MoneyReceiveScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 4,
+        top: Dimensions.marginSizeVertical * 2, // from 4 to 2
         bottom: Dimensions.marginSizeVertical * 0.4,
       ),
       child: PrimaryButton(
