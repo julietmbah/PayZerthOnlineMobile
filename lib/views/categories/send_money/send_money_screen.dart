@@ -4,7 +4,7 @@ import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
-import 'package:qrpay/services/admob_service.dart';
+import 'package:qrpay/widgets/admob/admob_service.dart';
 import 'package:qrpay/utils/custom_color.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
