@@ -157,7 +157,7 @@ class DashboardScreen extends StatelessWidget {
                 },
                 icon: Assets.icon.more,
                 // text: Strings.more,
-                text: "Top Up!");
+                text: "More!");
           }
           return CategoriesWidget(
             onTap: controller.categoriesData[index].onTap,
