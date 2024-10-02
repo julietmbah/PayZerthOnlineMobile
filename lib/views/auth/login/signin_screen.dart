@@ -79,7 +79,7 @@ class _SignInScreenState extends State<SignInScreen> {
           physics: const BouncingScrollPhysics(),
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -92,7 +92,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       });
                     },
                     child: const Text(
-                      'Agents',
+                      'Sales Agents',
                     ),
                   ),
                   ElevatedButton(
@@ -104,7 +104,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       });
                     },
                     child: const Text(
-                      'Merchants',
+                      'Online Merchants',
                     ),
                   ),
                 ],
