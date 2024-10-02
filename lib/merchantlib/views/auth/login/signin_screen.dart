@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart'
+    as agent_splashscreen;
+import 'package:qrpay/agentlib/views/auth/login/signin_screen.dart'
+    as agent_signin;
+import 'package:qrpay/views/splash_screen/splash_screen.dart' as customer_splashscreen;
+import 'package:qrpay/views/auth/login/signin_screen.dart' as customer_signin;
 import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
@@ -67,9 +74,41 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Get.to(() => agent_splashscreen.SplashScreen());
+                      Future.delayed(const Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => const agent_signin.SignInScreen());
+                      });
+                    },
+                    child: const Text(
+                      'Agents',
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Get.to(() => customer_splashscreen.SplashScreen());
+                      Future.delayed(const Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() =>const customer_signin.SignInScreen());
+                      });
+                    },
+                    child: const Text(
+                      'Customer',
+                    ),
+                  ),
+                ],
+              ),
+            ),
             _logoWidget(
               context,
-              logoHeight: height * 0.07,
+              logoHeight: height * 0.05, //changed to 0.05 from 0.07
             ),
             _bottomContainerWidget(
               context,

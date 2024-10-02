@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart'
+    as merchant_splashscreen;
+import 'package:qrpay/merchantlib/views/auth/login/signin_screen.dart'
+    as merchant_signin;
+import 'package:qrpay/views/splash_screen/splash_screen.dart'
+    as customer_splashscreen;
+import 'package:qrpay/views/auth/login/signin_screen.dart' as customer_signin;
+
 import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/agentlib/language/language_controller.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
@@ -64,9 +73,41 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Get.to(() => customer_splashscreen.SplashScreen());
+                      Future.delayed(const Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => const customer_signin.SignInScreen());
+                      });
+                    },
+                    child: const Text(
+                      'Customers',
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Get.to(() => merchant_splashscreen.SplashScreen());
+                      Future.delayed(const Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => const merchant_signin.SignInScreen());
+                      });
+                    },
+                    child: const Text(
+                      'Merchants',
+                    ),
+                  ),
+                ],
+              ),
+            ),
             _logoWidget(
               context,
-              logoHeight: height * 0.07,
+              logoHeight: height * 0.05, // changed to 0.05 from 0.07
             ),
             _bottomContainerWidget(
               context,
