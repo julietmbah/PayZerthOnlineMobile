@@ -86,9 +86,9 @@ class _SignInScreenState extends State<SignInScreen> {
                   ElevatedButton(
                     onPressed: () {
                       Get.to(() => agent_splashscreen.SplashScreen());
-                      Future.delayed(Duration(seconds: 2), () {
+                      Future.delayed(const Duration(seconds: 2), () {
                         // Navigate to the agent sign-in screen after the delay
-                        Get.off(() => agent_signin.SignInScreen());
+                        Get.off(() => const agent_signin.SignInScreen());
                       });
                     },
                     child: const Text(
@@ -98,9 +98,9 @@ class _SignInScreenState extends State<SignInScreen> {
                   ElevatedButton(
                     onPressed: () {
                       Get.to(() => merchant_splashscreen.SplashScreen());
-                      Future.delayed(Duration(seconds: 2), () {
+                      Future.delayed(const Duration(seconds: 2), () {
                         // Navigate to the agent sign-in screen after the delay
-                        Get.off(() => merchant_signin.SignInScreen());
+                        Get.off(() => const merchant_signin.SignInScreen());
                       });
                     },
                     child: const Text(
