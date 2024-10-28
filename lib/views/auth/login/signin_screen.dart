@@ -1,18 +1,14 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
 import 'package:qrpay/agentlib/language/language_controller.dart';
-import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart'
-    as agent_splashscreen;
-import 'package:qrpay/agentlib/views/auth/login/signin_screen.dart'
-    as agent_signin;
+import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart' as agent_splashscreen;
+import 'package:qrpay/agentlib/views/auth/login/signin_screen.dart' as agent_signin;
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/language/language_controller.dart';
 import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controller.dart';
 import 'package:qrpay/merchantlib/language/language_controller.dart';
-import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart'
-    as merchant_splashscreen;
-import 'package:qrpay/merchantlib/views/auth/login/signin_screen.dart'
-    as merchant_signin;
+import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart' as merchant_splashscreen;
+import 'package:qrpay/merchantlib/views/auth/login/signin_screen.dart' as merchant_signin;
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/buttons/custom_text_button.dart';
@@ -145,19 +141,14 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
-  _bottomContainerWidget(BuildContext context,
-      {required Widget child, required double height}) {
+  _bottomContainerWidget(BuildContext context, {required Widget child, required double height}) {
     Radius borderRadius = const Radius.circular(20);
     return Container(
       height: height,
-      margin: EdgeInsets.symmetric(
-          horizontal: Dimensions.marginSizeHorizontal * 0.5),
+      margin: EdgeInsets.symmetric(horizontal: Dimensions.marginSizeHorizontal * 0.5),
       decoration: BoxDecoration(
-        color: Get.isDarkMode
-            ? CustomColor.primaryBGDarkColor
-            : CustomColor.primaryBGLightColor,
-        borderRadius:
-            BorderRadius.only(topLeft: borderRadius, topRight: borderRadius),
+        color: Get.isDarkMode ? CustomColor.primaryBGDarkColor : CustomColor.primaryBGLightColor,
+        borderRadius: BorderRadius.only(topLeft: borderRadius, topRight: borderRadius),
         boxShadow: [
           BoxShadow(
             color: CustomColor.primaryLightColor.withOpacity(0.015),
@@ -218,9 +209,7 @@ class _SignInScreenState extends State<SignInScreen> {
             child: TitleHeading4Widget(
               fontWeight: FontWeight.w600,
               fontSize: Dimensions.headingTextSize5,
-              color: Get.isDarkMode
-                  ? CustomColor.primaryDarkTextColor
-                  : CustomColor.primaryTextColor,
+              color: Get.isDarkMode ? CustomColor.primaryDarkTextColor : CustomColor.primaryTextColor,
               text: Strings.forgotPassword.tr,
             ),
           ),
@@ -253,14 +242,11 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           verticalSpace(Dimensions.heightSize),
           Visibility(
-            visible:
-                fingerprintController.supportState == SupportState.supported &&
-                    LocalStorages.isLoggedIn(),
+            visible: fingerprintController.supportState == SupportState.supported && LocalStorages.isLoggedIn(),
             child: PrimaryButton(
               title: Strings.signInWithTouchId.tr,
               onPressed: () async {
-                bool isAuthenticated =
-                    await Authentication.authenticateWithBiometrics();
+                bool isAuthenticated = await Authentication.authenticateWithBiometrics();
 
                 if (isAuthenticated) {
                   Get.offAndToNamed(Routes.bottomNavBarScreen);
@@ -278,9 +264,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 text: languageController.getTranslation(Strings.haveAccount),
                 style: GoogleFonts.inter(
                   fontSize: Dimensions.headingTextSize5,
-                  color: Get.isDarkMode
-                      ? CustomColor.primaryDarkTextColor.withOpacity(0.8)
-                      : CustomColor.primaryTextColor.withOpacity(0.8),
+                  color: Get.isDarkMode ? CustomColor.primaryDarkTextColor.withOpacity(0.8) : CustomColor.primaryTextColor.withOpacity(0.8),
                   fontWeight: FontWeight.w500,
                 ),
                 children: [
@@ -293,8 +277,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         onPressed: () {
                           controller.onPressedSignUP();
                         },
-                        text: languageController
-                            .getTranslation(Strings.richSignUp),
+                        text: languageController.getTranslation(Strings.richSignUp),
                       ),
                     ),
                   ),
@@ -329,11 +312,8 @@ class _SignInScreenState extends State<SignInScreen> {
                   margin: EdgeInsets.all(Dimensions.paddingSize * 0.5),
                   padding: EdgeInsets.all(Dimensions.paddingSize * 0.9),
                   decoration: BoxDecoration(
-                    color: Get.isDarkMode
-                        ? CustomColor.primaryBGDarkColor
-                        : CustomColor.whiteColor,
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radius * 1.4),
+                    color: Get.isDarkMode ? CustomColor.primaryBGDarkColor : CustomColor.whiteColor,
+                    borderRadius: BorderRadius.circular(Dimensions.radius * 1.4),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -342,8 +322,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       SizedBox(height: Dimensions.heightSize * 2),
                       TitleHeading2Widget(text: Strings.forgotPassword.tr),
                       verticalSpace(Dimensions.heightSize * 0.5),
-                      TitleHeading4Widget(
-                          text: Strings.pleaseEnterYourRegister.tr),
+                      TitleHeading4Widget(text: Strings.pleaseEnterYourRegister.tr),
                       SizedBox(height: Dimensions.heightSize * 1),
                       Form(
                         key: forgotPasswordFormKey,
@@ -360,8 +339,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             : PrimaryButton(
                                 title: Strings.forgotPassword.tr,
                                 onPressed: () {
-                                  if (forgotPasswordFormKey.currentState!
-                                      .validate()) {
+                                  if (forgotPasswordFormKey.currentState!.validate()) {
                                     controller.goToForgotEmailVerification();
                                   }
                                 },
