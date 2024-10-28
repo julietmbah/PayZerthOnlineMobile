@@ -15,8 +15,7 @@ import '../wallets/wallets_controller.dart';
 
 class DashBoardController extends GetxController {
   List<CategoriesModel> categoriesData = [];
-  final CarouselSliderController carouselController =
-      CarouselSliderController();
+  final CarouselSliderController carouselController = CarouselSliderController();
   final walletController = Get.put(WalletsController());
   RxInt current = 0.obs;
   RxInt switchCurrency = 0.obs;
@@ -34,7 +33,7 @@ class DashBoardController extends GetxController {
       await Future.delayed(Duration(seconds: isFirst.value ? 0 : 1000));
       if (isLoggedIn.value) {
         DashboardModel data = await getDashboardData();
-        walletController.getWalletsInfoProcess();
+        await walletController.getWalletsInfoProcess();
         isFirst.value = false;
         yield data;
       }
@@ -78,15 +77,13 @@ class DashBoardController extends GetxController {
       }
 
       if (data.receiveMoney) {
-        categoriesData
-            .add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
+        categoriesData.add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
           Get.toNamed(Routes.moneyReceiveScreen);
         }));
       }
 
       if (data.remittanceMoney) {
-        categoriesData.add(
-            CategoriesModel(Assets.icon.remittance, Strings.remittance, () {
+        categoriesData.add(CategoriesModel(Assets.icon.remittance, Strings.remittance, () {
           Get.toNamed(Routes.remittanceScreen);
         }));
       }
@@ -128,8 +125,7 @@ class DashBoardController extends GetxController {
       }
 
       if (data.billPay) {
-        categoriesData
-            .add(CategoriesModel(Assets.icon.billPay, Strings.billPay, () {
+        categoriesData.add(CategoriesModel(Assets.icon.billPay, Strings.billPay, () {
           Get.toNamed(Routes.billPayScreen);
         }));
       }
@@ -195,8 +191,7 @@ class DashBoardController extends GetxController {
     _isPusherBeamsLoading.value = true;
 
     update();
-    await PusherApiServices.getPusherBeamsAuth(LocalStorages.getId()!)
-        .then((value) {
+    await PusherApiServices.getPusherBeamsAuth(LocalStorages.getId()!).then((value) {
       _pusherBeamsModel = value!;
       getSecure();
       LocalStorages.savePusherAuthenticationKey(pusherAuthenticationKey: true);

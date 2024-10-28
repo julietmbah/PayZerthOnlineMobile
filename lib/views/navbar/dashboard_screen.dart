@@ -75,9 +75,7 @@ class DashboardScreen extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(Dimensions.paddingSize * 0.6),
       decoration: BoxDecoration(
-        color: Get.isDarkMode
-            ? CustomColor.whiteColor.withOpacity(0.06)
-            : CustomColor.whiteColor,
+        color: Get.isDarkMode ? CustomColor.whiteColor.withOpacity(0.06) : CustomColor.whiteColor,
         borderRadius: BorderRadius.circular(Dimensions.radius * 1.4),
       ),
       margin: EdgeInsets.only(
@@ -92,10 +90,7 @@ class DashboardScreen extends StatelessWidget {
         crossAxisSpacing: 4.0,
         shrinkWrap: true,
         childAspectRatio: 0.8,
-        children: List.generate(
-            controller.categoriesData.length > 8
-                ? 8
-                : controller.categoriesData.length, (index) {
+        children: List.generate(controller.categoriesData.length > 8 ? 8 : controller.categoriesData.length, (index) {
           if (controller.categoriesData.length > 8 && index == 7) {
             return CategoriesWidget(
                 onTap: () {
@@ -138,12 +133,9 @@ class DashboardScreen extends StatelessWidget {
                                 (index) {
                                   final adjustedIndex = index + 7;
                                   return CategoriesWidget(
-                                    onTap: controller
-                                        .categoriesData[adjustedIndex].onTap,
-                                    icon: controller
-                                        .categoriesData[adjustedIndex].icon,
-                                    text: controller
-                                        .categoriesData[adjustedIndex].text,
+                                    onTap: controller.categoriesData[adjustedIndex].onTap,
+                                    icon: controller.categoriesData[adjustedIndex].icon,
+                                    text: controller.categoriesData[adjustedIndex].text,
                                   );
                                 },
                               ),
@@ -176,8 +168,7 @@ class DashboardScreen extends StatelessWidget {
             title: Strings.noTransaction.tr,
           )
         : ListView(
-            padding:
-                EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.8),
+            padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.8),
             physics: const NeverScrollableScrollPhysics(),
             children: [
               CustomTitleHeadingWidget(
@@ -219,9 +210,7 @@ class DashboardScreen extends StatelessWidget {
   _walletsWidget(BuildContext context) {
     var wallets = controller.walletController.walletsInfoModel.data.userWallets
         .where(
-          (e) =>
-              e.currency.type ==
-              (controller.switchCurrency.value == 0 ? 'FIAT' : 'CRYPTO'),
+          (e) => e.currency.type == (controller.switchCurrency.value == 0 ? 'FIAT' : 'CRYPTO'),
         )
         .toList();
     return Column(
@@ -254,9 +243,7 @@ class DashboardScreen extends StatelessWidget {
                   horizontal: Dimensions.marginSizeHorizontal * 0.5,
                 ),
                 decoration: BoxDecoration(
-                  color: Get.isDarkMode
-                      ? CustomColor.whiteColor.withOpacity(0.06)
-                      : CustomColor.whiteColor,
+                  color: Get.isDarkMode ? CustomColor.whiteColor.withOpacity(0.06) : CustomColor.whiteColor,
                   borderRadius: BorderRadius.circular(Dimensions.radius * 1.4),
                 ),
                 child: Row(
@@ -283,18 +270,13 @@ class DashboardScreen extends StatelessWidget {
                         Row(
                           children: [
                             TitleHeading3Widget(
-                              text: wallets[index].balance.toStringAsFixed(
-                                  wallets[index].currency.type == 'FIAT'
-                                      ? 2
-                                      : 8),
-                              color:
-                                  Get.isDarkMode ? Colors.white : Colors.black,
+                              text: wallets[index].balance.toStringAsFixed(wallets[index].currency.type == 'FIAT' ? 2 : 8),
+                              color: Get.isDarkMode ? Colors.white : Colors.black,
                             ),
                             horizontalSpace(Dimensions.widthSize * 0.5),
                             TitleHeading3Widget(
                               text: wallets[index].currency.code,
-                              color:
-                                  Get.isDarkMode ? Colors.white : Colors.black,
+                              color: Get.isDarkMode ? Colors.white : Colors.black,
                               opacity: 0.6,
                             ),
                           ],
@@ -325,10 +307,7 @@ class DashboardScreen extends StatelessWidget {
                     ? CustomColor.primaryBGDarkColor
                     : CustomColor.whiteColor
                 : Theme.of(context).scaffoldBackgroundColor,
-            side: BorderSide(
-                color: controller.switchCurrency.value == 0
-                    ? Colors.transparent
-                    : Colors.grey.withOpacity(0.2)),
+            side: BorderSide(color: controller.switchCurrency.value == 0 ? Colors.transparent : Colors.grey.withOpacity(0.2)),
             label: const TitleHeading4Widget(
               text: Strings.fiatCurrency,
               fontWeight: FontWeight.w500,
@@ -349,10 +328,7 @@ class DashboardScreen extends StatelessWidget {
                     ? CustomColor.primaryBGDarkColor
                     : CustomColor.whiteColor
                 : Theme.of(context).scaffoldBackgroundColor,
-            side: BorderSide(
-                color: controller.switchCurrency.value == 1
-                    ? Colors.transparent
-                    : Colors.grey.withOpacity(0.2)),
+            side: BorderSide(color: controller.switchCurrency.value == 1 ? Colors.transparent : Colors.grey.withOpacity(0.2)),
             label: const TitleHeading4Widget(
               text: Strings.cryptoCurrency,
               fontWeight: FontWeight.w500,
