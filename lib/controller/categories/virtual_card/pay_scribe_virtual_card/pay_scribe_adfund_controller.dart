@@ -95,6 +95,7 @@ class PayScribeAddFundController extends GetxController {
   Future<CommonSuccessModel> cardCreateProcess() async {
     _isLoading.value = true;
     Map<String, dynamic> inputBody = {
+      'brand': virtualCardController.selectBrand.value?.value,
       'card_amount': virtualCardController.fundAmountController.text,
       'currency': virtualCardController.selectedSupportedCurrency.value!.code,
       'from_currency': virtualCardController.selectMainWallet.value!.currency.code

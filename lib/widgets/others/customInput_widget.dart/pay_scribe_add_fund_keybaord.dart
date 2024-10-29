@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/model/brand/brand_model.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_adfund_controller.dart';
 import 'package:qrpay/utils/size.dart';
@@ -65,6 +66,8 @@ class PayScribeAddFundCustomAmountWidget extends StatelessWidget {
           ),
         ),
         verticalSpace(Dimensions.marginBetweenInputBox),
+        SelectBrandPayScribe(),
+        verticalSpace(Dimensions.marginBetweenInputBox),
         _fromWallet(context),
       ],
     );
@@ -127,6 +130,32 @@ class PayScribeAddFundCustomAmountWidget extends StatelessWidget {
         dropDownFieldColor: Colors.transparent,
         dropDownIconColor: CustomColor.primaryLightTextColor,
       ),
+    );
+  }
+}
+
+class SelectBrandPayScribe extends StatelessWidget {
+  SelectBrandPayScribe({super.key});
+
+  final PayScribeAddFundController controller = Get.find<PayScribeAddFundController>();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomDropDown<BrandDropdownModel>(
+      dropDownHeight: Dimensions.inputBoxHeight * 0.9,
+      items: controller.virtualCardController.brandList,
+      title: "Brand",
+      hint: "Select Brand",
+      onChanged: (value) {
+        controller.virtualCardController.selectBrand.value = value?.brand;
+      },
+      padding: EdgeInsets.symmetric(
+        horizontal: Dimensions.paddingHorizontalSize * 0.25,
+      ),
+      titleTextColor: CustomColor.primaryLightTextColor,
+      borderEnable: true,
+      dropDownFieldColor: Colors.transparent,
+      dropDownIconColor: CustomColor.primaryLightTextColor,
     );
   }
 }

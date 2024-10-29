@@ -5,3 +5,5 @@
 .fvm/
 
 .dart_tool/
+
+/z_rest/

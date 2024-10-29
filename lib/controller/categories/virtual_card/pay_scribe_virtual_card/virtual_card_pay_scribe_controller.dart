@@ -1,4 +1,6 @@
 import 'package:intl/intl.dart';
+import 'package:qrpay/backend/model/brand/brand_model.dart';
+
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_pay_scribe/VirtualCardPayScribeInfoModel.dart';
 
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_pay_scribe/pay_stripe_card_details_model.dart';
@@ -42,12 +44,18 @@ class VirtualPayScribeCardController extends GetxController {
   Rxn<SupportedCurrency> selectedSupportedCurrency = Rxn<SupportedCurrency>();
   Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
   List<MainUserWallet> walletsList = [];
+
+  // For Brand
+  Rxn<BrandModel> selectBrand = Rxn<BrandModel>();
+  List<BrandDropdownModel> brandList = [
+    BrandDropdownModel(brandValue: "MasterCard"),
+    BrandDropdownModel(brandValue: "VISA"),
+  ];
   @override
   void onInit() async {
     super.onInit();
     if (LocalStorages.getCardType() == 'payscribe') {
       await getCardInfoData();
-      ();
     }
   }
 
@@ -253,6 +261,7 @@ class VirtualPayScribeCardController extends GetxController {
   //
   Future<CommonSuccessModel> makeCardDefaultProcess(String cardId) async {
     _isMakeDefaultLoading.value = true;
+
     Map<String, dynamic> inputBody = {'card_id': cardId};
 
     update();
