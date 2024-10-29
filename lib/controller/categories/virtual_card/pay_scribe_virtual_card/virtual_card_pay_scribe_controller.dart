@@ -43,12 +43,12 @@ class VirtualPayScribeCardController extends GetxController {
   Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
   List<MainUserWallet> walletsList = [];
   @override
-  void onInit() {
-    if (LocalStorages.getCardType() == 'sudo') {
-      getCardInfoData();
+  void onInit() async {
+    super.onInit();
+    if (LocalStorages.getCardType() == 'payscribe') {
+      await getCardInfoData();
       ();
     }
-    super.onInit();
   }
 
   changeIndicator(int value) {
@@ -89,7 +89,8 @@ class VirtualPayScribeCardController extends GetxController {
     _isLoading.value = true;
     update();
 
-    await ApiServices.payScribeCardInfoApi().then((value) {
+    try {
+      final value = await ApiServices.payScribeCardInfoApi();
       _cardInfoModel = value!;
       baseCurrency.value = _cardInfoModel.data.baseCurr;
       baseCurrencyList.add(_cardInfoModel.data.baseCurr);
@@ -133,9 +134,9 @@ class VirtualPayScribeCardController extends GetxController {
         );
       }
       update();
-    }).catchError((onError) {
+    } catch (onError) {
       log.e(onError);
-    });
+    }
 
     _isLoading.value = false;
     update();
@@ -195,9 +196,9 @@ class VirtualPayScribeCardController extends GetxController {
 
     update();
 
-    await ApiServices.sudoCardBlockApi(body: inputBody).then((value) {
+    await ApiServices.payScribeCardBlockApi(body: inputBody).then((value) async {
       _cardBlockModel = value!;
-      getCardDetailsData(cardId);
+      await getCardDetailsData(cardId);
       update();
     }).catchError((onError) {
       log.e(onError);
@@ -227,9 +228,9 @@ class VirtualPayScribeCardController extends GetxController {
 
     update();
 
-    await ApiServices.sudoCardUnBlockApi(body: inputBody).then((value) {
+    await ApiServices.payScribeCardUnBlockApi(body: inputBody).then((value) async {
       _cardUnBlockModel = value!;
-      getCardDetailsData(cardId);
+      await getCardDetailsData(cardId);
       update();
     }).catchError((onError) {
       log.e(onError);
@@ -256,9 +257,9 @@ class VirtualPayScribeCardController extends GetxController {
 
     update();
 
-    await ApiServices.sudoCardMakeOrRemoveDefaultApi(body: inputBody).then((value) {
+    await ApiServices.payScribeCardMakeOrRemoveDefaultApi(body: inputBody).then((value) async {
       _cardDefaultModel = value!;
-      getCardInfoData();
+      await getCardInfoData();
       update();
     }).catchError((onError) {
       log.e(onError);

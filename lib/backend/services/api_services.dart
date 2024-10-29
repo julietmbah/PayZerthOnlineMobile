@@ -1798,7 +1798,7 @@ class ApiServices {
     return null;
   }
 
-  // card info api for paystripe
+  // card info api for payscribe
   static Future<VirtualCardPayScribeInfoModel?> payScribeCardInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
@@ -1813,8 +1813,8 @@ class ApiServices {
         return cardInfoModel;
       }
     } catch (e) {
-      log.e('🐞🐞🐞 err from paystripe card info api service ==> $e 🐞🐞🐞');
-      CustomSnackBar.error('Something went Wrong! in paystripe card info Api');
+      log.e('🐞🐞🐞 err from payscribe card info api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in payscribe card info Api');
       return null;
     }
     return null;
@@ -1842,7 +1842,7 @@ class ApiServices {
     return null;
   }
 
-  // card details api for paystripe
+  // card details api for payscribe
   static Future<PayScribeCardDetailsModel?> payScribeCardDetailsApi({required String id}) async {
     Map<String, dynamic>? mapResponse;
     try {
@@ -1887,6 +1887,29 @@ class ApiServices {
     return null;
   }
 
+  // card block api for payscribe
+  static Future<CommonSuccessModel?> payScribeCardBlockApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false).post(
+        ApiEndpoint.payScribeCardBlockURL,
+        body,
+        code: 200,
+        showResult: false,
+      );
+      if (mapResponse != null) {
+        CommonSuccessModel cardBlockModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return cardBlockModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from card block api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in add money info Api');
+      return null;
+    }
+    return null;
+  }
+
   // card block api
   static Future<CommonSuccessModel?> sudoCardUnBlockApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
@@ -1910,12 +1933,58 @@ class ApiServices {
     return null;
   }
 
+  // card block api for payscribe
+  static Future<CommonSuccessModel?> payScribeCardUnBlockApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false).post(
+        ApiEndpoint.payScribeCardUnBlockURL,
+        body,
+        code: 200,
+        showResult: false,
+      );
+      if (mapResponse != null) {
+        CommonSuccessModel cardUnBlockModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return cardUnBlockModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from card unblock api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in add money info Api');
+      return null;
+    }
+    return null;
+  }
+
   // card make or remove default api
   static Future<CommonSuccessModel?> sudoCardMakeOrRemoveDefaultApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false).post(
         ApiEndpoint.sudoCardMakeOrRemoveDefaultFundURL,
+        body,
+        code: 200,
+        showResult: false,
+      );
+      if (mapResponse != null) {
+        CommonSuccessModel cardUnBlockModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return cardUnBlockModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from card sudo Card Make Or Remove Default Api api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in sudo Card Make Or Remove Default Api info Api');
+      return null;
+    }
+    return null;
+  }
+
+  // card make or remove default api for payscribe
+  static Future<CommonSuccessModel?> payScribeCardMakeOrRemoveDefaultApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false).post(
+        ApiEndpoint.payScribeCardMakeOrRemoveDefaultFundURL,
         body,
         code: 200,
         showResult: false,
@@ -1962,6 +2031,29 @@ class ApiServices {
     try {
       mapResponse = await ApiMethod(isBasic: false).post(
         ApiEndpoint.sudoCreateCardURL,
+        body,
+        code: 200,
+        showResult: false,
+      );
+      if (mapResponse != null) {
+        CommonSuccessModel cardAddFundModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return cardAddFundModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from card create card  api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in create card info Api');
+      return null;
+    }
+    return null;
+  }
+
+  // card create api for payscribe
+  static Future<CommonSuccessModel?> payScribeCreateCardApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false).post(
+        ApiEndpoint.payScribeCreateCardURL,
         body,
         code: 200,
         showResult: false,

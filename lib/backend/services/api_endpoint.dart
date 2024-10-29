@@ -66,12 +66,12 @@ class ApiEndpoint {
   static String sendMoneyURL = '/user/send-money/confirmed'.addBaseURl();
 
   ///pay stripe virtual card
-  static String payScribeCardInfoURL = '/user/my-card/paystripe'.addBaseURl();
-  static String payScribeCardDetailsURL = '/user/my-card/paystripe/details?card_id='.addDBaseURl();
-  static String payScribeCardBlockURL = '/user/my-card/paystripe/block'.addBaseURl();
-  static String payScribeCardUnBlockURL = '/user/my-card/paystripe/unblock'.addBaseURl();
-  static String payScribeCardMakeOrRemoveDefaultFundURL = '/user/my-card/paystripe/make-remove/default'.addBaseURl();
-  static String payScribeCreateCardURL = '/user/my-card/paystripe/create'.addBaseURl();
+  static String payScribeCardInfoURL = '/user/my-card/payscribe'.addBaseURl();
+  static String payScribeCardDetailsURL = '/user/my-card/payscribe/details?card_id='.addDBaseURl();
+  static String payScribeCardBlockURL = '/user/my-card/payscribe/block'.addBaseURl();
+  static String payScribeCardUnBlockURL = '/user/my-card/payscribe/unblock'.addBaseURl();
+  static String payScribeCardMakeOrRemoveDefaultFundURL = '/user/my-card/payscribe/make-remove/default'.addBaseURl();
+  static String payScribeCreateCardURL = '/user/my-card/payscribe/create'.addBaseURl();
   static String payScribeCardTransactionURL = '/user/my-card/transaction?card_id='.addDBaseURl();
 
   // static String receiveMoneyURL = '/user/receive-money'.addBaseURl();

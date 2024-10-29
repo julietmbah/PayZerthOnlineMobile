@@ -102,7 +102,7 @@ class PayScribeAddFundController extends GetxController {
 
     update();
 
-    await ApiServices.sudoCreateCardApi(body: inputBody).then((value) {
+    await ApiServices.payScribeCreateCardApi(body: inputBody).then((value) {
       _cardCreateData = value!;
 
       CustomSnackBar.success(_cardCreateData.message.success.first);
