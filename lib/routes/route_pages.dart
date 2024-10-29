@@ -15,6 +15,8 @@ import 'package:qrpay/views/categories/send_money/send_money_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/add_fund_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/card_details_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/fund_preview_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_add_fund_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_card_details_screen.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_preview_screen.dart';
 import 'package:qrpay/views/drawer/bill_payment_log_screen.dart';
 import 'package:qrpay/views/drawer/change_password_screen.dart';
@@ -206,6 +208,16 @@ class RoutePageList {
       name: Routes.sudoAddFuncCardScreen,
       page: () => SudoAddFundScreen(appBarTitle: Strings.addFund),
     ),
+
+    // TODO: Review
+    GetPage(
+      name: Routes.payScribeCreateCardScreen,
+      page: () => PayScribeAddFundScreen(appBarTitle: Strings.createCard),
+    ),
+    GetPage(
+      name: Routes.payScribeAddFuncCardScreen,
+      page: () => PayScribeAddFundScreen(appBarTitle: Strings.addFund),
+    ),
     GetPage(
       name: Routes.addFundPreviewScreen,
       page: () => const AddFundPreviewScreen(),
@@ -271,8 +283,7 @@ class RoutePageList {
       name: Routes.transactionLogScreen,
       page: () => TransactionLogScreen(),
     ),
-    GetPage(
-        name: Routes.giftCardLogScreen, page: () => const GiftCardLogScreen()),
+    GetPage(name: Routes.giftCardLogScreen, page: () => const GiftCardLogScreen()),
     GetPage(
       name: Routes.billPaymentLogScreen,
       page: () => BillPaymentLogScreen(),
@@ -347,6 +358,11 @@ class RoutePageList {
     GetPage(
       name: Routes.sudoCardDetailsScreen,
       page: () => SudoCardDetailsScreen(),
+    ),
+
+    GetPage(
+      name: Routes.payScribeCardDetailsScreen,
+      page: () => PayScribeCardDetailsScreen(),
     ),
 
     GetPage(

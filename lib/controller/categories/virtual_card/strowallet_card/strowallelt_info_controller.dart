@@ -48,12 +48,11 @@ class VirtualStrowalletCardController extends GetxController {
   List<MainUserWallet> walletsList = [];
 
   @override
-  void onInit() {
-    if (LocalStorages.getCardType() == 'strowallet') {
-      getStrowalletCardData();
-    }
-
+  void onInit() async {
     super.onInit();
+    if (LocalStorages.getCardType() == 'strowallet') {
+      await getStrowalletCardData();
+    }
   }
 
   changeIndicator(int value) {
@@ -70,7 +69,9 @@ class VirtualStrowalletCardController extends GetxController {
     _isLoading.value = true;
     update();
 
-    await StrowalletApiServices.strowalletCardInfoApi().then((value) {
+    try {
+      final value = await StrowalletApiServices.strowalletCardInfoApi();
+      // log.e("here ${value?.message.success}");
       _strowalletCardModel = value!;
 
       if (_strowalletCardModel.data.myCards.isNotEmpty) {
@@ -78,8 +79,7 @@ class VirtualStrowalletCardController extends GetxController {
       }
       limitMin.value = _strowalletCardModel.data.cardCharge.minLimit;
       limitMax.value = _strowalletCardModel.data.cardCharge.maxLimit;
-      selectedSupportedCurrency.value =
-          _strowalletCardModel.data.supportedCurrency.first;
+      selectedSupportedCurrency.value = _strowalletCardModel.data.supportedCurrency.first;
       for (var v in _strowalletCardModel.data.supportedCurrency) {
         supportedCurrencyList.add(
           SupportedCurrency(
@@ -96,8 +96,7 @@ class VirtualStrowalletCardController extends GetxController {
           ),
         );
       }
-      selectMainWallet.value =
-          walletsController.walletsInfoModel.data.userWallets.first;
+      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
       for (var element in walletsController.walletsInfoModel.data.userWallets) {
         walletsList.add(
           MainUserWallet(
@@ -109,9 +108,9 @@ class VirtualStrowalletCardController extends GetxController {
       }
       _calculation();
       update();
-    }).catchError((onError) {
+    } catch (onError) {
       log.e(onError);
-    });
+    }
 
     _isLoading.value = false;
     update();
@@ -160,8 +159,7 @@ class VirtualStrowalletCardController extends GetxController {
       "zip_code": zipcodeController.text,
       "name_on_card": cardHolderNameController.text,
     };
-    await StrowalletApiServices.strowalletBuyCardApi(body: inputBody)
-        .then((value) {
+    await StrowalletApiServices.strowalletBuyCardApi(body: inputBody).then((value) {
       _buyCardModel = value!;
       StatusScreen.show(
         context: context,
@@ -193,8 +191,7 @@ class VirtualStrowalletCardController extends GetxController {
     }
 
     percentCharge.value = ((amount / 100) * data.percentCharge);
-    totalCharge.value =
-        double.parse(data.fixedCharge.toString()) + percentCharge.value;
+    totalCharge.value = double.parse(data.fixedCharge.toString()) + percentCharge.value;
     totalPay.value = amount + totalCharge.value;
   }
 
@@ -227,11 +224,9 @@ class VirtualStrowalletCardController extends GetxController {
 
     update();
 
-    await StrowalletApiServices.strowalletCardMakeOrRemoveDefaultApi(
-            body: inputBody)
-        .then((value) {
+    await StrowalletApiServices.strowalletCardMakeOrRemoveDefaultApi(body: inputBody).then((value) async {
       _cardDefaultModel = value!;
-      getStrowalletCardData();
+      await getStrowalletCardData();
       update();
     }).catchError((onError) {
       log.e(onError);
@@ -255,9 +250,7 @@ class VirtualStrowalletCardController extends GetxController {
     }
 
     percentCharge.value = ((amount / 100) * data.percentCharge);
-    totalCharge.value = (double.parse(data.fixedCharge.toString()) *
-            selectedSupportedCurrency.value!.rate) +
-        percentCharge.value;
+    totalCharge.value = (double.parse(data.fixedCharge.toString()) * selectedSupportedCurrency.value!.rate) + percentCharge.value;
 
     totalPay.value = amount + totalCharge.value;
   }

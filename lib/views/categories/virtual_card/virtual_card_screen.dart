@@ -36,6 +36,8 @@ class VirtualCardScreen extends StatelessWidget {
               Get.toNamed(Routes.sudoCreateCardScreen);
             } else if (LocalStorages.getCardType() == 'flutterwave') {
               Get.toNamed(Routes.buyCardScreen);
+            } else if (LocalStorages.getCardType() == 'paystripe') {
+              Get.toNamed(Routes.payScribeCreateCardScreen);
             }
           },
           actionIcon: Icons.add_circle_outline_outlined,

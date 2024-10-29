@@ -85,19 +85,19 @@ class Routes {
   static const String updateKycScreen = '/updateKycScreen';
   static const String paypalWebPaymentScreen = '/webPaymentScreen';
   static const String flutterWaveWebPaymentScreen = '/webPaymentScreen2';
-  static const String sendMoneyStripeAnimatedScreen =
-      '/sendMoneyStripeAnimatedScreen';
+  static const String sendMoneyStripeAnimatedScreen = '/sendMoneyStripeAnimatedScreen';
   static const String razorPayScreen = '/razorPayScreen';
-  static const String sendMoneyManualPaymentScreen =
-      '/sendMoneyManualPaymentScreen';
-  static const String withdrawManualPaymentScreen =
-      '/moneyOutManualPaymentScreen';
+  static const String sendMoneyManualPaymentScreen = '/sendMoneyManualPaymentScreen';
+  static const String withdrawManualPaymentScreen = '/moneyOutManualPaymentScreen';
   static const String withdrawFlutterwaveScreen = '/withdrawFlutterwaveScreen';
 
   static const String emailVerificationScreen = '/smsVerificationScreen';
   static const String sudoCardDetailsScreen = '/sudoCardDetailsScreen';
   static const String sudoCreateCardScreen = '/sudoCreateCardScreen';
   static const String sudoAddFuncCardScreen = '/sudoAddFuncCardScreen';
+  static const String payScribeCardDetailsScreen = '/payScribeCardDetailsScreen';
+  static const String payScribeCreateCardScreen = '/payScribeCreateCardScreen';
+  static const String payScribeAddFuncCardScreen = '/payScribeAddFuncCardScreen';
   static const String stripeWebPaymentScreen = '/stripeWebPaymentScreen';
   static const String sslWebPaymentScreen = '/sslWebPaymentScreen';
   static const String coinGatePaymentScreen = '/coinGatePaymentScreen';
@@ -109,19 +109,15 @@ class Routes {
   static const String requestMoneyQRCodeScreen = '/requestMoneyQRCodeScreen';
   static const String requestMoneyLogScreen = '/requestMoneyLogScreen';
   static const String tatumPaymentScreen = '/tatumPaymentScreen';
-  static const String perfectMoneyWebPaymentScreen =
-      '/perfectMoneyWebPaymentScreen';
+  static const String perfectMoneyWebPaymentScreen = '/perfectMoneyWebPaymentScreen';
   //>>>> agent
   static const String agentMoneyOutScreen = '/agentMoneyOutScreen';
-  static const String agentMoneyScreenPreviewScreen =
-      '/agentMoneyScreenPreviewScreen';
+  static const String agentMoneyScreenPreviewScreen = '/agentMoneyScreenPreviewScreen';
   static const String qRCodeAgentMoneyOutScreen = '/qRCodeAgentMoneyOutScreen';
 
   // Strowallet screen
-  static const String strowalletCardDetailsScreen =
-      '/strowalletCardDetailsScreen';
-  static const String strowalletTransactionHistoryScreen =
-      '/strowalletTransactionHistoryScreen';
+  static const String strowalletCardDetailsScreen = '/strowalletCardDetailsScreen';
+  static const String strowalletTransactionHistoryScreen = '/strowalletTransactionHistoryScreen';
   static const String strowalletAddFundScreen = '/strowalletAddFundScreen';
   static const String crateStrowalletScreen = '/crateStrowalletScreen';
 
@@ -133,6 +129,5 @@ class Routes {
   // Exchange money
   static const String moneyExchange = '/moneyExchange';
   static const String paystackScreen = '/paystackScreen';
-  static const String exchangeMoneyPreviewScreen =
-      '/exchangeMoneyPreviewScreen';
+  static const String exchangeMoneyPreviewScreen = '/exchangeMoneyPreviewScreen';
 }

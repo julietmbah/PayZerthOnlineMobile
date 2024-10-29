@@ -16,9 +16,7 @@ class StrowalletCardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => controller.isLoading
-          ? const CustomLoadingAPI()
-          : _bodyWidget(context),
+      () => controller.isLoading ? const CustomLoadingAPI() : _bodyWidget(context),
     );
   }
 
@@ -50,15 +48,11 @@ class StrowalletCardScreen extends StatelessWidget {
                   StrowalletSlider(),
                   verticalSpace(Dimensions.heightSize * 0.5),
                   Visibility(
-                    visible:
-                        controller.strowalletCardModel.data.myCards.isNotEmpty,
+                    visible: controller.strowalletCardModel.data.myCards.isNotEmpty,
                     child: GridView.count(
                         physics: const NeverScrollableScrollPhysics(),
                         scrollDirection: Axis.vertical,
-                        crossAxisCount:
-                            controller.strowalletCardModel.data.cardCreateAction
-                                ? 5
-                                : 4,
+                        crossAxisCount: controller.strowalletCardModel.data.cardCreateAction ? 5 : 4,
                         mainAxisSpacing: 10,
                         childAspectRatio: 0.5,
                         shrinkWrap: true,
@@ -66,24 +60,20 @@ class StrowalletCardScreen extends StatelessWidget {
                           CategoriesWidget(
                               icon: Assets.icon.details,
                               text: Strings.details,
-                              onTap: () {
-                                controller.getStrowalletCardData();
-                                if (controller.strowalletCardModel.data.myCards
-                                    .isNotEmpty) {
-                                  Get.toNamed(
-                                      Routes.strowalletCardDetailsScreen);
+                              onTap: () async {
+                                await controller.getStrowalletCardData();
+                                if (controller.strowalletCardModel.data.myCards.isNotEmpty) {
+                                  Get.toNamed(Routes.strowalletCardDetailsScreen);
                                 } else {
-                                  CustomSnackBar.error(
-                                      Strings.youDonNotBuyCard);
+                                  CustomSnackBar.error(Strings.youDonNotBuyCard);
                                 }
                               }),
                           CategoriesWidget(
                               icon: Assets.icon.fund,
                               text: Strings.fund,
-                              onTap: () {
-                                controller.getStrowalletCardData();
-                                if (controller.strowalletCardModel.data.myCards
-                                    .isNotEmpty) {
+                              onTap: () async {
+                                await controller.getStrowalletCardData();
+                                if (controller.strowalletCardModel.data.myCards.isNotEmpty) {
                                   Get.toNamed(Routes.strowalletAddFundScreen);
                                 } else {
                                   CustomSnackBar.error(
@@ -96,26 +86,12 @@ class StrowalletCardScreen extends StatelessWidget {
                                 ? const CustomLoadingAPI()
                                 : CategoriesWidget(
                                     icon: Assets.icon.torch,
-                                    text: controller
-                                            .strowalletCardModel
-                                            .data
-                                            .myCards[controller
-                                                .dashboardController
-                                                .current
-                                                .value]
-                                            .isDefault
+                                    text: controller.strowalletCardModel.data.myCards[controller.dashboardController.current.value].isDefault
                                         ? Strings.removeDefault
                                         : Strings.makeDefault,
                                     onTap: () {
                                       controller.makeCardDefaultProcess(
-                                        controller
-                                            .strowalletCardModel
-                                            .data
-                                            .myCards[controller
-                                                .dashboardController
-                                                .current
-                                                .value]
-                                            .cardId,
+                                        controller.strowalletCardModel.data.myCards[controller.dashboardController.current.value].cardId,
                                       );
                                     },
                                   ),
@@ -123,12 +99,10 @@ class StrowalletCardScreen extends StatelessWidget {
                           CategoriesWidget(
                             icon: Assets.icon.transaction,
                             text: Strings.transaction,
-                            onTap: () {
-                              controller.getStrowalletCardData();
-                              if (controller.strowalletCardModel.data.myCards
-                                  .isNotEmpty) {
-                                Get.toNamed(
-                                    Routes.strowalletTransactionHistoryScreen);
+                            onTap: () async {
+                              await controller.getStrowalletCardData();
+                              if (controller.strowalletCardModel.data.myCards.isNotEmpty) {
+                                Get.toNamed(Routes.strowalletTransactionHistoryScreen);
                               } else {
                                 CustomSnackBar.error(
                                   Strings.youDonNotBuyCard,
@@ -136,8 +110,7 @@ class StrowalletCardScreen extends StatelessWidget {
                               }
                             },
                           ),
-                          if (controller
-                              .strowalletCardModel.data.cardCreateAction) ...[
+                          if (controller.strowalletCardModel.data.cardCreateAction) ...[
                             CategoriesWidget(
                               icon: Assets.icon.buyGift,
                               text: Strings.createCard,
@@ -151,9 +124,7 @@ class StrowalletCardScreen extends StatelessWidget {
                 ],
               ),
             ),
-            if (controller.strowalletCardModel.data.myCards.isEmpty) ...[
-              _createCardWidget(context)
-            ],
+            if (controller.strowalletCardModel.data.myCards.isEmpty) ...[_createCardWidget(context)],
           ],
         ),
         _draggableSheet(context),
@@ -208,11 +179,9 @@ class StrowalletCardScreen extends StatelessWidget {
                         payableAmount: data[index].payable,
                         amount: data[index].requestAmount,
                         title: data[index].transactionType,
-                        dateText:
-                            controller.getDay(data[index].dateTime.toString()),
+                        dateText: controller.getDay(data[index].dateTime.toString()),
                         transaction: data[index].trx,
-                        monthText: controller
-                            .getMonth(data[index].dateTime.toString()),
+                        monthText: controller.getMonth(data[index].dateTime.toString()),
                       );
                     },
                   ),
