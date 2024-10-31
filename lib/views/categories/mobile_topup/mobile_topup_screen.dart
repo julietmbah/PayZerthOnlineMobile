@@ -1,10 +1,12 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/utils/custom_switch_loading_api.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/widgets/dropdown/custom_mainwallets_input_drop_down.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
@@ -19,10 +21,23 @@ import '../../../widgets/inputs/primary_text_input_widget.dart';
 import '../../../widgets/inputs/top_up_phone_number_with_contry_code_input.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 
-class MobileTopUpScreen extends StatelessWidget {
+class MobileTopUpScreen extends StatefulWidget {
+  const MobileTopUpScreen({super.key});
+
+  @override
+  State<MobileTopUpScreen> createState() => _MobileTopUpScreenState();
+}
+
+class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
   final controller = Get.put(MobileTopupController());
 
-  MobileTopUpScreen({super.key});
+  Rx<MainUserWallet?>? selectedWallet;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedWallet = null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +45,7 @@ class MobileTopUpScreen extends StatelessWidget {
       mobileScaffold: Scaffold(
         appBar: const AppBarWidget(text: Strings.mobileTopUp),
         body: Obx(
-          () => controller.isLoading
-              ? const CustomLoadingAPI()
-              : _bodyWidget(context),
+          () => controller.isLoading ? const CustomLoadingAPI() : _bodyWidget(context),
         ),
       ),
     );
@@ -45,17 +58,40 @@ class MobileTopUpScreen extends StatelessWidget {
       ),
       physics: const BouncingScrollPhysics(),
       children: [
-        _selectedTopUpType(context),
-        if (controller.selectTopUpType.value == "AUTOMATIC") ...[
-          _automaticInputWidget(context),
-        ] else if (controller.selectTopUpType.value == "MANUAL") ...[
-          _inputWidget(context),
+        CustomTitleHeadingWidget(
+          text: "Select Wallet",
+          style: CustomStyle.darkHeading4TextStyle.copyWith(
+            fontWeight: FontWeight.w600,
+            color: Get.isDarkMode ? CustomColor.primaryDarkTextColor.withOpacity(0.7) : CustomColor.primaryTextColor,
+          ),
+        ),
+        verticalSpace(Dimensions.heightSize * 0.5),
+        CustomMainWalletDropDown(
+          itemsList: controller.userWallets,
+          selectMethod: RxString(selectedWallet?.value?.title ?? ""),
+          onChanged: ((value) async {
+            if (value != null) {
+              final mainUserWallet = value;
+              await controller.updateTopUpInfoData(mainUserWallet: mainUserWallet);
+              setState(() {
+                selectedWallet = Rx<MainUserWallet>(mainUserWallet);
+              });
+            }
+          }),
+        ),
+        const SizedBox(height: 10),
+        if (selectedWallet != null) ...[
+          _selectedTopUpType(context),
+          if (controller.selectTopUpType.value == "AUTOMATIC") ...[
+            _automaticInputWidget(context),
+          ] else if (controller.selectTopUpType.value == "MANUAL") ...[
+            _inputWidget(context),
+          ],
+          if (controller.selectTopUpType.value == "MANUAL" || controller.selectTopUpType.value == "AUTOMATIC") ...[
+            _buttonWidget(context),
+          ],
+          const BannerAdWidget(),
         ],
-        if (controller.selectTopUpType.value == "MANUAL" ||
-            controller.selectTopUpType.value == "AUTOMATIC") ...[
-          _buttonWidget(context),
-        ],
-        const BannerAdWidget(),
       ],
     );
   }
@@ -70,11 +106,9 @@ class MobileTopUpScreen extends StatelessWidget {
             ? const CustomLoadingAPI()
             : PrimaryButton(
                 title: Strings.topUpNow,
-                disable: controller.selectTopUpType.value == "AUTOMATIC" &&
-                    controller.isGettingOperator.value == false,
+                disable: controller.selectTopUpType.value == "AUTOMATIC" && controller.isGettingOperator.value == false,
                 onPressed: () {
-                  if (controller.selectTopUpType.value == "AUTOMATIC" &&
-                      controller.isGettingOperator.value == true) {
+                  if (controller.selectTopUpType.value == "AUTOMATIC" && controller.isGettingOperator.value == true) {
                     controller.mobileTopUpAutomaticProcess().then(
                           (value) => StatusScreen.show(
                             context: context,
@@ -85,13 +119,10 @@ class MobileTopUpScreen extends StatelessWidget {
                           ),
                         );
                   } else if (controller.selectTopUpType.value == "MANUAL") {
-                    controller.type.value = controller
-                        .getType(controller.billMethodselected.value)!;
+                    controller.type.value = controller.getType(controller.billMethodselected.value)!;
                     controller
                         .topUpApiProcess(
-                            amount: controller.amountController.text,
-                            number: controller.mobileNumberController.text,
-                            type: controller.type.value)
+                            amount: controller.amountController.text, number: controller.mobileNumberController.text, type: controller.type.value)
                         .then(
                           (value) => StatusScreen.show(
                             context: context,
@@ -109,9 +140,8 @@ class MobileTopUpScreen extends StatelessWidget {
   }
 
   _inputWidget(BuildContext context) {
-    int precision = controller.selectMainWallet.value!.currency.type == 'FIAT'
-        ? LocalStorages.getFiatPrecision()
-        : LocalStorages.getCryptoPrecision();
+    int precision =
+        controller.selectMainWallet.value!.currency.type == 'FIAT' ? LocalStorages.getFiatPrecision() : LocalStorages.getCryptoPrecision();
     return Container(
       margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 0.5),
       child: Column(
@@ -121,9 +151,7 @@ class MobileTopUpScreen extends StatelessWidget {
             text: Strings.mobileTopUp,
             style: CustomStyle.darkHeading4TextStyle.copyWith(
               fontWeight: FontWeight.w600,
-              color: Get.isDarkMode
-                  ? CustomColor.primaryDarkTextColor
-                  : CustomColor.primaryTextColor,
+              color: Get.isDarkMode ? CustomColor.primaryDarkTextColor : CustomColor.primaryTextColor,
             ),
           ),
           verticalSpace(Dimensions.heightSize * 0.5),
@@ -156,8 +184,7 @@ class MobileTopUpScreen extends StatelessWidget {
           Obx(
             () {
               return LimitWidget(
-                fee:
-                    '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
+                fee: '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
                 limit:
                     '${controller.limitMin.toStringAsFixed(precision)} - ${controller.limitMax.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
               );
@@ -176,9 +203,7 @@ class MobileTopUpScreen extends StatelessWidget {
           text: Strings.selectTopUpType,
           style: CustomStyle.darkHeading4TextStyle.copyWith(
             fontWeight: FontWeight.w600,
-            color: Get.isDarkMode
-                ? CustomColor.primaryDarkTextColor
-                : CustomColor.primaryTextColor,
+            color: Get.isDarkMode ? CustomColor.primaryDarkTextColor : CustomColor.primaryTextColor,
           ),
         ),
         verticalSpace(Dimensions.heightSize * 0.5),
@@ -223,8 +248,7 @@ class MobileTopUpScreen extends StatelessWidget {
           ],
           if (controller.isGettingOperator.value) ...[
             verticalSpace(Dimensions.heightSize * 0.5),
-            if (controller.detectOperatorModel.data.data!.denominationType !=
-                'FIXED')
+            if (controller.detectOperatorModel.data.data!.denominationType != 'FIXED')
               Column(
                 children: [
                   InputWithText(
@@ -244,16 +268,12 @@ class MobileTopUpScreen extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
             verticalSpace(Dimensions.heightSize * 0.7),
-            if (controller.detectOperatorModel.data.data!.denominationType ==
-                'FIXED') ...[
+            if (controller.detectOperatorModel.data.data!.denominationType == 'FIXED') ...[
               Wrap(
                 children: List.generate(
-                  controller
-                      .detectOperatorModel.data.data!.localFixedAmounts!.length,
+                  controller.detectOperatorModel.data.data!.localFixedAmounts!.length,
                   (index) {
-                    var amount = double.parse(controller.detectOperatorModel
-                        .data.data!.localFixedAmounts![index]
-                        .toString());
+                    var amount = double.parse(controller.detectOperatorModel.data.data!.localFixedAmounts![index].toString());
                     return InkWell(
                       highlightColor: Colors.transparent,
                       hoverColor: Colors.transparent,
@@ -271,18 +291,13 @@ class MobileTopUpScreen extends StatelessWidget {
                           bottom: Dimensions.marginSizeVertical * 0.4,
                         ),
                         decoration: BoxDecoration(
-                          color: controller.selectedAmount.value == index
-                              ? CustomColor.primaryLightColor
-                              : CustomColor.kDarkBlue,
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radius),
+                          color: controller.selectedAmount.value == index ? CustomColor.primaryLightColor : CustomColor.kDarkBlue,
+                          borderRadius: BorderRadius.circular(Dimensions.radius),
                         ),
                         child: Center(
                           child: TitleHeading4Widget(
                             text: amount.toString(),
-                            color: controller.selectedAmount.value != index
-                                ? CustomColor.primaryLightColor
-                                : Colors.white,
+                            color: controller.selectedAmount.value != index ? CustomColor.primaryLightColor : Colors.white,
                           ),
                         ),
                       ),
@@ -294,19 +309,14 @@ class MobileTopUpScreen extends StatelessWidget {
             Obx(
               () {
                 var data = controller.detectOperatorModel.data.data!;
-                bool isNotLocalLimit = controller.detectOperatorModel.data.data!
-                            .supportsLocalAmounts ==
-                        true &&
+                bool isNotLocalLimit = controller.detectOperatorModel.data.data!.supportsLocalAmounts == true &&
                     data.destinationCurrencyCode == data.senderCurrencyCode &&
                     data.localMinAmount == 0.0 &&
                     data.localMaxAmount == 0.0;
 
                 return LimitWidget(
-                    showLimit: controller
-                            .detectOperatorModel.data.data!.denominationType !=
-                        'FIXED',
-                    fee:
-                        '${controller.totalFee.value.toStringAsFixed(4)} ${controller.operatorCurrency.value}',
+                    showLimit: controller.detectOperatorModel.data.data!.denominationType != 'FIXED',
+                    fee: '${controller.totalFee.value.toStringAsFixed(4)} ${controller.operatorCurrency.value}',
                     limit: isNotLocalLimit
                         ? '${controller.operatorLimitMin} - ${controller.operatorLimitMax} ${controller.operatorCurrency.value}'
                         : '${controller.operatorLocalLimitMin} - ${controller.operatorLocalLimitMax} ${controller.operatorCurrency.value}');
@@ -362,23 +372,14 @@ class MobileTopUpScreen extends StatelessWidget {
           onChanged: (MainUserWallet? value) {
             controller.selectMainWallet.value = value;
             if (controller.selectTopUpType.value == "AUTOMATIC") {
-              controller.exchangeRate.value =
-                  controller.operatorRate.value / value!.currency.rate;
+              controller.exchangeRate.value = controller.operatorRate.value / value!.currency.rate;
               controller.getAutomaticFee(rate: value.currency.rate);
-              controller.operatorLimitMin.value =
-                  controller.detectOperatorModel.data.data!.minAmount! /
-                      controller.exchangeRate.value;
-              controller.operatorLimitMax.value =
-                  (controller.detectOperatorModel.data.data!.maxAmount! /
-                      controller.exchangeRate.value);
+              controller.operatorLimitMin.value = controller.detectOperatorModel.data.data!.minAmount! / controller.exchangeRate.value;
+              controller.operatorLimitMax.value = (controller.detectOperatorModel.data.data!.maxAmount! / controller.exchangeRate.value);
             } else {
               controller.getFee(rate: value!.currency.rate);
-              controller.limitMin.value =
-                  controller.topUpInfoData.data.topupCharge.minLimit *
-                      value.currency.rate;
-              controller.limitMax.value =
-                  controller.topUpInfoData.data.topupCharge.maxLimit *
-                      value.currency.rate;
+              controller.limitMin.value = controller.topUpInfoData.data.topupCharge.minLimit * value.currency.rate;
+              controller.limitMax.value = controller.topUpInfoData.data.topupCharge.maxLimit * value.currency.rate;
             }
           },
         ),

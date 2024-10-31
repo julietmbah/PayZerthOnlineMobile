@@ -53,8 +53,7 @@ class CustomDropDown<T extends DropdownModel> extends StatefulWidget {
   _CustomDropDownState<T> createState() => _CustomDropDownState<T>();
 }
 
-class _CustomDropDownState<T extends DropdownModel>
-    extends State<CustomDropDown<T>> {
+class _CustomDropDownState<T extends DropdownModel> extends State<CustomDropDown<T>> {
   T? _selectedItem;
 
   @override
@@ -87,9 +86,7 @@ class _CustomDropDownState<T extends DropdownModel>
             ? widget.border ??
                 Border.all(
                   color: widget.borderColor ??
-                      (_selectedItem != null
-                          ? CustomColor.primaryLightColor.withOpacity(0.2)
-                          : CustomColor.primaryLightColor.withOpacity(0.2)),
+                      (_selectedItem != null ? CustomColor.primaryLightColor.withOpacity(0.2) : CustomColor.primaryLightColor.withOpacity(0.2)),
                   width: 1.5,
                 )
             : null,
@@ -107,9 +104,7 @@ class _CustomDropDownState<T extends DropdownModel>
               style: CustomStyle.darkHeading3TextStyle.copyWith(
                 fontSize: Dimensions.headingTextSize3,
                 fontWeight: FontWeight.w500,
-                color: widget.isCurrencyDropDown!
-                    ? CustomColor.whiteColor
-                    : CustomColor.primaryTextColor,
+                color: widget.isCurrencyDropDown! ? CustomColor.whiteColor : CustomColor.primaryTextColor,
               ),
             ),
             value: _selectedItem,
@@ -117,10 +112,7 @@ class _CustomDropDownState<T extends DropdownModel>
               padding: const EdgeInsets.only(right: 4),
               child: Icon(
                 Icons.arrow_drop_down_rounded,
-                color: widget.dropDownIconColor ??
-                    (_selectedItem != null
-                        ? CustomColor.primaryLightColor
-                        : CustomColor.primaryLightColor),
+                color: widget.dropDownIconColor ?? (_selectedItem != null ? CustomColor.primaryLightColor : CustomColor.primaryLightColor),
               ),
             ),
             style: TextStyle(

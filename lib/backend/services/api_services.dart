@@ -1162,11 +1162,12 @@ class ApiServices {
   }
 
   /// bill pay all process
-  static Future<BillPayInfoModel?> billPayInfoAPi() async {
+  static Future<BillPayInfoModel?> billPayInfoAPi({MainUserWallet? mainUserWallet}) async {
     Map<String, dynamic>? mapResponse;
     try {
+      final billPayInfoURL = ApiEndpoint.billPayInfoURL;
       mapResponse = await ApiMethod(isBasic: false).get(
-        ApiEndpoint.billPayInfoURL,
+        billPayInfoURL,
         code: 200,
         showResult: false,
       );
@@ -1202,11 +1203,12 @@ class ApiServices {
   }
 
   /// top up all process
-  static Future<TopUpInfoModel?> topupInfoApi() async {
+  static Future<TopUpInfoModel?> topupInfoApi({MainUserWallet? mainUserWallet}) async {
     Map<String, dynamic>? mapResponse;
     try {
+      final topupInfoURL = ApiEndpoint.topupInfoURL;
       mapResponse = await ApiMethod(isBasic: false).get(
-        ApiEndpoint.topupInfoURL,
+        topupInfoURL,
         code: 200,
         showResult: false,
       );

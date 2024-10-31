@@ -52,9 +52,13 @@ class MobileTopupController extends GetxController {
   Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
   List<MainUserWallet> walletsList = [];
   @override
-  void onInit() {
-    getTopUpInfoData();
+  void onInit() async {
     super.onInit();
+    // await getTopUpInfoData();
+  }
+
+  List<MainUserWallet> get userWallets {
+    return walletsController.walletsInfoModel.data.userWallets;
   }
 
   final _isLoading = false.obs;
@@ -76,8 +80,47 @@ class MobileTopupController extends GetxController {
       getBasicData();
 
       // Get wallet information
-      selectMainWallet.value =
-          walletsController.walletsInfoModel.data.userWallets.first;
+      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
+      baseCurrency.value = _topUpInfoData.data.baseCurr;
+      limitMin.value = _topUpInfoData.data.topupCharge.minLimit;
+      limitMax.value = _topUpInfoData.data.topupCharge.maxLimit;
+      percentCharge.value = _topUpInfoData.data.topupCharge.percentCharge;
+      fixedCharge.value = _topUpInfoData.data.topupCharge.fixedCharge;
+      rate.value = _topUpInfoData.data.baseCurrRate;
+
+      billMethodselected.value = _topUpInfoData.data.topupTypes.first.name;
+      for (var element in _topUpInfoData.data.topupTypes) {
+        billList.add(element.name);
+      }
+      update();
+    }).catchError((onError) {
+      log.e(onError);
+    });
+
+    // _isLoading.value = false;
+    update();
+    return _topUpInfoData;
+  }
+
+  Future<TopUpInfoModel> updateTopUpInfoData({required MainUserWallet mainUserWallet}) async {
+    _isLoading.value = true;
+    update();
+
+    await ApiServices.topupInfoApi(mainUserWallet: mainUserWallet).then((value) async {
+      _topUpInfoData = value!;
+      await getBasicData();
+
+      // Get wallet information
+      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
       for (var element in walletsController.walletsInfoModel.data.userWallets) {
         walletsList.add(
           MainUserWallet(
@@ -118,8 +161,7 @@ class MobileTopupController extends GetxController {
     // calling  from api service
     await ApiServices.basicData().then((value) {
       _basicDataModel = value!;
-      countryCode.value =
-          _basicDataModel.data.countries.first.mobileCode.toString();
+      countryCode.value = _basicDataModel.data.countries.first.mobileCode.toString();
       isoCode.value = _basicDataModel.data.countries.first.iso2.toString();
       _isLoading.value = false;
       update();
@@ -215,10 +257,7 @@ class MobileTopupController extends GetxController {
 
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
-    value = value +
-        (double.parse(
-                amountController.text.isEmpty ? '0.0' : amountController.text) *
-            (percentCharge.value / 100));
+    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (percentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       totalFee.value = 0.0;
@@ -232,10 +271,7 @@ class MobileTopupController extends GetxController {
 
   RxDouble getAutomaticFee({required double rate}) {
     double value = fixedCharge.value * rate;
-    value = value +
-        (double.parse(
-                amountController.text.isEmpty ? '0.0' : amountController.text) *
-            (operatorPercentCharge.value / 100));
+    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (operatorPercentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       operatorTotalFee.value = 0.0;

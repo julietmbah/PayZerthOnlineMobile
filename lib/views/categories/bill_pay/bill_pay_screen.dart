@@ -5,12 +5,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
+import 'package:qrpay/widgets/dropdown/custom_mainwallets_input_drop_down.dart';
 import 'package:qrpay/widgets/dropdown/input_dropdown.dart';
 import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
@@ -27,19 +29,35 @@ import '../../../widgets/inputs/primary_text_input_widget.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 import '../../../widgets/text_labels/custom_title_heading_widget.dart';
 
-class BillPayScreen extends StatelessWidget {
-  BillPayScreen({super.key});
+class BillPayScreen extends StatefulWidget {
+  const BillPayScreen({super.key});
 
-  final controller = Get.put(BillPayController());
+  @override
+  State<BillPayScreen> createState() => _BillPayScreenState();
+}
+
+class _BillPayScreenState extends State<BillPayScreen> {
+  late BillPayController controller;
+  late final WalletsController walletsController;
+
+  Rx<MainUserWallet?>? selectedWallet;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedWallet = null;
+    walletsController = Get.find<WalletsController>();
+    controller = Get.put(BillPayController());
+  }
 
   @override
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
         appBar: const AppBarWidget(text: Strings.billPay),
-        body: Obx(() => controller.isLoading
-            ? const CustomLoadingAPI()
-            : _bodyWidget(context)),
+        body: Obx(
+          () => (controller.isLoading) ? const CustomLoadingAPI() : _bodyWidget(context),
+        ),
       ),
     );
   }
@@ -47,12 +65,58 @@ class BillPayScreen extends StatelessWidget {
   _bodyWidget(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () async {
-        controller.getBillPayInfoData();
+        final mainUserWallet = selectedWallet?.value;
+        if (mainUserWallet != null) {
+          await controller.updateBillPayInfoData(mainUserWallet: mainUserWallet);
+        }
       },
       child: ListView(
         padding: EdgeInsets.symmetric(
           horizontal: Dimensions.marginSizeHorizontal,
         ),
+        children: [
+          CustomTitleHeadingWidget(
+            text: "Select Wallet",
+            style: CustomStyle.darkHeading4TextStyle.copyWith(
+              fontWeight: FontWeight.w600,
+              color: Get.isDarkMode ? CustomColor.primaryDarkTextColor.withOpacity(0.7) : CustomColor.primaryTextColor,
+            ),
+          ),
+          verticalSpace(Dimensions.heightSize * 0.5),
+          CustomMainWalletDropDown(
+            itemsList: walletsController.walletsInfoModel.data.userWallets,
+            selectMethod: RxString(selectedWallet?.value?.title ?? ""),
+            onChanged: ((value) async {
+              if (value != null) {
+                final mainUserWallet = value;
+                await controller.updateBillPayInfoData(mainUserWallet: mainUserWallet);
+                setState(() {
+                  selectedWallet = Rx<MainUserWallet>(mainUserWallet);
+                });
+              }
+            }),
+          ),
+          if (selectedWallet != null) BillPayListWidget(selectedWallet: selectedWallet),
+        ],
+      ),
+    );
+  }
+}
+
+class BillPayListWidget extends StatelessWidget {
+  BillPayListWidget({
+    super.key,
+    required this.selectedWallet,
+  });
+
+  final Rx<MainUserWallet?>? selectedWallet;
+  final BillPayController controller = Get.find<BillPayController>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Visibility(
+      visible: selectedWallet != null,
+      child: Column(
         children: [
           _inputWidget(context),
           _buttonWidget(context),
@@ -64,137 +128,136 @@ class BillPayScreen extends StatelessWidget {
 
   // Drop down input, bill number input ,and amount input
   _inputWidget(BuildContext context) {
-    int precision = controller.selectMainWallet.value!.currency.type == 'FIAT'
-        ? LocalStorages.getFiatPrecision()
-        : LocalStorages.getCryptoPrecision();
+    int precision =
+        controller.selectMainWallet.value!.currency.type == 'FIAT' ? LocalStorages.getFiatPrecision() : LocalStorages.getCryptoPrecision();
     return Container(
-      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 1.5),
+      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 0.8),
       child: Column(
         crossAxisAlignment: crossStart,
         children: [
-          CustomTitleHeadingWidget(
-            text: Strings.billType.tr,
-            style: CustomStyle.darkHeading4TextStyle.copyWith(
-              fontWeight: FontWeight.w600,
-              color: Get.isDarkMode
-                  ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
-                  : CustomColor.primaryTextColor,
-            ),
-          ),
-          verticalSpace(Dimensions.heightSize * 0.5),
-          CustomInputDropDown(
-            itemsList: controller.billList,
-            selectMethod: controller.billMethodselected,
-            onChanged: ((v) {
-              controller.billMethodselected.value = v!.name!;
-              controller.automaticCharge.value = v.localTransactionFee!;
-              controller.automaticMin.value = v.minLocalTransactionAmount!;
-              controller.automaticMax.value = v.maxLocalTransactionAmount!;
-              // Rate & currency get
-              controller.automaticRate.value = v.receiverCurrencyRate!;
-              controller.automaticSelectedCurrency.value =
-                  v.receiverCurrencyCode!;
-              controller.getExchangeRate(r: v.receiverCurrencyRate);
-              if (v.itemType == "AUTOMATIC") {
-                controller.isAutomatic.value = true;
-                controller.exchangeRateUpdate();
-                controller.getAutomaticFee();
-              } else {
-                controller.isAutomatic.value = false;
-                controller.getFee(rate: controller.rate.value);
-              }
-            }),
-          ),
-          verticalSpace(Dimensions.heightSize),
-          _billMonthWidget(context),
-          //bill number input
-          PrimaryInputWidget(
-            controller: controller.billNumberController,
-            hint: Strings.enterBillNumber.tr,
-            label: Strings.billNumber,
-          ),
-          verticalSpace(Dimensions.heightSize),
-          PrimaryTextInputWidget(
-            controller: controller.amountController,
-            hint: Strings.zero00,
-            labelText: Strings.amount,
-            onChanged: (v) {
-              if (controller.isAutomatic.value) {
-                controller.exchangeRateUpdate();
-                controller.getAutomaticFee();
-              } else {
-                controller.getFee(rate: controller.rate.value);
-              }
-            },
-            suffixIcon: Container(
-              height: Dimensions.inputBoxHeight,
-              alignment: Alignment.center,
-              width: Dimensions.widthSize * 7.5,
-              decoration: BoxDecoration(
-                color: CustomColor.primaryLightColor,
-                borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(Dimensions.radius * 0.5),
-                  bottomRight: Radius.circular(Dimensions.radius * 0.5),
-                ),
+          if (selectedWallet != null) ...[
+            CustomTitleHeadingWidget(
+              text: Strings.billType.tr,
+              style: CustomStyle.darkHeading4TextStyle.copyWith(
+                fontWeight: FontWeight.w600,
+                color: Get.isDarkMode ? CustomColor.primaryDarkTextColor.withOpacity(0.7) : CustomColor.primaryTextColor,
               ),
-              child: Obx(
-                () => DropdownButton<MainUserWallet>(
-                  hint: Text(
-                    controller.selectMainWallet.value!.currency.code,
-                    style: GoogleFonts.inter(
-                      color: CustomColor.whiteColor,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  iconEnabledColor: CustomColor.whiteColor,
-                  iconSize: Dimensions.heightSize * 1.5,
-                  dropdownColor: CustomColor.primaryLightColor,
-                  underline: Container(),
-                  items: controller.walletsList
-                      .map<DropdownMenuItem<MainUserWallet>>(
-                    (value) {
-                      return DropdownMenuItem<MainUserWallet>(
-                        value: value,
-                        child: Text(
-                          value.currency.code,
-                          style: GoogleFonts.inter(
-                            color: CustomColor.whiteColor,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      );
-                    },
-                  ).toList(),
-                  onChanged: (MainUserWallet? value) {
-                    controller.selectMainWallet.value = value!;
-                    controller.rate.value = value.currency.rate;
+            ),
+            verticalSpace(Dimensions.heightSize * 0.5),
+            CustomInputDropDown(
+              itemsList: controller.billList,
+              selectMethod: controller.billMethodselected,
+              onChanged: ((vd) {
+                final billType = vd;
+                if (billType != null) {
+                  controller.billMethodselected.value = billType.name!;
+                  controller.automaticCharge.value = billType.localTransactionFee!;
+                  controller.automaticMin.value = billType.minLocalTransactionAmount!;
+                  controller.automaticMax.value = billType.maxLocalTransactionAmount!;
+                  // Rate & currency get
+                  controller.automaticRate.value = billType.receiverCurrencyRate!;
+                  controller.automaticSelectedCurrency.value = billType.receiverCurrencyCode!;
+                  controller.getExchangeRate(r: billType.receiverCurrencyRate);
+                  if (billType.itemType == "AUTOMATIC") {
+                    controller.isAutomatic.value = true;
                     controller.exchangeRateUpdate();
-                    controller.getFee(rate: value.currency.rate);
                     controller.getAutomaticFee();
-                  },
+                  } else {
+                    controller.isAutomatic.value = false;
+                    controller.getFee(rate: controller.rate.value);
+                  }
+                }
+              }),
+            ),
+            verticalSpace(Dimensions.heightSize),
+            _billMonthWidget(context),
+            //bill number input
+            PrimaryInputWidget(
+              controller: controller.billNumberController,
+              hint: Strings.enterBillNumber.tr,
+              label: Strings.billNumber,
+            ),
+            verticalSpace(Dimensions.heightSize),
+
+            PrimaryTextInputWidget(
+              controller: controller.amountController,
+              hint: Strings.zero00,
+              labelText: Strings.amount,
+              onChanged: (v) {
+                if (controller.isAutomatic.value) {
+                  controller.exchangeRateUpdate();
+                  controller.getAutomaticFee();
+                } else {
+                  controller.getFee(rate: controller.rate.value);
+                }
+              },
+              suffixIcon: Container(
+                height: Dimensions.inputBoxHeight,
+                alignment: Alignment.center,
+                width: Dimensions.widthSize * 7.5,
+                decoration: BoxDecoration(
+                  color: CustomColor.primaryLightColor,
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(Dimensions.radius * 0.5),
+                    bottomRight: Radius.circular(Dimensions.radius * 0.5),
+                  ),
+                ),
+                child: Obx(
+                  () => DropdownButton<MainUserWallet>(
+                    hint: Text(
+                      controller.selectMainWallet.value!.currency.code,
+                      style: GoogleFonts.inter(
+                        color: CustomColor.whiteColor,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    iconEnabledColor: CustomColor.whiteColor,
+                    iconSize: Dimensions.heightSize * 1.5,
+                    dropdownColor: CustomColor.primaryLightColor,
+                    underline: Container(),
+                    items: controller.walletsList.map<DropdownMenuItem<MainUserWallet>>(
+                      (value) {
+                        return DropdownMenuItem<MainUserWallet>(
+                          value: value,
+                          child: Text(
+                            value.currency.code,
+                            style: GoogleFonts.inter(
+                              color: CustomColor.whiteColor,
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        );
+                      },
+                    ).toList(),
+                    onChanged: (MainUserWallet? value) {
+                      controller.selectMainWallet.value = value!;
+                      controller.rate.value = value.currency.rate;
+                      controller.exchangeRateUpdate();
+                      controller.getFee(rate: value.currency.rate);
+                      controller.getAutomaticFee();
+                    },
+                  ),
                 ),
               ),
             ),
-          ),
 
-          Obx(
-            () {
-              return controller.isAutomatic.value
-                  ? LimitWidget(
-                      fee:
-                          '${controller.automaticTotalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
-                      limit:
-                          '${controller.automaticLimitMin.value.toStringAsFixed(precision)} - ${controller.automaticLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}')
-                  : LimitWidget(
-                      fee:
-                          '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
-                      limit:
-                          '${controller.manualLimitMin.value.toStringAsFixed(precision)} - ${controller.manualLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
-                    );
-            },
-          ),
+            Obx(
+              () {
+                return controller.isAutomatic.value
+                    ? LimitWidget(
+                        fee: '${controller.automaticTotalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
+                        limit:
+                            '${controller.automaticLimitMin.value.toStringAsFixed(precision)} - ${controller.automaticLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}')
+                    : LimitWidget(
+                        fee: '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
+                        limit:
+                            '${controller.manualLimitMin.value.toStringAsFixed(precision)} - ${controller.manualLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
+                      );
+              },
+            ),
+          ]
         ],
       ),
     );
@@ -210,13 +273,10 @@ class BillPayScreen extends StatelessWidget {
           : PrimaryButton(
               title: Strings.payBill.tr,
               onPressed: () async {
-                controller.type.value =
-                    controller.getType(controller.billMethodselected.value)!;
+                controller.type.value = controller.getType(controller.billMethodselected.value)!;
                 controller
                     .billPayApiProcess(
-                        amount: controller.amountController.text,
-                        billNumber: controller.billNumberController.text,
-                        type: controller.type.value)
+                        amount: controller.amountController.text, billNumber: controller.billNumberController.text, type: controller.type.value)
                     .then(
                       (value) => StatusScreen.show(
                         context: context,
@@ -239,9 +299,7 @@ class BillPayScreen extends StatelessWidget {
           text: Strings.billMonths.tr,
           style: CustomStyle.darkHeading4TextStyle.copyWith(
             fontWeight: FontWeight.w600,
-            color: Get.isDarkMode
-                ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
-                : CustomColor.primaryTextColor,
+            color: Get.isDarkMode ? CustomColor.primaryDarkTextColor.withOpacity(0.7) : CustomColor.primaryTextColor,
           ),
         ),
         verticalSpace(Dimensions.heightSize * 0.5),
