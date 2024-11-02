@@ -130,4 +130,7 @@ class Routes {
   static const String moneyExchange = '/moneyExchange';
   static const String paystackScreen = '/paystackScreen';
   static const String exchangeMoneyPreviewScreen = '/exchangeMoneyPreviewScreen';
+
+  // Bank Account
+  static const String bankAccount = '/bankAccount';
 }

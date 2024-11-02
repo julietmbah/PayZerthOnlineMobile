@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
+import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/admob/interstitial_ad_widget.dart';
@@ -93,63 +94,149 @@ class DashboardScreen extends StatelessWidget {
         children: List.generate(controller.categoriesData.length > 8 ? 8 : controller.categoriesData.length, (index) {
           if (controller.categoriesData.length > 8 && index == 7) {
             return CategoriesWidget(
-                onTap: () {
-                  showModalBottomSheet(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return Padding(
-                        padding: EdgeInsets.only(
-                          left: Dimensions.marginSizeHorizontal,
-                          right: Dimensions.marginSizeVertical,
-                        ),
-                        child: Column(
-                          mainAxisSize: mainMin,
-                          children: [
-                            Container(
-                              width: Dimensions.widthSize * 4.5,
-                              height: Dimensions.heightSize * 0.55,
-                              margin: EdgeInsets.only(
-                                top: Dimensions.heightSize,
-                                bottom: Dimensions.heightSize * 1.5,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(
-                                  Dimensions.radius,
-                                ),
-                                color: Colors.grey.shade400,
-                              ),
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        left: Dimensions.marginSizeHorizontal,
+                        right: Dimensions.marginSizeVertical,
+                      ),
+                      child: Column(
+                        mainAxisSize: mainMin,
+                        children: [
+                          Container(
+                            width: Dimensions.widthSize * 4.5,
+                            height: Dimensions.heightSize * 0.55,
+                            margin: EdgeInsets.only(
+                              top: Dimensions.heightSize,
+                              bottom: Dimensions.heightSize * 1.5,
                             ),
-                            GridView.count(
-                              padding: const EdgeInsets.only(),
-                              physics: const NeverScrollableScrollPhysics(),
-                              scrollDirection: Axis.vertical,
-                              crossAxisCount: 4,
-                              crossAxisSpacing: 4.0,
-                              mainAxisSpacing: 10.0,
-                              childAspectRatio: 0.8,
-                              shrinkWrap: true,
-                              children: List.generate(
-                                controller.categoriesData.length - 7,
-                                (index) {
-                                  final adjustedIndex = index + 7;
-                                  return CategoriesWidget(
-                                    onTap: controller.categoriesData[adjustedIndex].onTap,
-                                    icon: controller.categoriesData[adjustedIndex].icon,
-                                    text: controller.categoriesData[adjustedIndex].text,
-                                  );
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                Dimensions.radius,
+                              ),
+                              color: Colors.grey.shade400,
+                            ),
+                          ),
+                          GridView.count(
+                            padding: const EdgeInsets.only(),
+                            physics: const NeverScrollableScrollPhysics(),
+                            scrollDirection: Axis.vertical,
+                            crossAxisCount: 4,
+                            crossAxisSpacing: 4.0,
+                            mainAxisSpacing: 10.0,
+                            childAspectRatio: 0.8,
+                            shrinkWrap: true,
+                            children: List.generate(
+                              controller.categoriesData.length - 7,
+                              (index) {
+                                final adjustedIndex = index + 7;
+                                return CategoriesWidget(
+                                  onTap: controller.categoriesData[adjustedIndex].onTap,
+                                  icon: controller.categoriesData[adjustedIndex].icon,
+                                  text: controller.categoriesData[adjustedIndex].text,
+                                );
+                              },
+                            ),
+                          ),
+                          verticalSpace(Dimensions.heightSize)
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
+              icon: Assets.icon.more,
+              // text: Strings.more,
+              text: "More!",
+            );
+          }
+          if (controller.categoriesData[index].text.toLowerCase().contains("virtual")) {
+            return CategoriesWidget(
+              onTap: () async {
+                showModalBottomSheet(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        left: Dimensions.marginSizeHorizontal,
+                        right: Dimensions.marginSizeVertical,
+                      ),
+                      child: Column(
+                        mainAxisSize: mainMin,
+                        children: [
+                          Container(
+                            width: Dimensions.widthSize * 4.5,
+                            height: Dimensions.heightSize * 0.55,
+                            margin: EdgeInsets.only(
+                              top: Dimensions.heightSize,
+                              bottom: Dimensions.heightSize * 1.5,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                Dimensions.radius,
+                              ),
+                              color: Colors.grey.shade400,
+                            ),
+                          ),
+                          GridView.count(
+                            padding: const EdgeInsets.only(),
+                            physics: const NeverScrollableScrollPhysics(),
+                            scrollDirection: Axis.vertical,
+                            crossAxisCount: 4,
+                            crossAxisSpacing: 4.0,
+                            mainAxisSpacing: 10.0,
+                            childAspectRatio: 0.8,
+                            shrinkWrap: true,
+                            children: [
+                              CategoriesWidget(
+                                onTap: () async {
+                                  Navigator.pop(context); //Remove bottomsheet
+                                  Get.toNamed(Routes.bankAccount);
                                 },
+                                icon: Assets.icon.virtualCard,
+                                text: "Naira Bank Account",
                               ),
-                            ),
-                            verticalSpace(Dimensions.heightSize)
-                          ],
-                        ),
-                      );
-                    },
-                  );
-                },
-                icon: Assets.icon.more,
-                // text: Strings.more,
-                text: "More!");
+                              CategoriesWidget(
+                                onTap: () async {
+                                  Navigator.pop(context); //Remove bottomsheet
+                                  Get.toNamed(Routes.bankAccount);
+                                },
+                                icon: Assets.icon.fund,
+                                text: "Dollar Bank Account",
+                              ),
+                              CategoriesWidget(
+                                onTap: () async {
+                                  Navigator.pop(context); //Remove bottomsheet
+                                  // Fetch data from api
+                                  controller.categoriesData[index].onTap.call();
+                                },
+                                icon: Assets.icon.virtualCard,
+                                text: "Naira Card",
+                              ),
+                              CategoriesWidget(
+                                onTap: () async {
+                                  Navigator.pop(context); //Remove bottomsheet
+                                  // Fetch dollar card data from api
+                                  controller.categoriesData[index].onTap.call();
+                                },
+                                icon: Assets.icon.fund,
+                                text: "Dollar Card",
+                              ),
+                            ],
+                          ),
+                          verticalSpace(Dimensions.heightSize)
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
+              icon: controller.categoriesData[index].icon,
+              text: controller.categoriesData[index].text,
+            );
           }
           return CategoriesWidget(
             onTap: controller.categoriesData[index].onTap,

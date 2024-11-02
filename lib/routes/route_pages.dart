@@ -12,6 +12,7 @@ import 'package:qrpay/views/categories/remittance/remitance_preview_screen.dart'
 import 'package:qrpay/views/categories/send_money/qr_code_screen.dart';
 import 'package:qrpay/views/categories/send_money/send_money_preview_screen.dart';
 import 'package:qrpay/views/categories/send_money/send_money_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/bank_account_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/add_fund_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/card_details_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/fund_preview_screen.dart';
@@ -186,7 +187,7 @@ class RoutePageList {
     //todo_virtual card
     GetPage(
       name: Routes.virtualCardScreen,
-      page: () => VirtualCardScreen(),
+      page: () => const VirtualCardScreen(),
     ),
     GetPage(
       name: Routes.cardDetailsScreen,
@@ -209,14 +210,21 @@ class RoutePageList {
       page: () => SudoAddFundScreen(appBarTitle: Strings.addFund),
     ),
 
+    // Bank Account
+
+    GetPage(
+      name: Routes.bankAccount,
+      page: () => const BankAccountScreen(),
+    ),
+
     // TODO: Review
     GetPage(
       name: Routes.payScribeCreateCardScreen,
-      page: () => PayScribeAddFundScreen(appBarTitle: Strings.createCard),
+      page: () => const PayScribeAddFundScreen(appBarTitle: Strings.createCard),
     ),
     GetPage(
       name: Routes.payScribeAddFuncCardScreen,
-      page: () => PayScribeAddFundScreen(appBarTitle: Strings.addFund),
+      page: () => const PayScribeAddFundScreen(appBarTitle: Strings.addFund),
     ),
     GetPage(
       name: Routes.addFundPreviewScreen,
@@ -246,7 +254,7 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.mobileToUpScreen,
-      page: () => MobileTopUpScreen(),
+      page: () => const MobileTopUpScreen(),
     ),
     GetPage(
       name: Routes.mobilePreviewScreen,
@@ -254,7 +262,7 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.billPayScreen,
-      page: () => BillPayScreen(),
+      page: () => const BillPayScreen(),
     ),
     GetPage(
       name: Routes.billPayPreviewScreen,
