@@ -1,4 +1,4 @@
-# qrpay
+# ZERTH PAY
 
 A new Flutter project.
 

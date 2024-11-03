@@ -95,23 +95,23 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
               ),
               verticalSpace(10),
               const Padding(
-                padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(4.0),
                 child: Text("Available Balance"),
               ),
-              verticalSpace(10),
+              verticalSpace(0),
               const Padding(
-                padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(4.0),
                 child: Text(
                   "N7.90",
                   textScaler: TextScaler.linear(2),
                 ),
               ),
-              verticalSpace(10),
+              verticalSpace(0),
               const Padding(
                 padding: EdgeInsets.all(4.0),
                 child: Text(
                   "Pending Balance:\t N0.00",
-                  textScaler: TextScaler.linear(2),
+                  textScaler: TextScaler.linear(1),
                 ),
               ),
               verticalSpace(10),
