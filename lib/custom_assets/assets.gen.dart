@@ -191,11 +191,17 @@ class $AssetsIconGen {
   /// File path: assets/icon/mobile_top_up.svg
   String get mobileTopUp => 'assets/icon/mobile_top_up.svg';
 
+  /// File path: assets/icon/more.svg
+  String get more => 'assets/icon/more.svg';
+
   /// File path: assets/icon/my_gift.svg
   String get myGift => 'assets/icon/my_gift.svg';
 
   /// File path: assets/icon/my_wallet.svg
   String get myWallet => 'assets/icon/my_wallet.svg';
+
+  /// File path: assets/icon/naira.svg
+  String get naira => 'assets/icon/naira.svg';
 
   /// File path: assets/icon/paypal.svg
   String get paypal => 'assets/icon/paypal.svg';
@@ -266,14 +272,11 @@ class $AssetsIconGen {
   /// File path: assets/icon/virtual_card.svg
   String get virtualCard => 'assets/icon/virtual_card.svg';
 
-  /// File path: assets/icon/withdraw.svg
-  String get withdraw => 'assets/icon/withdraw.svg';
-
-  /// File path: assets/icon/more.svg
-  String get more => 'assets/icon/more.svg';
-
   /// File path: assets/icon/wallet.svg
   String get wallet => 'assets/icon/wallet.svg';
+
+  /// File path: assets/icon/withdraw.svg
+  String get withdraw => 'assets/icon/withdraw.svg';
 
   /// List of all assets
   List<String> get values => [
@@ -303,8 +306,10 @@ class $AssetsIconGen {
         home,
         kycUpdate,
         mobileTopUp,
+        more,
         myGift,
         myWallet,
+        naira,
         paypal,
         privacy,
         profile,
@@ -328,9 +333,8 @@ class $AssetsIconGen {
         upload,
         userRecipient,
         virtualCard,
-        withdraw,
-        more,
         wallet,
+        withdraw
       ];
 }
 
@@ -375,9 +379,16 @@ class Assets {
 }
 
 class AssetGenImage {
-  const AssetGenImage(this._assetName);
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+  });
 
   final String _assetName;
+
+  final Size? size;
+  final Set<String> flavors;
 
   Image image({
     Key? key,
