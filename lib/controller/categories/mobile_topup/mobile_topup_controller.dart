@@ -19,7 +19,8 @@ class MobileTopupController extends GetxController {
   RxInt selectedAmount = (-1).obs;
 
   RxString type = "".obs;
-  RxString selectTopUpType = "MANUAL".obs;
+  // RxString selectTopUpType = "MANUAL".obs;
+  RxString selectTopUpType = "AUTOMATIC".obs;
   List<String> billList = [];
   List<String> topUpTypeList = ['AUTOMATIC', 'MANUAL'];
   final mobileNumberController = TextEditingController();
