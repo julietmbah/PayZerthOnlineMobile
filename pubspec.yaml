@@ -143,3 +143,4 @@ flutter:
     - assets/logo/
     #    - assets/onboard/
     - assets/qr/
+    - lib\anew\download.png

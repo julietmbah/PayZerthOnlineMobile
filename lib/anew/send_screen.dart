@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
-class AccountTransferScreen2 extends StatelessWidget {
-  const AccountTransferScreen2({Key? key}) : super(key: key);
+class SendMoneyScreen extends StatelessWidget {
+  const SendMoneyScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWidget(text: "John Doe"),
+      appBar: AppBarWidget(text: ""),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32.0),
         child: Column(
@@ -18,7 +18,7 @@ class AccountTransferScreen2 extends StatelessWidget {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Colors.green,
+                color: Color(0xFF006E50),
               ),
             ),
             const SizedBox(height: 8),
