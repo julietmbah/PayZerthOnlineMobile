@@ -133,4 +133,7 @@ class Routes {
 
   // Bank Account
   static const String bankAccount = '/bankAccount';
+
+  //account
+  static const String accountTransfer = '/accountTransfer';
 }

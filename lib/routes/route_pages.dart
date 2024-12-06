@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:qrpay/anew/account_transfer_screen.dart';
 import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/views/auth/kyc_from/wait_for_approval_screen.dart';
@@ -217,6 +218,12 @@ class RoutePageList {
       page: () => const BankAccountScreen(),
     ),
 
+// account Transfer
+    GetPage(
+      name: Routes.bankAccount,
+      page: () => AccountTransferScreen(),
+    ),
+
     // TODO: Review
     GetPage(
       name: Routes.payScribeCreateCardScreen,
@@ -291,7 +298,8 @@ class RoutePageList {
       name: Routes.transactionLogScreen,
       page: () => TransactionLogScreen(),
     ),
-    GetPage(name: Routes.giftCardLogScreen, page: () => const GiftCardLogScreen()),
+    GetPage(
+        name: Routes.giftCardLogScreen, page: () => const GiftCardLogScreen()),
     GetPage(
       name: Routes.billPaymentLogScreen,
       page: () => BillPaymentLogScreen(),
