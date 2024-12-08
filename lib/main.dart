@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:pusher_beams/pusher_beams.dart';
-import 'package:qrpay/anew/account_transfer_screen.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import 'backend/services/notification_service.dart';
@@ -45,12 +44,6 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   void initState() {
     initPusherBeams();
     super.initState();
-    //comment new code
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Get.offNamed(Routes
-          .accountTransfer); // Replaces the current screen with the new one
-    });
-    // comment
   }
 
   initPusherBeams() async {
@@ -92,28 +85,21 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           },
         ),
         builder: (context, widget) {
-          //comment
-          return MaterialApp(
-            home: AccountTransferScreen(),
+          ScreenUtil.init(context);
+          final languageController = Get.find<LanguageController>();
+
+          return Obx(
+            () => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(1.0)),
+              child: Directionality(
+                textDirection: languageController.isLoading
+                    ? TextDirection.ltr
+                    : languageController.languageDirection,
+                child: widget!,
+              ),
+            ),
           );
-          //commnent 
-
-          // un commentt
-          // ScreenUtil.init(context);
-          // final languageController = Get.find<LanguageController>();
-
-          // return Obx(
-          //   () => MediaQuery(
-          //     data: MediaQuery.of(context)
-          //         .copyWith(textScaler: const TextScaler.linear(1.0)),
-          //     child: Directionality(
-          //       textDirection: languageController.isLoading
-          //           ? TextDirection.ltr
-          //           : languageController.languageDirection,
-          //       child: widget!,
-          //     ),
-          //   ),
-          // );
         },
       ),
     );
