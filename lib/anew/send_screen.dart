@@ -7,7 +7,7 @@ class SendMoneyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWidget(text: ""),
+      appBar: const AppBarWidget(text: ""),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32.0),
         child: Column(
@@ -22,8 +22,8 @@ class SendMoneyScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Row(
-              children: const [
+            const Row(
+              children: [
                 Text(
                   'Recipient Full Name',
                   style: TextStyle(color: Colors.grey),
@@ -31,8 +31,8 @@ class SendMoneyScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Row(
-              children: const [
+            const Row(
+              children: [
                 Text(
                   'John Joe',
                   style: TextStyle(fontSize: 16),
@@ -67,6 +67,10 @@ class SendMoneyScreen extends StatelessWidget {
                   borderSide: const BorderSide(color: Colors.green),
                   borderRadius: BorderRadius.circular(8),
                 ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: const BorderSide(color: Colors.green, width: 2),
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -77,6 +81,10 @@ class SendMoneyScreen extends StatelessWidget {
                   borderSide: const BorderSide(color: Colors.green),
                   borderRadius: BorderRadius.circular(8),
                 ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: const BorderSide(color: Colors.green, width: 2),
+                ),
               ),
             ),
             const Spacer(),
@@ -85,6 +93,7 @@ class SendMoneyScreen extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
                     backgroundColor: Colors.green,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
