@@ -293,6 +293,8 @@ class DashboardScreen extends StatelessWidget {
                               CategoriesWidget(
                                 onTap: () async {
                                   //
+                                  Navigator.pop(context); //Remove bottomsheet
+                                  Get.toNamed(Routes.moneyTransferScreen);
                                 },
                                 icon: Assets.icon.send,
                                 text: "Send Money",
