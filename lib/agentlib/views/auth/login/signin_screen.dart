@@ -79,6 +79,15 @@ class _SignInScreenState extends State<SignInScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      side: const BorderSide(
+                        color: Colors.green,
+                        width: 1,
+                      ),
+                    ),
                     onPressed: () {
                       Get.to(() => customer_splashscreen.SplashScreen());
                       Future.delayed(const Duration(seconds: 2), () {
@@ -88,9 +97,22 @@ class _SignInScreenState extends State<SignInScreen> {
                     },
                     child: const Text(
                       'Customers',
+                      style: TextStyle(
+                        color: CustomColor.primaryLightTextColor,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      side: const BorderSide(
+                        color: Colors.green,
+                        width: 1,
+                      ),
+                    ),
                     onPressed: () {
                       Get.to(() => merchant_splashscreen.SplashScreen());
                       Future.delayed(const Duration(seconds: 2), () {
@@ -100,6 +122,10 @@ class _SignInScreenState extends State<SignInScreen> {
                     },
                     child: const Text(
                       'Merchants',
+                      style: TextStyle(
+                        color: CustomColor.primaryLightTextColor,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
