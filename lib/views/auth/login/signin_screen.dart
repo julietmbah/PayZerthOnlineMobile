@@ -88,9 +88,9 @@ class _SignInScreenState extends State<SignInScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      side: const BorderSide(
-                        color: Colors.green,
-                        width: 1,
+                      side: BorderSide(
+                        color: CustomColor.primaryLightColor,
+                        width: 2,
                       ),
                     ),
                     onPressed: () {
@@ -113,9 +113,9 @@ class _SignInScreenState extends State<SignInScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      side: const BorderSide(
-                        color: Colors.green,
-                        width: 1,
+                      side: BorderSide(
+                        color: CustomColor.primaryLightColor,
+                        width: 2,
                       ),
                     ),
                     onPressed: () {
