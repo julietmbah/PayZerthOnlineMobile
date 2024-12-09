@@ -19,13 +19,7 @@ class SplashController extends GetxController {
             : Get.offAndToNamed(
                 LocalStorages.isOnBoardDone()
                     ? Routes.signInScreen
-                    : Get.find<AppSettingsController>()
-                            .appSettingsModel
-                            .data
-                            .appSettings
-                            .user
-                            .onboardScreen
-                            .isEmpty
+                    : Get.find<AppSettingsController>().appSettingsModel.data.appSettings.user.onboardScreen.isEmpty
                         ? Routes.signInScreen
                         : Routes.onboardScreen,
               );

@@ -5,11 +5,11 @@ import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
-import '../../../controller/categories/request_money/request_money_controller.dart';
-import '../../../widgets/inputs/request_money_input.dart';
-import '../../../widgets/inputs/request_money_input_qr_code.dart';
-import '../../../widgets/others/limit_widget.dart';
-import '../../../widgets/text_labels/title_heading5_widget.dart';
+import 'package:qrpay/agentlib/controller/categories/request_money/request_money_controller.dart';
+import 'package:qrpay/agentlib/widgets/inputs/request_money_input.dart';
+import 'package:qrpay/agentlib/widgets/inputs/request_money_input_qr_code.dart';
+import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 
 class RequestMoneyScreen extends StatelessWidget {
   RequestMoneyScreen({super.key});

@@ -38,38 +38,33 @@ class RegistrationController extends GetxController {
   void onTapContinue() {
     Get.toNamed(Routes.emailOtpScreen);
   }
-             
-  void onPressedSignIn() { 
+
+  void onPressedSignIn() {
     Get.toNamed(Routes.signInScreen);
   }
-                  
-                        
-  File? fronImage;      
+
+  File? fronImage;
   File? backImage;
-                   
-                                            
-  //end kyc form                                              
-            
-  final _isLoading = false.obs;             
-                                
-  bool get isLoading => _isLoading.value;                                                                                   
-       
+
+  //end kyc form
+
+  final _isLoading = false.obs;
+
+  bool get isLoading => _isLoading.value;
+
   late CheckRegisterUserModel _checkRegisterUserModel;
-                                                                            
+
   CheckRegisterUserModel get checkRegisterUserModel => _checkRegisterUserModel;
-  
+
   // check Exist User Process process function
   Future<CheckRegisterUserModel> checkExistUserProcess() async {
     _isLoading.value = true;
-    update(); 
- 
+    update();
+
     debugPrint(countryCode.value.toString());
     Map<String, dynamic> inputBody = {
       'email': emailController.text,
-    }; 
-  
-  
-  
+    };
     // check Exist User api from api service
     await ApiServices.checkRegisterApi(body: inputBody).then((value) {
       _checkRegisterUserModel = value!;
@@ -77,9 +72,6 @@ class RegistrationController extends GetxController {
         Get.toNamed(Routes.emailOtpScreen);
         sendOTPEmailProcess(email: emailController.text);
       } else {
-        // LocalStorages.saveId(
-        //   id: _checkRegisterUserModel.data.user.id.toString(),
-        // );
         Get.toNamed(Routes.kycFromScreen);
       }
 
@@ -93,47 +85,6 @@ class RegistrationController extends GetxController {
     update();
     return _checkRegisterUserModel;
   }
-
-//   goToPhoneVerification() async {
-//     _isLoading.value = true;
-//     try {
-//       String code = countryCode.value[0] == "+" ? countryCode.value : "+${countryCode.value}";
-//
-//       await FirebaseAuth.instance.verifyPhoneNumber(
-//         phoneNumber: '$code${numberController.text}',
-//         verificationCompleted: (PhoneAuthCredential credential) {},
-//         verificationFailed: (FirebaseAuthException e) {
-//           log.e(e);
-//
-//           if (e.code == 'invalid-phone-number') {
-//             log.e(
-//                 'The provided phone number "${'+${countryCode.value}${numberController.text}'}" is not valid.');
-//             CustomSnackBar.error(
-//                 'The provided phone number "${'+${countryCode.value}${numberController.text}'}" is not valid.');
-//           }
-//           _isLoading.value = false;
-//         },
-//         codeSent: (String verificationId, int? resendToken) {
-//           _isLoading.value = false;
-//           verify.value = verificationId;
-//           resendAuthToken.value = resendToken!;
-//           if (verify.isNotEmpty) {
-//             Get.toNamed(Routes.emailOtpScreen);
-//           } else {
-//             CustomSnackBar.error('OTP Sent Error Resend OTP Again');
-//           }
-//         },
-//         codeAutoRetrievalTimeout: (String verificationId) {},
-//       );
-//     } catch (e) {
-//       log.e(e);
-//
-//       log.e('OTP Sent Error Resend OTP Again');
-//       CustomSnackBar.error('OTP Sent Error Resend OTP Again');
-//     }
-//
-//     update();
-//   }
 
 //!  reesend otp
 

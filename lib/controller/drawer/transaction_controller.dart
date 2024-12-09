@@ -71,7 +71,7 @@ class TransactionController extends GetxController {
       _addMoneyConfirm = value!;
       StatusScreen.show(
         context: context,
-        subTitle: Strings.yourMoneyAddedSuccess.tr,
+        subTitle: Strings.yourMoneyAddedSucces.tr,
         onPressed: () {
           Get.offAllNamed(Routes.bottomNavBarScreen);
         },

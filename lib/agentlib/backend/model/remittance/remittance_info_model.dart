@@ -1,4 +1,3 @@
-
 class RemittanceInfoModel {
   final Message message;
   final Data data;
@@ -13,18 +12,13 @@ class RemittanceInfoModel {
         message: Message.fromJson(json["message"]),
         data: Data.fromJson(json["data"]),
       );
-
-  Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
-      };
 }
 
 class Data {
   final String fromCountryFlugPath;
   final String toCountryFlugPath;
   final String defaultImage;
-  final AgentWallet agentWallet;
+  // final AgentWallet agentWallet;
   final List<TransactionType> transactionTypes;
   final RemittanceCharge remittanceCharge;
   final List<Country> fromCountry;
@@ -37,7 +31,7 @@ class Data {
     required this.fromCountryFlugPath,
     required this.toCountryFlugPath,
     required this.defaultImage,
-    required this.agentWallet,
+    // required this.agentWallet,
     required this.transactionTypes,
     required this.remittanceCharge,
     required this.fromCountry,
@@ -51,7 +45,7 @@ class Data {
         fromCountryFlugPath: json["fromCountryFlugPath"],
         toCountryFlugPath: json["toCountryFlugPath"],
         defaultImage: json["default_image"],
-        agentWallet: AgentWallet.fromJson(json["agentWallet"]),
+        // agentWallet: AgentWallet.fromJson(json["agentWallet"]),
         transactionTypes: List<TransactionType>.from(
             json["transactionTypes"].map((x) => TransactionType.fromJson(x))),
         remittanceCharge: RemittanceCharge.fromJson(json["remittanceCharge"]),
@@ -65,23 +59,6 @@ class Data {
             json["receiver_recipients"].map((x) => ErRecipient.fromJson(x))),
         transactions: List<dynamic>.from(json["transactions"].map((x) => x)),
       );
-
-  Map<String, dynamic> toJson() => {
-        "fromCountryFlugPath": fromCountryFlugPath,
-        "toCountryFlugPath": toCountryFlugPath,
-        "default_image": defaultImage,
-        "agentWallet": agentWallet.toJson(),
-        "transactionTypes":
-            List<dynamic>.from(transactionTypes.map((x) => x.toJson())),
-        "remittanceCharge": remittanceCharge.toJson(),
-        "fromCountry": List<dynamic>.from(fromCountry.map((x) => x.toJson())),
-        "toCountries": List<dynamic>.from(toCountries.map((x) => x.toJson())),
-        "sender_recipients":
-            List<dynamic>.from(senderRecipients.map((x) => x.toJson())),
-        "receiver_recipients":
-            List<dynamic>.from(receiverRecipients.map((x) => x.toJson())),
-        "transactions": List<dynamic>.from(transactions.map((x) => x)),
-      };
 }
 
 class AgentWallet {
@@ -96,7 +73,7 @@ class AgentWallet {
   });
 
   factory AgentWallet.fromJson(Map<String, dynamic> json) => AgentWallet(
-        balance: json["balance"]?.toDouble(),
+        balance: double.parse(json["balance"] ?? "0.0"),
         currency: json["currency"],
         rate: json["rate"],
       );
@@ -117,23 +94,18 @@ class Country {
   final dynamic flag;
   final double rate;
   final int status;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final String? mobileCode;
+  final dynamic type;
 
-  Country({
-    required this.id,
-    required this.country,
-    required this.name,
-    required this.code,
-    required this.symbol,
-     this.flag,
-    required this.rate,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-    this.mobileCode,
-  });
+  Country(
+      {required this.id,
+      required this.country,
+      required this.name,
+      required this.code,
+      required this.symbol,
+      this.flag,
+      required this.rate,
+      required this.status,
+      required this.type});
 
   factory Country.fromJson(Map<String, dynamic> json) => Country(
         id: json["id"],
@@ -141,27 +113,11 @@ class Country {
         name: json["name"],
         code: json["code"],
         symbol: json["symbol"],
-        flag: json["flag"]??"",
-        rate: json["rate"]?.toDouble(),
+        flag: json["flag"] ?? "",
+        rate: double.parse(json["rate"] ?? "0.0"),
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
-        mobileCode: json["mobile_code"],
+        type: json["type"] ?? '',
       );
-
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "country": country,
-        "name": name,
-        "code": code,
-        "symbol": symbol,
-        "flag": flag,
-        "rate": rate,
-        "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
-        "mobile_code": mobileCode,
-      };
 }
 
 class ErRecipient {
@@ -282,16 +238,16 @@ class RemittanceCharge {
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
-        monthlyLimit: json["monthly_limit"]?.toDouble() ?? 0.0,
-        dailyLimit: json["daily_limit"]?.toDouble() ?? 0.0,
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
+        monthlyLimit: double.parse(json["monthly_limit"] ?? "0.0"),
+        dailyLimit: double.parse(json["daily_limit"] ?? "0.0"),
         agentFixedCommissions:
-            json["agent_fixed_commissions"]?.toDouble() ?? 0.0,
+            double.parse(json["agent_fixed_commissions"] ?? "0.0"),
         agentPercentCommissions:
-            json["agent_percent_commissions"]?.toDouble() ?? 0.0,
+            double.parse(json["agent_percent_commissions"] ?? "0.0"),
         agentProfit: json["agent_profit"],
       );
 

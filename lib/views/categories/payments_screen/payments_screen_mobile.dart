@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import '../../../../utils/basic_screen_imports.dart';
 import '../../../backend/model/payment_link/payment_link_model.dart';
 import '../../../backend/model/payment_link/type_selection_drop_down.dart';
@@ -22,10 +24,8 @@ class PaymentsScreenMobile extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvoked: (value) {
+        Get.offAllNamed(Routes.paymentLogScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -304,6 +304,7 @@ class PaymentsScreenMobile extends StatelessWidget {
           child: Column(
             children: [
               _productsAndSubscriptionsTitleWidget(context),
+              verticalSpace(Dimensions.heightSize),
               _currencyDropdownWidget(context),
               _productsAndSubscriptionsPriceWidget(context),
               _quantityWidget(context),

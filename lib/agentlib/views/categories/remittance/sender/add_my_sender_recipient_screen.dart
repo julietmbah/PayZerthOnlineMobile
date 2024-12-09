@@ -2,24 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
+import 'package:qrpay/agentlib/views/categories/remittance/banks_dropdown_widget.dart';
+import 'package:qrpay/agentlib/views/categories/remittance/receiver_country_dropdown_widget.dart';
 import 'package:qrpay/agentlib/views/categories/remittance/recipient_email_input_widget.dart';
 import 'package:qrpay/agentlib/views/categories/remittance/recipient_phone_number_widget.dart';
+import 'package:qrpay/agentlib/views/categories/remittance/transaction_type_dropdown_widget.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 
-import '../../../../backend/utils/custom_loading_api.dart';
-import '../../../../controller/categories/remittance/sender/add_my_sender_recipient_controller.dart';
-import '../../../../controller/drawer/recipient/my_sender_recipient/my_sender_recipient_controller.dart';
-import '../../../../language/english.dart';
-import '../../../../utils/custom_color.dart';
-import '../../../../utils/custom_style.dart';
-import '../../../../utils/size.dart';
-import '../../../../widgets/inputs/primary_input_filed.dart';
-import '../../../../widgets/text_labels/custom_title_heading_widget.dart';
-import '../../../../widgets/text_labels/title_heading5_widget.dart';
-import '../banks_dropdown_widget.dart';
-import '../receiver_country_dropdown_widget.dart';
-import '../transaction_type_dropdown_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/sender/add_my_sender_recipient_controller.dart';
+import 'package:qrpay/agentlib/controller/drawer/recipient/my_sender_recipient/my_sender_recipient_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 
 class AddMySenderRecipientScreen extends StatelessWidget {
   AddMySenderRecipientScreen({super.key});
@@ -90,6 +90,22 @@ class AddMySenderRecipientScreen extends StatelessWidget {
           hint: Strings.enterEmailAddress.tr,
           label: Strings.emailAddress.tr,
           maxLines: 1,
+          // onFieldSubmitted: (v) {
+          //   if (controller.emailController.text.isNotEmpty &&
+          //       controller.transactionTypeFieldName.value ==
+          //           'wallet-to-wallet-transfer') {
+          //     controller.recipientCheckApiProcess();
+          //     print("working");
+          //   }
+          // },
+          // onChanged: (v) {
+          //   if (controller.emailController.text.isNotEmpty &&
+          //       controller.transactionTypeFieldName.value ==
+          //           'wallet-to-wallet-transfer') {
+          //     controller.recipientCheckApiProcess();
+          //     print("working");
+          //   }
+          // },
         ),
         verticalSpace(Dimensions.heightSize),
         Obx(() {
@@ -270,7 +286,8 @@ class AddMySenderRecipientScreen extends StatelessWidget {
           selectMethod: controller.receiverCountrySelectedMethod,
           itemsList: controller.receiverCountryList,
           onChanged: (value) {
-            controller.receiverCountrySelectedMethod.value = value!.name;
+            controller.receiverCountrySelectedMethod.value =
+                "${value!.name} (${value.code})";
             controller.receiverCountry = value;
             controller.numberCode.value = value.mobileCode;
           },
@@ -292,6 +309,7 @@ class AddMySenderRecipientScreen extends StatelessWidget {
                   if (formKey.currentState!.validate()) {
                     controller.recipientStoreApiProcess(context).then(
                       (value) {
+                        // ignore: use_build_context_synchronously
                         Navigator.pop(context);
                         mySenderRecipientController.getMySenderRecipientData();
                       },

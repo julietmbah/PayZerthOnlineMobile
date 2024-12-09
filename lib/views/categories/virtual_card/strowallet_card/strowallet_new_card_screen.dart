@@ -1,11 +1,14 @@
+import '../../../../backend/model/wallets/wallets_model.dart';
 import '../../../../backend/utils/custom_loading_api.dart';
 import '../../../../backend/utils/custom_snackbar.dart';
 import '../../../../controller/categories/virtual_card/strowallet_card/strowallelt_info_controller.dart';
 import '../../../../custom_assets/assets.gen.dart';
 import '../../../../utils/basic_screen_imports.dart';
 import '../../../../widgets/appbar/appbar_widget.dart';
-import '../../../../widgets/inputs/input_with_text.dart';
+import '../../../../widgets/inputs/custom_input_with_drop_down.dart';
+import '../../../../widgets/others/limit_widget.dart';
 import '../../../../widgets/others/strowallet_flipcard.dart';
+import '../../../../widgets/payment_link/custom_drop_down.dart';
 
 class CrateStrowalletScreen extends StatelessWidget {
   CrateStrowalletScreen({super.key});
@@ -30,9 +33,8 @@ class CrateStrowalletScreen extends StatelessWidget {
       children: [
         _imageWidget(context),
         _amountFields(context),
-        _limitBalance(context),
+        _chargeAndFee(context),
         _inputWidget(context),
-        _chargeWidget(context),
         _buttonWidget(context),
       ],
     );
@@ -64,58 +66,45 @@ class CrateStrowalletScreen extends StatelessWidget {
             controller: controller.cardHolderNameController,
           ),
           verticalSpace(Dimensions.marginBetweenInputBox),
-          InputWithText(
-            controller: controller.fundAmountController,
-            hint: Strings.zero00,
-            label: Strings.fundAmount,
-            suffixText: controller.strowalletCardModel.data.userWallet.currency,
-            onChanged: (value) {
-              controller.getStrowalletCardInfo();
-            },
+          Container(
+            margin: EdgeInsets.only(top: Dimensions.paddingSize),
+            child: CustomInputWithDropDown(
+              controller: controller.fundAmountController,
+              hint: Strings.zero00,
+              label: Strings.amount,
+              selectedItem: controller.selectedSupportedCurrency,
+              itemList: controller.supportedCurrencyList,
+              displayItem: (item) => item.code,
+              onDropChanged: (value) {
+                controller.selectedSupportedCurrency.value = value;
+                // controller.updateLimit();
+                // controller.calculation();
+              },
+              onFieldChanged: (value) {
+                // controller.calculation();
+              },
+            ),
           ),
+          verticalSpace(Dimensions.marginBetweenInputBox),
+          _fromWallet(context),
         ],
       ),
     );
   }
 
-  _limitBalance(BuildContext context) {
-    var userData = controller.strowalletCardModel.data.userWallet;
-    var limitData = controller.strowalletCardModel.data.cardCharge;
-    return Container(
-      margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 0.3,
-        bottom: Dimensions.marginSizeVertical * 2,
-      ),
-      child: Column(
-        crossAxisAlignment: crossStart,
-        children: [
-          Row(
-            children: [
-              TitleHeading4Widget(
-                text: Strings.limit,
-                color: CustomColor.primaryLightColor,
-              ),
-              TitleHeading4Widget(
-                text:
-                    ": ${limitData.minLimit} ${userData.currency} - ${limitData.maxLimit} ${userData.currency}",
-                color: CustomColor.primaryLightColor,
-              ),
-            ],
-          ),
-          verticalSpace(Dimensions.heightSize * 0.3),
-          Row(
-            children: [
-              TitleHeading4Widget(
-                text: Strings.balance,
-                color: CustomColor.primaryLightColor,
-              ),
-              TitleHeading4Widget(
-                text: ": ${userData.balance} ${userData.currency}",
-                color: CustomColor.primaryLightColor,
-              ),
-            ],
-          ),
-        ],
+  _chargeAndFee(BuildContext context) {
+    return Obx(
+      () => Padding(
+        padding: EdgeInsets.only(
+          top: Dimensions.paddingVerticalSize * 0.4,
+          bottom: Dimensions.paddingVerticalSize * 0.4,
+        ),
+        child: LimitWidget(
+          fee:
+              '${controller.totalCharge.value.toStringAsFixed(4)} ${controller.selectMainWallet.value!.currency.code}',
+          limit:
+              '${controller.limitMin} - ${controller.limitMax} ${controller.selectedSupportedCurrency.value!.code}',
+        ),
       ),
     );
   }
@@ -213,40 +202,6 @@ class CrateStrowalletScreen extends StatelessWidget {
     );
   }
 
-  _chargeWidget(BuildContext context) {
-    var userData = controller.strowalletCardModel.data.userWallet;
-    return Column(
-      mainAxisAlignment: mainCenter,
-      children: [
-        Row(
-          mainAxisAlignment: mainSpaceBet,
-          children: [
-            const TitleHeading4Widget(text: Strings.totalCharge),
-            Obx(
-              () => TitleHeading4Widget(
-                text: "${controller.totalCharge.value} ${userData.currency}",
-                fontSize: Dimensions.headingTextSize5,
-              ),
-            ),
-          ],
-        ),
-        verticalSpace(Dimensions.heightSize * 0.4),
-        Row(
-          mainAxisAlignment: mainSpaceBet,
-          children: [
-            const TitleHeading4Widget(text: Strings.totalPay),
-            Obx(
-              () => TitleHeading4Widget(
-                text: "${controller.totalPay.value} ${userData.currency}",
-                fontSize: Dimensions.headingTextSize5,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
   _buttonWidget(BuildContext context) {
     var data = controller.strowalletCardModel.data.cardCharge;
     return Container(
@@ -270,6 +225,27 @@ class CrateStrowalletScreen extends StatelessWidget {
                 borderColor: CustomColor.primaryLightColor,
                 buttonColor: CustomColor.primaryLightColor,
               ),
+      ),
+    );
+  }
+
+  _fromWallet(BuildContext context) {
+    return Obx(
+      () => CustomDropDown<MainUserWallet>(
+        dropDownHeight: Dimensions.inputBoxHeight * 0.9,
+        items: controller.walletsList,
+        title: Strings.fromWallet,
+        hint: controller.selectMainWallet.value!.title,
+        onChanged: (value) {
+          controller.selectMainWallet.value = value!;
+        },
+        padding: EdgeInsets.symmetric(
+          horizontal: Dimensions.paddingHorizontalSize * 0.25,
+        ),
+        titleTextColor: CustomColor.primaryLightTextColor,
+        borderEnable: true,
+        dropDownFieldColor: Colors.transparent,
+        dropDownIconColor: CustomColor.primaryLightTextColor,
       ),
     );
   }

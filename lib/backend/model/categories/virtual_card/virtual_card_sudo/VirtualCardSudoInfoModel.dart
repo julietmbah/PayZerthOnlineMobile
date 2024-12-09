@@ -2,11 +2,11 @@
 
 import 'dart:convert';
 
-VirtualCardSudoInfoModel virtualCardSudoInfoModelFromJson(String str) =>
-    VirtualCardSudoInfoModel.fromJson(json.decode(str));
+import '../../../../../widgets/payment_link/custom_drop_down.dart';
 
-String virtualCardSudoInfoModelToJson(VirtualCardSudoInfoModel data) =>
-    json.encode(data.toJson());
+VirtualCardSudoInfoModel virtualCardSudoInfoModelFromJson(String str) => VirtualCardSudoInfoModel.fromJson(json.decode(str));
+
+String virtualCardSudoInfoModelToJson(VirtualCardSudoInfoModel data) => json.encode(data.toJson());
 
 class VirtualCardSudoInfoModel {
   Message message;
@@ -17,8 +17,7 @@ class VirtualCardSudoInfoModel {
     required this.data,
   });
 
-  factory VirtualCardSudoInfoModel.fromJson(Map<String, dynamic> json) =>
-      VirtualCardSudoInfoModel(
+  factory VirtualCardSudoInfoModel.fromJson(Map<String, dynamic> json) => VirtualCardSudoInfoModel(
         message: Message.fromJson(json["message"]),
         data: Data.fromJson(json["data"]),
       );
@@ -31,37 +30,43 @@ class VirtualCardSudoInfoModel {
 
 class Data {
   String baseCurr;
+  dynamic baseCurrRate;
+  List<SupportedCurrency> supportedCurrency;
+  bool cardCreateAction;
   CardBasicInfo cardBasicInfo;
   List<MyCard> myCard;
-  UserWallet userWallet;
   CardCharge cardCharge;
   List<Transaction> transactions;
 
   Data({
     required this.baseCurr,
+    required this.baseCurrRate,
+    required this.supportedCurrency,
+    required this.cardCreateAction,
     required this.cardBasicInfo,
     required this.myCard,
-    required this.userWallet,
     required this.cardCharge,
     required this.transactions,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         baseCurr: json["base_curr"],
+        baseCurrRate: json["base_curr_rate"],
+        supportedCurrency: List<SupportedCurrency>.from(json["supported_currency"].map((x) => SupportedCurrency.fromJson(x))),
+        cardCreateAction: json["card_create_action"],
         cardBasicInfo: CardBasicInfo.fromJson(json["card_basic_info"]),
-        myCard:
-            List<MyCard>.from(json["myCard"].map((x) => MyCard.fromJson(x))),
-        userWallet: UserWallet.fromJson(json["userWallet"]),
+        myCard: List<MyCard>.from(json["myCard"].map((x) => MyCard.fromJson(x))),
         cardCharge: CardCharge.fromJson(json["cardCharge"]),
-        transactions: List<Transaction>.from(
-            json["transactions"].map((x) => Transaction.fromJson(x))),
+        transactions: List<Transaction>.from(json["transactions"].map((x) => Transaction.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "base_curr": baseCurr,
+        "base_curr_rate": baseCurrRate,
+        "supported_currency": List<dynamic>.from(supportedCurrency.map((x) => x.toJson())),
+        "card_create_action": cardCreateAction,
         "card_basic_info": cardBasicInfo.toJson(),
         "myCard": List<dynamic>.from(myCard.map((x) => x.toJson())),
-        "userWallet": userWallet.toJson(),
         "cardCharge": cardCharge.toJson(),
         "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
       };
@@ -99,10 +104,10 @@ class CardCharge {
   int id;
   String slug;
   String title;
-  dynamic fixedCharge;
-  dynamic percentCharge;
-  dynamic minLimit;
-  dynamic maxLimit;
+  double fixedCharge;
+  double percentCharge;
+  double minLimit;
+  double maxLimit;
 
   CardCharge({
     required this.id,
@@ -118,10 +123,10 @@ class CardCharge {
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
       );
 
   Map<String, dynamic> toJson() => {
@@ -138,7 +143,7 @@ class CardCharge {
 class MyCard {
   int id;
   String cardId;
-  dynamic amount;
+  int amount;
   String currency;
   String cardHolder;
   String brand;
@@ -179,7 +184,7 @@ class MyCard {
   factory MyCard.fromJson(Map<String, dynamic> json) => MyCard(
         id: json["id"],
         cardId: json["card_id"],
-        amount: json["amount"]?.toDouble() ?? 0.0,
+        amount: json["amount"],
         currency: json["currency"],
         cardHolder: json["card_holder"],
         brand: json["brand"],
@@ -228,8 +233,7 @@ class MyCardStatusInfo {
     required this.unblock,
   });
 
-  factory MyCardStatusInfo.fromJson(Map<String, dynamic> json) =>
-      MyCardStatusInfo(
+  factory MyCardStatusInfo.fromJson(Map<String, dynamic> json) => MyCardStatusInfo(
         block: json["block"],
         unblock: json["unblock"],
       );
@@ -240,18 +244,74 @@ class MyCardStatusInfo {
       };
 }
 
+class SupportedCurrency implements DropdownModel {
+  int id;
+  String country;
+  String name;
+  String code;
+  String type;
+  double rate;
+  int supportedCurrencyDefault;
+  int status;
+  DateTime createdAt;
+  String currencyImage;
+
+  SupportedCurrency({
+    required this.id,
+    required this.country,
+    required this.name,
+    required this.code,
+    required this.type,
+    required this.rate,
+    required this.supportedCurrencyDefault,
+    required this.status,
+    required this.createdAt,
+    required this.currencyImage,
+  });
+
+  factory SupportedCurrency.fromJson(Map<String, dynamic> json) => SupportedCurrency(
+        id: json["id"],
+        country: json["country"],
+        name: json["name"],
+        code: json["code"],
+        type: json["type"],
+        rate: double.parse(json["rate"] ?? '0.0'),
+        supportedCurrencyDefault: json["default"],
+        status: json["status"],
+        createdAt: DateTime.parse(json["created_at"]),
+        currencyImage: json["currencyImage"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "country": country,
+        "name": name,
+        "code": code,
+        "type": type,
+        "rate": rate,
+        "default": supportedCurrencyDefault,
+        "status": status,
+        "created_at": createdAt.toIso8601String(),
+        "currencyImage": currencyImage,
+      };
+
+  @override
+  String get title => name;
+}
+
 class Transaction {
   int id;
   String trx;
   String transactionType;
   String requestAmount;
   String payable;
+  String exchangeRate;
   String totalCharge;
   String cardAmount;
   String cardNumber;
   String currentBalance;
   String status;
-  String dateTime;
+  DateTime dateTime;
   TransactionStatusInfo statusInfo;
 
   Transaction({
@@ -260,6 +320,7 @@ class Transaction {
     required this.transactionType,
     required this.requestAmount,
     required this.payable,
+    required this.exchangeRate,
     required this.totalCharge,
     required this.cardAmount,
     required this.cardNumber,
@@ -275,12 +336,13 @@ class Transaction {
         transactionType: json["transaction_type"],
         requestAmount: json["request_amount"],
         payable: json["payable"],
+        exchangeRate: json["exchange_rate"],
         totalCharge: json["total_charge"],
         cardAmount: json["card_amount"],
         cardNumber: json["card_number"],
         currentBalance: json["current_balance"],
         status: json["status"],
-        dateTime: json["date_time"],
+        dateTime: DateTime.parse(json["date_time"]),
         statusInfo: TransactionStatusInfo.fromJson(json["status_info"]),
       );
 
@@ -290,12 +352,13 @@ class Transaction {
         "transaction_type": transactionType,
         "request_amount": requestAmount,
         "payable": payable,
+        "exchange_rate": exchangeRate,
         "total_charge": totalCharge,
         "card_amount": cardAmount,
         "card_number": cardNumber,
         "current_balance": currentBalance,
         "status": status,
-        "date_time": dateTime,
+        "date_time": dateTime.toIso8601String(),
         "status_info": statusInfo.toJson(),
       };
 }
@@ -311,8 +374,7 @@ class TransactionStatusInfo {
     required this.rejected,
   });
 
-  factory TransactionStatusInfo.fromJson(Map<String, dynamic> json) =>
-      TransactionStatusInfo(
+  factory TransactionStatusInfo.fromJson(Map<String, dynamic> json) => TransactionStatusInfo(
         success: json["success"],
         pending: json["pending"],
         rejected: json["rejected"],
@@ -322,26 +384,6 @@ class TransactionStatusInfo {
         "success": success,
         "pending": pending,
         "rejected": rejected,
-      };
-}
-
-class UserWallet {
-  double balance;
-  String currency;
-
-  UserWallet({
-    required this.balance,
-    required this.currency,
-  });
-
-  factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]?.toDouble(),
-        currency: json["currency"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "balance": balance,
-        "currency": currency,
       };
 }
 

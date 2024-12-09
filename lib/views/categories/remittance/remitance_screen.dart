@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
@@ -52,6 +54,7 @@ class RemittanceScreen extends StatelessWidget {
           _dropdownInput(context),
           _selectedInputWidget(context),
           _buttonWidget(context),
+          const BannerAdWidget(),
         ],
       ),
     );
@@ -81,6 +84,7 @@ class RemittanceScreen extends StatelessWidget {
               controller.sendingCountryId.value = value.id;
               controller.selectedSendingCountryCode.value = value.code;
               controller.fromCountriesRate.value = value.rate;
+              controller.fromCountriesType.value = value.type;
               controller.recipientGet;
             },
           ),
@@ -203,6 +207,9 @@ class RemittanceScreen extends StatelessWidget {
 
   _selectedInputWidget(BuildContext context) {
     var currency = controller.baseCurrency.value;
+    int precision = controller.fromCountriesType.value == 'FIAT'
+        ? LocalStorages.getFiatPrecision()
+        : LocalStorages.getCryptoPrecision();
     return Column(
       crossAxisAlignment: crossStart,
       children: [
@@ -218,9 +225,11 @@ class RemittanceScreen extends StatelessWidget {
         ),
         verticalSpace(Dimensions.heightSize * 0.3),
         LimitWidget(
-            fee: "${controller.totalFee.value.toStringAsFixed(4)} $currency",
-            limit:
-                "${controller.minLimit.value.toString()} $currency - ${controller.maxLimit.value.toString()} $currency "),
+          fee:
+              "${controller.totalFee.value.toStringAsFixed(precision)} $currency",
+          limit:
+              "${controller.minLimit.value.toStringAsFixed(precision)} $currency - ${controller.maxLimit.value.toStringAsFixed(precision)} $currency",
+        ),
         verticalSpace(Dimensions.heightSize * 0.5),
         InputWithText(
           hint: Strings.zero00,
@@ -239,12 +248,13 @@ class RemittanceScreen extends StatelessWidget {
     return Container(
       margin: EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical),
       child: PrimaryButton(
-          title: Strings.send,
-          onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              controller.togoRemittancePreview();
-            }
-          }),
+        title: Strings.send,
+        onPressed: () {
+          if (_formKey.currentState!.validate()) {
+            controller.togoRemittancePreview();
+          }
+        },
+      ),
     );
   }
 }

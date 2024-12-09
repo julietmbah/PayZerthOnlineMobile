@@ -32,7 +32,7 @@ class CategoriesWidget extends StatelessWidget {
                   : CustomColor.blackColor,
             ),
           ),
-          verticalSpace(Dimensions.heightSize * 0.5),
+          verticalSpace(Dimensions.heightSize * 0.2), //
           CustomTitleHeadingWidget(
             text: text,
             maxLines: 2,

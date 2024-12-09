@@ -2,8 +2,8 @@ import 'package:qrpay/agentlib/backend/model/categories/receive_money/receive_mo
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/services/api_services.dart';
-import '../../../backend/utils/logger.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
 
 final log = logger(MoneyReceiverController);
 

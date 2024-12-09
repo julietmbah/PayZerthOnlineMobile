@@ -5,12 +5,12 @@ import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
 
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/strings.dart';
-import '../../widgets/bottom_navbar/bottom_navber.dart';
-import '../../widgets/drawer/drawer_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/bottom_navbar/bottom_navber.dart';
+import 'package:qrpay/merchantlib/widgets/drawer/drawer_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class BottomNavBarScreen extends StatelessWidget {
   final bottomNavBarController = Get.put(NavbarController(), permanent: false);

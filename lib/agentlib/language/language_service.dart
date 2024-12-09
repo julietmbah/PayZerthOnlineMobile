@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
 
-import '../backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
 import 'language_model.dart';
 
 class LanguageService {

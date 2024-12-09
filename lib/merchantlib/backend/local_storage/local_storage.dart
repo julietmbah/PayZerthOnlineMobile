@@ -4,6 +4,8 @@ import 'package:get_storage/get_storage.dart';
 
 import '../utils/constants.dart';
 
+
+
 const String idKey = "idKey";
 
 const String nameKey = "nameKey";
@@ -36,6 +38,8 @@ const String capitalLanguage = "capitalLanguage";
 const String isEmailVerificationKey = "isEmailVerificationKey";
 
 const String isKycVerificationKey = "isKycVerificationKey";
+// const int fiatKey = "fiatKey";
+// const int cryptoKey = "cryptoKey";
 
 class LocalStorages {
   static Future<void> saveEmailVerification(
@@ -58,7 +62,31 @@ class LocalStorages {
     final box = GetStorage();
 
     await box.write(splashImgKey, image);
-  }
+  } 
+
+
+  // static Future<void> saveFiat({required int fiatValue}) async {
+  //   final box = GetStorage();
+
+  //   await box.write(fiatKey, fiatValue);
+  // }
+
+  // static String getFiat() {
+  //   return GetStorage().read(fiatKey);
+  // }
+ 
+ 
+  // static Future<void> saveCrypto({required int cryptoValue}) async {
+  //   final box = GetStorage();
+
+  //   await box.write(cryptoKey, cryptoValue);
+  // }
+
+  // static String getCrypto() {
+  //   return GetStorage().read(cryptoKey);
+  // }
+ 
+
 
   static String getSplashImage() {
     return GetStorage().read(splashImgKey);

@@ -18,10 +18,8 @@ class CoinGateWebPaymentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvoked: (value) {
-        if (!value) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvokedWithResult: (isTrue, value) {
+        Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -45,6 +43,7 @@ class CoinGateWebPaymentScreen extends StatelessWidget {
     var paymentUrl = data.url;
 
     return InAppWebView(
+      // initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
       initialUrlRequest: URLRequest(url: WebUri(paymentUrl)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},

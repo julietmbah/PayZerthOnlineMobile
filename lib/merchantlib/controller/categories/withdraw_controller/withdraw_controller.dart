@@ -1,33 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/merchantlib/backend/model/categories/withdraw/flutter_wave_bank_model.dart';
+import 'package:qrpay/merchantlib/backend/model/categories/withdraw/flutter_wave_branch_model.dart';
 import 'package:qrpay/merchantlib/backend/model/categories/withdraw/flutterwave_account_cheack_model.dart';
+import 'package:qrpay/merchantlib/backend/model/categories/withdraw/money_out_manual_insert_model.dart';
+import 'package:qrpay/merchantlib/backend/model/categories/withdraw/money_out_payment_getway_model.dart';
+import 'package:qrpay/merchantlib/backend/model/categories/withdraw/withdraw_check_model.dart';
+import 'package:qrpay/merchantlib/backend/model/categories/withdraw/withdraw_flutterwave_insert_model.dart';
+import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/merchantlib/backend/model/wallets/wallets_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 import 'package:qrpay/merchantlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/merchantlib/backend/utils/logger.dart';
+import 'package:qrpay/merchantlib/backend/utils/request_process.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/custom_style.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/manual_payment_image_widget_for_money_out.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
 
-import '../../../backend/model/categories/withdraw/flutter_wave_bank_model.dart';
-import '../../../backend/model/categories/withdraw/money_out_manual_insert_model.dart';
-import '../../../backend/model/categories/withdraw/money_out_payment_getway_model.dart';
-import '../../../backend/model/categories/withdraw/withdraw_flutterwave_insert_model.dart';
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../backend/utils/logger.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/inputs/manual_payment_image_widget_for_money_out.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/text_labels/custom_title_heading_widget.dart';
+import '../../wallets/wallets_controller.dart';
 
 final log = logger(WithdrawController);
 
 class WithdrawController extends GetxController {
   final amountTextController = TextEditingController();
+  final walletsController = Get.put(WalletsController());
+  final beneficiaryNameController = TextEditingController();
   List<String> totalAmount = [];
+  RxBool isBranch = false.obs;
 
-  RxString selectCurrency = 'USD'.obs;
-  RxString selectWallet = 'Paypal'.obs;
+  // RxString selectCurrency = 'USD'.obs;
+  // RxString selectWallet = 'Paypal'.obs;
   RxString currencyWalletCode = "".obs;
 
   List<TextEditingController> inputFieldControllers = [];
@@ -35,20 +44,29 @@ class WithdrawController extends GetxController {
   List<String> listImagePath = [];
   List<String> listFieldName = [];
   RxBool hasFile = false.obs;
-
+  RxInt selectFlutterWaveBankId = 0.obs;
   RxString baseCurrency = "".obs;
+  RxString bankCode = "".obs;
+
   RxString selectedCurrencyAlias = "".obs;
   RxString selectedCurrencyName = "Select Method".obs;
   RxString selectedCurrencyType = "".obs;
+  RxString precisionType = "".obs;
   RxString selectedGatewaySlug = "".obs;
   RxString currencyCode = "".obs;
   RxString gatewayTrx = "".obs;
+  RxInt crypto = 0.obs;
+
   RxInt selectedCurrencyId = 0.obs;
+
   RxDouble fee = 0.0.obs;
-  RxDouble limitMin = 0.0.obs;
-  RxDouble limitMax = 0.0.obs;
+  RxDouble fixedCharge = 0.0.obs;
+  RxDouble min = 0.0.obs;
+  RxDouble max = 0.0.obs;
+  RxDouble minLimit = 0.0.obs;
+  RxDouble maxLimit = 0.0.obs;
   RxDouble percentCharge = 0.0.obs;
-  RxDouble rate = 0.0.obs;
+  RxDouble gateWayCurrencyRate = 0.0.obs;
 
   String enteredAmount = "";
   String transferFeeAmount = "";
@@ -56,13 +74,21 @@ class WithdrawController extends GetxController {
   String youWillGet = "";
   String payableAmount = "";
 
-  List<Currency> currencyList = [];
-  List<String> baseCurrencyList = [];
+  List<GatewayCurrency> currencyList = [];
+  RxDouble exchangeRate = 0.0.obs;
 
   /// >>> Flutter
   RxString selectFlutterWaveBankName = "".obs;
   RxString selectFlutterWaveBankCode = "".obs;
+
+  // branch
+  RxString selectFlutterWaveBankBranchName = "".obs;
+  RxString selectFlutterWaveBankBranchCode = "".obs;
+
   List<BankInfos> bankInfoList = [];
+  List<BankBranch> bankBranchInfoList = [];
+  Rxn<UserWallet> selectMainWallet = Rxn<UserWallet>();
+  List<UserWallet> walletsList = [];
 
   @override
   void dispose() {
@@ -98,18 +124,19 @@ class WithdrawController extends GetxController {
     await ApiServices.withdrawInfoAPi().then((value) {
       _moneyOutPaymentGatewayModel = value!;
 
-      currencyCode.value =
-          _moneyOutPaymentGatewayModel.data.merchantWallet.currency;
+      // currencyCode.value =
+      //     _moneyOutPaymentGatewayModel.data.merchantWallet.currency; ??
       currencyWalletCode.value = _moneyOutPaymentGatewayModel
           .data.gateways.first.currencies.first.currencyCode;
 
       for (var gateways in _moneyOutPaymentGatewayModel.data.gateways) {
         for (var currency in gateways.currencies) {
           currencyList.add(
-            Currency(
+            GatewayCurrency(
               id: currency.id,
               paymentGatewayId: currency.paymentGatewayId,
               name: currency.name,
+              crypto: currency.crypto,
               alias: currency.alias,
               currencyCode: currency.currencyCode,
               currencySymbol: currency.currencySymbol,
@@ -127,7 +154,7 @@ class WithdrawController extends GetxController {
         }
       }
 
-      Currency currency =
+      GatewayCurrency currency =
           _moneyOutPaymentGatewayModel.data.gateways.first.currencies.first;
       Gateway gateway = _moneyOutPaymentGatewayModel.data.gateways.first;
 
@@ -138,16 +165,31 @@ class WithdrawController extends GetxController {
       selectedCurrencyName.value = currency.name;
       // currencyCode.value = currency.currencyCode;
 
-      rate.value = currency.rate.toDouble();
+      gateWayCurrencyRate.value = double.parse(currency.rate);
 
-      fee.value = currency.fixedCharge.toDouble();
-      limitMin.value = currency.minLimit.toDouble() / rate.value;
-      limitMax.value = currency.maxLimit.toDouble() / rate.value;
-      percentCharge.value = currency.percentCharge.toDouble();
+      /// Wrong Function
+      // min.value = currency.minLimit.toDouble() / gateWayCurrencyRate.value;
+      // max.value = currency.maxLimit.toDouble() / gateWayCurrencyRate.value;
+      fixedCharge.value = double.parse(currency.fixedCharge);
+      min.value = double.parse(currency.minLimit);
+      max.value = double.parse(currency.maxLimit);
+      percentCharge.value = double.parse(currency.percentCharge);
 
       //Base Currency
       baseCurrency.value = _moneyOutPaymentGatewayModel.data.baseCurr;
-      baseCurrencyList.add(baseCurrency.value);
+      //Base Currency
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          UserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
+      updateExchangeRate();
 
       update();
     }).catchError((onError) {
@@ -171,7 +213,7 @@ class WithdrawController extends GetxController {
     update();
 
     await ApiServices.getFlutterWaveBanksApi(
-      withdrawFlutterwaveInsertModel.data.paymentInformations.trx,
+      withdrawFlutterwaveInsertModel.data.paymentInformation.trx,
     ).then((value) {
       _flutterWaveBanksModel = value!;
       for (var element in _flutterWaveBanksModel.data.bankInfo) {
@@ -220,17 +262,18 @@ class WithdrawController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'gateway': selectedCurrencyAlias.value,
+      'currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.withdrawManualInsertApi(body: inputBody).then((value) {
       _moneyOutManualInsertModel = value!;
 
-      final previewData = _moneyOutManualInsertModel.data.paymentInformations;
+      final previewData = _moneyOutManualInsertModel.data.paymentInformation;
       enteredAmount = previewData.requestAmount;
       transferFeeAmount = previewData.totalCharge;
       totalCharge = previewData.totalCharge;
       youWillGet = previewData.willGet;
-      payableAmount = previewData.requestAmount;
+      payableAmount = previewData.payable;
 
       //-------------------------- Process inputs start ------------------------
       final data = _moneyOutManualInsertModel.data.inputFields;
@@ -268,7 +311,10 @@ class WithdrawController extends GetxController {
                   isValidator: data[item].required,
                   inputFormatters: [
                     LengthLimitingTextInputFormatter(
-                        int.parse(data[item].validation.max.toString())),
+                      int.parse(
+                        data[item].validation.max.toString(),
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -304,6 +350,7 @@ class WithdrawController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'gateway': selectedCurrencyAlias.value,
+      'currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.withdrawAutomaticFluuerwaveInsertApi(body: inputBody)
@@ -311,13 +358,13 @@ class WithdrawController extends GetxController {
       _withdrawFlutterwaveInsertModel = value!;
 
       final previewData =
-          _withdrawFlutterwaveInsertModel.data.paymentInformations;
+          _withdrawFlutterwaveInsertModel.data.paymentInformation;
       enteredAmount = previewData.requestAmount;
       transferFeeAmount = previewData.totalCharge;
       totalCharge = previewData.totalCharge;
       youWillGet = previewData.willGet;
-      payableAmount = previewData.requestAmount;
-
+      payableAmount = previewData.payable;
+      isBranch.value = _withdrawFlutterwaveInsertModel.data.branchAvailable;
       //-------------------------- Process inputs end --------------------------
       _isInsertLoading.value = false;
       getFlutterWaveBanks().then((value) => goToAddMoneyPreviewScreen());
@@ -346,7 +393,7 @@ class WithdrawController extends GetxController {
   Future<CommonSuccessModel> manualPaymentProcess() async {
     _isConfirmManualLoading.value = true;
     Map<String, String> inputBody = {
-      'trx': moneyOutManualInsertModel.data.paymentInformations.trx,
+      'trx': moneyOutManualInsertModel.data.paymentInformation.trx,
     };
 
     final data = moneyOutManualInsertModel.data.inputFields;
@@ -359,7 +406,7 @@ class WithdrawController extends GetxController {
         debugPrint(data[i].name);
       }
     }
-
+    
     await ApiServices.manualPaymentConfirmApiForWithdraw(
             body: inputBody, fieldList: listFieldName, pathList: listImagePath)
         .then((value) {
@@ -377,9 +424,11 @@ class WithdrawController extends GetxController {
   Future<CommonSuccessModel> flutterwavePaymentProcess() async {
     _isConfirmManualLoading.value = true;
     Map<String, String> inputBody = {
-      'trx': withdrawFlutterwaveInsertModel.data.paymentInformations.trx,
+      'trx': withdrawFlutterwaveInsertModel.data.paymentInformation.trx,
       'bank_name': bankCode.value,
       'account_number': accountNumberController.text,
+      'beneficiary_name': beneficiaryNameController.text,
+      'branch_code': selectFlutterWaveBankBranchCode.value,
     };
 
     await ApiServices.withdrawFluuerwaveConfirmApiApi(body: inputBody)
@@ -421,7 +470,7 @@ class WithdrawController extends GetxController {
 
   inputItem(int index) {
     return InkWell(
-      overlayColor: MaterialStateProperty.all(Colors.transparent),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
       onLongPress: () {
         if (index == 11) {
           if (totalAmount.isNotEmpty) {
@@ -468,23 +517,27 @@ class WithdrawController extends GetxController {
 
   final accountNumberController = TextEditingController();
   final bankNameController = TextEditingController();
+  final branchNameController = TextEditingController();
 
   RxBool isSearchEnable = false.obs;
+  RxBool isBranchSearchEnable = false.obs;
   RxBool isButtonEnable = false.obs;
-  RxString bankCode = "".obs;
+
   Rx<List<BankInfos>> foundChapter = Rx<List<BankInfos>>([]);
+  Rx<List<BankBranch>> branch = Rx<List<BankBranch>>([]);
 
   void filterTransaction(String? value) {
     List<BankInfos> results = [];
 
     if (value!.isEmpty) {
-      results = _flutterWaveBanksModel.data.bankInfo;
+      results = _flutterWaveBanksModel.data.bankInfo;  
     } else {
-      results = _flutterWaveBanksModel.data.bankInfo
-          .where((element) => element.name
-              .toString()
-              .toLowerCase()
-              .contains(value.toLowerCase()))
+      results = _flutterWaveBanksModel.data.bankInfo  
+          .where(
+            (element) => element.name.toString().toLowerCase().contains(
+                  value.toLowerCase(),
+                ),
+          )
           .toList();
     }
 
@@ -525,5 +578,86 @@ class WithdrawController extends GetxController {
     // _isConfirmManualLoading.value = false;
     update();
     return _flutterwaveAccountCheckModel;
+  }
+
+  updateExchangeRate() {
+    exchangeRate.value = gateWayCurrencyRate.value /
+        double.parse(selectMainWallet.value!.currency.rate);
+    updateLimit();
+  }
+
+  updateLimit() {
+    fee.value = fixedCharge.value / exchangeRate.value;
+    minLimit.value = min.value / exchangeRate.value;
+    maxLimit.value = max.value / exchangeRate.value;
+  }
+
+  final _isBranchLoading = false.obs;
+  bool get isBranchLoading => _isBranchLoading.value;
+
+  late BankBranchesModel _bankBranchesModel;
+  BankBranchesModel get bankBranchesModel => _bankBranchesModel;
+
+  Future<BankBranchesModel?> getFlutterWaveBanksBranch() async {
+    return RequestProcess().request<BankBranchesModel>(
+      fromJson: BankBranchesModel.fromJson,
+      apiEndpoint:
+          "${ApiEndpoint.flutterWaveBanksBranchURL}trx=${withdrawFlutterwaveInsertModel.data.paymentInformation.trx}&bank_id=${selectFlutterWaveBankId.value}",
+      isLoading: _isBranchLoading,
+      showResult: false,
+      onSuccess: (value) {
+        _bankBranchesModel = value!;
+        var data = _bankBranchesModel.data.bankBranches;
+        branch.value = data;
+        branchNameController.text = data.first.branchName;
+        selectFlutterWaveBankBranchCode.value = data.first.branchCode;
+      },
+    );
+  }
+
+  void filterBranch(String? value) {
+    List<BankBranch> results = [];
+    if (value!.isEmpty) {
+      results = _bankBranchesModel.data.bankBranches;
+    } else {
+      results = _bankBranchesModel.data.bankBranches
+          .where((element) => element.branchName
+              .toString()
+              .toLowerCase()
+              .contains(value.toLowerCase()))
+          .toList();
+    }
+
+    if (results.isEmpty) {
+      branch.value = [
+        BankBranch(
+          id: 1,
+          branchCode: '',
+          branchName: '',
+          swiftCode: '',
+          bic: '',
+          bankId: 1,
+        ),
+      ];
+    } else {
+      branch.value = results;
+    }
+  }
+
+  final _isBankAccountCheckLoading = false.obs;
+  bool get isBankAccountCheckLoading => _isBankAccountCheckLoading.value;
+
+  late BankAccountCheckModel _bankAccountCheckModel;
+  BankAccountCheckModel get bankAccountCheckModel => _bankAccountCheckModel;
+
+  Future<BankAccountCheckModel?> checkAccountInfo() async {
+    return RequestProcess().request<BankAccountCheckModel>(
+      fromJson: BankAccountCheckModel.fromJson,
+      apiEndpoint: ApiEndpoint.addMoneyInfoURL,
+      isLoading: _isBankAccountCheckLoading,
+      onSuccess: (value) {
+        _bankAccountCheckModel = value!;
+      },
+    );
   }
 }

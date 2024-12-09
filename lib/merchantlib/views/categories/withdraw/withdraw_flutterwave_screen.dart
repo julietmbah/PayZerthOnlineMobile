@@ -5,13 +5,14 @@ import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
-import 'package:qrpay/merchantlib/utils/strings.dart';
 import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
-import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../../widgets/dropdown/flutter_wave_banks_drop_down.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/merchantlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/dropdown/dropdown_widget.dart';
+import 'package:qrpay/merchantlib/widgets/dropdown/flutter_wave_banks_drop_down.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/merchantlib/widgets/others/congratulation_widget.dart';
 
 class WithdrawFlutterWaveScreen extends StatelessWidget {
   WithdrawFlutterWaveScreen({super.key});
@@ -53,16 +54,28 @@ class WithdrawFlutterWaveScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const FlutterWaveBanksDropDown(),
+            if (controller.isBranch.value)
+              const FlutterWaveBanksBranchesDropDown(),
             PrimaryInputWidget(
               controller: controller.accountNumberController,
+              keyboardType: TextInputType.number,  
               hint: Strings.enterAccountNumber.tr,
               label: Strings.accountNumber.tr,
               onFieldSubmitted: (value) {
                 controller.isButtonEnable.value = false;
+                controller.checkAccountInfo();
               },
             ),
             verticalSpace(Dimensions.heightSize * .8),
-            const FlutterWaveBanksDropDown(),
+            PrimaryInputWidget(
+              controller: controller.beneficiaryNameController,
+              hint: Strings.enterBeneficiaryName.tr,
+              label: Strings.beneficiaryName.tr,
+              onFieldSubmitted: (value) {
+                controller.isButtonEnable.value = false;
+              },
+            ),
           ],
         ),
       ),
@@ -79,15 +92,21 @@ class WithdrawFlutterWaveScreen extends StatelessWidget {
                 title: Strings.confirm,
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
-                    controller.flutterwavePaymentProcess().then((value) =>
-                        StatusScreen.show(
+                    controller.flutterwavePaymentProcess().then(
+                      (value) {
+                        if (context.mounted) {
+                          StatusScreen.show(
                             context: context,
                             subTitle: controller.manualPaymentConfirmModel
                                 .message.success.first,
                             onPressed: () {
                               controller.isButtonEnable.value = false;
                               Get.offAllNamed(Routes.bottomNavBarScreen);
-                            }));
+                            },
+                          );
+                        }
+                      },
+                    );
                   }
                 }),
       ),

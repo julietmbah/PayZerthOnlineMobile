@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import '../../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
 import '../../../backend/model/common/common_success_model.dart';
+import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../backend/services/api_services.dart';
 import '../../../backend/utils/logger.dart';
 
@@ -18,12 +20,17 @@ class BillPayController extends GetxController {
 
   final billNumberController = TextEditingController();
   final amountController = TextEditingController();
+  final walletsController = Get.find<WalletsController>();
 
   RxDouble fee = 0.0.obs;
   RxDouble limitMin = 0.0.obs;
   RxDouble limitMax = 0.0.obs;
+  RxDouble automaticMin = 0.0.obs;
+  RxDouble automaticMax = 0.0.obs;
   RxDouble automaticLimitMin = 0.0.obs;
   RxDouble automaticLimitMax = 0.0.obs;
+  RxDouble manualLimitMin = 0.0.obs;
+  RxDouble manualLimitMax = 0.0.obs;
   RxDouble percentCharge = 0.0.obs;
   RxDouble automaticCharge = 0.0.obs;
   RxDouble fixedCharge = 0.0.obs;
@@ -36,10 +43,20 @@ class BillPayController extends GetxController {
   RxString automaticSelectedCurrency = "".obs;
   RxBool isAutomatic = false.obs;
 
+  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
+
+  BillPayController({MainUserWallet? mainUserWallet})
+      : selectMainWallet = mainUserWallet != null ? Rxn<MainUserWallet>(mainUserWallet) : Rxn<MainUserWallet>();
+
+  factory BillPayController.setWithWallet({required MainUserWallet mainUserWallet}) {
+    return BillPayController(mainUserWallet: mainUserWallet);
+  }
+
   @override
-  void onInit() {
-    getBillPayInfoData();
+  void onInit() async {
     super.onInit();
+    // await getBillPayInfoData();
   }
 
   final _isLoading = false.obs;
@@ -54,66 +71,188 @@ class BillPayController extends GetxController {
 
   BillPayInfoModel get billPayInfoData => _billPayInfoData;
 
+  List<MainUserWallet> get userWallets {
+    return walletsController.walletsInfoModel.data.userWallets;
+  }
+
   // --------------------------- Api function ----------------------------------
   // get bill pay data function
   Future<BillPayInfoModel> getBillPayInfoData() async {
     _isLoading.value = true;
     update();
 
-    await ApiServices.billPayInfoAPi().then((value) {
-      _billPayInfoData = value!;
-      var data = _billPayInfoData.data;
-      baseCurrency.value = data.baseCurr;
-      limitMin.value = data.billPayCharge.minLimit;
-      limitMax.value = data.billPayCharge.maxLimit;
-      percentCharge.value = data.billPayCharge.percentCharge;
-      fixedCharge.value = data.billPayCharge.fixedCharge;
-      rate.value = data.baseCurrRate;
-      automaticRate.value = data.billTypes.first.receiverCurrencyRate;
-      automaticSelectedCurrency.value =
-          data.billTypes.first.receiverCurrencyCode;
+    try {
+      final value = await ApiServices.billPayInfoAPi();
 
-      if (data.billTypes.first.itemType == "AUTOMATIC") {
-        isAutomatic.value = true;
-      } else {
-        isAutomatic.value = false;
-      }
+      if (value != null) {
+        _billPayInfoData = value;
+        var data = _billPayInfoData.data;
+        baseCurrency.value = data.baseCurr;
+        limitMin.value = data.billPayCharge.minLimit;
+        limitMax.value = data.billPayCharge.maxLimit;
+        automaticMin.value = data.billTypes.first.minLocalTransactionAmount;
+        automaticMax.value = data.billTypes.first.maxLocalTransactionAmount;
+        automaticLimitMin.value = data.billTypes.first.minLocalTransactionAmount;
+        automaticLimitMax.value = data.billTypes.first.maxLocalTransactionAmount;
+        percentCharge.value = data.billPayCharge.percentCharge;
+        fixedCharge.value = data.billPayCharge.fixedCharge;
+        rate.value = data.baseCurrRate;
+        automaticRate.value = data.billTypes.first.receiverCurrencyRate;
+        automaticSelectedCurrency.value = data.billTypes.first.receiverCurrencyCode;
 
-      billMethodselected.value = data.billTypes.first.name!;
+        // Get wallet information
+        selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+        for (var element in walletsController.walletsInfoModel.data.userWallets) {
+          walletsList.add(
+            MainUserWallet(
+              balance: element.balance,
+              currency: element.currency,
+              status: element.status,
+            ),
+          );
+        }
+        if (data.billTypes.first.itemType == "AUTOMATIC") {
+          isAutomatic.value = true;
+        } else {
+          isAutomatic.value = false;
+        }
 
-      for (var element in data.billTypes) {
-        billList.add(
-          BillType(
-            id: element.id,
-            name: element.name,
-            countryCode: element.countryCode,
-            countryName: element.countryName,
-            type: element.type,
-            serviceType: element.serviceType,
-            minLocalTransactionAmount: element.minLocalTransactionAmount,
-            maxLocalTransactionAmount: element.maxLocalTransactionAmount,
-            localTransactionFee: element.localTransactionFee,
-            localTransactionFeeCurrencyCode:
-                element.localTransactionFeeCurrencyCode,
-            localTransactionFeePercentage:
-                element.localTransactionFeePercentage,
-            denominationType: element.denominationType,
-            itemType: element.itemType,
-            slug: element.slug,
-            receiverCurrencyRate: element.receiverCurrencyRate,
-            receiverCurrencyCode: element.receiverCurrencyCode,
-          ),
-        );
+        billMethodselected.value = data.billTypes.first.name!;
+
+        for (var element in data.billTypes) {
+          billList.add(
+            BillType(
+              id: element.id,
+              name: element.name,
+              countryCode: element.countryCode,
+              countryName: element.countryName,
+              type: element.type,
+              serviceType: element.serviceType,
+              minLocalTransactionAmount: element.minLocalTransactionAmount,
+              maxLocalTransactionAmount: element.maxLocalTransactionAmount,
+              localTransactionFee: element.localTransactionFee,
+              localTransactionFeeCurrencyCode: element.localTransactionFeeCurrencyCode,
+              localTransactionFeePercentage: element.localTransactionFeePercentage,
+              denominationType: element.denominationType,
+              itemType: element.itemType,
+              slug: element.slug,
+              receiverCurrencyRate: element.receiverCurrencyRate,
+              receiverCurrencyCode: element.receiverCurrencyCode,
+            ),
+          );
+        }
+        selectedBillMonths.value = _billPayInfoData.data.billMonths.first.fieldName;
+        for (var element in _billPayInfoData.data.billMonths) {
+          billMonthsList.add(element.fieldName);
+        }
+
+        automaticCharge.value = data.billTypes.first.localTransactionFee!;
+        // Rate & currency get
+        getExchangeRate(r: data.billTypes.first.receiverCurrencyRate);
+        if (data.billTypes.first.itemType == "AUTOMATIC") {
+          isAutomatic.value = true;
+          exchangeRateUpdate();
+          getAutomaticFee();
+        } else {
+          isAutomatic.value = false;
+          getFee(rate: rate.value);
+        }
+        update();
       }
-      selectedBillMonths.value =
-          _billPayInfoData.data.billMonths.first.fieldName;
-      for (var element in _billPayInfoData.data.billMonths) {
-        billMonthsList.add(element.fieldName);
-      }
-      update();
-    }).catchError((onError) {
+    } catch (onError) {
       log.e(onError);
-    });
+    }
+
+    _isLoading.value = false;
+    update();
+    return _billPayInfoData;
+  }
+
+  Future<BillPayInfoModel> updateBillPayInfoData({required MainUserWallet mainUserWallet}) async {
+    _isLoading.value = true;
+    update();
+
+    try {
+      final value = await ApiServices.billPayInfoAPi(mainUserWallet: mainUserWallet);
+
+      if (value != null) {
+        _billPayInfoData = value;
+        var data = _billPayInfoData.data;
+        baseCurrency.value = data.baseCurr;
+        limitMin.value = data.billPayCharge.minLimit;
+        limitMax.value = data.billPayCharge.maxLimit;
+        automaticMin.value = data.billTypes.first.minLocalTransactionAmount;
+        automaticMax.value = data.billTypes.first.maxLocalTransactionAmount;
+        automaticLimitMin.value = data.billTypes.first.minLocalTransactionAmount;
+        automaticLimitMax.value = data.billTypes.first.maxLocalTransactionAmount;
+        percentCharge.value = data.billPayCharge.percentCharge;
+        fixedCharge.value = data.billPayCharge.fixedCharge;
+        rate.value = data.baseCurrRate;
+        automaticRate.value = data.billTypes.first.receiverCurrencyRate;
+        automaticSelectedCurrency.value = data.billTypes.first.receiverCurrencyCode;
+
+        // Get wallet information
+        selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+        for (var element in walletsController.walletsInfoModel.data.userWallets) {
+          walletsList.add(
+            MainUserWallet(
+              balance: element.balance,
+              currency: element.currency,
+              status: element.status,
+            ),
+          );
+        }
+        if (data.billTypes.first.itemType == "AUTOMATIC") {
+          isAutomatic.value = true;
+        } else {
+          isAutomatic.value = false;
+        }
+
+        billMethodselected.value = data.billTypes.first.name!;
+
+        for (var element in data.billTypes) {
+          billList.add(
+            BillType(
+              id: element.id,
+              name: element.name,
+              countryCode: element.countryCode,
+              countryName: element.countryName,
+              type: element.type,
+              serviceType: element.serviceType,
+              minLocalTransactionAmount: element.minLocalTransactionAmount,
+              maxLocalTransactionAmount: element.maxLocalTransactionAmount,
+              localTransactionFee: element.localTransactionFee,
+              localTransactionFeeCurrencyCode: element.localTransactionFeeCurrencyCode,
+              localTransactionFeePercentage: element.localTransactionFeePercentage,
+              denominationType: element.denominationType,
+              itemType: element.itemType,
+              slug: element.slug,
+              receiverCurrencyRate: element.receiverCurrencyRate,
+              receiverCurrencyCode: element.receiverCurrencyCode,
+            ),
+          );
+        }
+        selectedBillMonths.value = _billPayInfoData.data.billMonths.first.fieldName;
+        for (var element in _billPayInfoData.data.billMonths) {
+          billMonthsList.add(element.fieldName);
+        }
+
+        automaticCharge.value = data.billTypes.first.localTransactionFee!;
+        // Rate & currency get
+        getExchangeRate(r: data.billTypes.first.receiverCurrencyRate);
+        if (data.billTypes.first.itemType == "AUTOMATIC") {
+          isAutomatic.value = true;
+          exchangeRateUpdate();
+          getAutomaticFee();
+        } else {
+          isAutomatic.value = false;
+          getFee(rate: rate.value);
+        }
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
 
     _isLoading.value = false;
     update();
@@ -139,15 +278,13 @@ class BillPayController extends GetxController {
       'amount': amount,
       'bill_month': selectedBillMonths.value,
       'biller_item_type': 'AUTOMATIC',
+      'currency': selectMainWallet.value!.currency.code,
     };
     // calling login api from api service
     await ApiServices.billPayConfirmedApi(body: inputBody).then((value) {
       _successDatya = value!;
-
       _isInsertLoading.value = false;
       update();
-
-      // Get.offAllNamed(Routes.bottomNavBarScreen);
     }).catchError((onError) {
       log.e(onError);
     });
@@ -172,10 +309,9 @@ class BillPayController extends GetxController {
 
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
-    value = value +
-        (double.parse(
-                amountController.text.isEmpty ? '0.0' : amountController.text) *
-            (percentCharge.value / 100));
+
+    _updateLimit(value);
+    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (percentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       totalFee.value = 0.0;
@@ -187,12 +323,11 @@ class BillPayController extends GetxController {
     return totalFee;
   }
 
-  RxDouble getAutomaticFee({required double rate}) {
-    double value = automaticCharge.value * rate;
-    value = value +
-        (double.parse(
-                amountController.text.isEmpty ? '0.0' : amountController.text) *
-            (percentCharge.value / 100));
+  RxDouble getAutomaticFee() {
+    double value = fixedCharge.value * selectMainWallet.value!.currency.rate;
+
+    _updateLimit(value);
+    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (percentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       automaticTotalFee.value = 0.0;
@@ -212,5 +347,18 @@ class BillPayController extends GetxController {
       exchangeRate.value = value;
     }
     return exchangeRate;
+  }
+
+  void _updateLimit(double value) {
+    if (!isAutomatic.value) {
+      manualLimitMin.value = limitMin.value * value;
+      manualLimitMax.value = limitMax.value * value;
+    }
+  }
+
+  exchangeRateUpdate() {
+    exchangeRate.value = automaticRate.value / selectMainWallet.value!.currency.rate;
+    automaticLimitMin.value = automaticMin.value / exchangeRate.value;
+    automaticLimitMax.value = automaticMax.value / exchangeRate.value;
   }
 }

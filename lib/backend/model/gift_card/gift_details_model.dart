@@ -125,7 +125,7 @@ class CountryElement implements DropdownModel {
     required this.currencySymbol,
     required this.iso2,
   });
-  
+
   factory CountryElement.fromJson(Map<String, dynamic> json) => CountryElement(
         name: json["name"],
         mobileCode: json["mobile_code"],
@@ -143,8 +143,7 @@ class CountryElement implements DropdownModel {
         "currency_symbol": currencySymbol,
         "iso2": iso2,
       };
-      
-                        
+
   @override
   double get fCharge => 0.0;
 
@@ -200,9 +199,9 @@ class Product {
         productName: json["productName"],
         denominationType: json["denominationType"],
         fixedRecipientDenominations: List<dynamic>.from(
-            (json["fixedRecipientDenominations"] ?? []).map((x) => x)),
+            json["fixedRecipientDenominations"].map((x) => x)),
         fixedSenderDenominations: List<dynamic>.from(
-            (json["fixedSenderDenominations"] ?? []).map((x) => x?.toDouble())),
+            json["fixedSenderDenominations"].map((x) => x?.toDouble())),
         logoUrls: List<String>.from(json["logoUrls"].map((x) => x)),
         country: ProductCountry.fromJson(json["country"]),
       );
@@ -247,7 +246,7 @@ class ProductCountry {
 class ProductCurrency {
   final String name;
   final String currencyCode;
-  final int rate;
+  final dynamic rate;
 
   ProductCurrency({
     required this.name,
@@ -259,7 +258,7 @@ class ProductCurrency {
       ProductCurrency(
         name: json["name"],
         currencyCode: json["currency_code"],
-        rate: json["rate"],
+        rate: double.parse(json["rate"] ?? "0.0"),
       );
 
   Map<String, dynamic> toJson() => {
@@ -271,15 +270,15 @@ class ProductCurrency {
 
 class UserWallet implements DropdownModel {
   final String name;
-  final double balance;
+  final dynamic balance;
   @override
   final String currencyCode;
   @override
   final String currencySymbol;
   final String currencyType;
   @override
-  final double rate;
-  final String flag;
+  final dynamic rate;
+  final dynamic flag;
   final String imagePath;
 
   UserWallet({
@@ -289,18 +288,18 @@ class UserWallet implements DropdownModel {
     required this.currencySymbol,
     required this.currencyType,
     required this.rate,
-    required this.flag,
+    this.flag,
     required this.imagePath,
   });
 
   factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
         name: json["name"],
-        balance: json["balance"]?.toDouble(),
+        balance: double.parse(json["balance"] ?? "0.0"),
         currencyCode: json["currency_code"],
         currencySymbol: json["currency_symbol"],
         currencyType: json["currency_type"],
-        rate: json["rate"]?.toDouble() ?? 0.0,
-        flag: json["flag"],
+        rate: double.parse(json["rate"] ?? "0.0"),
+        flag: json["flag"] ?? "",
         imagePath: json["image_path"],
       );
 

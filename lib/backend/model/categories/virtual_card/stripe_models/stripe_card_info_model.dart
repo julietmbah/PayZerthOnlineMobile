@@ -1,3 +1,4 @@
+import '../../../../../widgets/payment_link/custom_drop_down.dart';
 
 class StripeCardInfoModel {
   Message message;
@@ -24,17 +25,17 @@ class Data {
   String baseCurr;
   CardBasicInfo cardBasicInfo;
   List<MyCard> myCard;
-  UserWallet userWallet;
   CardCharge cardCharge;
   List<Transaction> transactions;
+  List<SupportedCurrency> supportedCurrency;
 
   Data({
     required this.baseCurr,
     required this.cardBasicInfo,
     required this.myCard,
-    required this.userWallet,
     required this.cardCharge,
     required this.transactions,
+    required this.supportedCurrency,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -42,19 +43,22 @@ class Data {
         cardBasicInfo: CardBasicInfo.fromJson(json["card_basic_info"]),
         myCard:
             List<MyCard>.from(json["myCard"].map((x) => MyCard.fromJson(x))),
-        userWallet: UserWallet.fromJson(json["userWallet"]),
         cardCharge: CardCharge.fromJson(json["cardCharge"]),
         transactions: List<Transaction>.from(
             json["transactions"].map((x) => Transaction.fromJson(x))),
+        supportedCurrency: List<SupportedCurrency>.from(
+            json["supported_currency"]
+                .map((x) => SupportedCurrency.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "base_curr": baseCurr,
         "card_basic_info": cardBasicInfo.toJson(),
         "myCard": List<dynamic>.from(myCard.map((x) => x.toJson())),
-        "userWallet": userWallet.toJson(),
         "cardCharge": cardCharge.toJson(),
         "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
+        "supported_currency":
+            List<dynamic>.from(supportedCurrency.map((x) => x.toJson())),
       };
 }
 
@@ -115,8 +119,8 @@ class CardCharge {
         title: json["title"],
         fixedCharge: json["fixed_charge"],
         percentCharge: json["percent_charge"],
-        minLimit: json["min_limit"],
-        maxLimit: json["max_limit"],
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
       );
 
   Map<String, dynamic> toJson() => {
@@ -308,26 +312,6 @@ class TransactionStatusInfo {
       };
 }
 
-class UserWallet {
-  dynamic balance;
-  String currency;
-
-  UserWallet({
-     this.balance,
-    required this.currency,
-  });
-
-  factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]??0.0,
-        currency: json["currency"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "balance": balance,
-        "currency": currency,
-      };
-}
-
 class Message {
   List<String> success;
 
@@ -342,4 +326,56 @@ class Message {
   Map<String, dynamic> toJson() => {
         "success": List<dynamic>.from(success.map((x) => x)),
       };
+}
+
+class SupportedCurrency implements DropdownModel {
+  int id;
+  String country;
+  String name;
+  String code;
+  String type;
+  dynamic rate;
+  int status;
+  DateTime createdAt;
+  String currencyImage;
+
+  SupportedCurrency({
+    required this.id,
+    required this.country,
+    required this.name,
+    required this.code,
+    required this.type,
+    required this.rate,
+    required this.status,
+    required this.createdAt,
+    required this.currencyImage,
+  });
+
+  factory SupportedCurrency.fromJson(Map<String, dynamic> json) =>
+      SupportedCurrency(
+        id: json["id"],
+        country: json["country"],
+        name: json["name"],
+        code: json["code"],
+        type: json["type"],
+        rate: double.parse(json["rate"] ?? "0.0"),
+        status: json["status"],
+        createdAt: DateTime.parse(json["created_at"]),
+        currencyImage: json["currencyImage"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "country": country,
+        "name": name,
+        "code": code,
+        "type": type,
+        "rate": rate,
+        "status": status,
+        "created_at": createdAt.toIso8601String(),
+        "currencyImage": currencyImage,
+      };
+
+  @override
+  String get title => name;
 }

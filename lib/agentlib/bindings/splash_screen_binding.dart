@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import '../controller/auth/registration/kyc_form_controller.dart';
-import '../controller/splsh_onboard/splash_screen_controller.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/agentlib/controller/splsh_onboard/splash_screen_controller.dart';
 
 class SplashBinding extends Bindings {
   @override

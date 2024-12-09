@@ -10,15 +10,15 @@ import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
-import '../../backend/services/api_endpoint.dart';
-import '../../controller/app_settings/app_settings_controller.dart';
-import '../../controller/splsh_onboard/onboard_controller.dart';
-import '../../language/english.dart';
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
+import 'package:qrpay/agentlib/controller/splsh_onboard/onboard_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
 
 class OnboardScreen extends StatelessWidget {
   OnboardScreen({Key? key}) : super(key: key);
   final controller = Get.put(OnBoardController());
-  final appSettingsController = Get.put(AppSettingsController());
+  final appSettingsController = Get.put(AgentAppSettingsController());
 
   @override
   Widget build(BuildContext context) {

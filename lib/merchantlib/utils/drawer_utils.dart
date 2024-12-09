@@ -1,7 +1,7 @@
 import 'package:qrpay/merchantlib/utils/strings.dart';
 
-import '../custom_assets/assets.gen.dart';
-import '../routes/routes.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
 
 class DrawerUtils {
   static List items = [

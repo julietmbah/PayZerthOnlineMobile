@@ -57,37 +57,22 @@ class DataData {
   final int? operatorId;
   final String? name;
   final bool? bundle;
-  final bool? data;
-  final bool? pin;
-  final bool? comboProduct;
   final bool? supportsLocalAmounts;
-  final bool? supportsGeographicalRechargePlans;
   final String? denominationType;
   final String? senderCurrencyCode;
-  final String? senderCurrencySymbol;
   final String? destinationCurrencyCode;
-  final String? destinationCurrencySymbol;
-  final int? commission;
-  final int? internationalDiscount;
   final int? localDiscount;
-  final int? mostPopularAmount;
-  final dynamic mostPopularLocalAmount;
-  final double? minAmount;
-  final double? maxAmount;
+  final dynamic minAmount;
+  final dynamic maxAmount;
   final dynamic localMinAmount;
   final dynamic localMaxAmount;
   final Country? country;
-  final Fx? fx;
   final List<String>? logoUrls;
   final List<dynamic>? fixedAmounts;
   final List<dynamic>? fixedAmountsDescriptions;
   final List<dynamic>? localFixedAmounts;
-  final List<dynamic>? localFixedAmountsDescriptions;
   final List<dynamic>? suggestedAmounts;
-  final List<dynamic>? suggestedAmountsMap;
   final Fees? fees;
-  final List<dynamic>? geographicalRechargePlans;
-  final List<dynamic>? promotions;
   final String? status;
   final double? receiverCurrencyRate;
   final String? receiverCurrencyCode;
@@ -97,37 +82,22 @@ class DataData {
     this.operatorId,
     this.name,
     this.bundle,
-    this.data,
-    this.pin,
-    this.comboProduct,
     this.supportsLocalAmounts,
-    this.supportsGeographicalRechargePlans,
     this.denominationType,
     this.senderCurrencyCode,
-    this.senderCurrencySymbol,
     this.destinationCurrencyCode,
-    this.destinationCurrencySymbol,
-    this.commission,
-    this.internationalDiscount,
     this.localDiscount,
-    this.mostPopularAmount,
-    this.mostPopularLocalAmount,
     this.minAmount,
     this.maxAmount,
     this.localMinAmount,
     this.localMaxAmount,
     this.country,
-    this.fx,
     this.logoUrls,
     this.fixedAmounts,
     this.fixedAmountsDescriptions,
     this.localFixedAmounts,
-    this.localFixedAmountsDescriptions,
     this.suggestedAmounts,
-    this.suggestedAmountsMap,
     this.fees,
-    this.geographicalRechargePlans,
-    this.promotions,
     this.status,
     this.receiverCurrencyRate,
     this.receiverCurrencyCode,
@@ -138,29 +108,17 @@ class DataData {
         operatorId: json["operatorId"],
         name: json["name"],
         bundle: json["bundle"],
-        data: json["data"],
-        pin: json["pin"],
-        comboProduct: json["comboProduct"],
         supportsLocalAmounts: json["supportsLocalAmounts"],
-        supportsGeographicalRechargePlans:
-            json["supportsGeographicalRechargePlans"],
         denominationType: json["denominationType"],
         senderCurrencyCode: json["senderCurrencyCode"],
-        senderCurrencySymbol: json["senderCurrencySymbol"],
         destinationCurrencyCode: json["destinationCurrencyCode"],
-        destinationCurrencySymbol: json["destinationCurrencySymbol"],
-        commission: json["commission"],
-        internationalDiscount: json["internationalDiscount"],
         localDiscount: json["localDiscount"],
-        mostPopularAmount: json["mostPopularAmount"],
-        mostPopularLocalAmount: json["mostPopularLocalAmount"],
-        minAmount: json["minAmount"]?.toDouble(),
-        maxAmount: json["maxAmount"]?.toDouble(),
-        localMinAmount: json["localMinAmount"],
-        localMaxAmount: json["localMaxAmount"],
+        minAmount: json["minAmount"]?.toDouble() ?? 0.0,
+        maxAmount: json["maxAmount"]?.toDouble() ?? 0.0,
+        localMinAmount: json["localMinAmount"]?.toDouble() ?? 0.0,
+        localMaxAmount: json["localMaxAmount"]?.toDouble() ?? 0.0,
         country:
             json["country"] != null ? Country.fromJson(json["country"]) : null,
-        fx: json["fx"] != null ? Fx.fromJson(json["fx"]) : null,
         logoUrls: json["logoUrls"] != null
             ? List<String>.from(json["logoUrls"].map((x) => x))
             : null,
@@ -173,25 +131,10 @@ class DataData {
         localFixedAmounts: json["localFixedAmounts"] != null
             ? List<dynamic>.from(json["localFixedAmounts"].map((x) => x))
             : null,
-        localFixedAmountsDescriptions:
-            json["localFixedAmountsDescriptions"] != null
-                ? List<dynamic>.from(
-                    json["localFixedAmountsDescriptions"].map((x) => x))
-                : null,
         suggestedAmounts: json["suggestedAmounts"] != null
             ? List<dynamic>.from(json["suggestedAmounts"].map((x) => x))
             : null,
-        suggestedAmountsMap: json["suggestedAmountsMap"] != null
-            ? List<dynamic>.from(json["suggestedAmountsMap"].map((x) => x))
-            : null,
         fees: json["fees"] != null ? Fees.fromJson(json["fees"]) : null,
-        geographicalRechargePlans: json["geographicalRechargePlans"] != null
-            ? List<dynamic>.from(
-                json["geographicalRechargePlans"].map((x) => x))
-            : null,
-        promotions: json["promotions"] != null
-            ? List<dynamic>.from(json["promotions"].map((x) => x))
-            : null,
         status: json["status"],
         receiverCurrencyRate: json["receiver_currency_rate"]?.toDouble(),
         receiverCurrencyCode: json["receiver_currency_code"],
@@ -202,27 +145,16 @@ class DataData {
         "operatorId": operatorId,
         "name": name,
         "bundle": bundle,
-        "data": data,
-        "pin": pin,
-        "comboProduct": comboProduct,
         "supportsLocalAmounts": supportsLocalAmounts,
-        "supportsGeographicalRechargePlans": supportsGeographicalRechargePlans,
         "denominationType": denominationType,
         "senderCurrencyCode": senderCurrencyCode,
-        "senderCurrencySymbol": senderCurrencySymbol,
         "destinationCurrencyCode": destinationCurrencyCode,
-        "destinationCurrencySymbol": destinationCurrencySymbol,
-        "commission": commission,
-        "internationalDiscount": internationalDiscount,
         "localDiscount": localDiscount,
-        "mostPopularAmount": mostPopularAmount,
-        "mostPopularLocalAmount": mostPopularLocalAmount,
         "minAmount": minAmount,
         "maxAmount": maxAmount,
         "localMinAmount": localMinAmount,
         "localMaxAmount": localMaxAmount,
         "country": country?.toJson(),
-        "fx": fx?.toJson(),
         "logoUrls": logoUrls != null
             ? List<dynamic>.from(logoUrls!.map((x) => x))
             : null,
@@ -235,22 +167,10 @@ class DataData {
         "localFixedAmounts": localFixedAmounts != null
             ? List<dynamic>.from(localFixedAmounts!.map((x) => x))
             : null,
-        "localFixedAmountsDescriptions": localFixedAmountsDescriptions != null
-            ? List<dynamic>.from(localFixedAmountsDescriptions!.map((x) => x))
-            : null,
         "suggestedAmounts": suggestedAmounts != null
             ? List<dynamic>.from(suggestedAmounts!.map((x) => x))
             : null,
-        "suggestedAmountsMap": suggestedAmountsMap != null
-            ? List<dynamic>.from(suggestedAmountsMap!.map((x) => x))
-            : null,
         "fees": fees?.toJson(),
-        "geographicalRechargePlans": geographicalRechargePlans != null
-            ? List<dynamic>.from(geographicalRechargePlans!.map((x) => x))
-            : null,
-        "promotions": promotions != null
-            ? List<dynamic>.from(promotions!.map((x) => x))
-            : null,
         "status": status,
         "receiver_currency_rate": receiverCurrencyRate,
         "receiver_currency_code": receiverCurrencyCode,
@@ -316,7 +236,7 @@ class Fx {
   });
 
   factory Fx.fromJson(Map<String, dynamic> json) => Fx(
-        rate: json["rate"]?.toDouble() ?? 0.0,
+        rate: json["rate"],
         currencyCode: json["currencyCode"],
       );
 

@@ -12,11 +12,11 @@ import 'package:qrpay/agentlib/widgets/inputs/copy_with_input.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/categories/money_receiver_controller/money_receiver_controller.dart';
-import '../../../custom_assets/assets.gen.dart';
-import '../../../language/english.dart';
-import '../../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/categories/money_receiver_controller/money_receiver_controller.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class MoneyReceiveScreen extends StatelessWidget {
   MoneyReceiveScreen({super.key});
@@ -85,6 +85,7 @@ class MoneyReceiveScreen extends StatelessWidget {
                     ClipboardData(text: controller.inputController.text))
                 .then(
               (_) {
+                // ignore: use_build_context_synchronously
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text(Strings.qrCodeAddressCopy),

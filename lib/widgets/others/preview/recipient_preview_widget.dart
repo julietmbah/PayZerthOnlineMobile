@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:qrpay/utils/custom_style.dart';
-
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../text_labels/custom_title_heading_widget.dart';
-import '../../text_labels/title_heading3_widget.dart';
-import '../../text_labels/title_heading4_widget.dart';
+import '../../../utils/basic_screen_imports.dart';
 
 extension PreviewRecipient on Widget {
   Widget previewRecipient({
@@ -18,7 +10,9 @@ extension PreviewRecipient on Widget {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: CustomColor.whiteColor,
+        color: Get.isDarkMode
+            ? CustomColor.primaryBGDarkColor
+            : CustomColor.primaryBGLightColor,
         borderRadius: BorderRadius.circular(Dimensions.radius * 1.5),
       ),
       child: Column(

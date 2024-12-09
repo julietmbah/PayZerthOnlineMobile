@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-import '../../backend/model/common/common_success_model.dart';
-import '../../backend/model/update_kyc/update_kyc_model.dart';
-import '../../backend/services/api_services.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
-import '../../widgets/inputs/primary_input_filed.dart';
-import '../../widgets/others/update_kyc_widget/update_kyc_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/update_kyc/update_kyc_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/others/update_kyc_widget/update_kyc_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class UpdateKycController extends GetxController {
   List<TextEditingController> inputFieldControllers = [];

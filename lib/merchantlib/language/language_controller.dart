@@ -1,8 +1,3 @@
-// ignore_for_file: unnecessary_import
-
-import 'dart:convert';
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -10,7 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'language_model.dart';
 import 'language_service.dart';
 
-class LanguageController extends GetxController {
+class MerchantLanguageController extends GetxController {
   RxString selectedLanguage = "".obs; // Selected language is English
   RxString defLangKey = "".obs; // Default language is English
 
@@ -20,32 +15,18 @@ class LanguageController extends GetxController {
     super.onInit();
   }
 
-  late List<Language> languages;
+  List<Language> languages = [];
+  var isLoadingValue = false.obs;
 
-  final _isLoading = true.obs;
-  bool get isLoading => _isLoading.value;
+  bool get isLoading => isLoadingValue.value;
   static const String selectedLanguageKey = 'selectedLanguage';
-  static const String languagesCacheKey = 'languagesCache';
 
   Future<void> fetchLanguages() async {
+    isLoadingValue.value = true;
     try {
-      final box = GetStorage();
-      // Try to load languages from cache
-      final cachedLanguages = box.read(languagesCacheKey);
-      if (cachedLanguages != null) {
-        final List<dynamic> cachedData = json.decode(cachedLanguages);
-        languages = cachedData.map((json) => Language.fromJson(json)).toList();
-        _isLoading.value = false;
-      } else {
-        final languageService = LanguageService();
-        languages = await languageService.fetchLanguages();
-
-        // Cache languages
-        final languagesJson = json
-            .encode(languages.map((language) => language.toJson()).toList());
-        box.write(languagesCacheKey, languagesJson);
-        _isLoading.value = false;
-      }
+      final languageService = LanguageService();
+      languages = await languageService.fetchLanguages();
+      isLoadingValue.value = false;
     } catch (e) {
       debugPrint('Error fetching language data: $e');
     }
@@ -53,6 +34,7 @@ class LanguageController extends GetxController {
 
   // >> get default language key
   String getDefaultKey() {
+    isLoadingValue.value = true;
     final selectedLang = languages.firstWhere(
       (lang) => lang.status == true,
       orElse: () => languages.firstWhere(
@@ -60,13 +42,11 @@ class LanguageController extends GetxController {
       ), // Fallback to language default code, when status true.
     );
     defLangKey.value = selectedLang.code;
-    debugPrint('Default key ${defLangKey.value} ${selectedLang.code}');
 
     // Load selected language from cache
     final box = GetStorage();
     selectedLanguage.value = box.read(selectedLanguageKey) ?? defLangKey.value;
-    debugPrint(box.read("SELECTED KEY $selectedLanguageKey"));
-
+    isLoadingValue.value = false;
     return selectedLang.code;
   }
 
@@ -74,6 +54,8 @@ class LanguageController extends GetxController {
     selectedLanguage.value = newLanguage;
     final box = GetStorage();
     box.write(selectedLanguageKey, newLanguage);
+
+    update();
   }
 
   String getTranslation(String key) {
@@ -104,7 +86,7 @@ class LanguageController extends GetxController {
 
   /// Get text direction [ when selected language null return default direction ]
   TextDirection get languageDirection {
-    _isLoading.value = true;
+    isLoadingValue.value = true;
     try {
       final selectedLang = languages.firstWhere(
         (lang) => lang.code == selectedLanguage.value,
@@ -112,8 +94,8 @@ class LanguageController extends GetxController {
           (lang) => lang.code == defLangKey.value,
         ),
       );
-      _isLoading.value = false;
-
+      isLoadingValue.value = false;
+      update();
       return selectedLang.dir == 'rtl' ? TextDirection.rtl : TextDirection.ltr;
     } catch (e) {
       return TextDirection.ltr; // Fallback to left-to-right (LTR)

@@ -11,16 +11,15 @@ import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class RazorPayWebPaymentScreen extends StatelessWidget {
   RazorPayWebPaymentScreen({super.key});
+
   final controller = Get.put(DepositController());
 
   @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvoked: (value) {
-        if (!value) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvokedWithResult: (isTrue, value) {
+        Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -44,6 +43,7 @@ class RazorPayWebPaymentScreen extends StatelessWidget {
     var paymentUrl = data.url;
 
     return InAppWebView(
+      // initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
       initialUrlRequest: URLRequest(url: WebUri(paymentUrl)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},

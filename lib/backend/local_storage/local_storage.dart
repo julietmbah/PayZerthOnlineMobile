@@ -278,6 +278,24 @@ class LocalStorages {
     return GetStorage().read(showAdKey) ?? true;
   }
 
+  static Future<void> saveFiatPrecision({required int value}) async {
+    final box = GetStorage();
+    await box.write('FiatPrecision', value);
+  }
+
+  static int getFiatPrecision() {
+    return GetStorage().read('FiatPrecision') ?? 0;
+  }
+
+  static Future<void> saveCryptoPrecision({required int value}) async {
+    final box = GetStorage();
+    await box.write('CryptoPrecision', value);
+  }
+
+  static int getCryptoPrecision() {
+    return GetStorage().read('CryptoPrecision') ?? 0;
+  }
+
   static Future<void> logout() async {
     final box = GetStorage();
 

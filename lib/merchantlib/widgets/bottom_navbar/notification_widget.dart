@@ -5,9 +5,9 @@ import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widge
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
 import 'package:flutter/material.dart';
 
-import '../../language/language_controller.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
 
 class NotificationWidget extends StatelessWidget {
   const NotificationWidget({
@@ -40,8 +40,8 @@ class NotificationWidget extends StatelessWidget {
                 child: Container(
                   margin: EdgeInsets.only(
                     left: Dimensions.marginSizeVertical * 0.4,
-                    top: Dimensions.marginSizeVertical * 0.5,
-                    bottom: Dimensions.marginSizeVertical * 0.4,
+                    top: Dimensions.marginSizeVertical * 0.4,
+                    bottom: Dimensions.marginSizeVertical * 0.3,
                     right: Dimensions.marginSizeVertical * 0.2,
                   ),
                   alignment: Alignment.center,
@@ -84,7 +84,7 @@ class NotificationWidget extends StatelessWidget {
                 mainAxisAlignment: mainCenter,
                 children: [
                   TitleHeading3Widget(
-                    text: Get.find<LanguageController>()
+                    text: Get.find<MerchantLanguageController>()
                         .getTranslation(snakeCaseToCamelCase(title)),
                     color: Get.isDarkMode
                         ? CustomColor.primaryDarkTextColor

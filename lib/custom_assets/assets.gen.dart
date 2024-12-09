@@ -161,6 +161,9 @@ class $AssetsIconGen {
   /// File path: assets/icon/edit.svg
   String get edit => 'assets/icon/edit.svg';
 
+  /// File path: assets/icon/exchange-alt.svg
+  String get exchangeAlt => 'assets/icon/exchange-alt.svg';
+
   /// File path: assets/icon/eye_off.svg
   String get eyeOff => 'assets/icon/eye_off.svg';
 
@@ -188,11 +191,17 @@ class $AssetsIconGen {
   /// File path: assets/icon/mobile_top_up.svg
   String get mobileTopUp => 'assets/icon/mobile_top_up.svg';
 
+  /// File path: assets/icon/more.svg
+  String get more => 'assets/icon/more.svg';
+
   /// File path: assets/icon/my_gift.svg
   String get myGift => 'assets/icon/my_gift.svg';
 
   /// File path: assets/icon/my_wallet.svg
   String get myWallet => 'assets/icon/my_wallet.svg';
+
+  /// File path: assets/icon/naira.svg
+  String get naira => 'assets/icon/naira.svg';
 
   /// File path: assets/icon/paypal.svg
   String get paypal => 'assets/icon/paypal.svg';
@@ -263,11 +272,11 @@ class $AssetsIconGen {
   /// File path: assets/icon/virtual_card.svg
   String get virtualCard => 'assets/icon/virtual_card.svg';
 
+  /// File path: assets/icon/wallet.svg
+  String get wallet => 'assets/icon/wallet.svg';
+
   /// File path: assets/icon/withdraw.svg
   String get withdraw => 'assets/icon/withdraw.svg';
-
-  /// File path: assets/icon/more.svg
-  String get more => 'assets/icon/more.svg';
 
   /// List of all assets
   List<String> get values => [
@@ -287,6 +296,7 @@ class $AssetsIconGen {
         drawerMenu,
         dropdown,
         edit,
+        exchangeAlt,
         eyeOff,
         facelock,
         finger,
@@ -296,8 +306,10 @@ class $AssetsIconGen {
         home,
         kycUpdate,
         mobileTopUp,
+        more,
         myGift,
         myWallet,
+        naira,
         paypal,
         privacy,
         profile,
@@ -321,8 +333,8 @@ class $AssetsIconGen {
         upload,
         userRecipient,
         virtualCard,
-        withdraw,
-        more,
+        wallet,
+        withdraw
       ];
 }
 
@@ -338,35 +350,6 @@ class $AssetsLogoGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [appLauncher, logo];
-}
-
-class $AssetsOnboardGen {
-  const $AssetsOnboardGen();
-
-  /// File path: assets/onboard/assets 1.png
-  AssetGenImage get assets1 =>
-      const AssetGenImage('assets/onboard/assets 1.png');
-
-  /// File path: assets/onboard/one_onboard.png
-  AssetGenImage get oneOnboard =>
-      const AssetGenImage('assets/onboard/one_onboard.png');
-
-  /// File path: assets/onboard/small-business-qr-code-cashless-payment-store.jpg
-  AssetGenImage get smallBusinessQrCodeCashlessPaymentStore =>
-      const AssetGenImage(
-          'assets/onboard/small-business-qr-code-cashless-payment-store.jpg');
-
-  /// File path: assets/onboard/two_onboard.png
-  AssetGenImage get twoOnboard =>
-      const AssetGenImage('assets/onboard/two_onboard.png');
-
-  /// List of all assets
-  List<AssetGenImage> get values => [
-        assets1,
-        oneOnboard,
-        smallBusinessQrCodeCashlessPaymentStore,
-        twoOnboard
-      ];
 }
 
 class $AssetsQrGen {
@@ -392,14 +375,20 @@ class Assets {
   static const $AssetsClipartGen clipart = $AssetsClipartGen();
   static const $AssetsIconGen icon = $AssetsIconGen();
   static const $AssetsLogoGen logo = $AssetsLogoGen();
-  static const $AssetsOnboardGen onboard = $AssetsOnboardGen();
   static const $AssetsQrGen qr = $AssetsQrGen();
 }
 
 class AssetGenImage {
-  const AssetGenImage(this._assetName);
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+  });
 
   final String _assetName;
+
+  final Size? size;
+  final Set<String> flavors;
 
   Image image({
     Key? key,

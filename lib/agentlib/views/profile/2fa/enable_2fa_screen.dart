@@ -1,8 +1,8 @@
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/profile/twoFa/enable_twofa_controller.dart';
-import '../../../utils/basic_screen_imports.dart';
-import '../../../widgets/appbar/appbar_widget.dart';
-import '../../../widgets/text_labels/title_subtitle_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/profile/twoFa/enable_twofa_controller.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_subtitle_widget.dart';
 
 class Enable2FaScreen extends StatelessWidget {
   Enable2FaScreen({super.key});

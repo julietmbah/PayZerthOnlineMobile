@@ -2,8 +2,8 @@ import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../views/others/custom_image_widget.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
 
 class BackButtonWidget extends StatelessWidget {
   const BackButtonWidget({Key? key, this.onTap}) : super(key: key);

@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/widgets/admob/admob_service.dart';
 import 'package:qrpay/utils/custom_color.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/inputs/input_with_dropdown.dart';
+import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
 import '../../../controller/categories/send_money/send_money_controller.dart';
 import '../../../language/english.dart';
 import '../../../widgets/inputs/copy_with_input.dart';
@@ -20,6 +26,7 @@ class MoneyTransferScreen extends StatelessWidget {
   MoneyTransferScreen({super.key});
 
   final controller = Get.put(SendMoneyController());
+
   final formKey = GlobalKey<FormState>();
 
   @override
@@ -37,6 +44,9 @@ class MoneyTransferScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
+    int precision = controller.selectSenderWallet.value!.currency.type == 'FIAT'
+        ? LocalStorages.getFiatPrecision()
+        : LocalStorages.getCryptoPrecision();
     return ListView(
       padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.9),
       physics: const BouncingScrollPhysics(),
@@ -45,10 +55,11 @@ class MoneyTransferScreen extends StatelessWidget {
         Obx(() {
           return LimitWidget(
               fee:
-                  '${controller.totalFee.value.toStringAsFixed(4)} ${controller.baseCurrency.value}',
+                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
               limit:
-                  '${controller.limitMin} - ${controller.limitMax} ${controller.baseCurrency.value}');
+                  '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}');
         }),
+        const BannerAdWidget(),
         _buttonWidget(context),
       ],
     );
@@ -86,9 +97,26 @@ class MoneyTransferScreen extends StatelessWidget {
             ),
             verticalSpace(Dimensions.heightSize),
             SendMoneyInputWithDropdown(
-              controller: controller.amountController,
+              controller: controller.senderAmountController,
               hint: Strings.zero00,
-              label: Strings.amount,
+              label: Strings.senderAmount,
+              selectWallet: controller.selectSenderWallet,
+            ),
+            verticalSpace(Dimensions.heightSize),
+            SendMoneyInputWithDropdown(
+              controller: controller.receiverAmountController,
+              hint: Strings.zero00,
+              label: Strings.receiverAmount,
+              selectWallet: controller.selectReceiverWallet,
+            ),
+            verticalSpace(Dimensions.heightSize),
+            PrimaryInputWidget(
+              controller: controller.remarkController,
+              hint: Strings.enterRemark,
+              isValidator: false,
+              label:
+                  "${Strings.remark.translation} (${Strings.optional.translation})",
+              maxLines: 5,
             ),
           ],
         ),
@@ -99,7 +127,7 @@ class MoneyTransferScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 4,
+        top: Dimensions.marginSizeVertical, // down from 2 to 1
         bottom: Dimensions.marginSizeVertical,
       ),
       child: Obx(

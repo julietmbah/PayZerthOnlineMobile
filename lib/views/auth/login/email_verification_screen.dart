@@ -1,7 +1,9 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/auth/login/signin_controller.dart';
 import 'package:qrpay/utils/custom_color.dart';
 import 'package:qrpay/utils/custom_style.dart';
@@ -29,10 +31,8 @@ class EmailVerificationScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
-        onPopInvokedWithResult: (bool didPop, Object? result) {
-          if (didPop) {
-            Get.offAllNamed(Routes.signInScreen);
-          }
+        onPopInvoked: (value) {
+          Get.offAllNamed(Routes.signInScreen);
         },
         child: Scaffold(
           appBar: AppBar(

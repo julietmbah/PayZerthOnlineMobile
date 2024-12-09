@@ -3,11 +3,14 @@ import 'package:get/get.dart';
 import 'package:qrpay/agentlib/utils/custom_style.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../text_labels/custom_title_heading_widget.dart';
-import '../../text_labels/title_heading3_widget.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+
+import '../../../../agentlib/widgets/text_labels/custom_title_heading_widget.dart';
+import '../../../../agentlib/widgets/text_labels/title_heading3_widget.dart';
+// import 'package:qrpay/agentlib/text_labels/custom_title_heading_widget.dart';
+// import 'package:qrpay/agentlib/text_labels/title_heading3_widget.dart';
 
 extension AmountInformation on Widget {
   Widget amountInformationWidget({
@@ -20,15 +23,15 @@ extension AmountInformation on Widget {
     receivedRow,
     total,
     totalRow,
+    Widget? children,
   }) {
     return Container(
       margin: EdgeInsets.only(top: Dimensions.heightSize * 0.4),
       decoration: BoxDecoration(
         color: Get.isDarkMode
             ? CustomColor.primaryBGDarkColor
-            : CustomColor.whiteColor,
+            : CustomColor.primaryBGLightColor,
         borderRadius: BorderRadius.circular(Dimensions.radius * 1.5),
-        boxShadow: const [BoxShadow()],
       ),
       child: Column(
         crossAxisAlignment: crossStart,
@@ -52,9 +55,7 @@ extension AmountInformation on Widget {
           ),
           Divider(
             thickness: 1,
-            color: Get.isDarkMode
-                ? CustomColor.primaryDarkScaffoldBackgroundColor
-                : CustomColor.primaryLightScaffoldBackgroundColor,
+            color: CustomColor.primaryLightColor.withOpacity(0.2),
           ),
           Padding(
             padding: EdgeInsets.only(
@@ -65,6 +66,9 @@ extension AmountInformation on Widget {
             ),
             child: Column(
               children: [
+                ...[
+                  Container(child: children),
+                ],
                 Row(
                   mainAxisAlignment: mainSpaceBet,
                   children: [
@@ -72,7 +76,7 @@ extension AmountInformation on Widget {
                       text: enterAmount,
                       color: Get.isDarkMode
                           ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
-                          : CustomColor.primaryLightTextColor.withOpacity(
+                          : CustomColor.primaryLightColor.withOpacity(
                               0.4,
                             ),
                     ),
@@ -95,7 +99,7 @@ extension AmountInformation on Widget {
                       text: fee,
                       color: Get.isDarkMode
                           ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
-                          : CustomColor.primaryLightTextColor.withOpacity(
+                          : CustomColor.primaryLightColor.withOpacity(
                               0.4,
                             ),
                     ),
@@ -118,12 +122,13 @@ extension AmountInformation on Widget {
                       text: received,
                       color: Get.isDarkMode
                           ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
-                          : CustomColor.primaryLightTextColor.withOpacity(
+                          : CustomColor.primaryLightColor.withOpacity(
                               0.4,
                             ),
                     ),
                     TitleHeading3Widget(
                       text: receivedRow,
+                      textOverflow: TextOverflow.ellipsis,
                       color: Get.isDarkMode
                           ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
                           : CustomColor.primaryLightColor.withOpacity(
@@ -141,7 +146,7 @@ extension AmountInformation on Widget {
                       text: total,
                       color: Get.isDarkMode
                           ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
-                          : CustomColor.primaryLightTextColor.withOpacity(
+                          : CustomColor.primaryLightColor.withOpacity(
                               0.4,
                             ),
                     ),

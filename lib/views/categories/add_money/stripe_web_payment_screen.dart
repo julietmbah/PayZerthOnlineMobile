@@ -1,8 +1,10 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
+import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../controller/categories/deposit/deposti_controller.dart';
 import '../../../language/english.dart';
 import '../../../routes/routes.dart';
@@ -18,10 +20,8 @@ class StripeWebPaymentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvoked: (value) {
+        Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -45,6 +45,7 @@ class StripeWebPaymentScreen extends StatelessWidget {
     var paymentUrl = data.url;
 
     return InAppWebView(
+      // initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
       initialUrlRequest: URLRequest(url: WebUri(paymentUrl)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},
@@ -52,7 +53,7 @@ class StripeWebPaymentScreen extends StatelessWidget {
         if (url.toString().contains('stripe/payment/success/')) {
           StatusScreen.show(
             context: context,
-            subTitle: Strings.yourMoneyAddedSuccess.tr,
+            subTitle: Strings.yourMoneyAddedSucces.tr,
             onPressed: () {
               Get.offAllNamed(Routes.bottomNavBarScreen);
             },

@@ -12,4 +12,7 @@ class FontFamily {
 
   /// Font family: AgencyFB
   static const String agencyFB = 'AgencyFB';
+
+  /// Font family: AgencyFB-Bold
+  static const String agencyFBBold = 'AgencyFB-Bold';
 }

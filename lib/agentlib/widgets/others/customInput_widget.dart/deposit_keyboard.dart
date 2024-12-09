@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,26 +7,28 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.dart';
-import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../../backend/model/add_money/add_money_payment_gateway_model.dart';
-import '../../../backend/services/api_endpoint.dart';
-import '../../../language/english.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../utils/dimensions.dart';
-import '../../buttons/primary_button.dart';
-import '../limit_with_exchange_rate_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+
+import '../../../../agentlib/widgets/buttons/primary_button.dart';
+import '../../../../agentlib/widgets/others/limit_with_exchange_rate_widget.dart';
+// import 'package:qrpay/agentlib/buttons/primary_button.dart';
+// import 'package:qrpay/agentlib/limit_with_exchange_rate_widget.dart';
 
 class CustomAmountWidget extends StatelessWidget {
   CustomAmountWidget({
-    Key? key,
+    super.key,
     required this.buttonText,
     required this.onTap,
     required this.isLoading,
-  }) : super(key: key);
+  });
   final String buttonText;
   final VoidCallback onTap;
   final controller = Get.put(DepositController());
@@ -45,7 +46,7 @@ class CustomAmountWidget extends StatelessWidget {
         _minMaxWidget(),
         _walletDropDownWidget(context),
         _customNumKeyBoardWidget(context),
-        _buttonWidget(context)
+        _buttonWidget(context),
       ],
     );
   }
@@ -78,7 +79,7 @@ class CustomAmountWidget extends StatelessWidget {
                               fontSize: Dimensions.headingTextSize3 * 2,
                             )
                           : CustomStyle.darkHeading2TextStyle.copyWith(
-                              color: Theme.of(context).primaryColor,
+                              color: CustomColor.primaryLightColor,
                               fontSize: Dimensions.headingTextSize3 * 2,
                             ),
                       readOnly: true,
@@ -151,8 +152,8 @@ class CustomAmountWidget extends StatelessWidget {
                 : PrimaryButton(
                     title: buttonText,
                     onPressed: onTap,
-                    borderColor: Theme.of(context).primaryColor,
-                    buttonColor: Theme.of(context).primaryColor,
+                    borderColor: CustomColor.primaryLightColor,
+                    buttonColor: CustomColor.primaryLightColor,
                   ),
           ),
         ],
@@ -175,63 +176,49 @@ class CustomAmountWidget extends StatelessWidget {
           horizontal: Dimensions.marginSizeHorizontal * 2.5,
           vertical: Dimensions.marginSizeVertical * 1.5,
         ),
-        padding: EdgeInsets.symmetric(
-          horizontal: Dimensions.marginSizeHorizontal * 0.8,
-        ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radius * 3),
-          color: Theme.of(context).primaryColor,
+          color: CustomColor.primaryLightColor,
         ),
-        child: DropdownButton2(
-          isExpanded: true,
+        child: DropdownButton(
+          menuMaxHeight: MediaQuery.sizeOf(context).height * 0.5,
           underline: Container(),
-          iconStyleData: const IconStyleData(
-            iconEnabledColor: Colors.white,
-            iconDisabledColor: Colors.white,
+          hint: TitleHeading4Widget(
+            text: controller.selectedCurrencyName.value,
+            fontSize: isTablet()
+                ? Dimensions.headingTextSize3
+                : Dimensions.headingTextSize2,
+            color: CustomColor.whiteColor,
+            fontWeight: FontWeight.w500,
           ),
-          hint: FittedBox(
-            child: Row(
-              mainAxisAlignment: mainCenter,
-              children: [
-                Padding(
-                  padding: EdgeInsets.all(Dimensions.paddingSize * 0.2),
-                  child: CircleAvatar(
-                    backgroundColor: Colors.white,
-                    backgroundImage:
-                        NetworkImage(controller.selectedCurrencyImg.value),
-                  ),
-                ),
-                horizontalSpace(Dimensions.widthSize),
-                TitleHeading4Widget(
-                  text: controller.selectedCurrencyName.value,
-                  fontSize: isTablet()
-                      ? Dimensions.headingTextSize3
-                      : Dimensions.headingTextSize2 * 0.9,
-                  color: CustomColor.whiteColor,
-                  fontWeight: FontWeight.w500,
-                ),
-              ],
-            ),
+          icon: Icon(
+            Icons.arrow_drop_down_rounded,
+            color: CustomColor.whiteColor,
+            size: isTablet()
+                ? Dimensions.iconSizeLarge * 1.4
+                : Dimensions.iconSizeLarge,
           ),
-          dropdownStyleData: DropdownStyleData(maxHeight: 250.h),
-          items:
-              controller.currencyList.map<DropdownMenuItem<Currency>>((value) {
-            return DropdownMenuItem<Currency>(
+          items: controller.currencyList.map<DropdownMenuItem<String>>((value) {
+            return DropdownMenuItem<String>(
               onTap: () {
                 controller.selectedCurrencyAlias.value = value.alias;
                 controller.selectedCurrencyType.value = value.type;
                 controller.selectedCurrencyId.value = value.id;
+                controller.crypto.value = value.crypto;
                 controller.currencyWalletCode.value = value.currencyCode;
-                controller.rate.value = value.rate;
-
-                controller.fee.value = value.fixedCharge.toDouble();
-                controller.limitMin.value =
-                    value.minLimit.toDouble() / controller.rate.value;
-                controller.limitMax.value =
-                    value.maxLimit.toDouble() / controller.rate.value;
-                controller.percentCharge.value = value.percentCharge.toDouble();
+                controller.gatewayRate.value = double.parse(value.rate);
+                controller.exchangeRate.value = double.parse(value.rate) /
+                    double.parse(
+                        controller.selectMainWallet.value!.currency.rate);
+                controller.fee.value = double.parse(value.fixedCharge);
+                controller.min.value = double.parse(value.minLimit);
+                controller.max.value = double.parse(value.maxLimit);
+                controller.percentCharge.value =
+                    double.parse(value.percentCharge.toString());
+                controller.updateExchangeRate();
+                controller.getFee();
               },
-              value: value,
+              value: value.name,
               child: Container(
                 alignment: Alignment.centerLeft,
                 height: 40.h,
@@ -245,8 +232,8 @@ class CustomAmountWidget extends StatelessWidget {
                       style: TextStyle(
                         color:
                             controller.selectedCurrencyName.value == value.name
-                                ? Theme.of(context).primaryColor
-                                : Theme.of(context).primaryColor,
+                                ? CustomColor.primaryLightColor
+                                : CustomColor.primaryLightColor,
                         fontSize: Dimensions.headingTextSize4,
                         fontWeight: FontWeight.w500,
                       ),
@@ -256,16 +243,8 @@ class CustomAmountWidget extends StatelessWidget {
               ),
             );
           }).toList(),
-          onChanged: (Currency? value) {
-            controller.selectedCurrencyName.value = value!.name;
-
-            if (value.image != '') {
-              controller.selectedCurrencyImg.value =
-                  "${ApiEndpoint.mainDomain}/${controller.addMoneyPaymentGatewayModel.data.imagePath}/${value.image}";
-            } else {
-              controller.selectedCurrencyImg.value =
-                  "${ApiEndpoint.mainDomain}/${controller.addMoneyPaymentGatewayModel.data.defaultImage}";
-            }
+          onChanged: (String? value) {
+            controller.selectedCurrencyName.value = value!;
           },
         ),
       );
@@ -290,11 +269,11 @@ class CustomAmountWidget extends StatelessWidget {
         ),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radius * 3),
-            color: Theme.of(context).primaryColor),
-        child: DropdownButton(
+            color: CustomColor.primaryLightColor),
+        child: DropdownButton<MainUserWallet>(
           underline: Container(),
           hint: TitleHeading4Widget(
-            text: controller.baseCurrency.value,
+            text: controller.selectMainWallet.value!.currency.code,
             fontSize: isTablet()
                 ? Dimensions.headingTextSize3
                 : Dimensions.headingTextSize2,
@@ -308,19 +287,19 @@ class CustomAmountWidget extends StatelessWidget {
                 ? Dimensions.iconSizeLarge * 1.4
                 : Dimensions.iconSizeLarge,
           ),
-          items: controller.baseCurrencyList
-              .map<DropdownMenuItem<String>>((value) {
-            return DropdownMenuItem<String>(
-              value: value.toString(),
+          items: controller.walletsList
+              .map<DropdownMenuItem<MainUserWallet>>((value) {
+            return DropdownMenuItem<MainUserWallet>(
+              value: value,
               child: Container(
                 alignment: Alignment.centerLeft,
                 height: 40.h,
                 child: CustomTitleHeadingWidget(
-                  text: value.toString(),
+                  text: value.currency.code,
                   style: GoogleFonts.inter(
-                    color: controller.baseCurrency.value == value
-                        ? Theme.of(context).primaryColor
-                        : Theme.of(context).primaryColor,
+                    color: controller.selectMainWallet.value == value
+                        ? CustomColor.primaryLightColor
+                        : CustomColor.primaryLightColor,
                     fontSize: Dimensions.headingTextSize3,
                     fontWeight: FontWeight.w500,
                   ),
@@ -328,8 +307,18 @@ class CustomAmountWidget extends StatelessWidget {
               ),
             );
           }).toList(),
-          onChanged: (String? value) {
-            controller.baseCurrency.value = value!;
+          onChanged: (MainUserWallet? value) {
+            controller.selectMainWallet.value = value!;
+            controller.exchangeRate.value = controller.gatewayRate.value /
+                double.parse(value.currency.rate);
+            if (value.currency.type == "CRYPTO") {
+              controller.isCryptoCurrency.value = true;
+            } else {
+              controller.isCryptoCurrency.value = false;
+            }
+
+            controller.updateExchangeRate();
+            controller.getFee();
           },
         ),
       );
@@ -337,17 +326,23 @@ class CustomAmountWidget extends StatelessWidget {
   }
 
   _minMaxWidget() {
-    return Obx(
-      () => Center(
+    return Obx(() {
+      int precision = controller.crypto.value == 0
+          ? LocalStorage.getFiatPrecision()
+          : LocalStorage.getCryptoPrecision();
+      int limitPrecision = !controller.isCryptoCurrency.value
+          ? LocalStorage.getFiatPrecision()
+          : LocalStorage.getCryptoPrecision();
+      return Center(
         child: LimitWithExchangeRateWidget(
           exchangeRate:
-              "1 ${controller.baseCurrency.value} = ${controller.rate.value.toStringAsFixed(2)} ${controller.currencyWalletCode.value}",
+              "1 ${controller.selectMainWallet.value!.currency.code} = ${controller.exchangeRate.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
           fee:
-              "${controller.fee.value} + ${controller.percentCharge.value}% ${controller.currencyWalletCode.value}",
+              "${controller.totalFee.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
           limit:
-              "${controller.limitMin.value.toStringAsFixed(2)} ~ ${controller.limitMax.value.toStringAsFixed(2)} ${controller.currencyCode.value}",
+              "${controller.limitMin.value.toStringAsFixed(limitPrecision)} ~ ${controller.limitMax.value.toStringAsFixed(limitPrecision)} ${controller.selectMainWallet.value!.currency.code}",
         ),
-      ),
-    );
+      );
+    });
   }
 }

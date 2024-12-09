@@ -4,13 +4,16 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 
-import '../../controller/auth/registration/kyc_form_controller.dart';
-import '../../language/english.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
-import '../text_labels/title_heading3_widget.dart';
-import '../text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+
+import '../../../agentlib/widgets/text_labels/title_heading3_widget.dart';
+import '../../../agentlib/widgets/text_labels/title_heading4_widget.dart';
+// import 'package:qrpay/agentlib/text_labels/title_heading3_widget.dart';
+// import 'package:qrpay/agentlib/text_labels/title_heading4_widget.dart';
 
 final basicController = Get.put(BasicDataController(), permanent: true);
 

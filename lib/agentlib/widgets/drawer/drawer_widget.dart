@@ -1,13 +1,14 @@
 import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
-import '../../backend/services/api_endpoint.dart';
-import '../../controller/others/log_out_controller.dart';
-import '../../controller/profile/update_profile_controller.dart';
-import '../../custom_assets/assets.gen.dart';
-import '../../language/language_controller.dart';
-import '../../utils/drawer_utils.dart';
-import '../../views/others/custom_image_widget.dart';
+import '/utils/basic_screen_imports.dart';
+
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/controller/others/log_out_controller.dart';
+import 'package:qrpay/agentlib/controller/profile/update_profile_controller.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/drawer_utils.dart';
+import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
 class CustomDrawer extends StatelessWidget {
   CustomDrawer({Key? key}) : super(key: key);
@@ -221,11 +222,11 @@ class CustomDrawer extends StatelessWidget {
       barrierColor: Colors.transparent,
       context: context,
       builder: (context) {
-        bool isBigText = Get.find<LanguageController>()
+        bool isBigText = Get.find<AgentLanguageController>()
                 .getTranslation(Strings.signOut)
                 .length >
             8;
-        bool isBigText2 = Get.find<LanguageController>()
+        bool isBigText2 = Get.find<AgentLanguageController>()
                 .getTranslation(Strings.cancel)
                 .length >
             8;

@@ -2,7 +2,6 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-// import '../../utils/custom_color.dart';
 import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
@@ -54,14 +53,14 @@ class ChangeLanguageWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(Dimensions.radius),
           ),
         ),
-        value: Get.find<LanguageController>().selectedLanguage.value,
+        value: Get.find<AgentLanguageController>().selectedLanguage.value,
         underline: Container(),
         onChanged: (String? newValue) {
           if (newValue != null) {
-            Get.find<LanguageController>().changeLanguage(newValue);
+            Get.find<AgentLanguageController>().changeLanguage(newValue);
           }
         },
-        items: Get.find<LanguageController>()
+        items: Get.find<AgentLanguageController>()
             .languages
             .map<DropdownMenuItem<String>>(
           (language) {

@@ -29,10 +29,9 @@ class AddMoneyPaymentGatewayModel {
 
 class Data {
   dynamic baseCurr;
-  int baseCurrRate;
+  dynamic baseCurrRate;
   dynamic defaultImage;
   dynamic imagePath;
-  AgentWallet agentWallet;
   List<Gateway> gateways;
   List<Transactions> transactions;
 
@@ -41,7 +40,6 @@ class Data {
     required this.baseCurrRate,
     required this.defaultImage,
     required this.imagePath,
-    required this.agentWallet,
     required this.gateways,
     required this.transactions,
   });
@@ -51,7 +49,6 @@ class Data {
         baseCurrRate: json["base_curr_rate"],
         defaultImage: json["default_image"] ?? "",
         imagePath: json["image_path"] ?? "",
-        agentWallet: AgentWallet.fromJson(json["agentWallet"]),
         gateways: List<Gateway>.from(
             json["gateways"].map((x) => Gateway.fromJson(x))),
         transactions: List<Transactions>.from(
@@ -63,7 +60,6 @@ class Data {
         "base_curr_rate": baseCurrRate,
         "default_image": defaultImage,
         "image_path": imagePath,
-        "agentWallet": agentWallet.toJson(),
         "gateways": List<dynamic>.from(gateways.map((x) => x.toJson())),
         "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
       };
@@ -127,33 +123,34 @@ class Currency {
   dynamic name;
   dynamic alias;
   dynamic currencyCode;
+  int crypto;
   dynamic currencySymbol;
   dynamic image;
-  double minLimit;
-  double maxLimit;
-  double percentCharge;
-  double fixedCharge;
-  double rate;
+  dynamic minLimit;
+  dynamic maxLimit;
+  dynamic percentCharge;
+  dynamic fixedCharge;
+  dynamic rate;
   DateTime createdAt;
   DateTime updatedAt;
 
-  Currency({
-    required this.id,
-    required this.paymentGatewayId,
-    required this.type,
-    required this.name,
-    required this.alias,
-    required this.currencyCode,
-    required this.currencySymbol,
-    this.image,
-    required this.minLimit,
-    required this.maxLimit,
-    required this.percentCharge,
-    required this.fixedCharge,
-    required this.rate,
-    required this.createdAt,
-    required this.updatedAt,
-  });
+  Currency(
+      {required this.id,
+      required this.paymentGatewayId,
+      required this.type,
+      required this.name,
+      required this.alias,
+      required this.currencyCode,
+      required this.currencySymbol,
+      this.image,
+      required this.minLimit,
+      required this.maxLimit,
+      required this.percentCharge,
+      required this.fixedCharge,
+      required this.rate,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.crypto});
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
         id: json["id"],
@@ -164,11 +161,12 @@ class Currency {
         currencyCode: json["currency_code"] ?? "",
         currencySymbol: json["currency_symbol"] ?? "",
         image: json["image"] ?? "",
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        rate: json["rate"]?.toDouble(),
+        crypto: json["crypto"],
+        minLimit: json["min_limit"],
+        maxLimit: json["max_limit"],
+        percentCharge: json["percent_charge"],
+        fixedCharge: json["fixed_charge"],
+        rate: json["rate"],
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
       );
@@ -187,6 +185,7 @@ class Currency {
         "percent_charge": percentCharge,
         "fixed_charge": fixedCharge,
         "rate": rate,
+        "crypto": crypto,
         "created_at": createdAt.toIso8601String(),
         "updated_at": updatedAt.toIso8601String(),
       };
@@ -277,26 +276,6 @@ class StatusInfo {
         "success": success,
         "pending": pending,
         "rejected": rejected,
-      };
-}
-
-class AgentWallet {
-  double balance;
-  dynamic currency;
-
-  AgentWallet({
-    required this.balance,
-    required this.currency,
-  });
-
-  factory AgentWallet.fromJson(Map<String, dynamic> json) => AgentWallet(
-        balance: json["balance"]?.toDouble(),
-        currency: json["currency"] ?? "",
-      );
-
-  Map<String, dynamic> toJson() => {
-        "balance": balance,
-        "currency": currency,
       };
 }
 

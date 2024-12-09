@@ -8,10 +8,10 @@ import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/information_amount_widget.dart';
 
-import '../../../controller/categories/request_money/request_money_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/controller/categories/request_money/request_money_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class RequestMoneyPreviewScreen extends StatelessWidget {
   RequestMoneyPreviewScreen({super.key});
@@ -77,6 +77,7 @@ class RequestMoneyPreviewScreen extends StatelessWidget {
                 onPressed: () {
                   controller.requestMoneyProcess().then(
                         (value) => StatusScreen.show(
+                          // ignore: use_build_context_synchronously
                           context: context,
                           subTitle: Strings.requestMoneySuccess,
                           onPressed: () {

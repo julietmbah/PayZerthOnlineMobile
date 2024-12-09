@@ -8,12 +8,12 @@ import 'package:image_picker/image_picker.dart';
 import 'package:qrpay/agentlib/controller/profile/update_profile_controller.dart';
 import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
-import '../../../backend/services/api_endpoint.dart';
-import '../../../backend/utils/custom_snackbar.dart';
-import '../../../controller/others/image_picker_controller.dart';
-import '../../../custom_assets/assets.gen.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/others/image_picker_controller.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 //
 File? imageFile;

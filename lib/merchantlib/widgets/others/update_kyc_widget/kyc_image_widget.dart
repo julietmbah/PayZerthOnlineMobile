@@ -6,11 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../controller/auth/registration/kyc_form_controller.dart';
-import '../../../custom_assets/assets.gen.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../views/others/custom_image_widget.dart';
+import 'package:qrpay/merchantlib/controller/auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
 
 File? imageFile;
 
@@ -76,21 +76,19 @@ class _DropFileState extends State<KycImageWidget> {
             horizontal: Dimensions.marginSizeHorizontal * 0.2,
             vertical: Dimensions.marginSizeVertical * 0.2,
           ),
-          decoration: controller.getImagePath(widget.fieldName) == null
-              ? BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.radius),
-                  image: DecorationImage(
-                    fit: BoxFit.contain,
-                    image: FileImage(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radius),
+            image: DecorationImage(
+              fit: BoxFit.contain,
+              image: controller.getImagePath(widget.fieldName) == null
+                  ? AssetImage(Assets.clipart.idcardBack.path) as ImageProvider
+                  : FileImage(
                       File(
                         controller.getImagePath(widget.fieldName) ?? '',
                       ),
                     ),
-                  ),
-                )
-              : BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.radius),
-                ),
+            ),
+          ),
           child: GestureDetector(
             onTap: () {
               openImageSourceOptions(

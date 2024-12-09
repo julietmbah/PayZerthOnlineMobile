@@ -1,24 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/dropdown/input_dropdown.dart';
-import 'package:qrpay/agentlib/widgets/inputs/input_with_text.dart';
 import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
 import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
 
-import '../../../controller/categories/bill_pay/bill_pay_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../widgets/dropdown/custom_input_drop_down.dart';
-import '../../../widgets/others/congratulation_widget.dart';
-import '../../../widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/categories/bill_pay/bill_pay_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/widgets/dropdown/custom_input_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_text_input_widget.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
 class BillPayScreen extends StatelessWidget {
   BillPayScreen({super.key});
@@ -77,8 +82,8 @@ class BillPayScreen extends StatelessWidget {
             onChanged: ((v) {
               controller.billMethodselected.value = v!.name!;
               controller.automaticCharge.value = v.localTransactionFee!;
-              controller.automaticLimitMax.value = v.minLocalTransactionAmount!;
-              controller.automaticLimitMax.value = v.maxLocalTransactionAmount!;
+              controller.automaticMin.value = v.minLocalTransactionAmount!;
+              controller.automaticMax.value = v.maxLocalTransactionAmount!;
 
               // Rate & currency get
               controller.automaticRate.value = v.receiverCurrencyRate!;
@@ -88,8 +93,11 @@ class BillPayScreen extends StatelessWidget {
 
               if (v.itemType == "AUTOMATIC") {
                 controller.isAutomatic.value = true;
+                controller.exchangeRateUpdate();
+                controller.getAutomaticFee();
               } else {
                 controller.isAutomatic.value = false;
+                controller.getFee(rate: controller.rate.value);
               }
             }),
           ),
@@ -102,33 +110,99 @@ class BillPayScreen extends StatelessWidget {
             label: Strings.billNumber,
           ),
           verticalSpace(Dimensions.heightSize),
-          InputWithText(
+          PrimaryTextInputWidget(
             controller: controller.amountController,
             hint: Strings.zero00,
-            label: Strings.amount.tr,
-            suffixText: controller.baseCurrency.value,
+            labelText: Strings.amount,
             onChanged: (v) {
-              // if (controller.isAutomatic.value) {
-              //   controller.getAutomaticFee(rate: controller.rate.value);
-              // } else {
-              controller.getFee(rate: controller.rate.value);
-              // }
+              if (controller.isAutomatic.value) {
+                controller.exchangeRateUpdate();
+                controller.getAutomaticFee();
+              } else {
+                controller.getFee(rate: controller.rate.value);
+              }
             },
+            suffixIcon: Container(
+              height: Dimensions.inputBoxHeight,
+              alignment: Alignment.center,
+              width: Dimensions.widthSize * 7.5,
+              decoration: BoxDecoration(
+                color: CustomColor.primaryLightColor,
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(Dimensions.radius * 0.5),
+                  bottomRight: Radius.circular(Dimensions.radius * 0.5),
+                ),
+              ),
+              child: Obx(
+                () => DropdownButton<MainUserWallet>(
+                  hint: Text(
+                    controller.selectMainWallet.value!.currency.code,
+                    style: GoogleFonts.inter(
+                      color: CustomColor.whiteColor,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  iconEnabledColor: CustomColor.whiteColor,
+                  iconSize: Dimensions.heightSize * 1.5,
+                  dropdownColor: CustomColor.primaryLightColor,
+                  underline: Container(),
+                  items: controller.walletsList
+                      .map<DropdownMenuItem<MainUserWallet>>(
+                    (value) {
+                      return DropdownMenuItem<MainUserWallet>(
+                        value: value,
+                        child: Text(
+                          value.currency.code,
+                          style: GoogleFonts.inter(
+                            color: CustomColor.whiteColor,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      );
+                    },
+                  ).toList(),
+                  onChanged: (MainUserWallet? value) {
+                    controller.selectMainWallet.value = value!;
+                    controller.isCrypto.value = value.currency.type == "CRYPTO";
+                    controller.rate.value = double.parse(value.currency.rate);
+                    controller.exchangeRateUpdate();
+                    controller.getFee(rate: double.parse(value.currency.rate));
+                    controller.getAutomaticFee();
+                  },
+                ),
+              ),
+            ),
           ),
 
           Obx(
             () {
+              int cryptoPrecision = Get.find<AgentAppSettingsController>()
+                  .appSettingsModel
+                  .data
+                  .appSettings
+                  .agent
+                  .basicSettings
+                  .cryptoPrecisionValue;
+              int fiatPrecision = Get.find<AgentAppSettingsController>()
+                  .appSettingsModel
+                  .data
+                  .appSettings
+                  .agent
+                  .basicSettings
+                  .fiatPrecisionValue;
               return controller.isAutomatic.value
                   ? LimitWidget(
                       fee:
-                          '${controller.automaticCharge.value.toStringAsFixed(4)} ${controller.baseCurrency.value}',
+                          '${controller.automaticTotalFee.value.toStringAsFixed(controller.isCrypto.value ? cryptoPrecision : fiatPrecision)} ${controller.selectMainWallet.value!.currency.code}',
                       limit:
-                          '${controller.automaticLimitMin} - ${controller.automaticLimitMax} ${controller.automaticSelectedCurrency.value}')
+                          '${controller.automaticLimitMin.value.toStringAsFixed(controller.isCrypto.value ? cryptoPrecision : fiatPrecision)} - ${controller.automaticLimitMax.value.toStringAsFixed(controller.isCrypto.value ? cryptoPrecision : fiatPrecision)} ${controller.selectMainWallet.value!.currency.code}')
                   : LimitWidget(
                       fee:
-                          '${controller.totalFee.value.toStringAsFixed(4)} ${controller.baseCurrency.value}',
+                          '${controller.totalFee.value.toStringAsFixed(controller.isCrypto.value ? cryptoPrecision : fiatPrecision)} ${controller.selectMainWallet.value!.currency.code}',
                       limit:
-                          '${controller.limitMin} - ${controller.limitMax} ${controller.baseCurrency.value}',
+                          '${controller.manualLimitMin.value.toStringAsFixed(controller.isCrypto.value ? cryptoPrecision : fiatPrecision)} - ${controller.manualLimitMax.value.toStringAsFixed(controller.isCrypto.value ? cryptoPrecision : fiatPrecision)} ${controller.selectMainWallet.value!.currency.code}',
                     );
             },
           ),
@@ -147,24 +221,31 @@ class BillPayScreen extends StatelessWidget {
           : PrimaryButton(
               title: Strings.payBill.tr,
               onPressed: () {
-                controller.type.value =
-                    controller.getType(controller.billMethodselected.value)!;
-                controller
-                    .billPayApiProcess(
-                        amount: controller.amountController.text,
-                        billNumber: controller.billNumberController.text,
-                        type: controller.type.value)
-                    .then(
-                      (value) => StatusScreen.show(
-                        context: context,
-                        subTitle: Strings.yourBillPaySuccess.tr,
-                        onPressed: () {
-                          Get.offAllNamed(Routes.bottomNavBarScreen);
-                        },
-                      ),
-                    );
-              },
-            ),
+                if (controller.limitMin.value <=
+                        double.parse(controller.amountController.text) &&
+                    controller.limitMax.value >=
+                        double.parse(controller.amountController.text)) {
+                  controller.type.value =
+                      controller.getType(controller.billMethodselected.value)!;
+                  controller
+                      .billPayApiProcess(
+                          amount: controller.amountController.text,
+                          billNumber: controller.billNumberController.text,
+                          type: controller.type.value)
+                      .then(
+                        (value) => StatusScreen.show(
+                          // ignore: use_build_context_synchronously
+                          context: context,
+                          subTitle: Strings.yourBillPaySuccess.tr,
+                          onPressed: () {
+                            Get.offAllNamed(Routes.bottomNavBarScreen);
+                          },
+                        ),
+                      );
+                } else {
+                  CustomSnackBar.error(Strings.pleaseFollowTheLimit);
+                }
+              }),
     );
   }
 

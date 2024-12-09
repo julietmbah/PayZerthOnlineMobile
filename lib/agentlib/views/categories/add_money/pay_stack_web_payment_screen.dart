@@ -26,7 +26,7 @@ class PayStackWebPaymentScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBarWidget(
           homeButtonShow: false,
-          text: Strings.payStack,
+          text: "Paystack",
           onTapLeading: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
           },

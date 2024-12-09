@@ -10,12 +10,14 @@ import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/inputs/input_with_dropdown.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
 
-import '../../../controller/categories/send_money/send_money_controller.dart';
-import '../../../language/english.dart';
-import '../../../widgets/inputs/copy_with_input.dart';
-import '../../../widgets/others/limit_widget.dart';
-import '../../../widgets/text_labels/title_heading5_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/categories/send_money/send_money_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/inputs/copy_with_input.dart';
+import 'package:qrpay/agentlib/widgets/others/limit_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 
 class MoneyTransferScreen extends StatelessWidget {
   MoneyTransferScreen({super.key});
@@ -38,6 +40,9 @@ class MoneyTransferScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
+    int precision = controller.selectSenderWallet.value!.currency.type == 'FIAT'
+        ? controller.fiatPrecision
+        : controller.cryptoPrecision;
     return ListView(
       padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.9),
       physics: const BouncingScrollPhysics(),
@@ -46,9 +51,9 @@ class MoneyTransferScreen extends StatelessWidget {
         Obx(() {
           return LimitWidget(
               fee:
-                  '${controller.totalFee.value.toStringAsFixed(4)} ${controller.baseCurrency.value}',
+                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
               limit:
-                  '${controller.limitMin} - ${controller.limitMax} ${controller.baseCurrency.value}');
+                  '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}');
         }),
         _buttonWidget(context),
       ],
@@ -57,7 +62,7 @@ class MoneyTransferScreen extends StatelessWidget {
 
   _inputWidget(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical),
+      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 1.6),
       child: Form(
         key: formKey,
         child: Column(
@@ -67,7 +72,7 @@ class MoneyTransferScreen extends StatelessWidget {
               children: [
                 CopyInputWidget(
                   suffixIcon: Assets.icon.scan,
-                  suffixColor: CustomColor.primaryDarkColor,
+                  suffixColor: CustomColor.primaryLightColor,
                   onTap: () {
                     Get.toNamed(Routes.sendMoneyQRCodeScreen);
                   },
@@ -87,11 +92,27 @@ class MoneyTransferScreen extends StatelessWidget {
             ),
             verticalSpace(Dimensions.heightSize),
             SendMoneyInputWithDropdown(
-              controller: controller.amountController,
+              controller: controller.senderAmountController,
               hint: Strings.zero00,
-              label: Strings.amount,
+              label: Strings.senderAmount,
+              selectWallet: controller.selectSenderWallet,
             ),
-            verticalSpace(Dimensions.heightSize * 0.8),
+            verticalSpace(Dimensions.heightSize),
+            SendMoneyInputWithDropdown(
+              controller: controller.receiverAmountController,
+              hint: Strings.zero00,
+              label: Strings.receiverAmount,
+              selectWallet: controller.selectReceiverWallet,
+            ),
+            verticalSpace(Dimensions.heightSize),
+            PrimaryInputWidget(
+              controller: controller.remarkController,
+              hint: Strings.enterRemark,
+              isValidator: false,
+              label:
+                  "${Strings.remark.translation} (${Strings.optional.translation})",
+              maxLines: 5,
+            ),
           ],
         ),
       ),
@@ -101,7 +122,7 @@ class MoneyTransferScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 4,
+        top: Dimensions.marginSizeVertical * 2,
         bottom: Dimensions.marginSizeVertical,
       ),
       child: Obx(
@@ -111,7 +132,16 @@ class MoneyTransferScreen extends StatelessWidget {
                 title: Strings.send,
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
-                    Get.toNamed(Routes.sendMoneyPreviewScreen);
+                    if (controller.limitMin.value <=
+                            double.parse(
+                                controller.senderAmountController.text) &&
+                        controller.limitMax.value >=
+                            double.parse(
+                                controller.senderAmountController.text)) {
+                      Get.toNamed(Routes.sendMoneyPreviewScreen);
+                    } else {
+                      CustomSnackBar.error(Strings.pleaseFollowTheLimit);
+                    }
                   }
                 },
               ),

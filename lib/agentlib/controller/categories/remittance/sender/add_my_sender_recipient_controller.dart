@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../backend/model/common/common_success_model.dart';
-import '../../../../backend/model/recipient/common/saved_recipient_info_model.dart';
-import '../../../../backend/model/recipient_models/check_recipient_model.dart';
-import '../../../../backend/services/my_sender_api_services.dart';
-import '../../../../backend/utils/logger.dart';
-import '../../../auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/recipient/common/saved_recipient_info_model.dart';
+import 'package:qrpay/agentlib/backend/model/recipient_models/check_recipient_model.dart';
+import 'package:qrpay/agentlib/backend/services/my_sender_api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/kyc_form_controller.dart';
 
 final log = logger(AddMySenderRecipientController);
 
@@ -98,11 +98,12 @@ class AddMySenderRecipientController extends GetxController {
     final data = recipientInfoData.data.receiverCountries;
 
     for (var i in data) {
-      if (i.code == _recipientInfoData.data.baseCurr) {
-        numberCode.value = i.mobileCode;
-        receiverCountrySelectedMethod.value = i.name;
-        receiverCountry = i;
-        receiverCountryList.add(ReceiverCountry(
+      // if (i.code == _recipientInfoData.data.baseCurr) {
+      numberCode.value = i.mobileCode;
+      receiverCountrySelectedMethod.value = "${i.name} (${i.code})";
+      receiverCountry = i;
+      receiverCountryList.add(
+        ReceiverCountry(
           id: i.id,
           country: i.country,
           name: i.name,
@@ -111,10 +112,9 @@ class AddMySenderRecipientController extends GetxController {
           symbol: i.symbol,
           rate: i.rate,
           status: i.status,
-          createdAt: i.createdAt,
-          updatedAt: i.updatedAt,
-        ));
-      }
+        ),
+      );
+      // }
     }
     debugPrint("Set Value in add recipient controller--------------");
     baseCurrency.value = _recipientInfoData.data.baseCurr;
@@ -225,7 +225,7 @@ class AddMySenderRecipientController extends GetxController {
     // if (type == 'wallet-to-wallet-transfer') {
     for (var i in data) {
       if (i.code == baseCurrency.value) {
-        receiverCountrySelectedMethod.value = i.name;
+        receiverCountrySelectedMethod.value = "${i.name} (${i.code})";
         receiverCountry = i;
         numberCode.value = i.mobileCode;
       }

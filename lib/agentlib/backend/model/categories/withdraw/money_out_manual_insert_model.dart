@@ -1,3 +1,7 @@
+// To parse this JSON data, do
+//
+//     final moneyOutManualInsertModel = moneyOutManualInsertModelFromJson(jsonString);
+
 import 'dart:convert';
 
 WithdrawManualInsertModel withdrawManualInsertModelFromJson(String str) =>
@@ -18,9 +22,7 @@ class WithdrawManualInsertModel {
   factory WithdrawManualInsertModel.fromJson(Map<String, dynamic> json) =>
       WithdrawManualInsertModel(
         message: Message.fromJson(json["message"]),
-        data: Data.fromJson(
-          json["data"],
-        ),
+        data: Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -31,7 +33,7 @@ class WithdrawManualInsertModel {
 
 class Data {
   Data({
-    required this.paymentInformation,
+    required this.paymentInformations,
     required this.gatewayType,
     required this.gatewayCurrencyName,
     required this.alias,
@@ -41,7 +43,7 @@ class Data {
     required this.method,
   });
 
-  PaymentInformation paymentInformation;
+  PaymentInformations paymentInformations;
   dynamic gatewayType;
   dynamic gatewayCurrencyName;
   dynamic alias;
@@ -51,23 +53,20 @@ class Data {
   dynamic method;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        paymentInformation:
-            PaymentInformation.fromJson(json["payment_information"]),
+        paymentInformations:
+            PaymentInformations.fromJson(json["payment_information"]),
         gatewayType: json["gateway_type"] ?? "",
         gatewayCurrencyName: json["gateway_currency_name"] ?? "",
         alias: json["alias"] ?? "",
         details: json["details"] ?? "",
         inputFields: List<InputField>.from(
-          json["input_fields"].map(
-            (x) => InputField.fromJson(x),
-          ),
-        ),
+            json["input_fields"].map((x) => InputField.fromJson(x))),
         url: json["url"] ?? "",
         method: json["method"] ?? "",
       );
 
   Map<String, dynamic> toJson() => {
-        "payment_information": paymentInformation.toJson(),
+        "payment_informations": paymentInformations.toJson(),
         "gateway_type": gatewayType,
         "gateway_currency_name": gatewayCurrencyName,
         "alias": alias,
@@ -142,8 +141,8 @@ class Validation {
       };
 }
 
-class PaymentInformation {
-  PaymentInformation({
+class PaymentInformations {
+  PaymentInformations({
     required this.trx,
     required this.gatewayCurrencyName,
     required this.requestAmount,
@@ -151,6 +150,7 @@ class PaymentInformation {
     required this.conversionAmount,
     required this.totalCharge,
     required this.willGet,
+    required this.payable,
   });
 
   dynamic trx;
@@ -160,9 +160,10 @@ class PaymentInformation {
   dynamic conversionAmount;
   dynamic totalCharge;
   dynamic willGet;
+  dynamic payable;
 
-  factory PaymentInformation.fromJson(Map<String, dynamic> json) =>
-      PaymentInformation(
+  factory PaymentInformations.fromJson(Map<String, dynamic> json) =>
+      PaymentInformations(
         trx: json["trx"] ?? "",
         gatewayCurrencyName: json["gateway_currency_name"] ?? "",
         requestAmount: json["request_amount"] ?? "",
@@ -170,6 +171,7 @@ class PaymentInformation {
         conversionAmount: json["conversion_amount"] ?? "",
         totalCharge: json["total_charge"] ?? "",
         willGet: json["will_get"] ?? "",
+        payable: json["payable"] ?? "",
       );
 
   Map<String, dynamic> toJson() => {
@@ -180,6 +182,7 @@ class PaymentInformation {
         "conversion_amount": conversionAmount,
         "total_charge": totalCharge,
         "will_get": willGet,
+        "payable": payable,
       };
 }
 

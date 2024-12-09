@@ -5,12 +5,13 @@ import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/views/drawer/transactions/withdraw_log_screen.dart';
 
-import '../../controller/drawer/transaction_controller.dart';
-import '../../language/language_controller.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/strings.dart';
-import '../../widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/merchantlib/controller/drawer/transaction_controller.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/custom_style.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
+import 'pay_link_log_screen.dart';
 import 'transactions/add_sub_balance_log_screen.dart';
 import 'transactions/make_payment_log_screen.dart';
 import 'transactions/merchant_payment_log_screen.dart';
@@ -24,7 +25,7 @@ class TransactionLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: DefaultTabController(
-        length: 4,
+        length: 5,
         child: Scaffold(
           appBar: PreferredSize(
             preferredSize: Size.fromHeight(Dimensions.heightSize * 7),
@@ -71,29 +72,36 @@ class TransactionLogScreen extends StatelessWidget {
         tabs: [
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.withdrawLog),
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.merchantPaymentLog),
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.receivedPaymentLog),
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: Text(
-              Get.find<LanguageController>()
+              Get.find<MerchantLanguageController>()
                   .getTranslation(Strings.addSubBalanceLog),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: Text(
+              Get.find<MerchantLanguageController>()
+                  .getTranslation(Strings.payLinkLogs),
               textAlign: TextAlign.center,
             ),
           ),
@@ -114,6 +122,7 @@ class TransactionLogScreen extends StatelessWidget {
           MerchantPaymentLogScreen(controller: controller),
           MakePaymentLogScreen(controller: controller),
           AddSubBalanceLogScreen(controller: controller),
+          PayLinkLogScreen(controller: controller),
         ],
       ),
     );

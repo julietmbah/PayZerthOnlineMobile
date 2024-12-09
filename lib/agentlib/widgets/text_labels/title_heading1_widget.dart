@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../language/language_controller.dart';
-import '../../utils/custom_style.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
 
 class TitleHeading1Widget extends StatelessWidget {
   TitleHeading1Widget({
@@ -28,35 +28,35 @@ class TitleHeading1Widget extends StatelessWidget {
   final FontWeight? fontWeight;
   final Color? color;
   static const paddingValue = EdgeInsets.all(0.0);
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
   @override
   Widget build(BuildContext context) {
     return Obx(
       () => languageController.isLoading
           ? const Text('')
           : Opacity(
-        opacity: opacity,
-        child: Padding(
-          padding: padding,
-          child: Text(
-            languageController.getTranslation(text),
-            style: Get.isDarkMode
-                ? CustomStyle.darkHeading1TextStyle.copyWith(
-                    fontSize: fontSize,
-                    fontWeight: fontWeight,
-                    color: color,
-                  )
-                : CustomStyle.lightHeading1TextStyle.copyWith(
-                    fontSize: fontSize,
-                    fontWeight: fontWeight,
-                    color: color,
-                  ),
-            textAlign: textAlign,
-            overflow: textOverflow,
-            maxLines: maxLines,
-          ),
-        ),
-      ),
+              opacity: opacity,
+              child: Padding(
+                padding: padding,
+                child: Text(
+                  languageController.getTranslation(text),
+                  style: Get.isDarkMode
+                      ? CustomStyle.darkHeading1TextStyle.copyWith(
+                          fontSize: fontSize,
+                          fontWeight: fontWeight,
+                          color: color,
+                        )
+                      : CustomStyle.lightHeading1TextStyle.copyWith(
+                          fontSize: fontSize,
+                          fontWeight: fontWeight,
+                          color: color,
+                        ),
+                  textAlign: textAlign,
+                  overflow: textOverflow,
+                  maxLines: maxLines,
+                ),
+              ),
+            ),
     );
   }
 }

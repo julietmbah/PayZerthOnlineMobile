@@ -1,11 +1,11 @@
 import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
 
-import '../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class BasicLogoWidget extends StatelessWidget {
   final bool isWhite, isDashBoard;
   BasicLogoWidget({super.key, this.isWhite = false, this.isDashBoard = false});
-  final controller = Get.put(AppSettingsController());
+  final controller = Get.put(AgentAppSettingsController());
   @override
   Widget build(BuildContext context) {
     return Obx(

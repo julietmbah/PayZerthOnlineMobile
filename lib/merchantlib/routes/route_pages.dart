@@ -23,6 +23,8 @@ import 'package:qrpay/merchantlib/views/auth/kyc_from/kyc_from_screen.dart';
 import 'package:qrpay/merchantlib/views/auth/login/email_verification_screen.dart';
 import 'package:qrpay/merchantlib/views/auth/login/reset_password_screen.dart';
 import 'package:qrpay/merchantlib/views/auth/login/signin_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/exchange_money/exchange_money_preview_screen.dart';
+import 'package:qrpay/merchantlib/views/categories/exchange_money/exchange_money_screen.dart';
 import 'package:qrpay/merchantlib/views/categories/pay_link/payment_log/payment_log_screen.dart';
 import 'package:qrpay/merchantlib/views/categories/pay_link/payments_edit/payments_edit_screen.dart';
 import 'package:qrpay/merchantlib/views/categories/pay_link/payments_screen.dart';
@@ -33,6 +35,7 @@ import 'package:qrpay/merchantlib/views/categories/withdraw/withdraw_screen.dart
 import 'package:qrpay/merchantlib/views/drawer/api_key_screen.dart';
 import 'package:qrpay/merchantlib/views/drawer/gateway_settings_screen.dart';
 import 'package:qrpay/merchantlib/views/drawer/web_view.dart';
+import 'package:qrpay/merchantlib/views/navbar/wallets_screen.dart';
 import 'package:qrpay/merchantlib/views/onboard/onboard_screen.dart';
 import 'package:qrpay/merchantlib/views/profile/2fa/two_fa_otp_screen.dart';
 import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart';
@@ -180,6 +183,18 @@ class RoutePageList {
     GetPage(
       name: Routes.onboardScreen,
       page: () => OnboardScreen(),
+    ),
+    GetPage(
+      name: Routes.exchangeMoneyScreen,
+      page: () => ExchangeMoneyScreen(),
+    ),
+    GetPage(
+      name: Routes.walletsScreen,
+      page: () => WalletsScreen(),
+    ),
+    GetPage(
+      name: Routes.exchangeMoneyPreviewScreen,
+      page: () => ExchangeMoneyPreviewScreen(),
     ),
 
     GetPage(

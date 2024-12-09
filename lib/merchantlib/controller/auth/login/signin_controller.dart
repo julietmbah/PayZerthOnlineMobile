@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/model/auth/login/login_model.dart';
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../routes/routes.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/backend/model/auth/login/login_model.dart';
+import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
 
-class SignInController extends GetxController {
+class MerchantSignInController extends GetxController {
   final emailController = TextEditingController();
   final emailForgotController = TextEditingController();
 
@@ -232,6 +232,7 @@ class SignInController extends GetxController {
 
   void _goToSavedUser(LoginModel loginModel) {
     LocalStorages.saveToken(token: loginModel.data.token.toString());
+    LocalStorages.saveId(id: loginModel.data.user.id.toString());
   }
 
   void _goToEmailVerification(LoginModel loginModel) {

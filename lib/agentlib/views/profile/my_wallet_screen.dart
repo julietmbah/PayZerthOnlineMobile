@@ -7,15 +7,15 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/custom_glass/custom_glass_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 
-import '../../data/recent_transaction_data.dart';
-import '../../language/english.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/size.dart';
-import '../../widgets/bottom_navbar/transaction_history_widget.dart';
-import '../../widgets/text_labels/custom_title_heading_widget.dart';
-import '../../widgets/text_labels/title_heading3_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/data/recent_transaction_data.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class MyWalletScreen extends StatelessWidget {
   const MyWalletScreen({super.key});

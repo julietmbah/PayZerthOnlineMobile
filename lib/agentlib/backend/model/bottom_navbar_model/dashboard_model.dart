@@ -21,14 +21,13 @@ class DashboardModel {
 
   Map<String, dynamic> toJson() => {
         "message": message.toJson(),
-        "data": data.toJson(),
       };
 }
 
 class Data {
   final PusherCredentials pusherCredentials;
   final String baseCurr;
-  final AgentWallet agentWallet;
+  List<AgentWallet> agentWallet;
   final String baseUrl;
   final String defaultImage;
   final String imagePath;
@@ -72,7 +71,8 @@ class Data {
         pusherCredentials:
             PusherCredentials.fromJson(json["pusher_credentials"]),
         baseCurr: json["base_curr"],
-        agentWallet: AgentWallet.fromJson(json["agentWallet"]),
+        agentWallet: List<AgentWallet>.from(
+            json["userWallets"].map((x) => AgentWallet.fromJson(x))),
         baseUrl: json["base_url"],
         defaultImage: json["default_image"],
         imagePath: json["image_path"],
@@ -91,28 +91,6 @@ class Data {
         transactions: List<Transaction>.from(
             json["transactions"].map((x) => Transaction.fromJson(x))),
       );
-
-  Map<String, dynamic> toJson() => {
-        "pusher_credentials": pusherCredentials.toJson(),
-        "base_curr": baseCurr,
-        "agentWallet": agentWallet.toJson(),
-        "base_url": baseUrl,
-        "default_image": defaultImage,
-        "image_path": imagePath,
-        "module_access": moduleAccess.toJson(),
-        "agent": agent.toJson(),
-        "totalAddMoney": totalAddMoney,
-        "totalWithdrawMoney": totalWithdrawMoney,
-        "totalSendMoney": totalSendMoney,
-        "totalMoneyIn": totalMoneyIn,
-        "totalReceiveMoney": totalReceiveMoney,
-        "totalSendRemittance": totalSendRemittance,
-        "billPay": billPay,
-        "topUps": topUps,
-        "total_transaction": totalTransaction,
-        "agent_profits": agentProfits,
-        "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
-      };
 }
 
 class Agent {
@@ -305,7 +283,7 @@ class StringStatus {
 
 class AgentWallet {
   final dynamic balance;
-  final String currency;
+  final Currency currency;
 
   AgentWallet({
     required this.balance,
@@ -313,13 +291,72 @@ class AgentWallet {
   });
 
   factory AgentWallet.fromJson(Map<String, dynamic> json) => AgentWallet(
-        balance: json["balance"]?.toDouble() ?? 0.0,
-        currency: json["currency"],
+        balance: json["balance"],
+        currency: Currency.fromJson(json["currency"]),
+      );
+}
+
+class Currency {
+  final int id;
+  final dynamic code;
+  final dynamic rate;
+  final dynamic flag;
+  final dynamic symbol;
+  final dynamic type;
+  final dynamic currencyDefault;
+  final dynamic country;
+  final bool both;
+  final bool senderCurrency;
+  final bool receiverCurrency;
+  final dynamic editData;
+  final dynamic currencyImage;
+
+  Currency({
+    required this.id,
+    required this.code,
+    required this.rate,
+    required this.flag,
+    required this.symbol,
+    required this.type,
+    required this.currencyDefault,
+    required this.country,
+    required this.both,
+    required this.senderCurrency,
+    required this.receiverCurrency,
+    required this.editData,
+    required this.currencyImage,
+  });
+
+  factory Currency.fromJson(Map<String, dynamic> json) => Currency(
+        id: json["id"],
+        code: json["code"],
+        rate: json["rate"],
+        flag: json["flag"],
+        symbol: json["symbol"],
+        type: json["type"],
+        currencyDefault: json["default"],
+        country: json["country"],
+        both: json["both"],
+        senderCurrency: json["senderCurrency"],
+        receiverCurrency: json["receiverCurrency"],
+        editData: json["editData"],
+        currencyImage: json["currencyImage"],
       );
 
   Map<String, dynamic> toJson() => {
-        "balance": balance,
-        "currency": currency,
+        "id": id,
+        "code": code,
+        "rate": rate,
+        "flag": flag,
+        "symbol": symbol,
+        "type": type,
+        "default": currencyDefault,
+        "country": country,
+        "both": both,
+        "senderCurrency": senderCurrency,
+        "receiverCurrency": receiverCurrency,
+        "editData": editData,
+        "currencyImage": currencyImage,
       };
 }
 

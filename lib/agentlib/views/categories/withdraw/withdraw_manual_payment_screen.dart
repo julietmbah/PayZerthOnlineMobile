@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/appbar/appbar_widget.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/categories/withdraw_controller/withdraw_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class WithdrawManualPaymentScreen extends StatelessWidget {
   WithdrawManualPaymentScreen({super.key});
@@ -20,9 +20,9 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: true,
-      onPopInvoked: (value) {
-        Get.offAllNamed(Routes.bottomNavBarScreen);
+      canPop: false,
+      onPopInvokedWithResult: (isTrue, value) {
+        // Get.offAllNamed(Routes.bottomNavBarScreen); todo check and update
       },
       child: Scaffold(
         appBar: const AppBarWidget(text: Strings.preview),
@@ -69,6 +69,7 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
                   controller
                       .manualPaymentProcess()
                       .then((value) => StatusScreen.show(
+                          // ignore: use_build_context_synchronously
                           context: context,
                           subTitle: Strings.yourmoneyWithdrawSuccess.tr,
                           onPressed: () {

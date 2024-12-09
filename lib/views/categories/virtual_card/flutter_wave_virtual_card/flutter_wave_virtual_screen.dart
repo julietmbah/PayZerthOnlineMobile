@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flip_card/flip_card.dart';
 import 'package:qrpay/extentions/custom_extentions.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
+import 'package:qrpay/widgets/admob/native_ad_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
 import '../../../../backend/model/categories/virtual_card/virtual_card_flutter_wave/card_info_model.dart';
@@ -36,7 +37,8 @@ class FlutterWaveVirtualCardScreen extends StatelessWidget {
             data.isEmpty
                 ? _createCardWidget(context)
                 : _cardCategoriesWidget(context),
-            const SizedBox()
+            const SizedBox(),
+            NativeAdWidget(),
           ],
         ),
         _draggableSheet(context),
@@ -462,6 +464,7 @@ class FlutterWaveVirtualCardScreen extends StatelessWidget {
                     return TransactionWidget(
                       amount: data[index].requestAmount,
                       title: data[index].transactionType,
+                      payableAmount: data[index].payable,
                       dateText:
                           controller.getDay(data[index].dateTime.toString()),
                       transaction: data[index].trx,

@@ -3,11 +3,11 @@ import 'package:get/get.dart';
 import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-import '../../../backend/model/remittance/remittance_info_model.dart';
-import '../../../backend/model/remittance/remittance_sender_recipient_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../language/english.dart';
-import '../../../widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/backend/model/remittance/remittance_info_model.dart';
+import 'package:qrpay/agentlib/backend/model/remittance/remittance_sender_recipient_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
 class RemittanceController extends GetxController {
   final sendingCountryController = TextEditingController();
@@ -19,8 +19,8 @@ class RemittanceController extends GetxController {
   final amountController = TextEditingController();
   final recipientGetController = TextEditingController();
 
-  RxString selectedSendingCountry = "".obs;
-  RxString selectedReceivingCountry = "".obs;
+  RxString selectedSendingCountryCurrency = "".obs;
+  RxString selectedReceivingCountryCurrency = "".obs;
   RxString selectedSendingCountryCode = "".obs;
   RxString selectedReceivingCountryCode = "".obs;
   RxString selectedMethod = "Select Method".obs;
@@ -46,8 +46,8 @@ class RemittanceController extends GetxController {
   RxDouble dailyLimit = 0.0.obs;
   RxDouble totalFee = 0.0.obs;
 
-  List<Country> sendingCountryList = [];
-  List<Country> receivingCountryList = [];
+  List<Country> sendingCountryCurrencyList = [];
+  List<Country> receivingCountryCurrencyList = [];
   List<TransactionType> transactionTypeList = [];
 
   RxList<SenderRecipient> recipientList = <SenderRecipient>[].obs;
@@ -83,14 +83,16 @@ class RemittanceController extends GetxController {
       _remittanceInfoModel = value!;
       var data = _remittanceInfoModel.data;
 
-      sendingCountryList = data.fromCountry;
-      receivingCountryList = data.toCountries;
+      sendingCountryCurrencyList = data.fromCountry;
+      receivingCountryCurrencyList = data.toCountries;
       transactionTypeList = data.transactionTypes;
 
-      baseCurrency.value = data.agentWallet.currency;
+      // baseCurrency.value = data.agentWallet.currency;
 
-      selectedSendingCountry.value = data.fromCountry.first.country;
-      selectedReceivingCountry.value = data.toCountries.first.country;
+      selectedSendingCountryCurrency.value =
+          "${data.fromCountry.first.name} (${data.fromCountry.first.code})";
+      selectedReceivingCountryCurrency.value =
+          "${data.toCountries.first.name} (${data.toCountries.first.code})";
 
       toCountriesRate.value = data.toCountries.first.rate;
       fromCountriesRate.value = data.fromCountry.first.rate;
@@ -164,13 +166,14 @@ class RemittanceController extends GetxController {
       _remittanceConfirmModel = value!;
       update();
       StatusScreen.show(
+        // ignore: use_build_context_synchronously
         context: context,
         subTitle: Strings.sendMoneySuccesfully.tr,
         onPressed: () {
           // NotificationService.showLocalNotification(
           //   title: 'Success',
           //   body:
-          //       'Your money has been send Successfully. Thanks for using ZERTH PAY',
+          //       'Your money has been send Successfully. Thanks for using QRPAY',
           // );
           Get.offAllNamed(
             Routes.bottomNavBarScreen,
@@ -217,7 +220,7 @@ class RemittanceController extends GetxController {
           _getRemittanceModel.data.senderRecipient.first.id;
 
       /// sender recipient
-      senderRecipientList.value = _getRemittanceModel.data.senderRecipient;
+      // senderRecipientList.value = _getRemittanceModel.data.senderRecipient;
       selectedRecipient.value = "${name.firstname} ${name.lastname}";
       selectedRecipientId.value =
           _getRemittanceModel.data.senderRecipient.first.id;
@@ -232,8 +235,10 @@ class RemittanceController extends GetxController {
   }
 
   /// Sender Remittance Info
+  RxBool isCrypto = false.obs;
 
   late RemittanceSenderRecipientModel _remittanceSenderRecipientModel;
+
   RemittanceSenderRecipientModel get remittanceSenderRecipientModel =>
       _remittanceSenderRecipientModel;
 
@@ -245,6 +250,7 @@ class RemittanceController extends GetxController {
     update();
 
     Map<String, dynamic> inputBody = {
+      "from_country": '${sendingCountryId.value}',
       'transaction_type': selectedTrxType.value,
     };
 
@@ -259,6 +265,7 @@ class RemittanceController extends GetxController {
       selectedSenderRecipient.value = "${name.firstname} ${name.lastname}";
       selectedSenderRecipientId.value =
           _remittanceSenderRecipientModel.data.senderRecipient.first.id;
+
       update();
     }).catchError((onError) {
       log.e(onError);
@@ -278,15 +285,15 @@ class RemittanceController extends GetxController {
   _senderSendAmount() {
     var amount = _doubleParse(recipientGetController.text);
 
-    amountController.text =
-        (amount / fromCountriesRate.value).toStringAsFixed(2);
+    amountController.text = (amount / fromCountriesRate.value)
+        .toStringAsFixed(isCrypto.value ? 8 : 2);
   }
 
   _recipientGetOnChange() {
     var amount = _doubleParse(amountController.text);
 
-    recipientGetController.text =
-        (amount * toCountriesRate.value).toStringAsFixed(2);
+    recipientGetController.text = (amount * toCountriesRate.value)
+        .toStringAsFixed(isCrypto.value ? 8 : 2);
   }
 
   _doubleParse(amount) {
@@ -294,6 +301,7 @@ class RemittanceController extends GetxController {
   }
 
   RxDouble getFee({required double rate}) {
+    debugPrint("getFee method working");
     double value = fixedCharge.value * rate;
     value = value +
         (double.parse(

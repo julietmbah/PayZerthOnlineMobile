@@ -77,17 +77,17 @@ class CurrencyDatum implements DropdownModel {
   });
 
   factory CurrencyDatum.fromJson(Map<String, dynamic> json) => CurrencyDatum(
-        currencyName: json["currency_name"] ?? '',
-        currencyCode: json["currency_code"] ?? "",
+        currencyName: json["name"] ?? '',
+        currencyCode: json["code"] ?? "",
         country: json["country"] ?? '',
-        currencySymbol: json["currency_symbol"] ?? "",
+        currencySymbol: json["symbol"] ?? "",
       );
 
   Map<String, dynamic> toJson() => {
-        "currency_name": currencyName,
-        "currency_code": currencyCode,
+        "name": currencyName,
+        "code": currencyCode,
         "country": country,
-        "currency_symbol": currencySymbol,
+        "symbol": currencySymbol,
       };
 
   @override

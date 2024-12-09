@@ -25,24 +25,25 @@ class ResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
-        canPop: true,
-        onPopInvoked: (value) {
-          Get.offAllNamed(Routes.signInScreen);
-        },
-        child: Scaffold(
-          appBar: AppBar(
-            elevation: 0,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            leading: BackButtonWidget(
-              onTap: () {
-                Get.toNamed(Routes.signInScreen);
-              },
-            ),
+          canPop: true,
+          onPopInvokedWithResult: (isTrue,value) {
+    Get.offAllNamed(Routes.signInScreen);
+    },
+      child: Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: Theme
+              .of(context)
+              .scaffoldBackgroundColor,
+          leading: BackButtonWidget(
+            onTap: () {
+              Get.toNamed(Routes.signInScreen);
+            },
           ),
-          body: _bodyWidget(context),
         ),
+        body: _bodyWidget(context),
       ),
-    );
+    ),);
   }
 
   _bodyWidget(BuildContext context) {
@@ -78,7 +79,7 @@ class ResetPasswordScreen extends StatelessWidget {
   _inputWidget(BuildContext context) {
     return Container(
       margin:
-          EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical * 1.4),
+      EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical * 1.4),
       child: Form(
         key: _resetFormKey,
         child: Column(
@@ -104,23 +105,26 @@ class ResetPasswordScreen extends StatelessWidget {
   _continueButtonWidget(BuildContext context) {
     return Column(
       children: [
-        Obx(() => controller.isLoading
+        Obx(() =>
+        controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-                title: Strings.resetPassword,
-                onPressed: () {
-                  if (_resetFormKey.currentState!.validate()) {
-                    controller.resetApiProcess().then(
-                          (value) => StatusScreen.show(
-                              context: context,
-                              subTitle: Strings.yourPasswordHasBeen.tr,
-                              onPressed: () {
-                                Get.offAllNamed(Routes.signInScreen);
-                              }),
-                        );
-                  }
-                },
-              )),
+          title: Strings.resetPassword,
+          onPressed: () {
+            if (_resetFormKey.currentState!.validate()) {
+              controller.resetApiProcess().then(
+                    (value) =>
+                    StatusScreen.show(
+                      // ignore: use_build_context_synchronously
+                        context: context,
+                        subTitle: Strings.yourPasswordHasBeen.tr,
+                        onPressed: () {
+                          Get.offAllNamed(Routes.signInScreen);
+                        }),
+              );
+            }
+          },
+        )),
         verticalSpace(Dimensions.heightSize * 2),
       ],
     );

@@ -1,9 +1,9 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:qrpay/agentlib/widgets/payment_link/primary_input_widget.dart';
 
-import '../../../../custom_assets/assets.gen.dart';
-import '../../../../routes/routes.dart';
-import '../../../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class ShareLinkScreenMobile extends StatelessWidget {
   const ShareLinkScreenMobile({
@@ -25,22 +25,28 @@ class ShareLinkScreenMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: true,
-      onPopInvoked: (value) {
-        Get.offAllNamed(Routes.bottomNavBarScreen);
-      },
-      child: Scaffold(
-        body: _bodyWidget(
-          context,
-        ),
-      ),
+        canPop: true,
+        onPopInvokedWithResult: (isTrue,value)
+    {
+      Get.offAllNamed(Routes.bottomNavBarScreen);
+    },
+    child: Scaffold(
+    body: _bodyWidget(
+    context,
+    )
+    ,
+    )
+    ,
     );
   }
 
   // body widget containing all widget elements
   _bodyWidget(BuildContext context) {
     return SizedBox(
-      height: MediaQuery.of(context).size.height,
+      height: MediaQuery
+          .of(context)
+          .size
+          .height,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -68,17 +74,13 @@ class ShareLinkScreenMobile extends StatelessWidget {
     );
   }
 
-  _congratulationImageWidget(
-    BuildContext context,
-  ) {
+  _congratulationImageWidget(BuildContext context,) {
     return SvgPicture.asset(
       Assets.clipart.confirmation,
     );
   }
 
-  _congratulationInfoWidget(
-    BuildContext context,
-  ) {
+  _congratulationInfoWidget(BuildContext context,) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: Dimensions.marginSizeHorizontal),
       child: Column(
@@ -120,7 +122,9 @@ class ShareLinkScreenMobile extends StatelessWidget {
             topRight: Radius.circular(Dimensions.radius * 0.5),
             bottomRight: Radius.circular(Dimensions.radius * 0.5),
           ),
-          color: Theme.of(Get.context!).primaryColor,
+          color: Theme
+              .of(Get.context!)
+              .primaryColor,
         ),
         child: Icon(Icons.copy,
             color: CustomColor.whiteColor, size: Dimensions.heightSize * 1.5),

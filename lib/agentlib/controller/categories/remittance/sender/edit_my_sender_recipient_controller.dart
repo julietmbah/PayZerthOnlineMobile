@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../backend/local_storage/local_storage.dart';
-import '../../../../backend/model/common/common_success_model.dart';
-import '../../../../backend/model/recipient/common/saved_recipient_info_model.dart';
-import '../../../../backend/services/my_sender_api_services.dart';
-import '../../../../backend/utils/logger.dart';
-import '../../../auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/recipient/common/saved_recipient_info_model.dart';
+import 'package:qrpay/agentlib/backend/services/my_sender_api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/kyc_form_controller.dart';
 
 final log = logger(MySenderEditRecipientController);
 
@@ -102,12 +102,12 @@ class MySenderEditRecipientController extends GetxController {
           country: i.country,
           name: i.name,
           code: i.code,
-          mobileCode: i.mobileCode,
+
           symbol: i.symbol,
           rate: i.rate,
-          status: i.status,
-          createdAt: i.createdAt,
-          updatedAt: i.updatedAt,
+          status: i.status, mobileCode: i.mobileCode,
+
+
         ));
       }
     }

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
-import 'package:qrpay/backend/services/api_endpoint.dart';
+import 'package:qrpay/anew/account_transfer_screen.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/views/auth/kyc_from/wait_for_approval_screen.dart';
 import 'package:qrpay/views/auth/login/otp_verification_screen.dart';
@@ -12,9 +13,12 @@ import 'package:qrpay/views/categories/remittance/remitance_preview_screen.dart'
 import 'package:qrpay/views/categories/send_money/qr_code_screen.dart';
 import 'package:qrpay/views/categories/send_money/send_money_preview_screen.dart';
 import 'package:qrpay/views/categories/send_money/send_money_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/bank_account_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/add_fund_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/card_details_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/fund_preview_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_add_fund_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_card_details_screen.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_preview_screen.dart';
 import 'package:qrpay/views/drawer/bill_payment_log_screen.dart';
 import 'package:qrpay/views/drawer/change_password_screen.dart';
@@ -45,6 +49,7 @@ import '../views/categories/add_money/add_money_screen.dart';
 import '../views/categories/add_money/coingate_payment_screen.dart';
 import '../views/categories/add_money/flutterwave_web_payment_screen.dart';
 import '../views/categories/add_money/pagadito_web_payment_screen.dart';
+import '../views/categories/add_money/pay_stack_payment_screen.dart';
 import '../views/categories/add_money/paypal_web_payment_screen.dart';
 import '../views/categories/add_money/perfect_money_payment_screen.dart';
 import '../views/categories/add_money/razor_pay_web_screen.dart';
@@ -55,6 +60,8 @@ import '../views/categories/agent_moneyout/agent_money_screen.dart';
 import '../views/categories/agent_moneyout/agent_moneyout_preview_screen.dart';
 import '../views/categories/agent_moneyout/qr_code_screen.dart';
 import '../views/categories/bill_pay/billpay_preview_screen.dart';
+import '../views/categories/exchange_money/exchange_money_preview_screen.dart';
+import '../views/categories/exchange_money/exchange_money_screen.dart';
 import '../views/categories/make_payment/make_payment_qr_code_screen.dart';
 import '../views/categories/make_payment/make_payment_screen.dart';
 import '../views/categories/mobile_topup/mobile_preview_screen.dart';
@@ -85,6 +92,7 @@ import '../views/drawer/web_view.dart';
 import '../views/gift_card/all_gift_card_screen.dart';
 import '../views/gift_card/create_gift_card_screen.dart';
 import '../views/gift_card/gift_card_screen.dart';
+import '../views/navbar/wallets_screen.dart';
 import '../views/splash_screen/splash_screen.dart';
 
 class RoutePageList {
@@ -180,7 +188,7 @@ class RoutePageList {
     //todo_virtual card
     GetPage(
       name: Routes.virtualCardScreen,
-      page: () => VirtualCardScreen(),
+      page: () => const VirtualCardScreen(),
     ),
     GetPage(
       name: Routes.cardDetailsScreen,
@@ -201,6 +209,29 @@ class RoutePageList {
     GetPage(
       name: Routes.sudoAddFuncCardScreen,
       page: () => SudoAddFundScreen(appBarTitle: Strings.addFund),
+    ),
+
+    // Bank Account
+
+    GetPage(
+      name: Routes.bankAccount,
+      page: () => const BankAccountScreen(),
+    ),
+
+// account Transfer
+    GetPage(
+      name: Routes.bankAccount,
+      page: () => AccountTransferScreen(),
+    ),
+
+    // TODO: Review
+    GetPage(
+      name: Routes.payScribeCreateCardScreen,
+      page: () => const PayScribeAddFundScreen(appBarTitle: Strings.createCard),
+    ),
+    GetPage(
+      name: Routes.payScribeAddFuncCardScreen,
+      page: () => const PayScribeAddFundScreen(appBarTitle: Strings.addFund),
     ),
     GetPage(
       name: Routes.addFundPreviewScreen,
@@ -230,7 +261,7 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.mobileToUpScreen,
-      page: () => MobileTopUpScreen(),
+      page: () => const MobileTopUpScreen(),
     ),
     GetPage(
       name: Routes.mobilePreviewScreen,
@@ -238,7 +269,7 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.billPayScreen,
-      page: () => BillPayScreen(),
+      page: () => const BillPayScreen(),
     ),
     GetPage(
       name: Routes.billPayPreviewScreen,
@@ -343,6 +374,11 @@ class RoutePageList {
     GetPage(
       name: Routes.sudoCardDetailsScreen,
       page: () => SudoCardDetailsScreen(),
+    ),
+
+    GetPage(
+      name: Routes.payScribeCardDetailsScreen,
+      page: () => PayScribeCardDetailsScreen(),
     ),
 
     GetPage(
@@ -466,6 +502,24 @@ class RoutePageList {
     GetPage(
       name: Routes.crateStrowalletScreen,
       page: () => CrateStrowalletScreen(),
+    ),
+
+    // Exchange money screen
+    GetPage(
+      name: Routes.moneyExchange,
+      page: () => ExchangeMoneyScreen(),
+    ),
+    GetPage(
+      name: Routes.exchangeMoneyPreviewScreen,
+      page: () => ExchangeMoneyPreviewScreen(),
+    ),
+    GetPage(
+      name: Routes.walletsScreen,
+      page: () => WalletsScreen(),
+    ),
+    GetPage(
+      name: Routes.paystackScreen,
+      page: () => PaystackWebPaymentScreen(),
     ),
   ];
 }

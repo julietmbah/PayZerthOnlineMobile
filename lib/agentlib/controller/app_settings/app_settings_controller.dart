@@ -1,12 +1,13 @@
 import 'dart:async';
 
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
-import '../../backend/model/app_settings/app_settings_model.dart';
-import '../../backend/services/api_endpoint.dart';
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/model/app_settings/app_settings_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
 
-class AppSettingsController extends GetxController {
+class AgentAppSettingsController extends GetxController {
   final List<OnboardScreen> onboardScreen = [];
 
   RxString splashImagePath = ''.obs;
@@ -18,13 +19,13 @@ class AppSettingsController extends GetxController {
   RxString path = ''.obs;
   RxBool isVisible = false.obs;
   @override
-  void onInit() {
-    getSplashAndOnboardData().then((value) {
+  void onInit() async {
+    super.onInit();
+    await getSplashAndOnboardData().then((value) {
       Timer(const Duration(seconds: 4), () {
         isVisible.value = true;
       });
     });
-    super.onInit();
   }
 
   final _isLoading = false.obs;
@@ -39,11 +40,12 @@ class AppSettingsController extends GetxController {
 
     await ApiServices.appSettingsApi().then((value) {
       _appSettingsModel = value!;
+      LocalStorage.saveFiatPrecision(value: _appSettingsModel.data.appSettings.agent.basicSettings.fiatPrecisionValue);
+      LocalStorage.saveCryptoPrecision(value: _appSettingsModel.data.appSettings.agent.basicSettings.cryptoPrecisionValue);
       splashImagePath.value =
           "${_appSettingsModel.data.baseUrl}/${_appSettingsModel.data.screenImagePath}/${_appSettingsModel.data.appSettings.agent.splashScreen.splashScreenImage}";
       debugPrint(splashImagePath.value);
-      for (var element
-          in _appSettingsModel.data.appSettings.agent.onboardScreen) {
+      for (var element in _appSettingsModel.data.appSettings.agent.onboardScreen) {
         onboardScreen.add(
           OnboardScreen(
             id: element.id,
@@ -57,13 +59,10 @@ class AppSettingsController extends GetxController {
         );
       }
 
-      path.value =
-          "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/";
+      path.value = "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/";
 
-      if (_appSettingsModel.data.appSettings.agent.basicSettings.siteLogo ==
-          '') {
-        appBasicLogoWhite.value =
-            "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.defaultImage}";
+      if (_appSettingsModel.data.appSettings.agent.basicSettings.siteLogo == '') {
+        appBasicLogoWhite.value = "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.defaultImage}";
         appBasicLogoDark.value = appBasicLogoWhite.value;
       } else {
         appBasicLogoWhite.value =
@@ -72,8 +71,7 @@ class AppSettingsController extends GetxController {
             "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/${_appSettingsModel.data.appSettings.agent.basicSettings.siteLogoDark}";
       }
 
-      Strings.appName =
-          _appSettingsModel.data.appSettings.agent.basicSettings.siteName;
+      Strings.appName = _appSettingsModel.data.appSettings.agent.basicSettings.siteName;
       update();
       _isLoading.value = false;
       update();

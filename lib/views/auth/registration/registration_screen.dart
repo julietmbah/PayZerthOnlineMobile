@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/language/language_controller.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
@@ -58,7 +58,7 @@ class RegistrationScreen extends StatelessWidget {
           children: [
             _logoWidget(
               context,
-              logoHeight: height * 0.07,
+              logoHeight: height * 0.27,
             ),
             _bottomContainerWidget(
               context,

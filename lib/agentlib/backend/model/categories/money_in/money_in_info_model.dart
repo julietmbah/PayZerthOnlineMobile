@@ -31,22 +31,22 @@ class Data {
   final String baseCurr;
   final dynamic baseCurrRate;
   final MoneyInCharge moneyInCharge;
-  final AgentWallet agentWallet;
+  // final AgentWallet agentWallet;
   final List<dynamic> transactions;
 
   Data({
     required this.baseCurr,
     this.baseCurrRate,
     required this.moneyInCharge,
-    required this.agentWallet,
+    // required this.agentWallet,
     required this.transactions,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         baseCurr: json["base_curr"],
-        baseCurrRate: json["base_curr_rate"]?.toDouble() ?? 0.0,
+        baseCurrRate: double.parse(json["base_curr_rate"] ?? "0.0"),
         moneyInCharge: MoneyInCharge.fromJson(json["moneyInCharge"]),
-        agentWallet: AgentWallet.fromJson(json["agentWallet"]),
+        // agentWallet: AgentWallet.fromJson(json["agentWallet"]),
         transactions: List<dynamic>.from(json["transactions"].map((x) => x)),
       );
 
@@ -54,7 +54,7 @@ class Data {
         "base_curr": baseCurr,
         "base_curr_rate": baseCurrRate,
         "moneyInCharge": moneyInCharge.toJson(),
-        "agentWallet": agentWallet.toJson(),
+        // "agentWallet": agentWallet.toJson(),
         "transactions": List<dynamic>.from(transactions.map((x) => x)),
       };
 }
@@ -71,7 +71,7 @@ class AgentWallet {
   });
 
   factory AgentWallet.fromJson(Map<String, dynamic> json) => AgentWallet(
-        balance: json["balance"]?.toDouble(),
+        balance: double.parse(json["balance"] ?? "0.0"),
         currency: json["currency"],
         rate: json["rate"],
       );
@@ -112,14 +112,14 @@ class MoneyInCharge {
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
         agentFixedCommissions:
-            json["agent_fixed_commissions"]?.toDouble() ?? 0.0,
+            double.parse(json["agent_fixed_commissions"] ?? "0.0"),
         agentPercentCommissions:
-            json["agent_percent_commissions"]?.toDouble() ?? 0.0,
+            double.parse(json["agent_percent_commissions"] ?? "0.0"),
         agentProfit: json["agent_profit"],
       );
 

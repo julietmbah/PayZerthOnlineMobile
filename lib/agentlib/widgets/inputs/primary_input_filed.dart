@@ -1,8 +1,17 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
 
+import 'package:qrpay/agentlib/language/english.dart';
 import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+
+import '../../../agentlib/widgets/text_labels/title_heading4_widget.dart';
+// import 'package:qrpay/agentlib/text_labels/title_heading4_widget.dart';
 
 class PrimaryInputWidget extends StatefulWidget {
   final String hint, icon, label;
@@ -17,10 +26,12 @@ class PrimaryInputWidget extends StatefulWidget {
   final ValueChanged? onFieldSubmitted;
   final bool? readOnly;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final String? optionalLabel;
+  final double? radius;
 
   const PrimaryInputWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.icon = "",
@@ -35,8 +46,10 @@ class PrimaryInputWidget extends StatefulWidget {
     this.onFieldSubmitted,
     this.readOnly,
     this.suffixIcon,
+    this.prefixIcon,
     this.optionalLabel,
-  }) : super(key: key);
+    this.radius,
+  });
 
   @override
   State<PrimaryInputWidget> createState() => _PrimaryInputWidgetState();
@@ -57,7 +70,7 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
     super.dispose();
   }
 
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   @override
   Widget build(BuildContext context) {
@@ -65,23 +78,25 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            TitleHeading4Widget(
-              text: widget.label,
-              fontWeight: widget.isTrxHash ? FontWeight.w400 : FontWeight.w600,
-              color: widget.isTrxHash
-                  ? CustomColor.whiteColor.withOpacity(0.5)
-                  : null,
-            ),
-            TitleHeading4Widget(
-              text: widget.optionalLabel ?? "",
-              fontWeight: FontWeight.w600,
-              fontSize: Dimensions.headingTextSize4,
-              color: CustomColor.primaryLightColor.withOpacity(.8),
-            ),
-          ],
-        ),
+        if (widget.label != '')
+          Row(
+            children: [
+              TitleHeading4Widget(
+                text: widget.label,
+                fontWeight:
+                    widget.isTrxHash ? FontWeight.w400 : FontWeight.w600,
+                color: widget.isTrxHash
+                    ? CustomColor.whiteColor.withOpacity(0.5)
+                    : null,
+              ),
+              TitleHeading4Widget(
+                text: widget.optionalLabel ?? "",
+                fontWeight: FontWeight.w600,
+                fontSize: Dimensions.headingTextSize4,
+                color: CustomColor.primaryLightColor.withOpacity(.8),
+              ),
+            ],
+          ),
         verticalSpace(7),
         Obx(
           () => TextFormField(
@@ -90,7 +105,7 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
                 ? null
                 : (String? value) {
                     if (value!.isEmpty) {
-                      return Strings.pleaseFillOutTheField;
+                      return Strings.pleaseFillOutTheField.translation;
                     } else {
                       return null;
                     }
@@ -129,7 +144,8 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
                         : CustomColor.primaryLightTextColor.withOpacity(0.2),
               ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
+                borderRadius: BorderRadius.circular(
+                    widget.radius ?? Dimensions.radius * 0.5),
                 borderSide: BorderSide(
                   color: widget.isTrxHash
                       ? CustomColor.whiteColor
@@ -137,30 +153,37 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
                 ),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
+                borderRadius: BorderRadius.circular(
+                    widget.radius ?? Dimensions.radius * 0.5),
                 borderSide: BorderSide(
                   color: widget.isTrxHash
                       ? CustomColor.whiteColor
-                      : Theme.of(context).primaryColor.withOpacity(0.2),
+                      : CustomColor.primaryLightColor.withOpacity(0.2),
                 ),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
+                borderRadius: BorderRadius.circular(
+                    widget.radius ?? Dimensions.radius * 0.5),
                 borderSide: BorderSide(
                     width: 2,
                     color: widget.isTrxHash
                         ? CustomColor.whiteColor
-                        : Theme.of(context).primaryColor),
+                        : CustomColor.primaryLightColor),
               ),
               contentPadding: EdgeInsets.symmetric(
                 horizontal: Dimensions.widthSize * 1.7,
                 vertical: Dimensions.heightSize,
               ),
               suffixIcon: widget.suffixIcon,
+              prefixIcon: widget.prefixIcon,
             ),
           ),
         ),
       ],
     );
   }
+}
+
+extension SuperLanguage on String {
+  get translation => Get.find<AgentLanguageController>().getTranslation(this);
 }

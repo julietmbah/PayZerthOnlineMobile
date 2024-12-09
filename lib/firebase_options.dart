@@ -19,7 +19,7 @@ class DefaultFirebaseOptions {
     if (kIsWeb) {
       throw UnsupportedError(
         'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
+            'you can reconfigure this by running the FlutterFire CLI again.',
       );
     }
     switch (defaultTargetPlatform) {
@@ -30,17 +30,17 @@ class DefaultFirebaseOptions {
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
+              'you can reconfigure this by running the FlutterFire CLI again.',
         );
       case TargetPlatform.windows:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
+              'you can reconfigure this by running the FlutterFire CLI again.',
         );
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
+              'you can reconfigure this by running the FlutterFire CLI again.',
         );
       default:
         throw UnsupportedError(
@@ -66,9 +66,9 @@ class DefaultFirebaseOptions {
     databaseURL: 'https://keke-napep-bcb48-default-rtdb.firebaseio.com',
     storageBucket: 'keke-napep-bcb48.appspot.com',
     androidClientId:
-        '842053453221-fiq0ltnnqflhn7pa5vnt78a7nsg136iv.apps.googleusercontent.com',
+    '842053453221-fiq0ltnnqflhn7pa5vnt78a7nsg136iv.apps.googleusercontent.com',
     iosClientId:
-        '842053453221-9kcaeqc76ist4p47d3i00p3dh8fqrsdo.apps.googleusercontent.com',
+    '842053453221-9kcaeqc76ist4p47d3i00p3dh8fqrsdo.apps.googleusercontent.com',
     iosBundleId: 'com.kpie.zerthonline',
   );
 }

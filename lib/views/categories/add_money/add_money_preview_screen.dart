@@ -85,9 +85,6 @@ class DepositPreviewScreen extends StatelessWidget {
               } else if (controller.selectedCurrencyAlias
                   .contains('perfect-money')) {
                 controller.goToPerfectMoneyScreen();
-              } else if (controller.selectedCurrencyAlias
-                  .contains('paystack')) {
-                controller.goToPayStackScreen();
               } else if (controller.selectedCurrencyAlias.contains('tatum')) {
                 controller.goToTatumScreen();
               }

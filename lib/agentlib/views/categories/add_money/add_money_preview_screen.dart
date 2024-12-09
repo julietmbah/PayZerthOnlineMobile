@@ -5,10 +5,10 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/preview/information_amount_widget.dart';
 
-import '../../../controller/categories/deposit/deposti_controller.dart';
-import '../../../language/english.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 
 class DepositPreviewScreen extends StatelessWidget {
   DepositPreviewScreen({super.key});
@@ -89,7 +89,7 @@ class DepositPreviewScreen extends StatelessWidget {
                 controller.goToPerfectMoneyScreen();
               } else if (controller.selectedCurrencyAlias
                   .contains('paystack')) {
-                controller.goToPayStackScreen();
+                controller.gotoPaystackScreen();
               }
             } else if (controller.selectedCurrencyType.value
                 .contains("MANUAL")) {

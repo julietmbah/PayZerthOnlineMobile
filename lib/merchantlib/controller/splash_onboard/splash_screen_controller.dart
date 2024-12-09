@@ -1,34 +1,35 @@
-import 'dart:async';
-
 import 'package:get/get.dart';
 
-import '../../backend/local_storage/local_storage.dart';
-import '../../language/language_controller.dart';
-import '../../routes/routes.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'navigator_plug.dart';
 
-final languageController = Get.find<LanguageController>();
+final languageController = Get.find<MerchantLanguageController>();
 
 class SplashController extends GetxController {
-  @override
-  void onReady() async {
-    super.onReady();
-    _goToScreen();
-  }
+  final navigatorPlug = NavigatorPlug();
 
-  _goToScreen() async {
-    Timer(
-      const Duration(seconds: 5),
-      () {
-        if (!languageController.isLoading) {
-          LocalStorages.isLoggedIn()
-              ? Get.offAndToNamed(Routes.signInScreen)
-              : Get.offAndToNamed(
-                  LocalStorages.isOnBoardDone()
-                      ? Routes.signInScreen
-                      : Routes.onboardScreen,
-                );
-        }
+  @override
+  void onReady() {
+    super.onReady();
+    navigatorPlug.startListening(
+      seconds: 3,
+      onChanged: () {
+        LocalStorages.isLoggedIn()
+            ? Get.offAndToNamed(Routes.signInScreen)
+            : Get.offAndToNamed(
+                LocalStorages.isOnBoardDone()
+                    ? Routes.signInScreen
+                    : Routes.onboardScreen,
+              );
       },
     );
+  }
+
+  @override
+  void onClose() {
+    navigatorPlug.stopListening();
+    super.onClose();
   }
 }

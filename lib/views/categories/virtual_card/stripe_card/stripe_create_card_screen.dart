@@ -1,10 +1,12 @@
+import '../../../../backend/model/wallets/wallets_model.dart';
 import '../../../../backend/utils/custom_loading_api.dart';
 import '../../../../backend/utils/custom_snackbar.dart';
 import '../../../../controller/categories/virtual_card/stripe_card/stripe_card_controller.dart';
 import '../../../../custom_assets/assets.gen.dart';
 import '../../../../utils/basic_screen_imports.dart';
-import '../../../../widgets/inputs/input_with_text.dart';
+import '../../../../widgets/inputs/custom_input_with_drop_down.dart';
 import '../../../../widgets/others/flip_card_widget.dart';
+import '../../../../widgets/payment_link/custom_drop_down.dart';
 
 class StripeCreateCardScreen extends StatelessWidget {
   const StripeCreateCardScreen({super.key, required this.controller});
@@ -27,7 +29,6 @@ class StripeCreateCardScreen extends StatelessWidget {
         _imageWidget(context),
         _inputFields(context),
         _limitBalance(context),
-        _chargeWidget(context),
         _buttonWidget(context),
       ],
     );
@@ -48,23 +49,34 @@ class StripeCreateCardScreen extends StatelessWidget {
   }
 
   _inputFields(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: Dimensions.paddingSize),
-      child: InputWithText(
-        controller: controller.fundAmountController,
-        hint: Strings.zero00,
-        label: Strings.fundAmount,
-        suffixText: controller.stripeCardModel.data.baseCurr,
-        onChanged: (value) {
-          controller.getStripeCardInfo();
-        },
-      ),
+    return Column(
+      children: [
+        Container(
+          margin: EdgeInsets.only(top: Dimensions.paddingSize),
+          child: CustomInputWithDropDown(
+            controller: controller.fundAmountController,
+            hint: Strings.zero00,
+            label: Strings.amount,
+            selectedItem: controller.selectedSupportedCurrency,
+            itemList: controller.supportedCurrencyList,
+            displayItem: (item) => item.code,
+            onDropChanged: (value) {
+              controller.selectedSupportedCurrency.value = value;
+              controller.updateLimit();
+              controller.calculation();
+            },
+            onFieldChanged: (value) {
+              controller.calculation();
+            },
+          ),
+        ),
+        verticalSpace(Dimensions.marginBetweenInputBox),
+        _fromWallet(context),
+      ],
     );
   }
 
   _limitBalance(BuildContext context) {
-    var userData = controller.stripeCardModel.data.userWallet;
-    var limitData = controller.stripeCardModel.data.cardCharge;
     return Container(
       margin: EdgeInsets.only(
         top: Dimensions.marginSizeVertical * 0.3,
@@ -81,55 +93,51 @@ class StripeCreateCardScreen extends StatelessWidget {
               ),
               TitleHeading4Widget(
                 text:
-                    ": ${limitData.minLimit} ${userData.currency} - ${limitData.maxLimit} ${userData.currency}",
+                    ": ${controller.limitMin} ${controller.selectMainWallet.value!.currency.code} - ${controller.limitMax} ${controller.selectMainWallet.value!.currency.code}",
                 color: CustomColor.primaryLightColor,
               ),
             ],
           ),
           verticalSpace(Dimensions.heightSize * 0.3),
-          Row(
-            children: [
-              TitleHeading4Widget(
-                text: Strings.balance,
-                color: CustomColor.primaryLightColor,
-              ),
-              TitleHeading4Widget(
-                text: ": ${userData.balance} ${userData.currency}",
-                color: CustomColor.primaryLightColor,
-              ),
-            ],
-          ),
+          _chargeWidget(context)
         ],
       ),
     );
   }
 
   _chargeWidget(BuildContext context) {
-    var userData = controller.stripeCardModel.data.userWallet;
     return Column(
       mainAxisAlignment: mainCenter,
       children: [
         Row(
-          mainAxisAlignment: mainSpaceBet,
           children: [
-            const TitleHeading4Widget(text: Strings.totalCharge),
+            TitleHeading4Widget(
+              text: Strings.totalCharge,
+              color: CustomColor.primaryLightColor,
+            ),
             Obx(
               () => TitleHeading4Widget(
-                text: "${controller.totalCharge.value} ${userData.currency}",
+                text:
+                    ": ${controller.totalCharge.value} ${controller.selectedSupportedCurrency.value!.code}",
                 fontSize: Dimensions.headingTextSize5,
+                color: CustomColor.primaryLightColor,
               ),
             ),
           ],
         ),
         verticalSpace(Dimensions.heightSize * 0.4),
         Row(
-          mainAxisAlignment: mainSpaceBet,
           children: [
-            const TitleHeading4Widget(text: Strings.totalPay),
+            TitleHeading4Widget(
+              text: Strings.totalPay,
+              color: CustomColor.primaryLightColor,
+            ),
             Obx(
               () => TitleHeading4Widget(
-                text: "${controller.totalPay.value} ${userData.currency}",
+                text:
+                    ": ${controller.totalPay.value} ${controller.selectedSupportedCurrency.value!.code}",
                 fontSize: Dimensions.headingTextSize5,
+                color: CustomColor.primaryLightColor,
               ),
             ),
           ],
@@ -139,7 +147,6 @@ class StripeCreateCardScreen extends StatelessWidget {
   }
 
   _buttonWidget(BuildContext context) {
-    var data = controller.stripeCardModel.data.cardCharge;
     return Container(
       margin: EdgeInsets.symmetric(vertical: Dimensions.paddingSize * 1.4),
       child: Obx(
@@ -150,7 +157,8 @@ class StripeCreateCardScreen extends StatelessWidget {
                 onPressed: () {
                   double amount =
                       double.parse(controller.fundAmountController.text);
-                  if (data.minLimit >= amount && data.maxLimit >= amount) {
+                  if (controller.limitMin >= amount &&
+                      controller.limitMax >= amount) {
                     controller.buyCardProcess(context);
                   } else {
                     CustomSnackBar.error(Strings.pleaseFollowTheLimit);
@@ -159,6 +167,27 @@ class StripeCreateCardScreen extends StatelessWidget {
                 borderColor: CustomColor.primaryLightColor,
                 buttonColor: CustomColor.primaryLightColor,
               ),
+      ),
+    );
+  }
+
+  _fromWallet(BuildContext context) {
+    return Obx(
+      () => CustomDropDown<MainUserWallet>(
+        dropDownHeight: Dimensions.inputBoxHeight * 0.9,
+        items: controller.walletsList,
+        title: Strings.fromWallet,
+        hint: controller.selectMainWallet.value!.title,
+        onChanged: (value) {
+          controller.selectMainWallet.value = value!;
+        },
+        padding: EdgeInsets.symmetric(
+          horizontal: Dimensions.paddingHorizontalSize * 0.25,
+        ),
+        titleTextColor: CustomColor.primaryLightTextColor,
+        borderEnable: true,
+        dropDownFieldColor: Colors.transparent,
+        dropDownIconColor: CustomColor.primaryLightTextColor,
       ),
     );
   }

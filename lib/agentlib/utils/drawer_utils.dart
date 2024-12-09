@@ -5,6 +5,11 @@ import 'package:qrpay/agentlib/routes/routes.dart';
 class DrawerUtils {
   static List items = [
     {
+      'title': Strings.wallets,
+      'icon': Assets.icon.wallet,
+      'route': Routes.walletScreen,
+    },
+    {
       'title': Strings.transactionLog,
       'icon': Assets.icon.tLog,
       'route': Routes.transactionLogScreen,
@@ -18,6 +23,11 @@ class DrawerUtils {
       'title': Strings.recipients,
       'icon': Assets.icon.recipientsIcon,
       'route': Routes.saveRecipientScreen,
+    },
+    {
+      'title': Strings.moneyExchange,
+      'icon': Assets.icon.requestMoney,
+      'route': Routes.moneyExchange,
     },
     {
       'title': Strings.settings,

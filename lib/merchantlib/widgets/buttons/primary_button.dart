@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+
 import '../text_labels/title_heading3_widget.dart';
 
 class PrimaryButton extends StatelessWidget {

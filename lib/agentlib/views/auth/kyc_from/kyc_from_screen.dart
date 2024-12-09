@@ -9,15 +9,15 @@ import 'package:qrpay/agentlib/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/agentlib/widgets/inputs/phone_number_with_contry_code_input.dart';
 import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
 
-import '../../../controller/auth/registration/kyc_form_controller.dart';
-import '../../../controller/auth/registration/otp_email_controoler.dart';
-import '../../../controller/auth/registration/registration_controller.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/size.dart';
-import '../../../widgets/inputs/country_with_country_code_input_widget.dart';
-import '../../../widgets/text_labels/title_heading2_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/otp_email_controoler.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/registration_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/inputs/country_with_country_code_input_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class KycFromScreen extends StatelessWidget {
   KycFromScreen({super.key});
@@ -33,7 +33,8 @@ class KycFromScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
-        onPopInvoked: (value) async {
+        onPopInvokedWithResult: (isTrue, value) async {
+          isTrue = true;
           await Get.offAllNamed(Routes.registrationScreen);
         },
         child: Scaffold(

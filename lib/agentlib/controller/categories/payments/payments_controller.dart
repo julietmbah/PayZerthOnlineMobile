@@ -5,14 +5,14 @@ import 'package:qrpay/agentlib/backend/model/payment_link/type_selection_drop_do
 import 'package:qrpay/agentlib/controller/categories/payments/upload_image_controller/upload_image_controller.dart';
 import 'package:qrpay/agentlib/controller/profile/update_kyc_controller.dart';
 
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/model/payment_link/payment_link_model.dart';
-import '../../../backend/model/payment_link/payment_link_store_model.dart';
-import '../../../backend/services/payment_link_services.dart';
-import '../../../backend/utils/custom_snackbar.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/basic_screen_imports.dart';
-import '../../../views/categories/payments_screen/share_link/share_link_screen.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/payment_link/payment_link_model.dart';
+import 'package:qrpay/agentlib/backend/model/payment_link/payment_link_store_model.dart';
+import 'package:qrpay/agentlib/backend/services/payment_link_services.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/views/categories/payments_screen/share_link/share_link_screen.dart';
 
 class PaymentsController extends GetxController with PaymentLinkApiServices {
   final imageController = Get.put(UploadImageController());

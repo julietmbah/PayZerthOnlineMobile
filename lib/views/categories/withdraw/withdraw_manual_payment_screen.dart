@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use, use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
@@ -22,10 +24,8 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvoked: (value) {
+        Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: const AppBarWidget(text: Strings.preview),
@@ -70,17 +70,15 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
               title: Strings.payNow.tr,
               onPressed: () {
                 if (formKey.currentState!.validate()) {
-                  controller.manualPaymentProcess().then((value) {
-                    if (context.mounted) {
-                      StatusScreen.show(
-                        context: context,
-                        subTitle: Strings.yourmoneyWithdrawSuccess.tr,
-                        onPressed: () {
-                          Get.offAllNamed(Routes.bottomNavBarScreen);
-                        },
+                  controller.manualPaymentProcess().then(
+                        (value) => StatusScreen.show(
+                          context: context,
+                          subTitle: Strings.yourmoneyWithdrawSuccess.tr,
+                          onPressed: () {
+                            Get.offAllNamed(Routes.bottomNavBarScreen);
+                          },
+                        ),
                       );
-                    }
-                  });
                 }
               },
             )),

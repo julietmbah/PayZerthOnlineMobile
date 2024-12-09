@@ -98,7 +98,7 @@ class BasicDataController extends GetxController {
 
     await ApiServices.basicData().then((value) {
       _basicDataModel = value!;
-      final data = _basicDataModel.data.registerKycFields!.fields;
+      final data = _basicDataModel.data.registerKycFields.fields;
 
       LocalStorages.saveEmailVerification(
           isEmailVerification: _basicDataModel.data.emailVerification);
@@ -214,6 +214,7 @@ class BasicDataController extends GetxController {
   }
 
   //
+
   late RegistrationWithKycModel _registrationModel;
 
   RegistrationWithKycModel get registrationModel => _registrationModel;
@@ -239,18 +240,18 @@ class BasicDataController extends GetxController {
       'password_confirmation': confirmPasswordController.text,
       'agree': isAgree.toString(),
     };
-    final data = _basicDataModel.data.registerKycFields!.fields;
+    final data = _basicDataModel.data.registerKycFields.fields;
 
     for (int i = 0; i < data.length; i += 1) {
       if (data[i].type != 'file') {
-        inputBody[data[i].name] = inputFieldControllers[i].text;  
+        inputBody[data[i].name] = inputFieldControllers[i].text;
       }
     }
 
     await ApiServices.registrationApi(
             body: inputBody, fieldList: listFieldName, pathList: listImagePath)
         .then((value) {
-      _registrationModel = value!;   
+      _registrationModel = value!;
       _isLoading.value = false;
       update();
 

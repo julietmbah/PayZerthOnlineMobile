@@ -10,12 +10,12 @@ import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../../controller/auth/registration/registration_controller.dart';
-import '../../../language/english.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/logo/basic_logo_widget.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/registration_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/logo/basic_logo_widget.dart';
 
 final phoneNumberFormKey = GlobalKey<FormState>();
 
@@ -24,7 +24,7 @@ class RegistrationScreen extends StatelessWidget {
 
   final _signUpFormKey = GlobalKey<FormState>();
   final controller = Get.put(RegistrationController());
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +51,7 @@ class RegistrationScreen extends StatelessWidget {
           children: [
             _logoWidget(
               context,
-              logoHeight: height * 0.07,
+              logoHeight: height * 0.3,
             ),
             _bottomContainerWidget(
               context,

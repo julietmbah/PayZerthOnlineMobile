@@ -105,4 +105,12 @@ class Routes {
   static const String requestMoneyPreviewScreen = '/requestMoneyPreviewScreen';
   static const String requestMoneyQRCodeScreen = '/requestMoneyQRCodeScreen';
   static const String requestMoneyLogScreen = '/requestMoneyLogScreen';
+
+  // Exchange Money
+  static const String exchangeMoneyPreviewScreen =
+      '/exchangeMoneyPreviewScreen';
+  static const String exchangeMoneyScreen = '/exchangeMoneyScreen';
+
+  /// wallets
+  static const String walletsScreen = '/walletsScreen';
 }

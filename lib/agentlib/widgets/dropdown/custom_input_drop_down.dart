@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/backend/model/categories/bill_pay_model/bill_pay_model.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class CustomInputDropDown extends StatelessWidget {
   final RxString selectMethod;

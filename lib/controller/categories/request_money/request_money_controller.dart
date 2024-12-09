@@ -4,9 +4,12 @@ import 'package:qrpay/utils/basic_screen_imports.dart';
 import '../../../backend/model/common/common_success_model.dart';
 import '../../../backend/model/request_money/check_user_qr_scan.dart';
 import '../../../backend/model/request_money/request_money_info_model.dart';
+import '../../../backend/model/wallets/wallets_model.dart';
+import '../../wallets/wallets_controller.dart';
 
 class RequestMoneyController extends GetxController
     with RequestMoneyApiServices {
+  final walletsController = Get.find<WalletsController>();
   final copyInputController = TextEditingController();
   final amountController = TextEditingController();
   final remarkController = TextEditingController();
@@ -32,8 +35,9 @@ class RequestMoneyController extends GetxController
   String payableAmount = "";
   RxString checkUserMessage = "".obs;
   RxBool isValidUser = false.obs;
-  RxString baseCurrency = "".obs;
-  List<String> baseCurrencyList = [];
+
+  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
 
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
@@ -52,8 +56,18 @@ class RequestMoneyController extends GetxController
 
     await getRequestMoneyInfoProcessApi().then((value) {
       _requestMoneyInfoModel = value!;
-      baseCurrency.value = _requestMoneyInfoModel.data.baseCurr;
-      baseCurrencyList.add(_requestMoneyInfoModel.data.baseCurr);
+      // Get wallet information
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
 
       limitMin.value = _requestMoneyInfoModel.data.requestMoneyCharge.minLimit;
       limitMax.value = _requestMoneyInfoModel.data.requestMoneyCharge.maxLimit;
@@ -129,7 +143,7 @@ class RequestMoneyController extends GetxController
     Map<String, dynamic> inputBody = {
       'email': copyInputController.text,
       'request_amount': amountController.text,
-      'currency': baseCurrency.value,
+      'currency': selectMainWallet.value!.currency.code,
       'remark': remarkController.text
     };
     update();

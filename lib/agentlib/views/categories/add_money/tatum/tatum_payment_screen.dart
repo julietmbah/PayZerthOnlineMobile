@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../../../../backend/utils/custom_loading_api.dart';
-import '../../../../backend/utils/custom_snackbar.dart';
-import '../../../../controller/categories/deposit/deposti_controller.dart';
-import '../../../../utils/basic_screen_imports.dart';
-import '../../../../widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
 class TatumPaymentScreen extends StatelessWidget {
   TatumPaymentScreen({super.key});

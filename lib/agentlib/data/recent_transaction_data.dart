@@ -1,6 +1,6 @@
 import 'package:qrpay/agentlib/model/recent_transaction_model.dart';
 
-import '../language/english.dart';
+import 'package:qrpay/agentlib/language/english.dart';
 
 List<RecentTransactionModel> recentTransactionData = [
   RecentTransactionModel(

@@ -9,12 +9,12 @@ import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 
-import '../../backend/services/api_endpoint.dart';
-import '../../backend/utils/custom_loading_api.dart';
-import '../../custom_assets/assets.gen.dart';
-import '../../routes/routes.dart';
-import '../../utils/custom_color.dart';
-import '../../widgets/others/profile_row_widget.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/widgets/others/profile_row_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});

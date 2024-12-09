@@ -3,8 +3,10 @@ import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 
+import '../../../backend/local_storage/local_storage.dart';
 import '../../../controller/categories/request_money/request_money_controller.dart';
 import '../../../widgets/inputs/request_money_input.dart';
 import '../../../widgets/inputs/request_money_input_qr_code.dart';
@@ -32,6 +34,9 @@ class RequestMoneyScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
+    int precision = controller.selectMainWallet.value!.currency.type == 'FIAT'
+        ? LocalStorages.getFiatPrecision()
+        : LocalStorages.getCryptoPrecision();
     return ListView(
       padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.9),
       physics: const BouncingScrollPhysics(),
@@ -40,9 +45,9 @@ class RequestMoneyScreen extends StatelessWidget {
         Obx(() {
           return LimitWidget(
               fee:
-                  '${controller.totalFee.value.toStringAsFixed(4)} ${controller.baseCurrency.value}',
+                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
               limit:
-                  '${controller.limitMin} - ${controller.limitMax} ${controller.baseCurrency.value}');
+                  '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}');
         }),
         verticalSpace(Dimensions.heightSize * 0.5),
         PrimaryInputWidget(
@@ -53,6 +58,7 @@ class RequestMoneyScreen extends StatelessWidget {
           maxLines: 5,
         ),
         _buttonWidget(context),
+        const BannerAdWidget(),
       ],
     );
   }
@@ -102,7 +108,7 @@ class RequestMoneyScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 4,
+        top: Dimensions.marginSizeVertical * 2, // from 4 to 2
         bottom: Dimensions.marginSizeVertical,
       ),
       child: Obx(

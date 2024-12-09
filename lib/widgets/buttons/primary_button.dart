@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:qrpay/utils/custom_color.dart';
 
-import 'package:qrpay/utils/dimensions.dart';
-import 'package:qrpay/widgets/text_labels/title_heading3_widget.dart';
+import '../../utils/dimensions.dart';
+import '../text_labels/title_heading3_widget.dart';
 
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({

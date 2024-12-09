@@ -1,9 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/sender/add_my_sender_recipient_controller.dart';
 
-import '../../../controller/categories/remittance/add_recipient_controller.dart';
-import '../../../language/language_controller.dart';
-import '../../../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/add_recipient_controller.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class RecipientEmailInputWidget extends StatefulWidget {
   final String hint, icon, label;
@@ -17,6 +18,8 @@ class RecipientEmailInputWidget extends StatefulWidget {
   final ValueChanged? onFieldSubmitted;
   final bool? readOnly;
   final recipientController = Get.put(AddRecipientController());
+  final addMySenderRecipientController =
+      Get.put(AddMySenderRecipientController());
 
   RecipientEmailInputWidget({
     Key? key,
@@ -53,7 +56,8 @@ class _PrimaryInputWidgetState extends State<RecipientEmailInputWidget> {
     super.dispose();
   }
 
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -90,6 +94,13 @@ class _PrimaryInputWidgetState extends State<RecipientEmailInputWidget> {
                     widget.recipientController.transactionTypeFieldName.value ==
                         'wallet-to-wallet-transfer') {
                   widget.recipientController.recipientCheckApiProcess();
+                } else if (widget.addMySenderRecipientController.emailController
+                        .text.isNotEmpty &&
+                    widget.addMySenderRecipientController
+                            .transactionTypeFieldName.value ==
+                        'wallet-to-wallet-transfer') {
+                  widget.addMySenderRecipientController
+                      .recipientCheckApiProcess();
                 }
                 setState(() {
                   focusNode!.unfocus();

@@ -1,15 +1,16 @@
 // ignore_for_file: dead_code
 
 import 'package:http/http.dart' as http;
+import 'package:qrpay/agentlib/backend/model/recipient/my_recipient/my_recipient_edit_model.dart';
 
-import '../model/common/common_success_model.dart';
+import '../../../agentlib/backend/model/common/common_success_model.dart';
+import '../../../agentlib/backend/model/recipient_models/check_recipient_model.dart';
+// import '../../../backend/model/recipient_models/recipient_edit_model.dart';
+import '../../../agentlib/backend/utils/api_method.dart';
+import '../../../agentlib/backend/utils/custom_snackbar.dart';
+import '../../../agentlib/backend/utils/logger.dart';
 import '../model/recipient/common/saved_recipient_info_model.dart';
-import '../model/recipient/my_recipient/my_recipient_edit_model.dart';
 import '../model/recipient/my_sender/my_sender_recipient_list_model.dart';
-import '../model/recipient_models/check_recipient_model.dart';
-import '../utils/api_method.dart';
-import '../utils/custom_snackbar.dart';
-import '../utils/logger.dart';
 import 'api_endpoint.dart';
 
 final log = logger(MySenderRecipientApiServices);

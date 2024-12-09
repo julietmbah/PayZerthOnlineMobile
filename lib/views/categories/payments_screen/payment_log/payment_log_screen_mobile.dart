@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:intl/intl.dart';
 
@@ -20,8 +22,8 @@ class PaymentLogScreenMobile extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) {
+      onPopInvoked: (value) {
+        if (!value) {
           Get.offAllNamed(Routes.bottomNavBarScreen);
         }
       },

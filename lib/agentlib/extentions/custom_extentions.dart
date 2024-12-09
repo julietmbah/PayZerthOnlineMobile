@@ -1,7 +1,7 @@
 import 'package:get_storage/get_storage.dart';
 
-import '../backend/services/api_endpoint.dart';
-import '../utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 extension NumberParsing on String {
   int parseInt() {

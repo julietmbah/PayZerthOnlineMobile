@@ -1,11 +1,13 @@
+// ignore_for_file: deprecated_member_use, use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading2_widget.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
 import '../../../controller/auth/login/reset_password_controller.dart';
 import '../../../language/english.dart';
+import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/responsive_layout.dart';
@@ -26,10 +28,8 @@ class ResetPasswordScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
-        onPopInvokedWithResult: (bool didPop, Object? result) {
-          if (didPop) {
-            Get.offAllNamed(Routes.signInScreen);
-          }
+        onPopInvoked: (value) {
+          Get.offAllNamed(Routes.signInScreen);
         },
         child: Scaffold(
           appBar: AppBar(
@@ -112,16 +112,14 @@ class ResetPasswordScreen extends StatelessWidget {
                 title: Strings.resetPassword,
                 onPressed: () {
                   if (_resetFormKey.currentState!.validate()) {
-                    controller.resetApiProcess().then((value) {
-                      if (context.mounted) {
-                        StatusScreen.show(
-                            context: context,
-                            subTitle: Strings.yourPasswordHasBeen.tr,
-                            onPressed: () {
-                              Get.offAllNamed(Routes.signInScreen);
-                            });
-                      }
-                    });
+                    controller.resetApiProcess().then(
+                          (value) => StatusScreen.show(
+                              context: context,
+                              subTitle: Strings.yourPasswordHasBeen.tr,
+                              onPressed: () {
+                                Get.offAllNamed(Routes.signInScreen);
+                              }),
+                        );
                   }
                 },
               )),

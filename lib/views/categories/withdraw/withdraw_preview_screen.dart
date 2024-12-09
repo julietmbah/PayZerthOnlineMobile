@@ -64,11 +64,8 @@ class WithdrawPreviewScreen extends StatelessWidget {
           title: Strings.confirm,
           onPressed: () {
             if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
-              if (controller.selectedCurrencyAlias.value == "flutterwave-ngn-money-out-automatic" ||
-                  controller.selectedCurrencyAlias.value ==
-                      "flutterwave-usd-money-out-automatic" ||
-                  controller.selectedCurrencyAlias.value ==
-                      "flutterwave-tzs-money-out-automatic") {
+              if (controller.selectedCurrencyAlias.value
+                  .contains('flutterwave')) {
                 Get.toNamed(Routes.withdrawFlutterwaveScreen);
               }
             } else {

@@ -2,7 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
-import '../utils/constants.dart';
+import '../../../agentlib/backend/utils/constants.dart';
+
+// import 'package:qrpay/agentlib/utils/constants.dart';
 
 const String idKey = "idKey";
 
@@ -102,6 +104,24 @@ class LocalStorage {
     final box = GetStorage();
 
     await box.write(emailKey, email);
+  }
+
+  static Future<void> saveFiatPrecision({required int value}) async {
+    final box = GetStorage();
+    await box.write('FiatPrecision', value);
+  }
+
+  static int getFiatPrecision() {
+    return GetStorage().read('FiatPrecision') ?? 0;
+  }
+
+  static Future<void> saveCryptoPrecision({required int value}) async {
+    final box = GetStorage();
+    await box.write('CryptoPrecision', value);
+  }
+
+  static int getCryptoPrecision() {
+    return GetStorage().read('CryptoPrecision') ?? 0;
   }
 
   static Future<void> saveToken({required String token}) async {
@@ -256,6 +276,11 @@ class LocalStorage {
     return GetStorage().read(showAdKey) ?? true;
   }
 
+  static Future<void> saveRtl({required bool type}) async {
+    final box = GetStorage();
+    await box.write('RTL', type);
+  }
+
   static Future<void> logout() async {
     final box = GetStorage();
 
@@ -268,6 +293,8 @@ class LocalStorage {
     await box.remove(imageKey);
 
     await box.remove(isLoggedInKey);
+
+    await box.remove(tokenKey);
 
     await box.remove(isOnBoardDoneKey);
   }

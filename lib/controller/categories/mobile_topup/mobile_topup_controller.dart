@@ -7,15 +7,20 @@ import '../../../backend/model/auth/registation/basic_data_model.dart';
 import '../../../backend/model/categories/topup/detect_operator_model.dart';
 import '../../../backend/model/categories/topup/topup_info_model.dart';
 import '../../../backend/model/common/common_success_model.dart';
+import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../backend/services/api_services.dart';
+import '../../wallets/wallets_controller.dart';
 
 class MobileTopupController extends GetxController {
+  final walletsController = Get.find<WalletsController>();
   RxString billMethodselected = "".obs;
   RxString countryCode = ''.obs;
   RxString isoCode = ''.obs;
+  RxInt selectedAmount = (-1).obs;
 
   RxString type = "".obs;
-  RxString selectTopUpType = "MANUAL".obs;
+  // RxString selectTopUpType = "MANUAL".obs;
+  RxString selectTopUpType = "AUTOMATIC".obs;
   List<String> billList = [];
   List<String> topUpTypeList = ['AUTOMATIC', 'MANUAL'];
   final mobileNumberController = TextEditingController();
@@ -32,6 +37,8 @@ class MobileTopupController extends GetxController {
   /// Automatic mobile top up
   RxDouble operatorLimitMin = 0.0.obs;
   RxDouble operatorLimitMax = 0.0.obs;
+  RxDouble operatorLocalLimitMin = 0.0.obs;
+  RxDouble operatorLocalLimitMax = 0.0.obs;
   RxDouble operatorPercentCharge = 0.0.obs;
   RxDouble operatorFixedCharge = 0.0.obs;
   RxDouble operatorFee = 0.0.obs;
@@ -40,12 +47,19 @@ class MobileTopupController extends GetxController {
   RxString operatorCurrency = "".obs;
   RxString operatorId = "".obs;
 
-  RxBool isGettingOperator = false.obs;
+  RxDouble exchangeRate = 0.0.obs;
 
+  RxBool isGettingOperator = false.obs;
+  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
   @override
-  void onInit() {
-    getTopUpInfoData();
+  void onInit() async {
     super.onInit();
+    // await getTopUpInfoData();
+  }
+
+  List<MainUserWallet> get userWallets {
+    return walletsController.walletsInfoModel.data.userWallets;
   }
 
   final _isLoading = false.obs;
@@ -66,6 +80,57 @@ class MobileTopupController extends GetxController {
       _topUpInfoData = value!;
       getBasicData();
 
+      // Get wallet information
+      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
+      baseCurrency.value = _topUpInfoData.data.baseCurr;
+      limitMin.value = _topUpInfoData.data.topupCharge.minLimit;
+      limitMax.value = _topUpInfoData.data.topupCharge.maxLimit;
+      percentCharge.value = _topUpInfoData.data.topupCharge.percentCharge;
+      fixedCharge.value = _topUpInfoData.data.topupCharge.fixedCharge;
+      rate.value = _topUpInfoData.data.baseCurrRate;
+
+      billMethodselected.value = _topUpInfoData.data.topupTypes.first.name;
+      for (var element in _topUpInfoData.data.topupTypes) {
+        billList.add(element.name);
+      }
+      update();
+    }).catchError((onError) {
+      log.e(onError);
+    });
+
+    // _isLoading.value = false;
+    update();
+    return _topUpInfoData;
+  }
+
+  Future<TopUpInfoModel> updateTopUpInfoData({required MainUserWallet mainUserWallet}) async {
+    _isLoading.value = true;
+    update();
+
+    await ApiServices.topupInfoApi(mainUserWallet: mainUserWallet).then((value) async {
+      _topUpInfoData = value!;
+      await getBasicData();
+
+      // Get wallet information
+      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
       baseCurrency.value = _topUpInfoData.data.baseCurr;
       limitMin.value = _topUpInfoData.data.topupCharge.minLimit;
       limitMax.value = _topUpInfoData.data.topupCharge.maxLimit;
@@ -97,8 +162,7 @@ class MobileTopupController extends GetxController {
     // calling  from api service
     await ApiServices.basicData().then((value) {
       _basicDataModel = value!;
-      countryCode.value =
-          _basicDataModel.data.countries.first.mobileCode.toString();
+      countryCode.value = _basicDataModel.data.countries.first.mobileCode.toString();
       isoCode.value = _basicDataModel.data.countries.first.iso2.toString();
       _isLoading.value = false;
       update();
@@ -131,7 +195,7 @@ class MobileTopupController extends GetxController {
       'topup_type': type,
       'mobile_number': number,
       'amount': amount,
-      'currency': baseCurrency.value,
+      'currency': selectMainWallet.value!.currency.code,
       'mobile_code': countryCode.value,
     };
     // calling login api from api service
@@ -160,6 +224,7 @@ class MobileTopupController extends GetxController {
       'mobile_number': mobileNumberController.text,
       'country_code': isoCode.value,
       'amount': amountController.text,
+      'currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.topUpAutomaticConfirmedApi(body: inputBody).then((value) {
@@ -193,10 +258,7 @@ class MobileTopupController extends GetxController {
 
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
-    value = value +
-        (double.parse(
-                amountController.text.isEmpty ? '0.0' : amountController.text) *
-            (percentCharge.value / 100));
+    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (percentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       totalFee.value = 0.0;
@@ -209,11 +271,8 @@ class MobileTopupController extends GetxController {
   }
 
   RxDouble getAutomaticFee({required double rate}) {
-    double value = operatorFixedCharge.value * rate;
-    value = value +
-        (double.parse(
-                amountController.text.isEmpty ? '0.0' : amountController.text) *
-            (operatorPercentCharge.value / 100));
+    double value = fixedCharge.value * rate;
+    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (operatorPercentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       operatorTotalFee.value = 0.0;
@@ -252,22 +311,24 @@ class MobileTopupController extends GetxController {
         isGettingOperator.value = false;
       } else {
         operatorCurrency.value = data!.receiverCurrencyCode!;
-        operatorLimitMin.value = data.minAmount!;
-        operatorLimitMax.value = data.maxAmount!;
+        operatorLimitMin.value = data.minAmount;
+        operatorLimitMax.value = data.maxAmount;
+        operatorLocalLimitMin.value = data.localMinAmount;
+        operatorLocalLimitMax.value = data.localMaxAmount;
         operatorPercentCharge.value = data.fees!.internationalPercentage!;
         operatorFixedCharge.value = data.fees!.international!;
         operatorRate.value = data.receiverCurrencyRate!;
         operatorId.value = data.operatorId.toString();
         isGettingOperator.value = true;
       }
-
+      _isDetectLoading.value = false;
       update();
     }).catchError((onError) {
       log.e(onError);
       isGettingOperator.value = false;
+      _isDetectLoading.value = false;
     });
 
-    // _isLoading.value = false;
     update();
     return _detectOperatorModel;
   }

@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 
-import '../../backend/model/transaction_log/transaction_log_model.dart';
-import '../../backend/services/api_services.dart';
-import '../../backend/utils/logger.dart';
+import 'package:qrpay/agentlib/backend/model/transaction_log/transaction_log_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
 
 final log = logger(PayBillLogUpController);
 

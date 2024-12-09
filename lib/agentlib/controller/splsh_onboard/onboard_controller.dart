@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.dart';
 import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
-import '../../backend/local_storage/local_storage.dart';
-import '../app_settings/app_settings_controller.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
 
 class OnBoardController extends GetxController {
   var selectedIndex = 0.obs;
   var pageController = PageController();
-  final controller = Get.put(AppSettingsController());
+  final controller = Get.put(AgentAppSettingsController());
 
   bool get isLastPage =>
       selectedIndex.value ==

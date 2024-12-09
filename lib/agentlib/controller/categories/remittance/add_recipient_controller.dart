@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/model/recipient/common/saved_recipient_info_model.dart';
-import '../../../backend/model/recipient_models/check_recipient_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../backend/utils/logger.dart';
-import '../../auth/registration/kyc_form_controller.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/recipient/common/saved_recipient_info_model.dart';
+import 'package:qrpay/agentlib/backend/model/recipient_models/check_recipient_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
+import 'package:qrpay/agentlib/controller/auth/registration/kyc_form_controller.dart';
 
 final log = logger(AddRecipientController);
 
@@ -110,7 +110,7 @@ class AddRecipientController extends GetxController {
     transactionType = _recipientInfoData.data.transactionTypes.first;
 
     receiverCountrySelectedMethod.value =
-        _recipientInfoData.data.receiverCountries.first.name;
+        "${_recipientInfoData.data.receiverCountries.first.name} (${_recipientInfoData.data.receiverCountries.first.code})";
     receiverCountry = _recipientInfoData.data.receiverCountries.first;
 
     receiverBankSelectedMethod.value = _recipientInfoData.data.banks.first.name;
@@ -213,7 +213,7 @@ class AddRecipientController extends GetxController {
         if (i.code == baseCurrency.value) {
           receiverCountrySelectedMethod.value = i.name;
           receiverCountry = i;
-          numberCode.value = i.mobileCode;
+          numberCode.value = i.code;
         }
       }
     }

@@ -1,13 +1,14 @@
-import 'package:qrpay/agentlib/utils/custom_color.dart';
-import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class CustomSnackBar {
   static success(String message) {
     return Get.snackbar(
       'Success',
-      message,
+      Get.find<AgentLanguageController>().getTranslation(message),
       icon: Icon(
         Icons.check_circle,
         color: CustomColor.greenColor,
@@ -26,7 +27,7 @@ class CustomSnackBar {
   static error(String message) {
     return Get.snackbar(
       'Alert',
-      message,
+      Get.find<AgentLanguageController>().getTranslation(message),
       icon: Icon(
         Icons.error,
         color: CustomColor.redColor,

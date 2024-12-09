@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../backend/model/recipient/common/saved_recipient_info_model.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/backend/model/recipient/common/saved_recipient_info_model.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class ReceiverCountryDropDown extends StatelessWidget {
   final RxString selectMethod;
@@ -59,7 +59,8 @@ class ReceiverCountryDropDown extends StatelessWidget {
                     itemsList.map<DropdownMenuItem<ReceiverCountry>>((value) {
                   return DropdownMenuItem<ReceiverCountry>(
                     value: value,
-                    child: Text(value.name.toString(),
+                    child: Text(
+                        "${value.name.toString()} (${value.code.toString()})",
                         style: CustomStyle.lightHeading3TextStyle),
                   );
                 }).toList(),

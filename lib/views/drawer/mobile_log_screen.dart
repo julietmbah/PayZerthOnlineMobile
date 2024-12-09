@@ -45,6 +45,7 @@ class MobileLogScreen extends StatelessWidget {
               return TransactionWidget(
                 amount: data.requestAmount,
                 title: data.transactionType,
+                payableAmount: data.payable,
                 dateText: data.dateTime.day.toString(),
                 transaction: data.trx,
                 monthText: "${data.dateTime.month}/${data.dateTime.year}",

@@ -5,17 +5,17 @@ import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/custom_color.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
 
-import '../../../controller/profile/twoFa/two_fa_otp_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/responsive_layout.dart';
-import '../../../utils/size.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/appbar/back_button.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/inputs/otp_input_widget.dart';
-import '../../../widgets/others/congratulation_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/controller/profile/twoFa/two_fa_otp_controller.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/back_button.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/inputs/otp_input_widget.dart';
+import 'package:qrpay/merchantlib/widgets/others/congratulation_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class Otp2FaScreen extends StatelessWidget {
   Otp2FaScreen({Key? key}) : super(key: key);
@@ -94,12 +94,15 @@ class Otp2FaScreen extends StatelessWidget {
     return PrimaryButton(
       title: Strings.submit.tr,
       onPressed: () {
-        controller.twoFAEnabledProcess().then((value) => StatusScreen.show(
-            context: context,
-            subTitle: Strings.yourTwoSecurityHAsBeenActive.tr,
-            onPressed: () {
-              Get.offAllNamed(Routes.bottomNavBarScreen);
-            }));
+        controller.twoFAEnabledProcess().then(
+              (value) => StatusScreen.show(
+                context: context,
+                subTitle: Strings.yourTwoSecurityHAsBeenActive.tr,
+                onPressed: () {
+                  Get.offAllNamed(Routes.bottomNavBarScreen);
+                },
+              ),
+            );
       },
     );
   }

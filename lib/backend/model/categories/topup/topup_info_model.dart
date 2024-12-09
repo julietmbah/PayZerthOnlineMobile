@@ -29,7 +29,6 @@ class Data {
   String baseCurr;
   dynamic baseCurrRate;
   TopupCharge topupCharge;
-  UserWallet userWallet;
   List<TopupType> topupTypes;
   List<Transaction> transactions;
 
@@ -37,16 +36,14 @@ class Data {
     required this.baseCurr,
     required this.baseCurrRate,
     required this.topupCharge,
-    required this.userWallet,
     required this.topupTypes,
     required this.transactions,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         baseCurr: json["base_curr"],
-        baseCurrRate: json["base_curr_rate"]?.toDouble() ?? 0.0,
+        baseCurrRate: double.parse(json["base_curr_rate"] ?? "0.0"),
         topupCharge: TopupCharge.fromJson(json["topupCharge"]),
-        userWallet: UserWallet.fromJson(json["userWallet"]),
         topupTypes: List<TopupType>.from(
             json["topupTypes"].map((x) => TopupType.fromJson(x))),
         transactions: List<Transaction>.from(
@@ -57,7 +54,6 @@ class Data {
         "base_curr": baseCurr,
         "base_curr_rate": baseCurrRate,
         "topupCharge": topupCharge.toJson(),
-        "userWallet": userWallet.toJson(),
         "topupTypes": List<dynamic>.from(topupTypes.map((x) => x.toJson())),
         "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
       };
@@ -90,12 +86,12 @@ class TopupCharge {
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
-        monthlyLimit: json["monthly_limit"]?.toDouble() ?? 0.0,
-        dailyLimit: json["daily_limit"]?.toDouble() ?? 0.0,
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
+        monthlyLimit: double.parse(json["monthly_limit"] ?? "0.0"),
+        dailyLimit: double.parse(json["daily_limit"] ?? "0.0"),
       );
 
   Map<String, dynamic> toJson() => {
@@ -240,26 +236,6 @@ class StatusInfo {
         "success": success,
         "pending": pending,
         "rejected": rejected,
-      };
-}
-
-class UserWallet {
-  double balance;
-  String currency;
-
-  UserWallet({
-    required this.balance,
-    required this.currency,
-  });
-
-  factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]?.toDouble(),
-        currency: json["currency"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "balance": balance,
-        "currency": currency,
       };
 }
 

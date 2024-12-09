@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
+
+import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../controller/categories/deposit/deposti_controller.dart';
-import '../../../language/english.dart';
+// import '../../../language/english.dart';
+import '../../../merchantlib/utils/strings.dart';
 import '../../../routes/routes.dart';
 import '../../../widgets/appbar/appbar_widget.dart';
 import '../../../widgets/others/congratulation_widget.dart';
@@ -26,7 +28,7 @@ class PayStackWebPaymentScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBarWidget(
           homeButtonShow: false,
-          text: Strings.payStack,
+          text: "Paystack",
           onTapLeading: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
           },
@@ -52,7 +54,8 @@ class PayStackWebPaymentScreen extends StatelessWidget {
         if (url.toString().contains('/paystack/callback/response')) {
           StatusScreen.show(
             context: context,
-            subTitle: Strings.yourMoneyAddedSuccess.tr,
+            // subTitle: Strings.yourMoneyAddedSucces.tr,
+            subTitle: "Funds Added Successfully",
             onPressed: () {
               Get.offAllNamed(Routes.bottomNavBarScreen);
             },

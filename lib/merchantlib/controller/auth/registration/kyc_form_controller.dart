@@ -96,6 +96,8 @@ class BasicDataController extends GetxController {
       final data = _basicDataModel.data.registerKycFields.fields;
       LocalStorages.saveEmailVerification(
           isEmailVerification: _basicDataModel.data.emailVerification);
+      // print("email true or false ${LocalStorages.isEmailVerification()}");
+
       LocalStorages.saveKycVerification(
           isKycVerification: _basicDataModel.data.kycVerification);
       LocalStorages.saveCountryCode(
@@ -224,6 +226,7 @@ class BasicDataController extends GetxController {
   _goToSavedUser(RegistrationWithKycModel loginModel) {
     LocalStorages.saveToken(token: loginModel.data.token.toString());
     LocalStorages.isLoginSuccess(isLoggedIn: true);
+    LocalStorages.saveId(id: loginModel.data.merchant.id.toString());
     LocalStorages.isLoggedIn();
     update();
     _goToDashboardScreen();

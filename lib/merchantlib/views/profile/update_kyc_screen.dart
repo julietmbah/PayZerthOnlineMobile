@@ -6,10 +6,10 @@ import 'package:qrpay/merchantlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../backend/utils/status_data_widget.dart';
-import '../../controller/profile/update_kyc_controller.dart';
-import '../../utils/dimensions.dart';
-import '../../utils/size.dart';
+import 'package:qrpay/merchantlib/backend/utils/status_data_widget.dart';
+import 'package:qrpay/merchantlib/controller/profile/update_kyc_controller.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
 
 class UpdateKycScreen extends StatelessWidget {
   UpdateKycScreen({super.key});

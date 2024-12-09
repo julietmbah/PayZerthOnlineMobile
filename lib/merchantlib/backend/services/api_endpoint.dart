@@ -9,7 +9,7 @@ class ApiEndpoint {
   static String sendOTPEmailURL = '/merchant/send-code'.addBaseURl();
   static String sendForgotOTPEmailURL =
       '/merchant/forget/password'.addBaseURl();
-
+                                               
   static String verifyForgotOTPEmailURL =
       '/merchant/forget/verify/otp'.addBaseURl();
   static String verifyEmailURL = '/merchant/email-verify'.addBaseURl();
@@ -72,19 +72,16 @@ class ApiEndpoint {
   static String automaticWithdrawConfirmURL =
       '/merchant/withdraw/automatic/confirmed'.addBaseURl();
 
-  static String flutterWaveBanksURL =
-      '/merchant/withdraw/get/flutterwave/banks?trx='.addDefaultBaseURL();
-
   /// transactions
   static String transactionLogURL = '/merchant/transactions'.addBaseURl();
 
   //app settings
   static String appSettingsURL = '/app-settings'.addBaseURl();
-
+  
   // 2 fa security
   static String twoFAInfoURL =
       '/merchant/security/google/2fa/status'.addBaseURl();
-  static String twoFAVerifyURL = '/merchant/google/2fa/verify'.addBaseURl();
+  static String twoFAVerifyURL = '/merchant/google/2fa/verify'.addBaseURl();   
 
   static String makePaymentInfoURL = '/merchant/make-payment/info'.addBaseURl();
   static String checkMerchantExistURL =
@@ -125,4 +122,28 @@ class ApiEndpoint {
   static String paymentLinkUpdateURL =
       '/merchant/payment-links/update'.addBaseURl();
   static String statusURL = '/merchant/payment-links/status'.addBaseURl();
+  static String apiKeyCreateURL =
+      '/merchant/developer/api/key/generate'.addBaseURl();
+  static String apiKeyDeleteURL =
+      '/merchant/developer/api/key/delete'.addBaseURl();
+
+  ///->>>>  Pusher
+  static String pusherBeamsAuthURL =
+      '/merchant/pusher/beams-auth?user_id='.addDefaultBaseURL();
+  static String pusherBeamsAuthMain =
+      '/merchant/pusher/beams-auth'.addDefaultBaseURL();
+
+  // Wallets
+  static String walletsURL = '/merchant/wallets'.addBaseURl();
+
+  // Money Exchange
+  static String moneyExchangeInfoURL = '/merchant/money-exchange'.addBaseURl();
+  static String moneyExchangeSubmitURL =
+      '/merchant/money-exchange/submit'.addBaseURl();
+
+  static String flutterWaveBanksBranchURL =
+      '/merchant/withdraw/get/flutterwave/bank/branches?'.addDefaultBaseURL();
+
+  static String flutterWaveBanksURL =
+      '/merchant/withdraw/get/flutterwave/banks?trx='.addDefaultBaseURL();
 }

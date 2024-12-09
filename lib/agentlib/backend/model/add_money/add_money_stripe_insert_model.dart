@@ -29,47 +29,47 @@ class AddMoneyStripeInsertModel {
 
 class Data {
   Data({
-    required this.gategayType,
+    required this.gatewayType,
     required this.gatewayCurrencyName,
     required this.alias,
     required this.identify,
-    required this.paymentInformations,
+    required this.paymentInformation,
     required this.url,
     required this.method,
   });
 
-  final String gategayType;
+  final String gatewayType;
   final String gatewayCurrencyName;
   final String alias;
   final String identify;
-  final PaymentInformations paymentInformations;
+  final PaymentInformation paymentInformation;
   final String url;
   final String method;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        gategayType: json["gateway_type"],
+        gatewayType: json["gateway_type"],
         gatewayCurrencyName: json["gateway_currency_name"],
         alias: json["alias"],
         identify: json["identify"],
-        paymentInformations:
-            PaymentInformations.fromJson(json["payment_informations"]),
+        paymentInformation:
+            PaymentInformation.fromJson(json["payment_information"]),
         url: json["url"],
         method: json["method"],
       );
 
   Map<String, dynamic> toJson() => {
-        "gateway_type": gategayType,
+        "gateway_type": gatewayType,
         "gateway_currency_name": gatewayCurrencyName,
         "alias": alias,
         "identify": identify,
-        "payment_informations": paymentInformations.toJson(),
+        "payment_information": paymentInformation.toJson(),
         "url": url,
         "method": method,
       };
 }
 
-class PaymentInformations {
-  PaymentInformations({
+class PaymentInformation {
+  PaymentInformation({
     required this.trx,
     required this.gatewayCurrencyName,
     required this.requestAmount,
@@ -87,8 +87,8 @@ class PaymentInformations {
   final String willGet;
   final String payableAmount;
 
-  factory PaymentInformations.fromJson(Map<String, dynamic> json) =>
-      PaymentInformations(
+  factory PaymentInformation.fromJson(Map<String, dynamic> json) =>
+      PaymentInformation(
         trx: json["trx"],
         gatewayCurrencyName: json["gateway_currency_name"],
         requestAmount: json["request_amount"],

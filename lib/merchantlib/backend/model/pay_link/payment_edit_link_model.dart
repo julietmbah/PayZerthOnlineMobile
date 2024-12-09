@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../../../widgets/pay_link/custom_drop_down.dart';
+import 'package:qrpay/merchantlib/widgets/pay_link/custom_drop_down.dart';
 
 PaymentLinkEditModel paymentLinkEditModelFromJson(String str) =>
     PaymentLinkEditModel.fromJson(json.decode(str));

@@ -25,11 +25,12 @@ class CustomColor {
   static const Color blackColor = Color(0xFF000000);
   static const Color currencyColor = Color(0xFF1E9FF2);
   static const Color thirdColor = Color(0xFFE555E0);
+
   static const Color transparent = Colors.transparent;
 
   // static const Color primaryColor = Color(0xFF007A5A);
   // static const Color onboardBgColor = Color(0xFFF3F3F3);
   // static Color textBorderColor = const Color(0xFF2B2A29).withOpacity(0.2);
 
-  static const Color kDarkBlue = Color(0xFF090943);
+  static const Color kDarkBlue = Color(0xFFd5deef);
 }

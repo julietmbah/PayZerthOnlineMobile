@@ -25,9 +25,7 @@ class SudoCardDetailsScreen extends StatelessWidget {
       mobileScaffold: Scaffold(
         appBar: const AppBarWidget(text: Strings.cardDetails),
         body: Obx(
-          () => controller.isDetailsLoading
-              ? const CustomLoadingAPI()
-              : _bodyWidget(context),
+          () => controller.isDetailsLoading ? const CustomLoadingAPI() : _bodyWidget(context),
         ),
       ),
     );
@@ -54,13 +52,10 @@ class SudoCardDetailsScreen extends StatelessWidget {
       alignment: Alignment.center,
       height: MediaQuery.of(context).size.height * 0.2,
       decoration: BoxDecoration(
-        color: Get.isDarkMode
-            ? CustomColor.primaryBGDarkColor
-            : CustomColor.primaryBGLightColor,
+        color: Get.isDarkMode ? CustomColor.primaryBGDarkColor : CustomColor.primaryBGLightColor,
         borderRadius: BorderRadius.circular(Dimensions.radius * 1.5),
       ),
-      margin:
-          EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical * 0.2),
+      margin: EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical * 0.2),
       child: Column(
         mainAxisAlignment: mainCenter,
         children: [
@@ -74,27 +69,18 @@ class SudoCardDetailsScreen extends StatelessWidget {
             ),
           ),
           verticalSpace(Dimensions.heightSize * 0.5),
-          CustomTitleHeadingWidget(
-              text: Strings.currentBalance,
-              textAlign: TextAlign.center,
-              style: CustomStyle.darkHeading4TextStyle),
+          CustomTitleHeadingWidget(text: Strings.currentBalance, textAlign: TextAlign.center, style: CustomStyle.darkHeading4TextStyle),
           verticalSpace(Dimensions.heightSize * 0.4),
           Container(
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-                color: CustomColor.primaryLightColor,
-                borderRadius: BorderRadius.circular(Dimensions.radius)),
+            decoration: BoxDecoration(color: CustomColor.primaryLightColor, borderRadius: BorderRadius.circular(Dimensions.radius)),
             height: Dimensions.heightSize * 1.5,
-            width: data.status == '1'
-                ? Dimensions.widthSize * 5
-                : Dimensions.widthSize * 7,
+            width: data.status == '1' ? Dimensions.widthSize * 5 : Dimensions.widthSize * 7,
             child: CustomTitleHeadingWidget(
               text: data.status == '1' ? Strings.active : Strings.deActivated,
               textAlign: TextAlign.center,
-              style: CustomStyle.darkHeading4TextStyle.copyWith(
-                  color: CustomColor.whiteColor,
-                  fontWeight: FontWeight.w600,
-                  fontSize: Dimensions.headingTextSize2 * 0.5),
+              style: CustomStyle.darkHeading4TextStyle
+                  .copyWith(color: CustomColor.whiteColor, fontWeight: FontWeight.w600, fontSize: Dimensions.headingTextSize2 * 0.5),
             ),
           )
         ],
@@ -108,9 +94,7 @@ class SudoCardDetailsScreen extends StatelessWidget {
       height: MediaQuery.of(context).size.height * 0.55,
       margin: EdgeInsets.only(top: Dimensions.heightSize * 0.4),
       decoration: BoxDecoration(
-          color: Get.isDarkMode
-              ? CustomColor.primaryBGDarkColor
-              : CustomColor.primaryBGLightColor,
+          color: Get.isDarkMode ? CustomColor.primaryBGDarkColor : CustomColor.primaryBGLightColor,
           borderRadius: BorderRadius.circular(Dimensions.radius * 1.5)),
       child: Column(crossAxisAlignment: crossStart, children: [
         Padding(
@@ -123,9 +107,7 @@ class SudoCardDetailsScreen extends StatelessWidget {
           child: CustomTitleHeadingWidget(
             text: Strings.cardDetails,
             textAlign: TextAlign.left,
-            style: Get.isDarkMode
-                ? CustomStyle.f20w600pri.copyWith(color: CustomColor.whiteColor)
-                : CustomStyle.f20w600pri,
+            style: Get.isDarkMode ? CustomStyle.f20w600pri.copyWith(color: CustomColor.whiteColor) : CustomStyle.f20w600pri,
           ),
         ),
         Divider(
@@ -190,8 +172,7 @@ class SudoCardDetailsScreen extends StatelessWidget {
                                 : PrimaryButton(
                                     title: Strings.unblock,
                                     onPressed: () {
-                                      controller
-                                          .cardUnBlockProcess(data.cardId);
+                                      controller.cardUnBlockProcess(data.cardId);
                                     }),
                       )),
                 ],

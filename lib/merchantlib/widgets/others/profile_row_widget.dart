@@ -3,7 +3,7 @@ import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 
-import '../text_labels/title_heading3_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart';
 
 class TileWidget extends StatelessWidget {
   const TileWidget(

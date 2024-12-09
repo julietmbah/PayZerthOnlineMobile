@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final addMoneyRazorPayInsertModel = addMoneyRazorPayInsertModelFromJson(jsonString);
-
 import 'dart:convert';
 
 AddMoneyRazorPayInsertModel addMoneyRazorPayInsertModelFromJson(String str) =>
@@ -11,73 +7,77 @@ String addMoneyRazorPayInsertModelToJson(AddMoneyRazorPayInsertModel data) =>
     json.encode(data.toJson());
 
 class AddMoneyRazorPayInsertModel {
-  final Message message;
-  final Data data;
+  // Message? message;
+  Data data;
 
   AddMoneyRazorPayInsertModel({
-    required this.message,
+    // required this.message,
     required this.data,
   });
 
   factory AddMoneyRazorPayInsertModel.fromJson(Map<String, dynamic> json) =>
       AddMoneyRazorPayInsertModel(
-        message: Message.fromJson(json["message"]),
+        // message:
+        //     json['message'] != null ? Message.fromJson(json['message']) : null,
         data: Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
         "data": data.toJson(),
       };
 }
 
 class Data {
-  final String gatewayCurrencyName;
-  final String alias;
-  final String identify;
-  final PaymentInformations paymentInformations;
-  final String url;
-  final String method;
+  String gatewayType;
+  String gatewayCurrencyName;
+  String alias;
+  String identify;
+  PaymentInformation paymentInformation;
+  String url;
+  String method;
 
   Data({
+    required this.gatewayType,
     required this.gatewayCurrencyName,
     required this.alias,
     required this.identify,
-    required this.paymentInformations,
+    required this.paymentInformation,
     required this.url,
     required this.method,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
+        gatewayType: json["gateway_type"],
         gatewayCurrencyName: json["gateway_currency_name"],
         alias: json["alias"],
         identify: json["identify"],
-        paymentInformations:
-            PaymentInformations.fromJson(json["payment_informations"]),
+        paymentInformation:
+            PaymentInformation.fromJson(json["payment_information"]),
         url: json["url"],
         method: json["method"],
       );
 
   Map<String, dynamic> toJson() => {
+        "gateway_type": gatewayType,
         "gateway_currency_name": gatewayCurrencyName,
         "alias": alias,
         "identify": identify,
-        "payment_informations": paymentInformations.toJson(),
+        "payment_information": paymentInformation.toJson(),
         "url": url,
         "method": method,
       };
 }
 
-class PaymentInformations {
-  final String trx;
-  final String gatewayCurrencyName;
-  final String requestAmount;
-  final String exchangeRate;
-  final String totalCharge;
-  final String willGet;
-  final String payableAmount;
+class PaymentInformation {
+  String trx;
+  String gatewayCurrencyName;
+  String requestAmount;
+  String exchangeRate;
+  String totalCharge;
+  String willGet;
+  String payableAmount;
 
-  PaymentInformations({
+  PaymentInformation({
     required this.trx,
     required this.gatewayCurrencyName,
     required this.requestAmount,
@@ -87,8 +87,8 @@ class PaymentInformations {
     required this.payableAmount,
   });
 
-  factory PaymentInformations.fromJson(Map<String, dynamic> json) =>
-      PaymentInformations(
+  factory PaymentInformation.fromJson(Map<String, dynamic> json) =>
+      PaymentInformation(
         trx: json["trx"],
         gatewayCurrencyName: json["gateway_currency_name"],
         requestAmount: json["request_amount"],
@@ -110,17 +110,20 @@ class PaymentInformations {
 }
 
 class Message {
-  final List<String> success;
+  List<String>? success;
 
   Message({
-    required this.success,
+    this.success,
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: json['success'] != null
+            ? List<String>.from(json['success'].map((x) => x))
+            : null,
       );
 
   Map<String, dynamic> toJson() => {
-        "success": List<dynamic>.from(success.map((x) => x)),
+        'success':
+            success != null ? List<dynamic>.from(success!.map((x) => x)) : null,
       };
 }

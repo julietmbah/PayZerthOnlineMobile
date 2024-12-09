@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final allRecipientModel = allRecipientModelFromJson(jsonString);
-
 import 'dart:convert';
 
 AllRecipientModel allRecipientModelFromJson(String str) =>
@@ -70,20 +66,18 @@ class ReceiverCountry {
     required this.rate,
     required this.status,
     required this.createdAt,
-    required this.updatedAt,
   });
 
   int id;
   String country;
   String name;
   String code;
-  String mobileCode;
+  dynamic mobileCode;
   String symbol;
   dynamic flag;
   double rate;
   int status;
   DateTime createdAt;
-  DateTime updatedAt;
 
   factory ReceiverCountry.fromJson(Map<String, dynamic> json) =>
       ReceiverCountry(
@@ -91,13 +85,12 @@ class ReceiverCountry {
         country: json["country"],
         name: json["name"],
         code: json["code"],
-        mobileCode: json["mobile_code"],
+        mobileCode: json["mobile_code"] ?? '',
         symbol: json["symbol"],
         flag: json["flag"] ?? '',
-        rate: json["rate"]?.toDouble(),
+        rate: double.parse(json["rate"] ?? "0.0"),
         status: json["status"],
         createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -111,7 +104,6 @@ class ReceiverCountry {
         "rate": rate,
         "status": status,
         "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
       };
 }
 

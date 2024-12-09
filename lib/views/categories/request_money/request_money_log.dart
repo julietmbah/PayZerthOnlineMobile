@@ -81,9 +81,10 @@ class RequestMoneyLogScreen extends StatelessWidget {
             status: data[i].status.toString(),
             amount: data[i].requestAmount,
             title: data[i].requestType,
+            payableAmount: data[i].payable,
             dateText: DateFormat.d().format(data[i].createdAt),
             transaction: data[i].trx,
-            monthText: DateFormat.MMMM().format(data[i].createdAt),
+            monthText: DateFormat.MMM().format(data[i].createdAt),
             requestMoney: true,
           ),
           Obx(

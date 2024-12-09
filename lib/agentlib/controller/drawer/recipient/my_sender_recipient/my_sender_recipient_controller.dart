@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../backend/model/common/common_success_model.dart';
-import '../../../../backend/model/recipient/my_recipient/my_recipient_edit_model.dart';
-import '../../../../backend/model/recipient/my_sender/my_sender_recipient_list_model.dart';
-import '../../../../backend/services/my_sender_api_services.dart';
-import '../../../../backend/utils/logger.dart';
-import '../../../../routes/routes.dart';
-import '../../../categories/remittance/sender/edit_my_sender_recipient_controller.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/recipient/my_recipient/my_recipient_edit_model.dart';
+import 'package:qrpay/agentlib/backend/model/recipient/my_sender/my_sender_recipient_list_model.dart';
+import 'package:qrpay/agentlib/backend/services/my_sender_api_services.dart';
+import 'package:qrpay/agentlib/backend/utils/logger.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/sender/edit_my_sender_recipient_controller.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
 
 final log = logger(MySenderRecipientController);
 

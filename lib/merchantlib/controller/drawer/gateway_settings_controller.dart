@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/routes/routes.dart';
 
-import '../../backend/model/common/common_success_model.dart';
-import '../../backend/model/gateway_settings_mode/gateway_settings_model.dart';
-import '../../backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/merchantlib/backend/model/gateway_settings_mode/gateway_settings_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 
 class GatewaySettingsController extends GetxController {
   final primaryKeyController = TextEditingController();

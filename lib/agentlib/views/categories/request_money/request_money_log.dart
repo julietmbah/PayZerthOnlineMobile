@@ -3,17 +3,18 @@ import 'package:qrpay/agentlib/controller/categories/request_money/request_money
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
-import '../../../backend/model/request_money/request_money_log_model.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../backend/utils/no_data_widget.dart';
-import '../../../widgets/bottom_navbar/transaction_history_widget.dart';
-import '../../../widgets/expended_item_widget.dart';
+import 'package:qrpay/agentlib/backend/model/request_money/request_money_log_model.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/backend/utils/no_data_widget.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/agentlib/widgets/expended_item_widget.dart';
 
 class RequestMoneyLogScreen extends StatelessWidget {
   RequestMoneyLogScreen({
     Key? key,
   }) : super(key: key);
   final controller = Get.put(RequestMoneyLogsController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,6 +76,7 @@ class RequestMoneyLogScreen extends StatelessWidget {
           TransactionWidget(
             status: data[i].status.toString(),
             amount: data[i].requestAmount,
+            payableAmount: data[i].payable,
             title: data[i].requestType,
             dateText: DateFormat.d().format(data[i].createdAt),
             transaction: data[i].trx,

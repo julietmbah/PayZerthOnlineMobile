@@ -22,14 +22,14 @@ class ResetOtpScreen extends StatelessWidget {
   ResetOtpScreen({Key? key}) : super(key: key);
   final controller = Get.put(ResetOtpController());
   final _otpFormKey = GlobalKey<FormState>();
-  final signInController = Get.put(SignInController());
+  final signInController = Get.put(AgentSignInController());
 
   @override
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
-        onPopInvoked: (value) {
+        onPopInvokedWithResult: (isTrue, value) {
           Get.toNamed(Routes.signInScreen);
           signInController.emailForgotController.clear();
         },

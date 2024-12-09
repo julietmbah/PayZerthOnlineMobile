@@ -11,7 +11,7 @@ import '../../utils/custom_style.dart';
 import '../../utils/dimensions.dart';
 import '../text_labels/custom_title_heading_widget.dart';
 import '../text_labels/title_heading4_widget.dart';
-import 'decimal_formater_widget.dart';
+import 'input_formater.dart';
 
 class InputWithText extends StatefulWidget {
   final String hint, icon, label, suffixText;
@@ -103,12 +103,11 @@ class _PrimaryInputWidgetState extends State<InputWithText> {
                       ? CustomColor.primaryDarkTextColor.withOpacity(0.2)
                       : CustomColor.primaryTextColor,
                 ),
-               inputFormatters: <TextInputFormatter>[
-                  DecimalTextInputFormatter(decimalRange: 2)
+                inputFormatters: <TextInputFormatter>[
+                  DecimalTextInputFormatter()
                 ],
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
-
                 maxLines: widget.maxLines,
                 decoration: InputDecoration(
                   hintText: widget.hint,
@@ -119,7 +118,6 @@ class _PrimaryInputWidgetState extends State<InputWithText> {
                         ? CustomColor.primaryDarkTextColor.withOpacity(0.2)
                         : CustomColor.primaryTextColor.withOpacity(0.2),
                   ),
-                  
                   enabledBorder: OutlineInputBorder(
                     borderRadius:
                         BorderRadius.circular(Dimensions.radius * 0.5),

@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/app_controller.dart';
+
+import 'package:qrpay/agentlib/views/splash_screen/splash_screen.dart' as agent_splashscreen;
+import 'package:qrpay/agentlib/views/auth/login/signin_screen.dart' as agent_signin;
+import 'package:qrpay/views/splash_screen/splash_screen.dart' as customer_splashscreen;
+import 'package:qrpay/views/auth/login/signin_screen.dart' as customer_signin;
+import 'package:qrpay/controller/auth/login/signin_controller.dart';
 import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
@@ -12,6 +17,7 @@ import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/merchantlib/widgets/others/glass_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
+
 import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
 import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/merchantlib/controller/auth/login/signin_controller.dart';
@@ -22,6 +28,7 @@ import 'package:qrpay/merchantlib/utils/custom_color.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/views/splash_screen/splash_screen.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -31,7 +38,7 @@ class SignInScreen extends StatefulWidget {
 }
 
 class _SignInScreenState extends State<SignInScreen> {
-  final controller = Get.put(SignInController());
+  final controller = Get.put(MerchantSignInController());
 
   final phoneNumberFormKey = GlobalKey<FormState>();
 
@@ -39,16 +46,14 @@ class _SignInScreenState extends State<SignInScreen> {
 
   final forgotPasswordFormKey = GlobalKey<FormState>();
 
-  final fingerprintController = Get.put(FingerprintController());
+  final fingerprintController = Get.put(MerchantFingerprintController());
 
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(MerchantLanguageController());
   @override
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        body: Obx(() => languageController.isLoading
-            ? const CustomLoadingAPI()
-            : _bodyWidget(context)),
+        body: Obx(() => languageController.isLoading ? const CustomLoadingAPI() : _bodyWidget(context)),
       ),
     );
   }
@@ -67,33 +72,41 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
-            _logoWidget(
-              context,
-              logoHeight: height * 0.07,
-            ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      changeApp(AppType.MyApp);
+                      Get.to(() => agent_splashscreen.SplashScreen());
+                      Future.delayed(const Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => const agent_signin.SignInScreen());
+                      });
                     },
                     child: const Text(
-                      'For Customers',
+                      'Agents',
                     ),
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      changeApp(AppType.MyAgentApp);
+                      Get.to(() => customer_splashscreen.SplashScreen());
+                      Future.delayed(const Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => const customer_signin.SignInScreen());
+                      });
                     },
                     child: const Text(
-                      'Agency Partner',
+                      'Customer',
                     ),
                   ),
                 ],
               ),
+            ),
+            _logoWidget(
+              context,
+              logoHeight: height * 0.05, //changed to 0.05 from 0.07
             ),
             _bottomContainerWidget(
               context,
@@ -132,19 +145,14 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
-  _bottomContainerWidget(BuildContext context,
-      {required Widget child, required double height}) {
+  _bottomContainerWidget(BuildContext context, {required Widget child, required double height}) {
     Radius borderRadius = const Radius.circular(20);
     return Container(
         height: height,
-        margin: EdgeInsets.symmetric(
-            horizontal: Dimensions.marginSizeHorizontal * 0.5),
+        margin: EdgeInsets.symmetric(horizontal: Dimensions.marginSizeHorizontal * 0.5),
         decoration: BoxDecoration(
-          color: Get.isDarkMode
-              ? CustomColor.primaryBGDarkColor
-              : CustomColor.primaryBGLightColor,
-          borderRadius:
-              BorderRadius.only(topLeft: borderRadius, topRight: borderRadius),
+          color: Get.isDarkMode ? CustomColor.primaryBGDarkColor : CustomColor.primaryBGLightColor,
+          borderRadius: BorderRadius.only(topLeft: borderRadius, topRight: borderRadius),
           boxShadow: [
             BoxShadow(
               color: Theme.of(context).primaryColor.withOpacity(0.015),
@@ -207,9 +215,7 @@ class _SignInScreenState extends State<SignInScreen> {
             child: TitleHeading4Widget(
               fontWeight: FontWeight.w600,
               fontSize: Dimensions.headingTextSize5,
-              color: Get.isDarkMode
-                  ? CustomColor.primaryDarkTextColor
-                  : CustomColor.primaryTextColor,
+              color: Get.isDarkMode ? CustomColor.primaryDarkTextColor : CustomColor.primaryTextColor,
               text: Strings.forgotPassword.tr,
             ),
           ),
@@ -242,14 +248,11 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           verticalSpace(Dimensions.heightSize),
           Visibility(
-            visible:
-                fingerprintController.supportState == SupportState.supported &&
-                    LocalStorages.isLoggedIn(),
+            visible: fingerprintController.supportState == SupportState.supported && LocalStorages.isLoggedIn(),
             child: PrimaryButton(
               title: Strings.signInWithTouchId.tr,
               onPressed: () async {
-                bool isAuthenticated =
-                    await Authentication.authenticateWithBiometrics();
+                bool isAuthenticated = await Authentication.authenticateWithBiometrics();
 
                 if (isAuthenticated) {
                   Get.offAndToNamed(Routes.bottomNavBarScreen);
@@ -267,9 +270,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 text: languageController.getTranslation(Strings.haveAccount),
                 style: GoogleFonts.inter(
                   fontSize: Dimensions.headingTextSize5,
-                  color: Get.isDarkMode
-                      ? CustomColor.primaryDarkTextColor
-                      : CustomColor.primaryTextColor.withOpacity(0.8),
+                  color: Get.isDarkMode ? CustomColor.primaryDarkTextColor : CustomColor.primaryTextColor.withOpacity(0.8),
                   fontWeight: FontWeight.w500,
                 ),
                 children: [
@@ -301,8 +302,7 @@ class _SignInScreenState extends State<SignInScreen> {
               insetPadding: EdgeInsets.all(Dimensions.paddingSize * 0.3),
               contentPadding: EdgeInsets.zero,
               clipBehavior: Clip.antiAliasWithSaveLayer,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               content: Builder(
                 builder: (context) {
                   var width = MediaQuery.of(context).size.width;
@@ -313,22 +313,17 @@ class _SignInScreenState extends State<SignInScreen> {
                         margin: EdgeInsets.all(Dimensions.paddingSize * 0.5),
                         padding: EdgeInsets.all(Dimensions.paddingSize * 0.9),
                         decoration: BoxDecoration(
-                          color: Get.isDarkMode
-                              ? CustomColor.primaryBGDarkColor
-                              : CustomColor.primaryBGLightColor,
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radius * 1.4),
+                          color: Get.isDarkMode ? CustomColor.primaryBGDarkColor : CustomColor.primaryBGLightColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radius * 1.4),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: crossStart,
                           children: [
                             SizedBox(height: Dimensions.heightSize * 2),
-                            TitleHeading2Widget(
-                                text: Strings.forgotPassword.tr),
+                            TitleHeading2Widget(text: Strings.forgotPassword.tr),
                             verticalSpace(Dimensions.heightSize * 0.5),
-                            TitleHeading4Widget(
-                                text: Strings.pleaseEnterYourRegister.tr),
+                            TitleHeading4Widget(text: Strings.pleaseEnterYourRegister.tr),
                             SizedBox(height: Dimensions.heightSize * 1),
                             Form(
                               key: forgotPasswordFormKey,
@@ -345,14 +340,11 @@ class _SignInScreenState extends State<SignInScreen> {
                                   : PrimaryButton(
                                       title: Strings.forgetPassword.tr,
                                       onPressed: () {
-                                        if (forgotPasswordFormKey.currentState!
-                                            .validate()) {
-                                          controller
-                                              .goToForgotEmailVerification();
+                                        if (forgotPasswordFormKey.currentState!.validate()) {
+                                          controller.goToForgotEmailVerification();
                                         }
                                       },
-                                      borderColor:
-                                          Theme.of(context).primaryColor,
+                                      borderColor: Theme.of(context).primaryColor,
                                     ),
                             ),
                           ],

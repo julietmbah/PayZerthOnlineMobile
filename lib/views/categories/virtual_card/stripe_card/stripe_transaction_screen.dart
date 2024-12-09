@@ -41,11 +41,12 @@ class StripeTransactionHistoryScreen extends StatelessWidget {
                 itemCount: data.length,
                 itemBuilder: (context, index) {
                   return TransactionWidget(
+                    payableAmount: data[index].payable,
                     amount: data[index].amount,
                     title: '${'Trx'} ${data[index].trx}',
                     dateText: DateFormat.M().format(data[index].date),
                     transaction: data[index].status,
-                    monthText: DateFormat.MMMM().format(data[index].date),
+                    monthText: DateFormat.MMM().format(data[index].date),
                   );
                 }),
           )

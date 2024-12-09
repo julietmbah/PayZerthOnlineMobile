@@ -3,3 +3,7 @@
 
 # FVM Version Cache
 .fvm/
+
+.dart_tool/
+
+/z_rest/

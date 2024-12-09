@@ -2,31 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/agentlib/backend/model/add_money/add_money_razorpay_insert_model.dart';
-import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
 
-import '../../../backend/model/add_money/add_money_pagadito_insert_model.dart';
-import '../../../backend/model/add_money/add_money_payment_gateway_model.dart';
-import '../../../backend/model/add_money/add_money_paypal_insert_model.dart';
-import '../../../backend/model/add_money/add_money_ssl_insert_model.dart';
-import '../../../backend/model/add_money/add_money_stripe_insert_model.dart';
-import '../../../backend/model/add_money/coingate_insert_model.dart';
-import '../../../backend/model/add_money/send_money_manual_insert_model.dart';
-import '../../../backend/model/add_money/tatum_gateway_model.dart';
-import '../../../backend/model/categories/deposit/add_money_flutter_wave_model.dart';
-import '../../../backend/model/common/common_success_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../language/english.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../../views/categories/add_money/pay_stack_web_payment_screen.dart';
-import '../../../views/categories/add_money/perfect_money_web_payment.dart';
-import '../../../widgets/inputs/manual_payment_image_widget.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/others/congratulation_widget.dart';
-import '../../../widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/add_money_pagadito_insert_model.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/add_money_payment_gateway_model.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/add_money_paypal_insert_model.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/add_money_paystack_insert_model.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/add_money_ssl_insert_model.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/add_money_stripe_insert_model.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/coingate_insert_model.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/send_money_manual_insert_model.dart';
+import 'package:qrpay/agentlib/backend/model/add_money/tatum_gateway_model.dart';
+import 'package:qrpay/agentlib/backend/model/categories/deposit/add_money_flutter_wave_model.dart';
+import 'package:qrpay/agentlib/backend/model/common/common_success_model.dart';
+import 'package:qrpay/agentlib/backend/model/wallet/wallets_model.dart';
+import 'package:qrpay/agentlib/backend/services/api_services.dart';
+import 'package:qrpay/agentlib/controller/wallet/wallets_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/model/id_type_model.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/inputs/manual_payment_image_widget.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/widgets/payment_link/custom_drop_down.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
 class DepositController extends GetxController {
   final copyInputController = TextEditingController();
@@ -37,21 +39,31 @@ class DepositController extends GetxController {
   List<String> listFieldName = [];
   RxBool hasFile = false.obs;
 
+  final selectedIDType = "".obs;
+  List<IdTypeModel> idTypeList = [];
+
   RxString baseCurrency = "".obs;
   RxString selectedCurrencyAlias = "".obs;
   RxString selectedCurrencyName = "Select Method".obs;
-  RxString selectedCurrencyImg = "".obs;
   RxString selectedCurrencyType = "".obs;
   RxString selectedGatewaySlug = "".obs;
-  RxString currencyCode = "".obs;
   RxString currencyWalletCode = "".obs;
   RxString gatewayTrx = "".obs;
   RxInt selectedCurrencyId = 0.obs;
+  RxInt crypto = 0.obs;
   RxDouble fee = 0.0.obs;
   RxDouble limitMin = 0.0.obs;
   RxDouble limitMax = 0.0.obs;
+  RxDouble min = 0.0.obs;
+  RxDouble max = 0.0.obs;
   RxDouble percentCharge = 0.0.obs;
-  RxDouble rate = 0.0.obs;
+  RxDouble totalFee = 0.0.obs;
+  RxBool isCryptoCurrency = false.obs;
+
+  // Rate
+  RxDouble gatewayRate = 0.0.obs;
+  RxDouble walletsCurrencyRate = 0.0.obs;
+  RxDouble exchangeRate = 0.0.obs;
 
   String enteredAmount = "";
   String transferFeeAmount = "";
@@ -59,12 +71,11 @@ class DepositController extends GetxController {
   String youWillGet = "";
   String payableAmount = "";
 
-  // Tatum qrcode address
   RxString qrAddress = "".obs;
 
+  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
   List<Currency> currencyList = [];
-  List<String> baseCurrencyList = [];
-
   final depositMethod = TextEditingController();
 
   final cardNumberController = TextEditingController();
@@ -74,6 +85,7 @@ class DepositController extends GetxController {
   final cardHolderNameController = TextEditingController();
   final cardExpiryDateController = TextEditingController();
   final cardCvvController = TextEditingController();
+  final walletsController = Get.find<WalletsController>();
 
   void gotoPreview() {
     Get.toNamed(Routes.depositPreviewScreen);
@@ -106,8 +118,9 @@ class DepositController extends GetxController {
     await ApiServices.addMoneyPaymentGatewayAPi().then((value) {
       _addMoneyPaymentGatewayModel = value!;
 
-      currencyCode.value =
-          _addMoneyPaymentGatewayModel.data.agentWallet.currency;
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data.userWallets.first;
+
       currencyWalletCode.value = _addMoneyPaymentGatewayModel
           .data.gateways.first.currencies.first.currencyCode;
 
@@ -130,6 +143,7 @@ class DepositController extends GetxController {
               updatedAt: currency.updatedAt,
               type: currency.type,
               image: currency.image,
+              crypto: currency.crypto,
             ),
           );
         }
@@ -145,24 +159,30 @@ class DepositController extends GetxController {
       selectedCurrencyId.value = currency.id;
       selectedCurrencyName.value = currency.name;
 
-      if (currency.image != '') {
-        selectedCurrencyImg.value =
-            "${ApiEndpoint.mainDomain}/${_addMoneyPaymentGatewayModel.data.imagePath}/${currency.image}";
-      } else {
-        selectedCurrencyImg.value =
-            "${ApiEndpoint.mainDomain}/${_addMoneyPaymentGatewayModel.data.defaultImage}";
-      }
+      gatewayRate.value = double.parse(currency.rate.toString());
+      walletsCurrencyRate.value = double.parse(walletsController
+          .walletsInfoModel.data.userWallets.first.currency.rate
+          .toString());
 
-      rate.value = currency.rate.toDouble();
+      exchangeRate.value = gatewayRate.value / walletsCurrencyRate.value;
+      fee.value = double.parse(currency.fixedCharge.toString());
+      limitMin.value =
+          double.parse(currency.minLimit.toString()) / exchangeRate.value;
+      limitMax.value =
+          double.parse(currency.maxLimit.toString()) / exchangeRate.value;
+      percentCharge.value = double.parse(currency.percentCharge.toString());
 
-      fee.value = currency.fixedCharge.toDouble();
-      limitMin.value = currency.minLimit.toDouble() / rate.value;
-      limitMax.value = currency.maxLimit.toDouble() / rate.value;
-      percentCharge.value = currency.percentCharge.toDouble();
-
-      //Base Currency
+      // Base Currency
       baseCurrency.value = _addMoneyPaymentGatewayModel.data.baseCurr;
-      baseCurrencyList.add(baseCurrency.value);
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
 
       _isLoading.value = false;
       update();
@@ -196,11 +216,12 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.sendMoneyInsertPaypalApi(body: inputBody).then((value) {
       _addMoneyInsertPaypalModel = value!;
-      final data = _addMoneyInsertPaypalModel.data.paymentInformations;
+      final data = _addMoneyInsertPaypalModel.data.paymentInformation;
       enteredAmount = data.requestAmount;
       transferFeeAmount = data.totalCharge;
       totalCharge = data.totalCharge;
@@ -231,12 +252,13 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.sendMoneyInsertFlutterWaveApi(body: inputBody)
         .then((value) {
       _addMoneyInsertFlutterWaveModel = value!;
-      final data = _addMoneyInsertFlutterWaveModel.data.paymentInformations;
+      final data = _addMoneyInsertFlutterWaveModel.data.paymentInformation;
       enteredAmount = data.requestAmount;
       transferFeeAmount = data.totalCharge;
       totalCharge = data.totalCharge;
@@ -266,11 +288,12 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.addMoneySslProcessApi(body: inputBody).then((value) {
       _addMoneySslInsertModel = value!;
-      final data = _addMoneySslInsertModel.data.paymentInformations;
+      final data = _addMoneySslInsertModel.data.paymentInformation;
       enteredAmount = data.requestAmount;
       transferFeeAmount = data.totalCharge;
       totalCharge = data.totalCharge;
@@ -301,11 +324,12 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.addMoneyCoinGateProcessApi(body: inputBody).then((value) {
       _addMoneyCoinGateInsertModel = value!;
-      final data = _addMoneyCoinGateInsertModel.data.paymentInformations;
+      final data = _addMoneyCoinGateInsertModel.data.paymentInformation;
       enteredAmount = data.requestAmount;
       transferFeeAmount = data.totalCharge;
       totalCharge = data.totalCharge;
@@ -337,11 +361,12 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.addMoneyInsertRazorPayApi(body: inputBody).then((value) {
       _addMoneyRazorPayInsertModel = value!;
-      final data = _addMoneyRazorPayInsertModel.data.paymentInformations;
+      final data = _addMoneyRazorPayInsertModel.data.paymentInformation;
       enteredAmount = data.requestAmount;
       transferFeeAmount = data.totalCharge;
       totalCharge = data.totalCharge;
@@ -355,6 +380,43 @@ class DepositController extends GetxController {
     _isInsertLoading.value = false;
     update();
     return _addMoneyRazorPayInsertModel;
+  }
+
+  /// >>> Add Money Perfect Money Insert Process
+  late AddMoneyRazorPayInsertModel _addMoneyPerfectMoneyInsertModel;
+
+  AddMoneyRazorPayInsertModel get addMoneyPerfectMoneyInsertModel =>
+      _addMoneyPerfectMoneyInsertModel;
+
+  // --------------------------- Api function ----------------------------------
+  // add money Perfect Money
+  Future<AddMoneyRazorPayInsertModel>
+      addMoneyPerfectMoneyInsertProcess() async {
+    _isInsertLoading.value = true;
+    update();
+
+    Map<String, dynamic> inputBody = {
+      'amount': amountTextController.text,
+      'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
+    };
+
+    await ApiServices.addMoneyInsertRazorPayApi(body: inputBody).then((value) {
+      _addMoneyPerfectMoneyInsertModel = value!;
+      final data = _addMoneyPerfectMoneyInsertModel.data.paymentInformation;
+      enteredAmount = data.requestAmount;
+      transferFeeAmount = data.totalCharge;
+      totalCharge = data.totalCharge;
+      youWillGet = data.willGet;
+      payableAmount = data.payableAmount;
+      gotoPreview();
+      update();
+    }).catchError((onError) {
+      log.e(onError);
+    });
+    _isInsertLoading.value = false;
+    update();
+    return _addMoneyPerfectMoneyInsertModel;
   }
 
   // ---------------------------- AddMoneyStripeInsertModel --------------------
@@ -372,11 +434,12 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.addMoneyInsertStripeApi(body: inputBody).then((value) {
       _addMoneyInsertStripeModel = value!;
-      final data = _addMoneyInsertStripeModel.data.paymentInformations;
+      final data = _addMoneyInsertStripeModel.data.paymentInformation;
       enteredAmount = data.requestAmount;
       transferFeeAmount = data.totalCharge;
       totalCharge = data.totalCharge;
@@ -394,8 +457,10 @@ class DepositController extends GetxController {
 
   /// >>> Add Money Pagadito Insert Process
   late AddMoneyPagaditoInsertModel _addMoneyPagaditoInsertModel;
+
   AddMoneyPagaditoInsertModel get addMoneyPagaditoInsertModel =>
       _addMoneyPagaditoInsertModel;
+
   // --------------------------- Api function ----------------------------------
   // add money Pagadito
   Future<AddMoneyPagaditoInsertModel> addMoneyPagaditoInsertProcess() async {
@@ -405,11 +470,12 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.addMoneyInsertPagaditoApi(body: inputBody).then((value) {
       _addMoneyPagaditoInsertModel = value!;
-      final data = _addMoneyPagaditoInsertModel.data.paymentInformations;
+      final data = _addMoneyPagaditoInsertModel.data.paymentInformation;
       enteredAmount = data.requestAmount;
       transferFeeAmount = data.totalCharge;
       totalCharge = data.totalCharge;
@@ -442,7 +508,7 @@ class DepositController extends GetxController {
     update();
 
     Map<String, dynamic> inputBody = {
-      'track': addMoneyInsertStripeModel.data.paymentInformations.trx,
+      'track': addMoneyInsertStripeModel.data.paymentInformation.trx,
       'name': cardHolderNameController.text,
       'cardNumber': cardNumberController.text,
       'cardExpiry':
@@ -480,11 +546,11 @@ class DepositController extends GetxController {
   }
 
   goToPerfectMoneyScreen() {
-    Get.to(() => PerfectMoney());
+    Get.toNamed(Routes.perfectMoneyWebPaymentScreen);
   }
 
-  goToPayStackScreen() {
-    Get.to(() => PayStackWebPaymentScreen());
+  gotoPaystackScreen() {
+    Get.toNamed(Routes.paystackScreen);
   }
 
   goToSslScreen() {
@@ -523,12 +589,13 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.addMoneyManualInsertApi(body: inputBody).then((value) {
       _addMoneyManualInsertModel = value!;
 
-      final previewData = _addMoneyManualInsertModel.data.paymentInformations;
+      final previewData = _addMoneyManualInsertModel.data.paymentInformation;
       enteredAmount = previewData.requestAmount;
       transferFeeAmount = previewData.totalCharge;
       totalCharge = previewData.totalCharge;
@@ -571,9 +638,47 @@ class DepositController extends GetxController {
                   isValidator: data[item].required,
                   inputFormatters: [
                     LengthLimitingTextInputFormatter(
-                        int.parse(data[item].validation.max.toString())),
+                      int.parse(data[item].validation.max.toString()),
+                    ),
                   ],
                 ),
+                verticalSpace(Dimensions.heightSize * 0.8),
+              ],
+            ),
+          );
+        }
+        // final selectedIDType = "".obs;
+        // List<IdTypeModel> idTypeList = [];
+        else if (data[item].type.contains('select')) {
+          hasFile.value = true;
+          selectedIDType.value = data[item].validation.options.first.toString();
+          inputFieldControllers[item].text = selectedIDType.value;
+          for (var element in data[item].validation.options) {
+            idTypeList.add(IdTypeModel(element, element));
+          }
+          inputFields.add(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Obx(() => CustomDropDown<IdTypeModel>(
+                    items: idTypeList,
+                    title: data[item].label,
+                    hint: selectedIDType.value.isEmpty
+                        ? Strings.selectType
+                        : selectedIDType.value,
+                    onChanged: (value) {
+                      selectedIDType.value = value!.title;
+                    },
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Dimensions.paddingHorizontalSize * 0.25,
+                    ),
+                    titleTextColor:
+                        CustomColor.primaryLightTextColor.withOpacity(.2),
+                    borderEnable: true,
+                    dropDownFieldColor: Colors.transparent,
+                    dropDownIconColor:
+                        CustomColor.primaryLightTextColor.withOpacity(.2))),
+                verticalSpace(Dimensions.marginBetweenInputBox * .8),
               ],
             ),
           );
@@ -604,10 +709,10 @@ class DepositController extends GetxController {
   CommonSuccessModel get manualPaymentConfirmModel =>
       _manualPaymentConfirmModel;
 
-  Future<CommonSuccessModel> manualPaymentProcess(context) async {
+  Future<CommonSuccessModel> manualPaymentProcess() async {
     _isConfirmManualLoading.value = true;
     Map<String, String> inputBody = {
-      'track': addMoneyManualInsertModel.data.paymentInformations.trx,
+      'track': addMoneyManualInsertModel.data.paymentInformation.trx,
     };
 
     final data = addMoneyManualInsertModel.data.inputFields;
@@ -622,8 +727,16 @@ class DepositController extends GetxController {
             body: inputBody, fieldList: listFieldName, pathList: listImagePath)
         .then((value) {
       _manualPaymentConfirmModel = value!;
+      StatusScreen.show(
+        context: Get.context!,
+        subTitle: Strings.yourmoneyDepositSuccess.tr,
+        onPressed: () {
+          Get.offAllNamed(Routes.bottomNavBarScreen);
+        },
+      );
       _isConfirmManualLoading.value = false;
       update();
+      Get.offAndToNamed(Routes.bottomNavBarScreen);
     }).catchError((onError) {
       log.e(onError);
     });
@@ -692,6 +805,7 @@ class DepositController extends GetxController {
             debugPrint(totalAmount.join(''));
           }
         }
+        getFee();
       },
       child: Center(
         child: CustomTitleHeadingWidget(
@@ -724,6 +838,7 @@ class DepositController extends GetxController {
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
     await ApiServices.tatumInsertApi(body: inputBody).then((value) {
@@ -774,8 +889,10 @@ class DepositController extends GetxController {
   }
 
   final _isTatumConfirmLoading = false.obs;
+
   bool get isTatumConfirmLoading => _isTatumConfirmLoading.value;
   late CommonSuccessModel _addMoneyConfirm;
+
   CommonSuccessModel get addMoneyConfirm => _addMoneyConfirm;
 
   // Profile TatumConfirm process with image
@@ -798,6 +915,7 @@ class DepositController extends GetxController {
     ).then((value) {
       _addMoneyConfirm = value!;
       StatusScreen.show(
+        // ignore: use_build_context_synchronously
         context: context,
         subTitle: Strings.yourMoneyAddedSucces.tr,
         onPressed: () {
@@ -819,57 +937,52 @@ class DepositController extends GetxController {
     Get.toNamed(Routes.tatumPaymentScreen);
   }
 
-  /// >>> Add Money Perfect Money Insert Process
-  late AddMoneyRazorPayInsertModel _perfectMoneyModel;
-
-  AddMoneyRazorPayInsertModel get perfectMoneyModel => _perfectMoneyModel;
-
-  // --------------------------- Api function ----------------------------------
-  // add money Perfect Money
-  Future<AddMoneyRazorPayInsertModel>
-      addMoneyPerfectMoneyInsertProcess() async {
-    _isInsertLoading.value = true;
-    update();
-
-    Map<String, dynamic> inputBody = {
-      'amount': amountTextController.text,
-      'currency': selectedCurrencyAlias.value,
-    };
-
-    await ApiServices.addMoneyInsertRazorPayApi(body: inputBody).then((value) {
-      _perfectMoneyModel = value!;
-      final data = _perfectMoneyModel.data.paymentInformations;
-      enteredAmount = data.requestAmount;
-      transferFeeAmount = data.totalCharge;
-      totalCharge = data.totalCharge;
-      youWillGet = data.willGet;
-      payableAmount = data.payableAmount;
-      gotoPreview();
-      update();
-    }).catchError((onError) {
-      log.e(onError);
-    });
-    _isInsertLoading.value = false;
-    update();
-    return _perfectMoneyModel;
+  updateLimit() {
+    limitMin.value = min.value / exchangeRate.value;
+    limitMax.value = max.value / exchangeRate.value;
   }
 
-  // PayStack
+  updateExchangeRate() {
+    exchangeRate.value = gatewayRate.value /
+        double.parse(selectMainWallet.value!.currency.rate.toString());
+    updateLimit();
+  }
 
-  late AddMoneyRazorPayInsertModel _payStackModel;
+  RxDouble getFee() {
+    double value = fee.value * exchangeRate.value;
+    value = value +
+        (double.parse(amountTextController.text.isEmpty
+                ? '0.0'
+                : amountTextController.text) *
+            (percentCharge.value / 100));
 
-  AddMoneyRazorPayInsertModel get payStackModel => _payStackModel;
+    if (amountTextController.text.isEmpty) {
+      totalFee.value = 0.0;
+    } else {
+      totalFee.value = value;
+    }
 
-  Future<AddMoneyRazorPayInsertModel> addMoneyPayStackInsertProcess() async {
+    debugPrint(totalFee.value.toStringAsPrecision(2));
+    return totalFee;
+  }
+
+  // Paystack
+
+  late AddMoneyPaystackInsertModel _payStackModel;
+
+  AddMoneyPaystackInsertModel get payStackModel => _payStackModel;
+
+  Future<AddMoneyPaystackInsertModel> addMoneyPayStackInsertProcess() async {
     _isInsertLoading.value = true;
     update();
-
     Map<String, dynamic> inputBody = {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
     };
 
-    await ApiServices.addMoneyInsertRazorPayApi(body: inputBody).then((value) {
+    await ApiServices.addMoneyInsertPaystackPayApi(body: inputBody)
+        .then((value) {
       _payStackModel = value!;
       final data = _payStackModel.data.paymentInformations;
       enteredAmount = data.requestAmount;

@@ -2,10 +2,11 @@ import 'dart:async';
 
 import 'package:qrpay/extentions/custom_extentions.dart';
 
-import 'package:qrpay/backend/model/app_settings/app_settings_model.dart';
-import 'package:qrpay/backend/services/api_endpoint.dart';
-import 'package:qrpay/backend/services/api_services.dart';
-import 'package:qrpay/utils/basic_screen_imports.dart';
+import '../../backend/local_storage/local_storage.dart';
+import '../../backend/model/app_settings/app_settings_model.dart';
+import '../../backend/services/api_endpoint.dart';
+import '../../backend/services/api_services.dart';
+import '../../utils/basic_screen_imports.dart';
 
 class AppSettingsController extends GetxController {
   final List<OnboardScreen> onboardScreen = [];
@@ -19,8 +20,8 @@ class AppSettingsController extends GetxController {
   RxBool isVisible = false.obs;
 
   @override
-  void onInit() {
-    getSplashAndOnboardData().then((value) {
+  void onInit() async {
+    await getSplashAndOnboardData().then((value) {
       Timer(const Duration(seconds: 4), () {
         isVisible.value = true;
       });
@@ -39,8 +40,7 @@ class AppSettingsController extends GetxController {
       _appSettingsModel = value!;
       splashImagePath.value =
           "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.screenImagePath}/${_appSettingsModel.data.appSettings.user.splashScreen.splashScreenImage}";
-      for (var element
-          in _appSettingsModel.data.appSettings.user.onboardScreen) {
+      for (var element in _appSettingsModel.data.appSettings.user.onboardScreen) {
         onboardScreen.add(
           OnboardScreen(
             id: element.id,
@@ -53,12 +53,9 @@ class AppSettingsController extends GetxController {
           ),
         );
       }
-      path.value =
-          "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/";
-      if (_appSettingsModel.data.appSettings.user.basicSettings.siteLogo ==
-          '') {
-        appBasicLogoWhite.value =
-            "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.defaultImage}";
+      path.value = "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/";
+      if (_appSettingsModel.data.appSettings.user.basicSettings.siteLogo == '') {
+        appBasicLogoWhite.value = "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.defaultImage}";
         appBasicLogoDark.value = appBasicLogoWhite.value;
       } else {
         appBasicLogoWhite.value =
@@ -66,11 +63,12 @@ class AppSettingsController extends GetxController {
         appBasicLogoDark.value =
             "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/${_appSettingsModel.data.appSettings.user.basicSettings.siteLogoDark}";
       }
-      BasicSettings basicSettings =
-          _appSettingsModel.data.appSettings.user.basicSettings;
+      BasicSettings basicSettings = _appSettingsModel.data.appSettings.user.basicSettings;
       Strings.appName = basicSettings.siteName;
       CustomColor.primaryDarkColor = HexColor(basicSettings.baseColor);
       CustomColor.primaryLightColor = HexColor(basicSettings.baseColor);
+      LocalStorages.saveFiatPrecision(value: basicSettings.fiatPrecision);
+      LocalStorages.saveCryptoPrecision(value: basicSettings.cryptoPrecision);
       update();
       _isLoading.value = false;
       update();

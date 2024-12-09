@@ -38,7 +38,7 @@ class NotificationScreen extends StatelessWidget {
                 subtitle: data.message,
                 title: data.title,
                 dateText: DateFormat.d().format(data.createdAt),
-                monthText: DateFormat.MMMM().format(data.createdAt),
+                monthText: DateFormat.MMM().format(data.createdAt),
               );
             },
           )

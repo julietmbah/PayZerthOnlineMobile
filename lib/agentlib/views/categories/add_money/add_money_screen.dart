@@ -5,8 +5,8 @@ import 'package:qrpay/agentlib/controller/categories/deposit/deposti_controller.
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
-import '../../../language/english.dart';
-import '../../../widgets/others/customInput_widget.dart/deposit_keyboard.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/others/customInput_widget.dart/deposit_keyboard.dart';
 
 class DepositScreen extends StatelessWidget {
   DepositScreen({super.key});
@@ -39,6 +39,7 @@ class DepositScreen extends StatelessWidget {
           } else if (controller.selectedCurrencyAlias.contains('flutterwave')) {
             controller.addMoneyFlutterWaveInsertProcess();
           } else if (controller.selectedCurrencyAlias.contains('stripe')) {
+            debugPrint("Stripe is working");
             controller.addMoneyStripeInsertProcess();
           } else if (controller.selectedCurrencyAlias.contains('razorpay')) {
             controller.addMoneyRazorPayInsertProcess();
@@ -48,12 +49,13 @@ class DepositScreen extends StatelessWidget {
             controller.addMoneySslInsertProcess();
           } else if (controller.selectedCurrencyAlias.contains('coingate')) {
             controller.addMoneyCoinGateInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('tatum')) {
-            controller.tatumProcess();
           } else if (controller.selectedCurrencyAlias
               .contains('perfect-money')) {
             controller.addMoneyPerfectMoneyInsertProcess();
+          } else if (controller.selectedCurrencyAlias.contains('tatum')) {
+            controller.tatumProcess();
           } else if (controller.selectedCurrencyAlias.contains('paystack')) {
+            debugPrint("==============> this is working ");
             controller.addMoneyPayStackInsertProcess();
           }
         } else if (controller.selectedCurrencyType.value.contains('MANUAL')) {

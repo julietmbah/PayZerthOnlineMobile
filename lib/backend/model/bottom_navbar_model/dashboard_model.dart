@@ -31,7 +31,7 @@ class Data {
   dynamic baseCurr;
   ModuleAccess moduleAccess;
   String? activeVirtualSystem;
-  UserWallet userWallet;
+  List<UserWallet> userWallets;
   dynamic defaultImage;
   dynamic imagePath;
   User user;
@@ -50,7 +50,7 @@ class Data {
     required this.baseCurr,
     required this.moduleAccess,
     required this.activeVirtualSystem,
-    required this.userWallet,
+    required this.userWallets,
     required this.defaultImage,
     required this.imagePath,
     required this.user,
@@ -71,7 +71,8 @@ class Data {
         baseCurr: json["base_curr"] ?? "",
         moduleAccess: ModuleAccess.fromJson(json["module_access"]),
         activeVirtualSystem: json["active_virtual_system"],
-        userWallet: UserWallet.fromJson(json["userWallet"]),
+        userWallets: List<UserWallet>.from(
+            json["userWallets"].map((x) => UserWallet.fromJson(x))),
         defaultImage: json["default_image"] ?? '',
         imagePath: json["image_path"] ?? '',
         user: User.fromJson(json["user"]),
@@ -92,7 +93,7 @@ class Data {
         "base_curr": baseCurr,
         "module_access": moduleAccess.toJson(),
         "active_virtual_system": activeVirtualSystem,
-        "userWallet": userWallet.toJson(),
+        "userWallets": List<dynamic>.from(userWallets.map((x) => x.toJson())),
         "default_image": defaultImage,
         "image_path": imagePath,
         "user": user.toJson(),
@@ -431,22 +432,86 @@ class StringStatus {
 }
 
 class UserWallet {
-  dynamic balance;
-  dynamic currency;
+  int status;
+  Currency currency;
 
   UserWallet({
-    required this.balance,
+    required this.status,
     required this.currency,
   });
 
   factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"]?.toDouble(),
-        currency: json["currency"] ?? '',
+        status: json["status"],
+        currency: Currency.fromJson(json["currency"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "balance": balance,
-        "currency": currency,
+        "status": status,
+        "currency": currency.toJson(),
+      };
+}
+
+class Currency {
+  int id;
+  String code;
+  dynamic country;
+  double rate;
+  String? flag;
+  String symbol;
+  String type;
+  int currencyDefault;
+  bool both;
+  bool senderCurrency;
+  bool receiverCurrency;
+  String? editData;
+  String currencyImage;
+
+  Currency({
+    required this.id,
+    required this.code,
+    this.country,
+    required this.rate,
+    this.flag,
+    required this.symbol,
+    required this.type,
+    required this.currencyDefault,
+    required this.both,
+    required this.senderCurrency,
+    required this.receiverCurrency,
+    this.editData,
+    required this.currencyImage,
+  });
+
+  factory Currency.fromJson(Map<String, dynamic> json) => Currency(
+        id: json["id"],
+        code: json["code"],
+        country: json["country"] ?? '',
+        rate: double.parse(json["rate"] ?? "0.0"),
+        flag: json["flag"] ?? "",
+        symbol: json["symbol"],
+        type: json["type"],
+        currencyDefault: json["default"],
+        both: json["both"],
+        senderCurrency: json["senderCurrency"],
+        receiverCurrency: json["receiverCurrency"],
+        editData: json["editData"],
+        currencyImage: json["currencyImage"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "code": code,
+        "country": country,
+        "rate": rate,
+        "flag": flag,
+        "symbol": symbol,
+        "type": type,
+        "default": currencyDefault,
+        "both": both,
+        "senderCurrency": senderCurrency,
+        "receiverCurrency": receiverCurrency,
+        "editData": editData,
+        "currencyImage": currencyImage,
       };
 }
 
@@ -489,10 +554,10 @@ class CardCharge {
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
-        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
-        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
-        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
       );
 
   Map<String, dynamic> toJson() => {

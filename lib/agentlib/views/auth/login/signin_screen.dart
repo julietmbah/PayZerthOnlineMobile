@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart'
+    as merchant_splashscreen;
+import 'package:qrpay/merchantlib/views/auth/login/signin_screen.dart'
+    as merchant_signin;
+import 'package:qrpay/views/splash_screen/splash_screen.dart'
+    as customer_splashscreen;
+import 'package:qrpay/views/auth/login/signin_screen.dart' as customer_signin;
+
 import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/agentlib/language/language_controller.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
@@ -10,7 +19,6 @@ import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/others/glass_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
-import 'package:qrpay/app_controller.dart';
 
 import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
 import 'package:qrpay/agentlib/controller/auth/login/signin_controller.dart';
@@ -31,7 +39,7 @@ class SignInScreen extends StatefulWidget {
 }
 
 class _SignInScreenState extends State<SignInScreen> {
-  final controller = Get.put(SignInController());
+  final controller = Get.put(AgentSignInController());
 
   final phoneNumberFormKey = GlobalKey<FormState>();
 
@@ -39,8 +47,8 @@ class _SignInScreenState extends State<SignInScreen> {
 
   final forgotPasswordFormKey = GlobalKey<FormState>();
 
-  final fingerprintController = Get.put(FingerprintController());
-  final languageController = Get.put(LanguageController());
+  final fingerprintController = Get.put(AgentFingerprintController());
+  final languageController = Get.put(AgentLanguageController());
 
   @override
   Widget build(BuildContext context) {
@@ -65,34 +73,41 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
-
-            _logoWidget(
-              context,
-              logoHeight: height * 0.07,
-            ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      changeApp(AppType.MyApp);
+                      Get.to(() => customer_splashscreen.SplashScreen());
+                      Future.delayed(const Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => const customer_signin.SignInScreen());
+                      });
                     },
                     child: const Text(
-                      'For Customers',
+                      'Customers',
                     ),
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      changeApp(AppType.MyMerchantApp);
+                      Get.to(() => merchant_splashscreen.SplashScreen());
+                      Future.delayed(const Duration(seconds: 2), () {
+                        // Navigate to the agent sign-in screen after the delay
+                        Get.off(() => const merchant_signin.SignInScreen());
+                      });
                     },
                     child: const Text(
-                      'Online Merchants',
+                      'Merchants',
                     ),
                   ),
                 ],
               ),
+            ),
+            _logoWidget(
+              context,
+              logoHeight: height * 0.05, // changed to 0.05 from 0.07
             ),
             _bottomContainerWidget(
               context,
@@ -333,7 +348,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       verticalSpace(Dimensions.heightSize * 1.5),
                       Obx(
-                        () => controller.isSendForgotOTPLoading
+                        () => controller.isLoading2
                             ? const CustomLoadingAPI()
                             : PrimaryButton(
                                 title: Strings.forgetPassword.tr,

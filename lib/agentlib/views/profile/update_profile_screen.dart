@@ -8,15 +8,15 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/inputs/phone_number_with_contry_code_input.dart';
 
-import '../../controller/profile/update_profile_controller.dart';
-import '../../language/english.dart';
-import '../../routes/routes.dart';
-import '../../utils/custom_style.dart';
-import '../../widgets/inputs/country_picker_input_widget.dart';
-import '../../widgets/inputs/primary_input_filed.dart';
-import '../../widgets/others/congratulation_widget.dart';
-import '../../widgets/others/image_picker/image_picker.dart';
-import '../../widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/controller/profile/update_profile_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/routes/routes.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/widgets/inputs/country_picker_input_widget.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
+import 'package:qrpay/agentlib/widgets/others/image_picker/image_picker.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
 class UpdateProfileScreen extends StatelessWidget {
   UpdateProfileScreen({super.key});
@@ -168,6 +168,7 @@ class UpdateProfileScreen extends StatelessWidget {
                       controller
                           .profileUpdateWithImageProcess()
                           .then((value) => StatusScreen.show(
+                              // ignore: use_build_context_synchronously
                               context: context,
                               subTitle: value.message.success.first,
                               onPressed: () {
@@ -177,6 +178,7 @@ class UpdateProfileScreen extends StatelessWidget {
                       controller
                           .profileUpdateWithOutImageProcess()
                           .then((value) => StatusScreen.show(
+                              // ignore: use_build_context_synchronously
                               context: context,
                               subTitle: value.message.success.first,
                               onPressed: () {

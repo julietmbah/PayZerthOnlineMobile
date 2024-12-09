@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../utils/basic_screen_imports.dart';
-import '../../views/others/custom_image_widget.dart';
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
 enum BSS {
   enabledBorder,

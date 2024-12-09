@@ -1,7 +1,10 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
 import 'package:qrpay/backend/model/remittance/remittance_get_recipient_model.dart';
+import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import '../../../backend/model/remittance/remittance_info_model.dart';
@@ -32,6 +35,7 @@ class RemittanceController extends GetxController {
 
   RxDouble toCountriesRate = 0.0.obs;
   RxDouble fromCountriesRate = 0.0.obs;
+  RxString fromCountriesType = ''.obs;
 
   RxInt sendingCountryId = 0.obs;
   RxInt receivingCountryId = 0.obs;
@@ -50,7 +54,11 @@ class RemittanceController extends GetxController {
   RxList<RecipientInfo> recipientList = <RecipientInfo>[].obs;
 
   void togoRemittancePreview() {
-    Get.toNamed(Routes.remittancePreviewScreen);
+    if (selectedRecipientId.value != 0) {
+      Get.toNamed(Routes.remittancePreviewScreen);
+    } else {
+      CustomSnackBar.error(Strings.pleaseSelectARecipient);
+    }
   }
 
   @override
@@ -82,10 +90,8 @@ class RemittanceController extends GetxController {
       sendingCountryList = data.fromCountry;
       receivingCountryList = data.toCountries;
       transactionTypeList = data.transactionTypes;
-
-      baseCurrency.value = data.userWallet.currency;
-
       selectedSendingCountry.value = data.fromCountry.first.country;
+      fromCountriesType.value = data.fromCountry.first.type;
       selectedReceivingCountry.value = data.toCountries.first.country;
 
       toCountriesRate.value = data.toCountries.first.rate;
@@ -149,17 +155,15 @@ class RemittanceController extends GetxController {
     await ApiServices.remittanceConfirmAPi(body: inputBody).then((value) {
       _remittanceConfirmModel = value!;
       update();
-      if (context.mounted) {
-        StatusScreen.show(
-          context: context,
-          subTitle: Strings.sendMoneySuccesfully.tr,
-          onPressed: () {
-            Get.offAllNamed(
-              Routes.bottomNavBarScreen,
-            );
-          },
-        );
-      }
+      StatusScreen.show(
+        context: context,
+        subTitle: Strings.sendMoneySuccesfully.tr,
+        onPressed: () {
+          Get.offAllNamed(
+            Routes.bottomNavBarScreen,
+          );
+        },
+      );
     }).catchError((onError) {
       log.e(onError);
       _isRemittanceConfirm.value = false;

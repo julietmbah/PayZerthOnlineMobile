@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+
 import 'package:qrpay/agentlib/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/utils/custom_style.dart';
@@ -10,11 +11,13 @@ import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/glass_widget.dart';
-import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
-
-import '../../language/english.dart';
-import '../../widgets/animation/lottie.dart';
-import '../../widgets/bottom_navbar/transaction_history_widget.dart';
+import '/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/backend/local_storage/local_storage.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/widgets/animation/lottie.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading3_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class DashboardScreen extends StatelessWidget {
   DashboardScreen({super.key});
@@ -26,7 +29,7 @@ class DashboardScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
         body: Obx(
-          () => controller.isLoading
+          () => controller.isLoading || controller.walletController.isLoading
               ? const CustomLoadingAPI()
               : _bodyWidget(context),
         ),
@@ -41,6 +44,7 @@ class DashboardScreen extends StatelessWidget {
       strokeWidth: 2.5,
       onRefresh: () async {
         controller.getDashboardData();
+        controller.walletController.getWalletsInfoProcess();
         return Future<void>.delayed(const Duration(seconds: 3));
       },
       child: Stack(
@@ -48,11 +52,13 @@ class DashboardScreen extends StatelessWidget {
           Container(
             height: MediaQuery.sizeOf(context).height * 0.3,
             padding: EdgeInsets.all(Dimensions.paddingSize),
-            color: CustomColor.primaryLightColor,
+            // color: CustomColor.primaryLightColor,
           ),
           ListView(
             children: [
-              _appBarContainer(context),
+              verticalSpace(Dimensions.heightSize * .5),
+              _walletsWidget(context),
+              verticalSpace(Dimensions.heightSize * .3),
               _categoriesWidget(context),
             ],
           ),
@@ -77,89 +83,41 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  _appBarContainer(BuildContext context) {
-    var data = controller.dashBoardModel.data.agentWallet;
-    return Container(
-      alignment: Alignment.center,
-      decoration: const BoxDecoration(),
-      child: Column(
-        mainAxisAlignment: mainCenter,
-        children: [
-          verticalSpace(Dimensions.heightSize * 0.8),
-          CustomTitleHeadingWidget(
-            text: "${data.balance.toString()} ${data.currency}",
-            style: CustomStyle.darkHeading1TextStyle.copyWith(
-              fontSize: Dimensions.headingTextSize4 * 1.88,
-              fontWeight: FontWeight.w800,
-              color: CustomColor.whiteColor,
-            ),
-          ),
-          CustomTitleHeadingWidget(
-            text: Strings.currentBalance,
-            style: CustomStyle.lightHeading4TextStyle.copyWith(
-              fontSize: Dimensions.headingTextSize3 * 0.88,
-              color: CustomColor.whiteColor.withOpacity(0.6),
-            ),
-          ),
-          Container(
-            margin: EdgeInsets.only(
-              left: Dimensions.marginSizeHorizontal,
-              right: Dimensions.marginSizeHorizontal,
-              top: Dimensions.marginSizeVertical * 0.8,
-              bottom: Dimensions.marginSizeVertical * 0.8,
-            ),
-            child: Row(
-              children: [
-                _balanceWidget(
-                  title: controller.totalReceive.value,
-                  subTitle: Strings.totalReceive,
-                ),
-                _balanceWidget(
-                  title: controller.profitBalance.value,
-                  subTitle: Strings.profitBalance,
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-    );
-  }
-
   _categoriesWidget(BuildContext context) {
     return Container(
-        margin: EdgeInsets.only(
-          right: Dimensions.marginSizeHorizontal * 0.8,
-          left: Dimensions.marginSizeHorizontal * 0.8,
-        ),
-        padding: EdgeInsets.symmetric(
-          horizontal: Dimensions.marginSizeHorizontal * 0.4,
-          vertical: Dimensions.marginSizeVertical * 0.7,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Dimensions.radius * 2),
-          color: Get.isDarkMode
-              ? const Color.fromARGB(255, 22, 25, 49)
-              : Theme.of(context).colorScheme.surface,
-        ),
-        child: GridView.count(
-          padding: const EdgeInsets.only(),
-          physics: const NeverScrollableScrollPhysics(),
-          scrollDirection: Axis.vertical,
-          crossAxisCount: 4,
-          crossAxisSpacing: 2.0,
-          mainAxisSpacing: 10.0,
-          childAspectRatio: 1,
-          shrinkWrap: true,
-          children: List.generate(
-            controller.categoriesData.length,
-            (index) => CategoriesWidget(
-              onTap: controller.categoriesData[index].onTap,
-              icon: controller.categoriesData[index].icon,
-              text: controller.categoriesData[index].text,
-            ),
+      margin: EdgeInsets.only(
+        right: Dimensions.marginSizeHorizontal * 0.8,
+        left: Dimensions.marginSizeHorizontal * 0.8,
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: Dimensions.marginSizeHorizontal * 0.4,
+        vertical: Dimensions.marginSizeVertical * 0.7,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+        color: Get.isDarkMode
+            ? const Color.fromARGB(255, 22, 25, 49)
+            : Theme.of(context).colorScheme.surface,
+      ),
+      child: GridView.count(
+        padding: const EdgeInsets.only(),
+        physics: const NeverScrollableScrollPhysics(),
+        scrollDirection: Axis.vertical,
+        crossAxisCount: 4,
+        crossAxisSpacing: 2.0,
+        mainAxisSpacing: 10.0,
+        childAspectRatio: 1,
+        shrinkWrap: true,
+        children: List.generate(
+          controller.categoriesData.length,
+          (index) => CategoriesWidget(
+            onTap: controller.categoriesData[index].onTap,
+            icon: controller.categoriesData[index].icon,
+            text: controller.categoriesData[index].text,
           ),
-        ));
+        ),
+      ),
+    );
   }
 
   _transactionWidget(BuildContext context, ScrollController scrollController) {
@@ -169,8 +127,10 @@ class DashboardScreen extends StatelessWidget {
             bottom: Dimensions.marginSizeVertical * 2.5,
           )
         : ListView(
-            padding:
-                EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.8),
+            padding: EdgeInsets.symmetric(
+              horizontal: Dimensions.paddingSize * 0.8,
+              // vertical: Dimensions.paddingVerticalSize * 5,
+            ),
             physics: const NeverScrollableScrollPhysics(),
             children: [
               CustomTitleHeadingWidget(
@@ -178,29 +138,32 @@ class DashboardScreen extends StatelessWidget {
                 padding: EdgeInsets.only(top: Dimensions.marginSizeVertical),
                 style: Get.isDarkMode
                     ? CustomStyle.darkHeading3TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize3 * 0.9,
+                        fontSize: Dimensions.headingTextSize2 * 0.9,
                         fontWeight: FontWeight.w500,
                       )
                     : CustomStyle.lightHeading3TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize3 * 0.9,
+                        fontSize: Dimensions.headingTextSize2 * 0.9,
                         fontWeight: FontWeight.w500,
                       ),
               ),
               verticalSpace(Dimensions.heightSize * 0.8),
               SizedBox(
-                height: MediaQuery.of(context).size.height,
+                height: MediaQuery.of(context).size.height * .6,
                 child: ListView.builder(
                     controller: scrollController,
-                    physics: const BouncingScrollPhysics(),
+                    shrinkWrap: true,
+                    physics: const AlwaysScrollableScrollPhysics(),
                     itemCount: data.length,
                     itemBuilder: (context, index) {
                       return TransactionWidget(
                         amount: data[index].requestAmount,
+                        status: data[index].status,
                         title: data[index].transactionType,
                         dateText: DateFormat.d().format(data[index].dateTime),
                         transaction: data[index].trx,
                         monthText:
                             DateFormat.MMMM().format(data[index].dateTime),
+                        payableAmount: data[index].payable,
                       );
                     }),
               )
@@ -208,31 +171,153 @@ class DashboardScreen extends StatelessWidget {
           ).customGlassWidget();
   }
 
-  _balanceWidget({
-    required String title,
-    required String subTitle,
-  }) {
-    return Expanded(
-      child: Opacity(
-        opacity: 0.60,
-        child: Column(
-          children: [
-            CustomTitleHeadingWidget(
-              text: title,
-              style: CustomStyle.darkHeading3TextStyle.copyWith(
-                fontWeight: FontWeight.w800,
-                color: CustomColor.whiteColor,
-              ),
-            ),
-            CustomTitleHeadingWidget(
-              text: subTitle,
-              style: CustomStyle.lightHeading4TextStyle.copyWith(
-                color: CustomColor.whiteColor.withOpacity(0.6),
-              ),
-            ),
-          ],
+  _walletsWidget(BuildContext context) {
+    var wallets = controller.walletController.walletsInfoModel.data.userWallets
+        .where(
+          (e) =>
+              e.currency.type ==
+              (controller.switchCurrency.value == 0 ? 'FIAT' : 'CRYPTO'),
+        )
+        .toList();
+    int precision = controller.switchCurrency.value == 0
+        ? LocalStorage.getFiatPrecision()
+        : LocalStorage.getCryptoPrecision();
+    return Column(
+      crossAxisAlignment: crossStart,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: Dimensions.marginSizeHorizontal * 0.9,
+          ),
+          child: Column(
+            children: [
+              _currencySwitchWidget(context),
+            ],
+          ),
         ),
-      ),
+        verticalSpace(Dimensions.heightSize * 0.8),
+        SizedBox(
+          height: MediaQuery.sizeOf(context).height * 0.12,
+          child: ListView(
+            shrinkWrap: true,
+            scrollDirection: Axis.horizontal,
+            children: List.generate(
+              wallets.length,
+              (index) => Container(
+                margin: EdgeInsets.only(
+                  left: index == 0 ? Dimensions.marginSizeHorizontal * 0.8 : 0,
+                  right: Dimensions.marginSizeHorizontal * 0.5,
+                ),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Dimensions.marginSizeHorizontal * 0.5,
+                ),
+                decoration: BoxDecoration(
+                  color: Get.isDarkMode
+                      ? CustomColor.whiteColor.withOpacity(0.06)
+                      : CustomColor.whiteColor,
+                  borderRadius: BorderRadius.circular(Dimensions.radius * 1.4),
+                ),
+                child: Row(
+                  mainAxisSize: mainMin,
+                  mainAxisAlignment: mainSpaceBet,
+                  crossAxisAlignment: crossCenter,
+                  children: [
+                    CircleAvatar(
+                      radius: Dimensions.radius * 1.5,
+                      backgroundImage: NetworkImage(
+                        wallets[index].currency.currencyImage,
+                      ),
+                    ),
+                    horizontalSpace(Dimensions.widthSize),
+                    Column(
+                      crossAxisAlignment: crossStart,
+                      mainAxisAlignment: mainCenter,
+                      children: [
+                        TitleHeading4Widget(
+                          text: wallets[index].currency.country,
+                          fontSize: Dimensions.headingTextSize4,
+                          color: Get.isDarkMode ? Colors.white : Colors.black,
+                        ),
+                        Row(
+                          children: [
+                            TitleHeading3Widget(
+                              text: wallets[index]
+                                  .balance
+                                  .toStringAsFixed(precision),
+                              color:
+                                  Get.isDarkMode ? Colors.white : Colors.black,
+                            ),
+                            horizontalSpace(Dimensions.widthSize * 0.5),
+                            TitleHeading3Widget(
+                              text: wallets[index].currency.code,
+                              color: CustomColor.primaryLightColor,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        verticalSpace(Dimensions.heightSize * 0.5),
+      ],
+    );
+  }
+
+  _currencySwitchWidget(BuildContext context) {
+    return Row(
+      children: [
+        GestureDetector(
+          onTap: () {
+            controller.switchCurrency.value = 0;
+          },
+          child: Chip(
+            backgroundColor: controller.switchCurrency.value == 0
+                ? Get.isDarkMode
+                    ? CustomColor.primaryBGDarkColor
+                    : CustomColor.whiteColor
+                : Theme.of(context).scaffoldBackgroundColor,
+            side: BorderSide(
+                color: controller.switchCurrency.value == 0
+                    ? Colors.transparent
+                    : Colors.grey.withOpacity(0.2)),
+            label: const TitleHeading4Widget(
+              text: Strings.fiatCurrency,
+              fontWeight: FontWeight.w500,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radius),
+            ),
+          ),
+        ),
+        horizontalSpace(Dimensions.widthSize),
+        GestureDetector(
+          onTap: () {
+            controller.switchCurrency.value = 1;
+          },
+          child: Chip(
+            backgroundColor: controller.switchCurrency.value == 1
+                ? Get.isDarkMode
+                    ? CustomColor.primaryBGDarkColor
+                    : CustomColor.whiteColor
+                : Theme.of(context).scaffoldBackgroundColor,
+            side: BorderSide(
+                color: controller.switchCurrency.value == 1
+                    ? Colors.transparent
+                    : Colors.grey.withOpacity(0.2)),
+            label: const TitleHeading4Widget(
+              text: Strings.cryptoCurrency,
+              fontWeight: FontWeight.w500,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radius),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

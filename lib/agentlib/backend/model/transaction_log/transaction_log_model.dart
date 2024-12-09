@@ -60,6 +60,7 @@ class TransactionTypes {
   String addSubBalance;
   String moneyIn;
   String profitLogs;
+  String exchangeMoney;
 
   TransactionTypes({
     required this.addMoney,
@@ -71,6 +72,7 @@ class TransactionTypes {
     required this.addSubBalance,
     required this.moneyIn,
     required this.profitLogs,
+    required this.exchangeMoney,
   });
 
   factory TransactionTypes.fromRawJson(String str) =>
@@ -89,6 +91,7 @@ class TransactionTypes {
         addSubBalance: json["add_sub_balance"] ?? '',
         moneyIn: json["money_in"] ?? '',
         profitLogs: json["profit_logs"] ?? '',
+        exchangeMoney: json["exchange_money"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -101,6 +104,7 @@ class TransactionTypes {
         "add_sub_balance": addSubBalance,
         "money_in": moneyIn,
         "profit_logs": profitLogs,
+        "exchange_money": exchangeMoney,
       };
 }
 
@@ -114,6 +118,7 @@ class Transactions {
   List<AddSubBalance> addSubBalance;
   List<MoneyIn> moneyIn;
   List<ProfitLog> profitLogs;
+  List<ExchangeMoney> exchangeMoney;
 
   Transactions({
     required this.billPay,
@@ -125,6 +130,7 @@ class Transactions {
     required this.addSubBalance,
     required this.moneyIn,
     required this.profitLogs,
+    required this.exchangeMoney,
   });
 
   factory Transactions.fromRawJson(String str) =>
@@ -151,6 +157,8 @@ class Transactions {
             json["money_in"].map((x) => MoneyIn.fromJson(x))),
         profitLogs: List<ProfitLog>.from(
             json["profit_logs"].map((x) => ProfitLog.fromJson(x))),
+        exchangeMoney: List<ExchangeMoney>.from(
+            json["exchange_money"].map((x) => ExchangeMoney.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -164,6 +172,80 @@ class Transactions {
             List<dynamic>.from(addSubBalance.map((x) => x.toJson())),
         "money_in": List<dynamic>.from(moneyIn.map((x) => x.toJson())),
         "profit_logs": List<dynamic>.from(profitLogs.map((x) => x.toJson())),
+        "exchange_money":
+            List<dynamic>.from(exchangeMoney.map((x) => x.toJson())),
+      };
+}
+
+class ExchangeMoney {
+  int id;
+  String type;
+  String trx;
+  String transactionType;
+  String transactionHeading;
+  String requestAmount;
+  String payable;
+  String exchangeRate;
+  String totalCharge;
+  String exchangeableAmount;
+  String currentBalance;
+  String status;
+  int statusValue;
+  DateTime dateTime;
+  StatusInfo statusInfo;
+
+  ExchangeMoney({
+    required this.id,
+    required this.type,
+    required this.trx,
+    required this.transactionType,
+    required this.transactionHeading,
+    required this.requestAmount,
+    required this.payable,
+    required this.exchangeRate,
+    required this.totalCharge,
+    required this.exchangeableAmount,
+    required this.currentBalance,
+    required this.status,
+    required this.statusValue,
+    required this.dateTime,
+    required this.statusInfo,
+  });
+
+  factory ExchangeMoney.fromJson(Map<String, dynamic> json) => ExchangeMoney(
+        id: json["id"],
+        type: json["type"],
+        trx: json["trx"],
+        transactionType: json["transaction_type"],
+        transactionHeading: json["transaction_heading"],
+        requestAmount: json["request_amount"],
+        payable: json["payable"],
+        exchangeRate: json["exchange_rate"],
+        totalCharge: json["total_charge"],
+        exchangeableAmount: json["exchangeable_amount"],
+        currentBalance: json["current_balance"],
+        status: json["status"],
+        statusValue: json["status_value"],
+        dateTime: DateTime.parse(json["date_time"]),
+        statusInfo: StatusInfo.fromJson(json["status_info"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "type": type,
+        "trx": trx,
+        "transaction_type": transactionType,
+        "transaction_heading": transactionHeading,
+        "request_amount": requestAmount,
+        "payable": payable,
+        "exchange_rate": exchangeRate,
+        "total_charge": totalCharge,
+        "exchangeable_amount": exchangeableAmount,
+        "current_balance": currentBalance,
+        "status": status,
+        "status_value": statusValue,
+        "date_time": dateTime.toIso8601String(),
+        "status_info": statusInfo.toJson(),
       };
 }
 
@@ -885,7 +967,7 @@ class ProfitLog {
   final int id;
   final String trx;
   final String transactionType;
-  final String transactionAmount;
+
   final String profitAmount;
   final DateTime createdAt;
 
@@ -893,7 +975,6 @@ class ProfitLog {
     required this.id,
     required this.trx,
     required this.transactionType,
-    required this.transactionAmount,
     required this.profitAmount,
     required this.createdAt,
   });
@@ -902,7 +983,6 @@ class ProfitLog {
         id: json["id"],
         trx: json["trx"],
         transactionType: json["transaction_type"],
-        transactionAmount: json["transaction_amount"],
         profitAmount: json["profit_amount"],
         createdAt: DateTime.parse(json["created_at"]),
       );
@@ -911,7 +991,6 @@ class ProfitLog {
         "id": id,
         "trx": trx,
         "transaction_type": transactionType,
-        "transaction_amount": transactionAmount,
         "profit_amount": profitAmount,
         "created_at": createdAt.toIso8601String(),
       };

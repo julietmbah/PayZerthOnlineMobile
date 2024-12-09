@@ -9,10 +9,10 @@ import 'package:qrpay/agentlib/language/language_controller.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
-import '../../language/english.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class CopyInputWidget extends StatefulWidget {
   final String hint, icon, label, suffixIcon;
@@ -23,7 +23,7 @@ class CopyInputWidget extends StatefulWidget {
   final VoidCallback? onTap;
   final Color? suffixColor;
   final sendMoneyController = Get.put(SendMoneyController());
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   CopyInputWidget({
     Key? key,
@@ -94,6 +94,7 @@ class _PrimaryInputWidgetState extends State<CopyInputWidget> {
             setState(() {
               focusNode!.unfocus();
             });
+            debugPrint("=========> user check working");
           },
           onTapOutside: (value) {
             if (widget

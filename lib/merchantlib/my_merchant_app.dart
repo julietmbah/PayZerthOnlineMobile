@@ -26,12 +26,12 @@ class MyMerchantApp extends StatelessWidget {
         getPages: Routes.list,
         initialBinding: BindingsBuilder(
           () {
-            Get.put(LanguageController());
+            Get.put(MerchantLanguageController());
           },
         ),
         builder: (context, widget) {
           ScreenUtil.init(context);
-          final languageController = Get.find<LanguageController>();
+          final languageController = Get.find<MerchantLanguageController>();
           return Obx(
             () => MediaQuery(
               data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),

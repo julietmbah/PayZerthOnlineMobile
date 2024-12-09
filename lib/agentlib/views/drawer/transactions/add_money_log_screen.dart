@@ -3,18 +3,18 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../backend/model/transaction_log/transaction_log_model.dart';
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../backend/utils/no_data_widget.dart';
-import '../../../controller/drawer/transaction_controller.dart';
-import '../../../language/english.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/size.dart';
-import '../../../widgets/bottom_navbar/transaction_history_widget.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/expended_item_widget.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/backend/model/transaction_log/transaction_log_model.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/backend/utils/no_data_widget.dart';
+import 'package:qrpay/agentlib/controller/drawer/transaction_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/widgets/expended_item_widget.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
 
 class AddMoneyLogScreen extends StatelessWidget {
   const AddMoneyLogScreen({Key? key, required this.controller})
@@ -101,6 +101,7 @@ class AddMoneyLogScreen extends StatelessWidget {
             dateText: DateFormat.d().format(data.dateTime),
             transaction: data.trx,
             monthText: DateFormat.MMMM().format(data.dateTime),
+            payableAmount: data.payable,
           ),
         ),
         Obx(() => Visibility(

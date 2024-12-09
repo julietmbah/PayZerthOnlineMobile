@@ -4,12 +4,12 @@ import 'package:qrpay/agentlib/routes/routes.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 
-import '../../../custom_assets/assets.gen.dart';
-import '../../../language/english.dart';
-import '../../../utils/dimensions.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/text_labels/title_subtitle_widget.dart';
-import '../../others/custom_image_widget.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_subtitle_widget.dart';
 
 class WaitForApprovalScreen extends StatelessWidget {
   const WaitForApprovalScreen({super.key});
@@ -18,13 +18,12 @@ class WaitForApprovalScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
-        canPop: false,
-        onPopInvoked: (value) {},
-        child: Scaffold(
-          body: _bodyWidget(context),
-        ),
+          canPop: false,
+          onPopInvokedWithResult: (isTrue,value) {},
+      child: Scaffold(
+        body: _bodyWidget(context),
       ),
-    );
+    ),);
   }
 
   _bodyWidget(BuildContext context) {
@@ -65,8 +64,12 @@ class WaitForApprovalScreen extends StatelessWidget {
         onPressed: (() {
           Get.offAllNamed(Routes.bottomNavBarScreen);
         }),
-        borderColor: Theme.of(context).primaryColor,
-        buttonColor: Theme.of(context).primaryColor,
+        borderColor: Theme
+            .of(context)
+            .primaryColor,
+        buttonColor: Theme
+            .of(context)
+            .primaryColor,
       ),
     );
   }

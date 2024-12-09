@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../utils/responsive_layout.dart';
+import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'payment_log_screen_mobile.dart';
 
 class PaymentLogScreen extends StatelessWidget {

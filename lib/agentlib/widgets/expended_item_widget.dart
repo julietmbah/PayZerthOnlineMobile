@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/widgets/transaction_tile_widget.dart';
 
-import '../../../utils/custom_color.dart';
-import '../../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class ExpendedItemWidget extends StatelessWidget {
   final String title;

@@ -4,14 +4,21 @@ import 'package:qrpay/backend/model/categories/agent-moneyout/agent_money_info_m
 
 import '../../../backend/model/categories/agent-moneyout/check_user_with_qr_code.dart';
 import '../../../backend/model/common/common_success_model.dart';
+import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../backend/services/api_services.dart';
 import '../../../language/english.dart';
+import '../../wallets/wallets_controller.dart';
 
 class AgentMoneyOutController extends GetxController {
   final copyInputController = TextEditingController();
-  final amountController = TextEditingController();
+  final senderAmountController = TextEditingController();
+  final receiverAmountController = TextEditingController();
+  final walletsController = Get.put(WalletsController());
+  final remarkController = TextEditingController();
 
   RxDouble fee = 0.0.obs;
+  RxDouble min = 0.0.obs;
+  RxDouble max = 0.0.obs;
   RxDouble limitMin = 0.0.obs;
   RxDouble limitMax = 0.0.obs;
   RxDouble percentCharge = 0.0.obs;
@@ -27,8 +34,12 @@ class AgentMoneyOutController extends GetxController {
   RxString checkUserMessage = "".obs;
   RxBool isValidUser = false.obs;
 
-  RxString baseCurrency = "".obs;
-  List<String> baseCurrencyList = [];
+  RxDouble receiverExchangeRate = 0.0.obs;
+  RxDouble senderExchangeRate = 0.0.obs;
+
+  Rxn<MainUserWallet> selectReceiverWallet = Rxn<MainUserWallet>();
+  Rxn<MainUserWallet> selectSenderWallet = Rxn<MainUserWallet>();
+  List<MainUserWallet> walletsList = [];
 
   @override
   void onInit() {
@@ -55,15 +66,30 @@ class AgentMoneyOutController extends GetxController {
 
     await ApiServices.agentMoneyOutInfoApi().then((value) {
       _agentMoneyOutInfoModel = value!;
-      baseCurrency.value = _agentMoneyOutInfoModel.data.baseCurr;
-      baseCurrencyList.add(_agentMoneyOutInfoModel.data.baseCurr);
+      // Get wallet information
+      selectReceiverWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+      selectSenderWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+      receiverExchangeRate.value = walletsController.exchangeRate.value;
+      senderExchangeRate.value = walletsController.exchangeRate.value;
+
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
 
       limitMin.value = _agentMoneyOutInfoModel.data.moneyOutCharge.minLimit;
       limitMax.value = _agentMoneyOutInfoModel.data.moneyOutCharge.maxLimit;
-      percentCharge.value =
-          _agentMoneyOutInfoModel.data.moneyOutCharge.percentCharge;
-      fixedCharge.value =
-          _agentMoneyOutInfoModel.data.moneyOutCharge.fixedCharge;
+
+      min.value = _agentMoneyOutInfoModel.data.moneyOutCharge.minLimit;
+      max.value = _agentMoneyOutInfoModel.data.moneyOutCharge.maxLimit;
+
+      percentCharge.value = _agentMoneyOutInfoModel.data.moneyOutCharge.percentCharge;
+      fixedCharge.value = _agentMoneyOutInfoModel.data.moneyOutCharge.fixedCharge;
       rate.value = _agentMoneyOutInfoModel.data.baseCurrRate;
 
       update();
@@ -110,10 +136,8 @@ class AgentMoneyOutController extends GetxController {
 
   late CheckAgentWithQrCodeModel _checkAgentWithQrCodeModel;
 
-  CheckAgentWithQrCodeModel get checkUserWithQrCodeModel =>
-      _checkAgentWithQrCodeModel;
-  Future<CheckAgentWithQrCodeModel> getCheckUserWithQrCodeData(
-      String qrcode) async {
+  CheckAgentWithQrCodeModel get checkUserWithQrCodeModel => _checkAgentWithQrCodeModel;
+  Future<CheckAgentWithQrCodeModel> getCheckUserWithQrCodeData(String qrcode) async {
     _isCheckAgentLoading.value = true;
 
     Map<String, dynamic> inputBody = {'qr_code': qrcode};
@@ -150,7 +174,11 @@ class AgentMoneyOutController extends GetxController {
 
     Map<String, dynamic> inputBody = {
       'email': copyInputController.text,
-      'amount': amountController.text,
+      'sender_amount': senderAmountController.text,
+      'receiver_amount': receiverAmountController.text,
+      'sender_wallet': selectSenderWallet.value!.currency.code,
+      'receiver_wallet': selectReceiverWallet.value!.currency.code,
+      'remark': remarkController.text,
     };
     update();
 
@@ -169,12 +197,9 @@ class AgentMoneyOutController extends GetxController {
 
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
-    value = value +
-        (double.parse(
-                amountController.text.isEmpty ? '0.0' : amountController.text) *
-            (percentCharge.value / 100));
+    value = value + (double.parse(senderAmountController.text.isEmpty ? '0.0' : senderAmountController.text) * (percentCharge.value / 100));
 
-    if (amountController.text.isEmpty) {
+    if (senderAmountController.text.isEmpty) {
       totalFee.value = 0.0;
     } else {
       totalFee.value = value;
@@ -182,5 +207,29 @@ class AgentMoneyOutController extends GetxController {
 
     debugPrint(totalFee.value.toStringAsPrecision(2));
     return totalFee;
+  }
+
+  updateExchangeRate() {
+    receiverExchangeRate.value = selectReceiverWallet.value!.currency.rate / selectSenderWallet.value!.currency.rate;
+    senderExchangeRate.value = selectSenderWallet.value!.currency.rate / selectReceiverWallet.value!.currency.rate;
+
+    getFee(rate: selectSenderWallet.value!.currency.rate);
+  }
+
+  void getSenderAmount() {
+    double receiverAmount = double.tryParse(receiverAmountController.text) ?? 0.0;
+    senderAmountController.text = (receiverAmount * senderExchangeRate.value).toStringAsFixed(2);
+    getFee(rate: selectSenderWallet.value!.currency.rate);
+  }
+
+  void getReceiverAmount() {
+    double senderAmount = double.tryParse(senderAmountController.text) ?? 0.0;
+    receiverAmountController.text = (senderAmount * receiverExchangeRate.value).toStringAsFixed(2);
+    getFee(rate: selectSenderWallet.value!.currency.rate);
+  }
+
+  updateLimit() {
+    limitMin.value = min.value * selectSenderWallet.value!.currency.rate;
+    limitMax.value = max.value * selectSenderWallet.value!.currency.rate;
   }
 }

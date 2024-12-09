@@ -2,8 +2,8 @@ import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../backend/model/two_fa/two_fa_info_model.dart';
-import '../../../backend/services/api_services.dart';
+import 'package:qrpay/merchantlib/backend/model/two_fa/two_fa_info_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_services.dart';
 
 class TwoFaController extends GetxController {
   final numberController = TextEditingController();

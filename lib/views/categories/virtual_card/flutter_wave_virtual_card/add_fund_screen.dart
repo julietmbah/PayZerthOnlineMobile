@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/routes/routes.dart';
@@ -37,18 +39,16 @@ class AddFundScreen extends StatelessWidget {
               controller
                   .carAddFundProcess(controller.virtualCardController
                       .cardInfoModel.data.myCard.first.cardId)
-                  .then((value) {
-                if (context.mounted) {
-                  StatusScreen.show(
-                      context: context,
-                      subTitle: Strings.addMoneySuccessfully.tr,
-                      onPressed: () {
-                        Get.offAllNamed(
-                          Routes.bottomNavBarScreen,
-                        );
-                      });
-                }
-              });
+                  .then(
+                    (value) => StatusScreen.show(
+                        context: context,
+                        subTitle: Strings.addMoneySuccessfully.tr,
+                        onPressed: () {
+                          Get.offAllNamed(
+                            Routes.bottomNavBarScreen,
+                          );
+                        }),
+                  );
             } else {
               controller.cardCreateProcess();
             }

@@ -1,8 +1,8 @@
-// ignore_for_file: unnecessary_to_list_in_spreads
+// ignore_for_file: unnecessary_to_list_in_spreads, deprecated_member_use
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/appbar/back_button.dart';
@@ -36,8 +36,8 @@ class KycFromScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
-        onPopInvokedWithResult: (bool didPop, Object? result) {
-          if (didPop) {
+        onPopInvoked: (value) async {
+          if (!value) {
             Get.offAllNamed(Routes.registrationScreen);
           }
         },

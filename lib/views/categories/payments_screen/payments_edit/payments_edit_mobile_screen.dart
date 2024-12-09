@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -8,7 +10,6 @@ import '../../../../backend/utils/custom_loading_api.dart';
 import '../../../../controller/categories/payments/payments_edit_controller.dart';
 import '../../../../controller/categories/payments/upload_image_controller/upload_image_controller.dart';
 import '../../../../language/english.dart';
-import '../../../../routes/routes.dart';
 import '../../../../utils/custom_color.dart';
 import '../../../../utils/custom_style.dart';
 import '../../../../utils/dimensions.dart';
@@ -33,10 +34,8 @@ class PaymentsEditScreenMobile extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvoked: (value) {
+        // Get.offAllNamed(Routes.paymentLogScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(

@@ -6,13 +6,14 @@ import 'package:qrpay/merchantlib/routes/routes.dart';
 import 'package:qrpay/merchantlib/utils/custom_color.dart';
 import 'package:qrpay/merchantlib/views/others/custom_image_widget.dart';
 
-import '../../backend/local_storage/local_storage.dart';
+import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
+
 import '../app_settings/app_settings_controller.dart';
 
 class OnBoardController extends GetxController {
   var selectedIndex = 0.obs;
   var pageController = PageController();
-  final controller = Get.put(AppSettingsController());
+  final controller = Get.put(MerchantAppSettingsController());
 
   bool get isLastPage =>
       selectedIndex.value ==

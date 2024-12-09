@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final makePaymentInfoModel = makePaymentInfoModelFromJson(jsonString);
-
 import 'dart:convert';
 
 MakePaymentInfoModel makePaymentInfoModelFromJson(String str) =>
@@ -35,31 +31,27 @@ class Data {
   String baseCurr;
   dynamic baseCurrRate;
   MakePaymentcharge makePaymentcharge;
-  UserWallet userWallet;
   List<dynamic> transactions;
 
   Data({
     required this.baseCurr,
     required this.baseCurrRate,
     required this.makePaymentcharge,
-    required this.userWallet,
     required this.transactions,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         baseCurr: json["base_curr"],
-        baseCurrRate: json["base_curr_rate"]?.toDouble() ?? 0.0,
+        baseCurrRate: double.parse(json["base_curr_rate"] ?? "0.0"),
         makePaymentcharge:
-            MakePaymentcharge.fromJson(json["makePaymentcharge"]),
-        userWallet: UserWallet.fromJson(json["userWallet"]),
+            MakePaymentcharge.fromJson(json["makePaymentCharge"]),
         transactions: List<dynamic>.from(json["transactions"].map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
         "base_curr": baseCurr,
         "base_curr_rate": baseCurrRate,
-        "makePaymentcharge": makePaymentcharge.toJson(),
-        "userWallet": userWallet.toJson(),
+        "makePaymentCharge": makePaymentcharge.toJson(),
         "transactions": List<dynamic>.from(transactions.map((x) => x)),
       };
 }
@@ -88,10 +80,10 @@ class MakePaymentcharge {
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"],
-        percentCharge: json["percent_charge"],
-        minLimit: json["min_limit"],
-        maxLimit: json["max_limit"],
+        fixedCharge: double.parse(json["fixed_charge"]),
+        percentCharge: double.parse(json["percent_charge"]),
+        minLimit: double.parse(json["min_limit"]),
+        maxLimit: double.parse(json["max_limit"]),
       );
 
   Map<String, dynamic> toJson() => {

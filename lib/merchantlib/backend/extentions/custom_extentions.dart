@@ -4,6 +4,7 @@ import 'package:get_storage/get_storage.dart';
 
 import '../services/api_endpoint.dart';
 
+
 extension NumberParsing on String {
   int parseInt() {
     return int.parse(this);

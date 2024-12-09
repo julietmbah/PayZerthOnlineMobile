@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading1_widget.dart';
 
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
 
 class StatusDataWidget extends StatelessWidget {
   const StatusDataWidget({Key? key, required this.text, required this.icon})

@@ -7,16 +7,16 @@ import 'package:qrpay/agentlib/views/categories/remittance/recipient_phone_numbe
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/categories/remittance/add_recipient_controller.dart';
-import '../../../controller/drawer/recipient/my_recipient/my_recipient_controller.dart';
-import '../../../language/english.dart';
-import '../../../utils/custom_color.dart';
-import '../../../utils/custom_style.dart';
-import '../../../utils/size.dart';
-import '../../../widgets/inputs/primary_input_filed.dart';
-import '../../../widgets/text_labels/custom_title_heading_widget.dart';
-import '../../../widgets/text_labels/title_heading5_widget.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/agentlib/controller/categories/remittance/add_recipient_controller.dart';
+import 'package:qrpay/agentlib/controller/drawer/recipient/my_recipient/my_recipient_controller.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
+import 'package:qrpay/agentlib/utils/size.dart';
+import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 import 'banks_dropdown_widget.dart';
 import 'receiver_country_dropdown_widget.dart';
 import 'transaction_type_dropdown_widget.dart';
@@ -269,7 +269,8 @@ class AddRecipientScreen extends StatelessWidget {
           selectMethod: controller.receiverCountrySelectedMethod,
           itemsList: controller.receiverCountryList,
           onChanged: (value) {
-            controller.receiverCountrySelectedMethod.value = value!.name;
+            controller.receiverCountrySelectedMethod.value =
+                "${value!.name} (${value.code})";
             controller.receiverCountry = value;
             controller.numberCode.value = value.mobileCode;
           },
@@ -291,6 +292,7 @@ class AddRecipientScreen extends StatelessWidget {
                   if (formKey.currentState!.validate()) {
                     controller.recipientStoreApiProcess().then(
                       (value) {
+                        // ignore: use_build_context_synchronously
                         Navigator.pop(context);
                         myRecipientController.getMyRecipientData();
                       },

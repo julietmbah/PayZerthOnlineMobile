@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading1_widget.dart';
 
-import '../../language/english.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class NoDataWidget extends StatelessWidget {
   const NoDataWidget({Key? key, this.title}) : super(key: key);

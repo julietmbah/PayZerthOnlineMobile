@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../language/language_controller.dart';
-import '../../utils/custom_style.dart';
+import 'package:qrpay/agentlib/language/language_controller.dart';
+import 'package:qrpay/agentlib/utils/custom_style.dart';
 
 class TitleHeading5Widget extends StatelessWidget {
   TitleHeading5Widget({
@@ -28,7 +28,7 @@ class TitleHeading5Widget extends StatelessWidget {
   final FontWeight? fontWeight;
   final Color? color;
   static const paddingValue = EdgeInsets.all(0.0);
-  final languageController = Get.put(LanguageController());
+  final languageController = Get.put(AgentLanguageController());
 
   @override
   Widget build(BuildContext context) {

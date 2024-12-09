@@ -8,12 +8,12 @@ import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
-import '../../language/english.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../widgets/bottom_navbar/bottom_navber.dart';
-import '../../widgets/drawer/drawer_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/agentlib/language/english.dart';
+import 'package:qrpay/agentlib/utils/custom_color.dart';
+import 'package:qrpay/agentlib/utils/dimensions.dart';
+import 'package:qrpay/agentlib/widgets/bottom_navbar/bottom_navber.dart';
+import 'package:qrpay/agentlib/widgets/drawer/drawer_widget.dart';
+import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class BottomNavBarScreen extends StatelessWidget {
   final bottomNavBarController = Get.put(NavbarController(), permanent: false);
@@ -46,7 +46,7 @@ class BottomNavBarScreen extends StatelessWidget {
 
     return AppBar(
       backgroundColor: bottomNavBarController.selectedIndex.value == 0
-          ? Theme.of(context).primaryColor
+          ? Theme.of(context).scaffoldBackgroundColor
           : Theme.of(context).scaffoldBackgroundColor,
       elevation: bottomNavBarController.selectedIndex.value == 0 ? 0 : 0,
       leadingWidth: 49.w,
@@ -64,7 +64,7 @@ class BottomNavBarScreen extends StatelessWidget {
                   path: Assets.icon.drawerMenu,
                   height: Dimensions.heightSize * 2,
                   width: Dimensions.widthSize * 2.8,
-                  color: CustomColor.whiteColor,
+                  color: CustomColor.primaryLightColor,
                 ),
               ),
             )
@@ -75,7 +75,7 @@ class BottomNavBarScreen extends StatelessWidget {
               child: TitleHeading4Widget(
                 text: Strings.appName,
                 fontWeight: FontWeight.w600,
-                color: CustomColor.whiteColor,
+                color: CustomColor.primaryLightColor,
                 fontSize: Dimensions.headingTextSize1 * 0.8,
               ),
             )
@@ -85,7 +85,7 @@ class BottomNavBarScreen extends StatelessWidget {
               fontWeight: FontWeight.w500,
               fontSize: Dimensions.headingTextSize1 * 0.8,
               color: Get.isDarkMode
-                  ? CustomColor.whiteColor
+                  ? CustomColor.primaryLightColor
                   : CustomColor.primaryLightTextColor,
             ),
       actions: [
@@ -101,7 +101,7 @@ class BottomNavBarScreen extends StatelessWidget {
                     path: Assets.icon.profile,
                     height: Dimensions.heightSize * 2,
                     width: Dimensions.widthSize * 2.8,
-                    color: CustomColor.whiteColor,
+                    color: CustomColor.primaryLightColor,
                   ),
                 ),
               )

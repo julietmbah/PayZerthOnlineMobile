@@ -8,23 +8,23 @@ import 'package:qrpay/merchantlib/utils/custom_color.dart';
 import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
-import '../../../controller/auth/login/otp_reset_controller.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/dimensions.dart';
-import '../../../utils/responsive_layout.dart';
-import '../../../utils/size.dart';
-import '../../../utils/strings.dart';
-import '../../../widgets/appbar/back_button.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/text_labels/title_heading2_widget.dart';
-import '../../../widgets/text_labels/title_heading4_widget.dart';
+import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/merchantlib/controller/auth/login/otp_reset_controller.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
+import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/merchantlib/utils/strings.dart';
+import 'package:qrpay/merchantlib/widgets/appbar/back_button.dart';
+import 'package:qrpay/merchantlib/widgets/buttons/primary_button.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart';
+import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class ResetOtpScreen extends StatelessWidget {
   ResetOtpScreen({Key? key}) : super(key: key);
   final controller = Get.put(ResetOtpController());
   final _otpFormKey = GlobalKey<FormState>();
-  final signInController = Get.put(SignInController());
+  final signInController = Get.put(MerchantSignInController());
 
   @override
   Widget build(BuildContext context) {

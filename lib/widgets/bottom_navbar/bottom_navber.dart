@@ -15,10 +15,14 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
     color: CustomColor.transparent,
     child: Container(
       height: Dimensions.heightSize * 5,
-      decoration: BoxDecoration(
-        color: CustomColor.primaryLightColor,
-        borderRadius: BorderRadius.circular(Dimensions.radius * 3.22),
+      margin: EdgeInsets.only(
+        left: Dimensions.marginSizeHorizontal * 0.7,
+        right: Dimensions.marginSizeHorizontal * 0.7,
+        bottom: Dimensions.marginSizeVertical * 0.2,
       ),
+      decoration: BoxDecoration(
+          color: CustomColor.primaryLightColor,
+          borderRadius: BorderRadius.circular(Dimensions.radius * 3.22)),
       child: Row(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

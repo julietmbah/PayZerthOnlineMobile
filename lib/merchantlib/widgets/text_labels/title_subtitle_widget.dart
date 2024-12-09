@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widget.dart';
 
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
+import 'package:qrpay/merchantlib/utils/custom_color.dart';
+import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'title_heading1_widget.dart';
 
 class TitleSubTitleWidget extends StatelessWidget {

@@ -1,9 +1,11 @@
+// ignore_for_file: deprecated_member_use, use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/controller/categories/deposit/deposti_controller.dart';
 
-import '../../../backend/utils/custom_loading_api.dart';
+import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../language/english.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/custom_color.dart';
@@ -22,10 +24,8 @@ class AddMoneyManualPaymentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
+      onPopInvoked: (value) {
+        Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: const AppBarWidget(text: Strings.preview),
@@ -69,17 +69,15 @@ class AddMoneyManualPaymentScreen extends StatelessWidget {
               title: Strings.payNow.tr,
               onPressed: () {
                 if (formKey.currentState!.validate()) {
-                  controller.manualPaymentProcess().then((value) {
-                    if (context.mounted) {
-                      StatusScreen.show(
-                        context: context,
-                        subTitle: Strings.yourmoneyDepositSuccess.tr,
-                        onPressed: () {
-                          Get.offAllNamed(Routes.bottomNavBarScreen);
-                        },
+                  controller.manualPaymentProcess().then(
+                        (value) => StatusScreen.show(
+                          context: context,
+                          subTitle: Strings.yourmoneyDepositSuccess.tr,
+                          onPressed: () {
+                            Get.offAllNamed(Routes.bottomNavBarScreen);
+                          },
+                        ),
                       );
-                    }
-                  });
                 }
               },
             )),

@@ -1,6 +1,6 @@
 // import 'package:qrpay/agentlib/utils/strings.dart';
 
-// import '../custom_assets/assets.gen.dart';
+// import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
 
 // class OnboardModel {
 //   final String image;

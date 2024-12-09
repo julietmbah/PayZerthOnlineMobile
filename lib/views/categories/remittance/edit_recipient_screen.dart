@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/utils/dimensions.dart';
@@ -238,10 +240,7 @@ class EditRecipientScreen extends StatelessWidget {
             if (formKey.currentState!.validate()) {
               controller.recipientUpdateApiProcess(context).then((value) {
                 allRecipientController.getAllRecipientData();
-
-                if (context.mounted) {
-                  Navigator.pop(context);
-                }
+                Navigator.pop(context);
               });
             }
           }),

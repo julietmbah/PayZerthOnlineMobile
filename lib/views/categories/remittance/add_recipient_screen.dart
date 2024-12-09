@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/utils/dimensions.dart';
@@ -47,7 +49,8 @@ class AddRecipientScreen extends StatelessWidget {
       child: ListView(
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(
-            horizontal: Dimensions.marginSizeHorizontal * 0.9),
+          horizontal: Dimensions.marginSizeHorizontal * 0.9,
+        ),
         children: [
           _transTypeWidget(),
           _countryWidget(),
@@ -122,10 +125,6 @@ class AddRecipientScreen extends StatelessWidget {
             controller.transactionTypeSelectedMethod.value = value!.labelName;
             controller.transactionTypeFieldName.value = value.fieldName;
             controller.transactionType = value;
-
-            // print(value.fieldName);
-
-            controller.changeCountry(value.fieldName);
           },
         ),
         verticalSpace(Dimensions.heightSize),
@@ -265,18 +264,14 @@ class AddRecipientScreen extends StatelessWidget {
           ),
         ),
         verticalSpace(Dimensions.heightSize * 0.5),
-        AbsorbPointer(
-          absorbing: controller.transactionTypeFieldName.value ==
-              'wallet-to-wallet-transfer',
-          child: ReceiverCountryDropDown(
-            selectMethod: controller.receiverCountrySelectedMethod,
-            itemsList: controller.receiverCountryList,
-            onChanged: (value) {
-              controller.receiverCountrySelectedMethod.value = value!.name;
-              controller.receiverCountry = value;
-              controller.numberCode.value = value.mobileCode;
-            },
-          ),
+        ReceiverCountryDropDown(
+          selectMethod: controller.receiverCountrySelectedMethod,
+          itemsList: controller.receiverCountryList,
+          onChanged: (value) {
+            controller.receiverCountrySelectedMethod.value = value!.name;
+            controller.receiverCountry = value;
+            controller.numberCode.value = value.mobileCode;
+          },
         ),
         verticalSpace(Dimensions.heightSize),
       ],
@@ -296,9 +291,7 @@ class AddRecipientScreen extends StatelessWidget {
                     controller.recipientStoreApiProcess(context).then(
                       (value) {
                         allRecipientController.getAllRecipientData();
-                        if (context.mounted) {
-                          Navigator.pop(context);
-                        }
+                        Navigator.pop(context);
                       },
                     );
                   }

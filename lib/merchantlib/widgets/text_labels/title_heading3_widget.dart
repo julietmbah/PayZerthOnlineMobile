@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../language/language_controller.dart';
-import '../../utils/custom_style.dart';
+import 'package:qrpay/merchantlib/language/language_controller.dart';
+import 'package:qrpay/merchantlib/utils/custom_style.dart';
 
 class TitleHeading3Widget extends StatelessWidget {
   const TitleHeading3Widget({
@@ -31,7 +31,7 @@ class TitleHeading3Widget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageController = Get.put(LanguageController());
+    final languageController = Get.put(MerchantLanguageController());
     return Obx(
       () => Opacity(
         opacity: opacity,

@@ -8,13 +8,9 @@ WithdrawFlutterWaveInsertModel withdrawFlutterWaveInsertModelFromJson(
         String str) =>
     WithdrawFlutterWaveInsertModel.fromJson(json.decode(str));
 
-String withdrawFlutterWaveInsertModelToJson(
-        WithdrawFlutterWaveInsertModel data) =>
-    json.encode(data.toJson());
-
 class WithdrawFlutterWaveInsertModel {
-  Message message;
-  Data data;
+  final Message message;
+  final Data data;
 
   WithdrawFlutterWaveInsertModel({
     required this.message,
@@ -26,20 +22,16 @@ class WithdrawFlutterWaveInsertModel {
         message: Message.fromJson(json["message"]),
         data: Data.fromJson(json["data"]),
       );
-
-  Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
-      };
 }
 
 class Data {
-  PaymentInformation paymentInformation;
-  String gatewayType;
-  String gatewayCurrencyName;
-  String alias;
-  String url;
-  String method;
+  final PaymentInformation paymentInformation;
+  final String gatewayType;
+  final String gatewayCurrencyName;
+  final String alias;
+  final String url;
+  final String method;
+  bool branchAvailable;
 
   Data({
     required this.paymentInformation,
@@ -48,6 +40,7 @@ class Data {
     required this.alias,
     required this.url,
     required this.method,
+    required this.branchAvailable,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -58,27 +51,19 @@ class Data {
         alias: json["alias"],
         url: json["url"],
         method: json["method"],
+        branchAvailable: json["branch_available"],
       );
-
-  Map<String, dynamic> toJson() => {
-        "payment_information": paymentInformation.toJson(),
-        "gateway_type": gatewayType,
-        "gateway_currency_name": gatewayCurrencyName,
-        "alias": alias,
-        "url": url,
-        "method": method,
-      };
 }
 
 class PaymentInformation {
-  String trx;
-  String gatewayCurrencyName;
-  String requestAmount;
-  String exchangeRate;
-  String conversionAmount;
-  String totalCharge;
-  String willGet;
-  String payable;
+  final String trx;
+  final String gatewayCurrencyName;
+  final String requestAmount;
+  final String exchangeRate;
+  final String conversionAmount;
+  final String totalCharge;
+  final String willGet;
+  final String payable;
 
   PaymentInformation({
     required this.trx,
@@ -116,7 +101,7 @@ class PaymentInformation {
 }
 
 class Message {
-  List<String> success;
+  final List<String> success;
 
   Message({
     required this.success,

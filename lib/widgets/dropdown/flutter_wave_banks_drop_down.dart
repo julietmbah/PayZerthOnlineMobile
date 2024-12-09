@@ -1,21 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/utils/size.dart';
 
 import '../../controller/categories/withdraw_controller/withdraw_controller.dart';
-import '../../language/english.dart';
 import '../../language/language_controller.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/custom_style.dart';
-import '../../utils/dimensions.dart';
-import '../text_labels/custom_title_heading_widget.dart';
-import '../text_labels/title_heading3_widget.dart';
+import '../../utils/basic_screen_imports.dart';
 
 class FlutterWaveBanksDropDown extends StatefulWidget {
-  const FlutterWaveBanksDropDown({
-    super.key,
-  });
+  const FlutterWaveBanksDropDown({super.key});
 
   @override
   State<FlutterWaveBanksDropDown> createState() =>
@@ -23,25 +13,94 @@ class FlutterWaveBanksDropDown extends StatefulWidget {
 }
 
 class _FlutterWaveBanksDropDownState extends State<FlutterWaveBanksDropDown> {
-  FocusNode? focusNode;
+  final FocusNode focusNode = FocusNode();
+  final controller = Get.put(WithdrawController());
 
   @override
   void initState() {
     super.initState();
-    focusNode = FocusNode();
   }
 
   @override
   void dispose() {
-    focusNode!.dispose();
+    focusNode.dispose();
     super.dispose();
   }
 
-  final controller = Get.put(WithdrawController());
+  void _openBankSearch() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => DraggableScrollableSheet(
+        maxChildSize: 0.9,
+        initialChildSize: 0.7,
+        minChildSize: 0.7,
+        builder: (context, scrollController) => Container(
+          padding: EdgeInsets.all(Dimensions.paddingSize * 0.7),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(Dimensions.radius * 2),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const BackButton(),
+                  horizontalSpace(Dimensions.widthSize * 6),
+                  const TitleHeading3Widget(
+                    text: Strings.selectBank,
+                  ),
+                ],
+              ),
+              PrimaryInputWidget(
+                controller: controller.bankNameSearchController,
+                hint: Get.find<LanguageController>()
+                    .getTranslation(Strings.search),
+                label: '',
+                prefixIcon: const Icon(Icons.search),
+                onChanged: (value) {
+                  controller.filterTransaction(value);
+                },
+                radius: Dimensions.radius,
+              ),
+              verticalSpace(Dimensions.heightSize * 0.7),
+              Expanded(
+                child: Obx(() {
+                  return ListView.builder(
+                    controller: scrollController,
+                    itemCount: controller.foundChapter.value.length,
+                    itemBuilder: (_, index) {
+                      var data = controller.foundChapter.value[index];
+                      return ListTile(
+                        title: TitleHeading4Widget(text: data.name),
+                        contentPadding: EdgeInsets.zero,
+                        onTap: () {
+                          controller.bankCode.value = data.code.toString();
+                          controller.bankNameController.text = data.name;
+                          controller.selectFlutterWaveBankId.value = data.id;
+                          controller.isSearchEnable.value = false;
+                          controller.getFlutterWaveBanksBranch();
+                          Navigator.pop(context);
+                        },
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomTitleHeadingWidget(
@@ -51,37 +110,11 @@ class _FlutterWaveBanksDropDownState extends State<FlutterWaveBanksDropDown> {
             color: CustomColor.primaryTextColor,
           ),
         ),
-        verticalSpace(7),
+        SizedBox(height: Dimensions.heightSize * 0.7),
         TextFormField(
-          readOnly: false,
-          textInputAction: TextInputAction.next,
           controller: controller.bankNameController,
-          onTap: () {
-            setState(() {
-              focusNode!.requestFocus();
-            });
-          },
-          onFieldSubmitted: (value) {
-            setState(() {
-              focusNode!.unfocus();
-            });
-          },
-          onChanged: (value) {
-            if (value == "") {
-              controller.isSearchEnable.value = false;
-            } else {
-              controller.isSearchEnable.value = true;
-              controller.filterTransaction(value);
-            }
-          },
-          focusNode: focusNode,
-          textAlign: TextAlign.left,
-          style: CustomStyle.darkHeading3TextStyle.copyWith(
-            color: CustomColor.primaryTextColor,
-          ),
-          keyboardType: TextInputType.text,
-          maxLines: 1,
-          cursorColor: CustomColor.primaryLightColor,
+          readOnly: true,
+          onTap: _openBankSearch,
           decoration: InputDecoration(
             hintText: Get.find<LanguageController>()
                 .getTranslation(Strings.enterBankName),
@@ -92,9 +125,6 @@ class _FlutterWaveBanksDropDownState extends State<FlutterWaveBanksDropDown> {
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
-              borderSide: const BorderSide(
-                color: CustomColor.transparent,
-              ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
@@ -112,80 +142,13 @@ class _FlutterWaveBanksDropDownState extends State<FlutterWaveBanksDropDown> {
               vertical: Dimensions.heightSize,
             ),
             suffixIcon: Icon(
-              focusNode!.hasFocus ? Icons.arrow_drop_up : Icons.arrow_drop_down,
+              Icons.arrow_drop_down,
               size: Dimensions.iconSizeLarge,
-              color: focusNode!.hasFocus ? CustomColor.primaryLightColor : null,
+              color: CustomColor.primaryLightColor,
             ),
           ),
         ),
-        verticalSpace(Dimensions.heightSize * 0.8),
-        Obx(
-          () {
-            return Visibility(
-              visible: controller.isSearchEnable.value,
-              child: SizedBox(
-                height: MediaQuery.sizeOf(context).height * 0.2,
-                child: Scrollbar(
-                  child: ListView.builder(
-                    itemCount: controller.foundChapter.value.length,
-                    itemBuilder: (_, index) {
-                      var data = controller.foundChapter.value[index];
-                      return controller.foundChapter.value.first.name ==
-                              Strings.noBankFound
-                          ? Container(
-                              alignment: Alignment.center,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: TitleHeading3Widget(
-                                      text: data.name,
-                                      textOverflow: TextOverflow.fade,
-                                      maxLines: 1,
-                                      color: CustomColor.redColor,
-                                      fontSize: Dimensions.headingTextSize6,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : InkWell(
-                              onTap: () {
-                                controller.isSearchEnable.value = false;
-                                controller.bankCode.value =
-                                    data.code.toString();
-                                controller.bankNameController.text = data.name;
-                                setState(() {
-                                  focusNode!.unfocus();
-                                });
-                              },
-                              child: Container(
-                                alignment: Alignment.center,
-                                padding: EdgeInsets.all(
-                                    Dimensions.paddingSize * 0.35),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Expanded(
-                                      child: TitleHeading3Widget(
-                                        text: data.name,
-                                        textOverflow: TextOverflow.fade,
-                                        maxLines: 1,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                    },
-                  ),
-                ),
-              ),
-            );
-          },
-        )
+        verticalSpace(Dimensions.heightSize)
       ],
     );
   }

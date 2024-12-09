@@ -9,47 +9,55 @@ import 'package:qrpay/agentlib/routes/routes.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 
-class PerfectMoney extends StatelessWidget {
-  PerfectMoney({super.key});
+class PaypalWebPaymentScreen extends StatelessWidget {
+  PaypalWebPaymentScreen({super.key});
 
   final controller = Get.put(DepositController());
 
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: true,
-      onPopInvoked: (value) {
-        if (!value) {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        }
-      },
-      child: Scaffold(
-        appBar: AppBarWidget(
-          homeButtonShow: false,
-          text: Strings.perfectMoney,
-          onTapLeading: () {
-            Get.offAllNamed(Routes.bottomNavBarScreen);
-          },
-        ),
-        body: Obx(
-          () => controller.isLoading
-              ? const CustomLoadingAPI()
-              : _bodyWidget(context),
-        ),
-      ),
+        canPop: true,
+        onPopInvokedWithResult: (isTrue,value)
+    {
+      Get.offAllNamed(Routes.bottomNavBarScreen);
+    },
+    child: Scaffold(
+    appBar: AppBarWidget(
+    homeButtonShow: false,
+    text: Strings.paypalPayment,
+    onTapAction: () {
+    Get.offAllNamed(Routes.bottomNavBarScreen);
+    },
+    onTapLeading: () {
+    Get.offAllNamed(Routes.bottomNavBarScreen);
+    },
+    ),
+    body: Obx(
+    () =>
+    controller.isLoading
+    ? const CustomLoadingAPI()
+        : _bodyWidget(context),
+    ),
+    ),
     );
   }
 
   _bodyWidget(BuildContext context) {
-    final data = controller.perfectMoneyModel.data;
-    var paymentUrl = data.url;
-
+    var paymentUrl = '';
+    final data = controller.addMoneyInsertPaypalModel.data.url;
+    for (int i = 0; i < data.length; i++) {
+      if (data[i].rel.contains('approve')) {
+        paymentUrl = data[i].href;
+      }
+    }
     return InAppWebView(
+      // initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
       initialUrlRequest: URLRequest(url: WebUri(paymentUrl)),
       onWebViewCreated: (InAppWebViewController controller) {},
       onProgressChanged: (InAppWebViewController controller, int progress) {},
       onLoadStop: (controller, url) {
-        if (url.toString().contains('/success/response/perfect-money')) {
+        if (url.toString().contains('success/response')) {
           StatusScreen.show(
             context: context,
             subTitle: Strings.yourMoneyAddedSucces.tr,

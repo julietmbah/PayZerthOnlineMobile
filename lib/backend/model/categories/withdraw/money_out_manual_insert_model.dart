@@ -33,7 +33,7 @@ class WithdrawManualInsertModel {
 
 class Data {
   Data({
-    required this.paymentInformations,
+    required this.paymentInformation,
     required this.gatewayType,
     required this.gatewayCurrencyName,
     required this.alias,
@@ -43,7 +43,7 @@ class Data {
     required this.method,
   });
 
-  PaymentInformations paymentInformations;
+  PaymentInformation paymentInformation;
   dynamic gatewayType;
   dynamic gatewayCurrencyName;
   dynamic alias;
@@ -53,8 +53,8 @@ class Data {
   dynamic method;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        paymentInformations:
-            PaymentInformations.fromJson(json["payment_informations"]),
+        paymentInformation:
+            PaymentInformation.fromJson(json["payment_information"]),
         gatewayType: json["gateway_type"] ?? "",
         gatewayCurrencyName: json["gateway_currency_name"] ?? "",
         alias: json["alias"] ?? "",
@@ -66,7 +66,7 @@ class Data {
       );
 
   Map<String, dynamic> toJson() => {
-        "payment_informations": paymentInformations.toJson(),
+        "payment_information": paymentInformation.toJson(),
         "gateway_type": gatewayType,
         "gateway_currency_name": gatewayCurrencyName,
         "alias": alias,
@@ -141,8 +141,8 @@ class Validation {
       };
 }
 
-class PaymentInformations {
-  PaymentInformations({
+class PaymentInformation {
+  PaymentInformation({
     required this.trx,
     required this.gatewayCurrencyName,
     required this.requestAmount,
@@ -160,8 +160,8 @@ class PaymentInformations {
   dynamic totalCharge;
   dynamic willGet;
 
-  factory PaymentInformations.fromJson(Map<String, dynamic> json) =>
-      PaymentInformations(
+  factory PaymentInformation.fromJson(Map<String, dynamic> json) =>
+      PaymentInformation(
         trx: json["trx"] ?? "",
         gatewayCurrencyName: json["gateway_currency_name"] ?? "",
         requestAmount: json["request_amount"] ?? "",
