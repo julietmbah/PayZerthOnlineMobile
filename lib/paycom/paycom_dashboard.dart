@@ -3,8 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/anew/account_transfer_screen.dart';
 import 'package:qrpay/backend/utils/no_data_widget.dart';
-import 'package:qrpay/holypay/controller/dashboard_controller.dart';
+import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
@@ -12,33 +13,39 @@ import 'package:qrpay/merchantlib/widgets/bottom_navbar/transaction_history_widg
 import 'package:qrpay/paycom/controller/paycomdashboard_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
+
+import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 
 import '../merchantlib/utils/strings.dart';
 
-class PaycomDashboard extends StatelessWidget {
+class PaycomDashboard extends StatefulWidget {
   PaycomDashboard({super.key});
 
-  final controller = Get.find<PayComDashboardController>();
+  @override
+  State<PaycomDashboard> createState() => _PaycomDashboardState();
+}
+
+class _PaycomDashboardState extends State<PaycomDashboard> {
+  final controller = Get.find<DashBoardController>();
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PayComDashboardController>(builder: (controller) {
-      return ResponsiveLayout(
-          mobileScaffold: Scaffold(
-      backgroundColor:  Color(0xff3629B7),
-        body: Stack(
-            children: [
-              _appBarWidget(context),
-          _bodyWidget(controller, context),
+    return ResponsiveLayout(
+        mobileScaffold: Scaffold(
+    backgroundColor:  Color(0xff3629B7),
+      body: Stack(
+          children: [
+            _appBarWidget(context),
+        _bodyWidget( context),
 
 
-        ]),
-      ));
-    });
+      ]),
+    ));
   }
 
-  _bodyWidget(PayComDashboardController controller, BuildContext context) {
+  _bodyWidget(BuildContext context) {
     return Container(
           height: 900,
           decoration: BoxDecoration(
@@ -46,7 +53,7 @@ class PaycomDashboard extends StatelessWidget {
               borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(30),
                   topRight: Radius.circular(30))),
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          padding: EdgeInsets.symmetric(horizontal: 16,),
           margin: EdgeInsets.only(top: 130),
           child: ListView(
             children: [
@@ -101,6 +108,9 @@ class PaycomDashboard extends StatelessWidget {
                           InkWell(
                               onTap: () {
                                 controller.setObscure();
+                                setState(() {
+
+                                });
                               },
                               child: Icon(Icons.remove_red_eye_outlined)),
                         ],
@@ -119,7 +129,7 @@ class PaycomDashboard extends StatelessWidget {
               ),
               _categoryGridWidget(context),
               Container(
-                height: 60,
+                height: 40,
                 child: Text(
                   'Google Ads', //TODO: replace wth actual ad
                   style: TextStyle(
@@ -143,14 +153,18 @@ class PaycomDashboard extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                         color: Color(0xff030319)),
                   ),
-                  Text(
+                  InkWell(
+                    onTap: () {
+                      Get.toNamed(Routes.transactionLogScreen);
+                    },
+                  child: Text(
                     'See More',
                     style: TextStyle(
                         fontFamily: 'DM Sans',
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         color: Color(0xff3629B7)),
-                  ),
+                  ),)
                 ],
               ),
               _transactionWidget(context),
@@ -183,10 +197,13 @@ class PaycomDashboard extends StatelessWidget {
             ),
           ),
           Spacer(),
-          Image.asset(
-           "assets/pcicon/Group.png",
-            width: 26,
-            height: 28,
+          InkWell(
+            onTap: () => Get.toNamed(Routes.notificationScreen),
+            child: Image.asset(
+             "assets/pcicon/Group.png",
+              width: 24,
+              height: 24,
+            ),
           )
         ],
       ),
@@ -202,7 +219,7 @@ class PaycomDashboard extends StatelessWidget {
             height: 24,
           ),
           SizedBox(
-            height: 370,
+            height: 300,
             child: GridView.count(
               crossAxisCount: 3,
               mainAxisSpacing: 16,
@@ -211,23 +228,144 @@ class PaycomDashboard extends StatelessWidget {
               physics: NeverScrollableScrollPhysics(),
               children: [
                 categoryItem('Transfer', 'assets/pcicon/sync-devices 1.png',
-                    () => Get.toNamed(Routes.billPayScreen)),
+                        ()  async {
+                          showModalBottomSheet(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return Padding(
+                                padding: EdgeInsets.only(
+                                  left: Dimensions.marginSizeHorizontal,
+                                  right: Dimensions.marginSizeVertical,
+                                ),
+                                child: Column(
+                                  mainAxisSize: mainMin,
+                                  children: [
+                                    Container(
+                                      width: Dimensions.widthSize * 4.5,
+                                      height: Dimensions.heightSize * 0.55,
+                                      margin: EdgeInsets.only(
+                                        top: Dimensions.heightSize,
+                                        bottom: Dimensions.heightSize * 1.5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(
+                                          Dimensions.radius,
+                                        ),
+                                        color: Colors.grey.shade400,
+                                      ),
+                                    ),
+                                    GridView.count(
+                                      padding: const EdgeInsets.only(),
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      scrollDirection: Axis.vertical,
+                                      crossAxisCount: 4,
+                                      crossAxisSpacing: 4.0,
+                                      mainAxisSpacing: 10.0,
+                                      childAspectRatio: 0.8,
+                                      shrinkWrap: true,
+                                      children: [
+                                        //send
+                                        CategoriesWidget(
+                                          onTap: () async {
+                                            //
+                                            Navigator.pop(
+                                                context); //Remove bottomsheet
+                                            Get.toNamed(
+                                                Routes.moneyTransferScreen);
+                                          },
+                                          icon: Assets.icon.send,
+                                          text: "Send Money",
+                                        ),
+                                        // bank transfer
+                                        CategoriesWidget(
+                                          onTap: () async {
+                                            Navigator.pop(
+                                                context); //Remove bottomsheet
+                                            Get.to(() =>
+                                                AccountTransferScreen());
+                                          },
+                                          icon: Assets.icon.transaction,
+                                          text: "Bank Tranfer",
+                                        ),
+                                      ],
+                                    ),
+                                    verticalSpace(Dimensions.heightSize)
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                        }),
                 categoryItem('Withdraw', 'assets/pcicon/credit-card-in 1.png',
-                    () => Get.toNamed(Routes.billPayScreen)),
+                    () => Get.toNamed(Routes.withdrawScreen)),
                 categoryItem('Accounts', 'assets/pcicon/credit-card 2.png',
-                    () => Get.toNamed(Routes.billPayScreen)),
+                    () => Get.toNamed(Routes.walletsScreen)),
                 categoryItem('Mobile TopUp', 'assets/pcicon/mobile-banking 2.png',
-                    () => Get.toNamed(Routes.billPayScreen)),
+                    () => Get.toNamed(Routes.mobileToUpScreen)),
                 categoryItem('Data', 'assets/pcicon/Vector.png',
                     () => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('Electricity', 'assets/pcicon/Vector1.png',
-                    () => Get.toNamed(Routes.mobileToUpScreen)),
+                    () => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('Betting', 'assets/pcicon/Vector (1).png',
                     () => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('Bill Payment', 'assets/pcicon/receipt-list-43 1.png',
                     () => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('More', 'assets/hpcon/Icon (7).png',
-                    () => Get.toNamed(Routes.billPayScreen))
+                    () async { showModalBottomSheet(
+                    context: context,
+                    builder: (BuildContext context) {
+                    return Padding(
+                    padding: EdgeInsets.only(
+                    left: Dimensions.marginSizeHorizontal,
+                    right: Dimensions.marginSizeVertical,
+                    ),
+                    child: Column(
+                    mainAxisSize: mainMin,
+                    children: [
+                    Container(
+                    width: Dimensions.widthSize * 4.5,
+                    height: Dimensions.heightSize * 0.55,
+                    margin: EdgeInsets.only(
+                    top: Dimensions.heightSize,
+                    bottom: Dimensions.heightSize * 1.5,
+                    ),
+                    decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(
+                    Dimensions.radius,
+                    ),
+                    color: Colors.grey.shade400,
+                    ),
+                    ),
+                    GridView.count(
+                    padding: const EdgeInsets.only(),
+                    physics: const NeverScrollableScrollPhysics(),
+                    scrollDirection: Axis.vertical,
+                    crossAxisCount: 4,
+                    crossAxisSpacing: 4.0,
+                    mainAxisSpacing: 10.0,
+                    childAspectRatio: 0.8,
+                    shrinkWrap: true,
+                    children: List.generate(
+                    controller.categoriesData.length - 7,
+                    (index) {
+                    final adjustedIndex = index + 7;
+                    return CategoriesWidget(
+                    onTap: controller
+                        .categoriesData[adjustedIndex].onTap,
+                    icon: controller
+                        .categoriesData[adjustedIndex].icon,
+                    text: controller
+                        .categoriesData[adjustedIndex].text,
+                    );
+                    },
+                    ),
+                    ),
+                    verticalSpace(Dimensions.heightSize)
+                    ],
+                    ),
+                    );
+                    });
+                    })
               ],
             ),
           )
@@ -270,33 +408,15 @@ class PaycomDashboard extends StatelessWidget {
   }
 
   _transactionWidget(BuildContext context) {
-    var data = controller.data; //.dashBoardModel.data.transactions;
+    var data = controller.dashBoardModel.data.transactions;
+
     return SizedBox(
       height: 200,
       child: data.isEmpty
           ? NoDataWidget(
               title: Strings.noTransaction.tr,
             )
-          : SizedBox(
-              height: 400,
-              child: ListView(
-                padding: EdgeInsets.symmetric(
-                    horizontal: Dimensions.paddingSize * 0.8),
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  CustomTitleHeadingWidget(
-                    text: Strings.recentTransactions,
-                    style: Get.isDarkMode
-                        ? CustomStyle.darkHeading3TextStyle.copyWith(
-                            fontSize: Dimensions.headingTextSize2,
-                            fontWeight: FontWeight.w600,
-                          )
-                        : CustomStyle.lightHeading3TextStyle.copyWith(
-                            fontSize: Dimensions.headingTextSize2,
-                            fontWeight: FontWeight.w600,
-                          ),
-                  ),
-                  verticalSpace(Dimensions.widthSize),
+          :
                   SizedBox(
                     height: MediaQuery.of(context).size.height,
                     child: ListView.builder(
@@ -316,9 +436,9 @@ class PaycomDashboard extends StatelessWidget {
                               DateFormat.MMM().format(data[index].dateTime!),
                         );
                       },
-                    ),
-                  )
-                ],
+                   // ),
+                 // )
+              //  ],
               ).customGlassWidget(),
             ),
     );

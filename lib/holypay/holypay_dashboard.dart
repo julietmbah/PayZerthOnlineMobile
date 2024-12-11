@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/anew/account_transfer_screen.dart';
 import 'package:qrpay/backend/utils/no_data_widget.dart';
+import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/holypay/controller/dashboard_controller.dart';
 import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
@@ -11,132 +14,216 @@ import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/merchantlib/widgets/bottom_navbar/transaction_history_widget.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
 import '../merchantlib/utils/strings.dart';
 
-class HolypayDashboard extends StatelessWidget {
+class HolypayDashboard extends StatefulWidget {
   HolypayDashboard({super.key});
 
-  final controller = Get.find<HolyPayDashboardController>();
+  @override
+  State<HolypayDashboard> createState() => _HolypayDashboardState();
+}
+
+class _HolypayDashboardState extends State<HolypayDashboard> {
+  final controller = Get.find<DashBoardController>();
 
   @override
   Widget build(BuildContext context) {
-        return ResponsiveLayout(
-            mobileScaffold: Scaffold(
-              body: Container(
-                color: Colors.white54,
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-                child: ListView(
-                    children: [
-                      _appBarWidget(context),
-                      SizedBox(height: 24,),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        return GetBuilder<DashBoardController>(
+          builder: (controller) {
+            return ResponsiveLayout(
+                mobileScaffold: Scaffold(
+                  body: Container(
+                    color: Colors.white54,
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+                    child: ListView(
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Hello Andrew,',
-                        style: TextStyle(
-                            fontFamily: 'DM Sans',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xff030319)
-                        ),),
-                      Text('Your available balance', //TODO: replace wth actual ad
-                        style: TextStyle(
-                            fontFamily: 'DM Sans',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            color: Color(0xff8f92a1)
-                        ),),
-                            ],
-                          ),
+                          _appBarWidget(context),
+                          SizedBox(height: 24,),
                           Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              InkWell(
-                                  onTap: (){
-                                    controller.setObscure();
-                                  },
-                                  child: Icon(Icons.remove_red_eye_outlined)),
-                              Text( controller.obscure ? "*****" : '₦ 15,901.50',
-                                style: TextStyle(
-                                    fontFamily: 'DM Sans',
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xff030319)
-                                ),),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Hello Andrew,',
+                            style: TextStyle(
+                                fontFamily: 'DM Sans',
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xff030319)
+                            ),),
+                          Text('Your available balance', //TODO: replace wth actual ad
+                            style: TextStyle(
+                                fontFamily: 'DM Sans',
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xff8f92a1)
+                            ),),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  InkWell(
+                                      onTap: (){
+                                        controller.setObscure();
+                                        setState(() {
+
+                                        });
+                                      },
+                                      child: Icon(Icons.remove_red_eye_outlined)),
+                                  Text( controller.obscure ? "*****" : '₦ 15,901.50',
+                                    style: TextStyle(
+                                        fontFamily: 'DM Sans',
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w700,
+                                        color: Color(0xff030319)
+                                    ),),
+                                ],
+                              ),
                             ],
                           ),
-                        ],
-                      ),
-                      SizedBox(height: 24,),
-                      Container(
-                        height: 84.h,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
-                            color: Color(0xff4cd080)
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            actionItem(
-                                'Transfer', "assets/hpcon/Icon.png",
-                            () => Get.toNamed(Routes.moneyTransferScreen)
+                          SizedBox(height: 24,),
+                          Container(
+                            height: 84.h,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                color: Color(0xff4cd080)
                             ),
-                            actionItem(
-                                'Top Up', 'assets/hpcon/Icon (1).png',
-                                () => Get.toNamed(Routes.addMoneyScreen)
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                actionItem(
+                                    'Transfer', "assets/hpcon/Icon.png",
+                                () async {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return Padding(
+                                        padding: EdgeInsets.only(
+                                          left: Dimensions.marginSizeHorizontal,
+                                          right: Dimensions.marginSizeVertical,
+                                        ),
+                                        child: Column(
+                                          mainAxisSize: mainMin,
+                                          children: [
+                                            Container(
+                                              width: Dimensions.widthSize * 4.5,
+                                              height: Dimensions.heightSize * 0.55,
+                                              margin: EdgeInsets.only(
+                                                top: Dimensions.heightSize,
+                                                bottom: Dimensions.heightSize * 1.5,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(
+                                                  Dimensions.radius,
+                                                ),
+                                                color: Colors.grey.shade400,
+                                              ),
+                                            ),
+                                            GridView.count(
+                                              padding: const EdgeInsets.only(),
+                                              physics: const NeverScrollableScrollPhysics(),
+                                              scrollDirection: Axis.vertical,
+                                              crossAxisCount: 4,
+                                              crossAxisSpacing: 4.0,
+                                              mainAxisSpacing: 10.0,
+                                              childAspectRatio: 0.8,
+                                              shrinkWrap: true,
+                                              children: [
+                                                //send
+                                                CategoriesWidget(
+                                                  onTap: () async {
+                                                    //
+                                                    Navigator.pop(
+                                                        context); //Remove bottomsheet
+                                                    Get.toNamed(
+                                                        Routes.moneyTransferScreen);
+                                                  },
+                                                  icon: Assets.icon.send,
+                                                  text: "Send Money",
+                                                ),
+                                                // bank transfer
+                                                CategoriesWidget(
+                                                  onTap: () async {
+                                                    Navigator.pop(
+                                                        context); //Remove bottomsheet
+                                                    Get.to(() =>
+                                                        AccountTransferScreen());
+                                                  },
+                                                  icon: Assets.icon.transaction,
+                                                  text: "Bank Tranfer",
+                                                ),
+                                              ],
+                                            ),
+                                            verticalSpace(Dimensions.heightSize)
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  );
+                                }
+                                ),
+                                actionItem(
+                                    'Top Up', 'assets/hpcon/Icon (1).png',
+                                    () => Get.toNamed(Routes.addMoneyScreen)
+                                ),
+                                actionItem(
+                                    'History', 'assets/hpcon/Icon (9).png',
+                                    (){Get.toNamed(Routes.transactionHistoryScreen);}
+                                ),
+                              ],
                             ),
-                            actionItem(
-                                'History', 'assets/hpcon/Icon (9).png',
-                                (){}
-                            ),
-                          ],
-                        ),
 
-                      ),
-                      _categoryGridWidget(context),
-                      Container(
-                        color: Colors.white,
-                        height: 60,
-                        child: Text('Google Ads', //TODO: replace wth actual ad
-                          style: TextStyle(
-                              fontFamily: 'DM Sans',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: Color(0xff030319)
-                          ),),
-                      ),
-                 Row(
-                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                   children: [
-                     Text('Recent Transactions',
-                       style: TextStyle(
-                           fontFamily: 'DM Sans',
-                           fontSize: 18,
-                           fontWeight: FontWeight.w700,
-                           color: Color(0xff030319)
-                       ),),
-                     Text('See More',
-                       style: TextStyle(
-                           fontFamily: 'DM Sans',
-                           fontSize: 14,
-                           fontWeight: FontWeight.w500,
-                           color: Color(0xff4CD080)
-                       ),),
-                   ],
-                 ),
-                  _transactionWidget(context),
-                    ]
+                          ),
+                          _categoryGridWidget(context),
+                          Container(
+                            color: Colors.white,
+                            height: 60,
+                            child: Text('Google Ads', //TODO: replace wth actual ad
+                              style: TextStyle(
+                                  fontFamily: 'DM Sans',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xff030319)
+                              ),),
+                          ),
+                     Row(
+                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                       children: [
+                         Text('Recent Transactions',
+                           style: TextStyle(
+                               fontFamily: 'DM Sans',
+                               fontSize: 18,
+                               fontWeight: FontWeight.w700,
+                               color: Color(0xff030319)
+                           ),),
+                         InkWell(
+                           onTap: () {
+                             Get.toNamed(Routes.transactionLogScreen);
+                           },
+                           child: Text('See More',
+                           style: TextStyle(
+                               fontFamily: 'DM Sans',
+                               fontSize: 14,
+                               fontWeight: FontWeight.w500,
+                               color: Color(0xff4CD080)
+                           ),),)
+                       ],
+                     ),
+                      _transactionWidget(context),
+                        ]
 
 
-                ),
-              ),
+                    ),
+                  ),
 
-            ));
+                ));
+          }
+        );
   }
 
   InkWell actionItem(String title, String image, Function action) {
@@ -159,7 +246,6 @@ class HolypayDashboard extends StatelessWidget {
     );
   }
 
-
   _appBarWidget(BuildContext context) {
     return
       Row(
@@ -167,7 +253,7 @@ class HolypayDashboard extends StatelessWidget {
         children: [
           Image.asset('assets/hpcon/3-trans 1.png', width: 94, height: 24),
           InkWell(
-            onTap: () => Get.toNamed(Routes.myWalletScreen),
+            onTap: () => Get.toNamed(Routes.walletsScreen),
               child: Container(
                 height: 40,
                 width: 107,
@@ -218,12 +304,144 @@ class HolypayDashboard extends StatelessWidget {
               children: [
                 categoryItem('Electricity', 'assets/hpcon/Icon (2).png',() => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('Data', 'assets/hpcon/Icon (0).png',() => Get.toNamed(Routes.billPayScreen)),
-                categoryItem('Gift Cards', 'assets/hpcon/Icon (3).png',() => Get.toNamed(Routes.billPayScreen)),
-                categoryItem('My Bank', 'assets/hpcon/bank.png',() => Get.toNamed(Routes.billPayScreen)),
+                categoryItem('Gift Cards', 'assets/hpcon/Icon (3).png',() => Get.toNamed(Routes.giftCardScreen)),
+                categoryItem('My Bank', 'assets/hpcon/bank.png',() async {
+                  showModalBottomSheet(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return Padding(
+                        padding: EdgeInsets.only(
+                          left: Dimensions.marginSizeHorizontal,
+                          right: Dimensions.marginSizeVertical,
+                        ),
+                        child: Column(
+                          mainAxisSize: mainMin,
+                          children: [
+                            Container(
+                              width: Dimensions.widthSize * 4.5,
+                              height: Dimensions.heightSize * 0.55,
+                              margin: EdgeInsets.only(
+                                top: Dimensions.heightSize,
+                                bottom: Dimensions.heightSize * 1.5,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(
+                                  Dimensions.radius,
+                                ),
+                                color: Colors.grey.shade400,
+                              ),
+                            ),
+                            GridView.count(
+                              padding: const EdgeInsets.only(),
+                              physics: const NeverScrollableScrollPhysics(),
+                              scrollDirection: Axis.vertical,
+                              crossAxisCount: 4,
+                              crossAxisSpacing: 4.0,
+                              mainAxisSpacing: 10.0,
+                              childAspectRatio: 0.8,
+                              shrinkWrap: true,
+                              children: [
+                                CategoriesWidget(
+                                  onTap: () async {
+                                    Navigator.pop(context); //Remove bottomsheet
+                                    Get.toNamed(Routes.bankAccount);
+                                  },
+                                  icon: Assets.icon.virtualCard,
+                                  text: "Naira Bank Account",
+                                ),
+                                CategoriesWidget(
+                                  onTap: () async {
+                                    Navigator.pop(context); //Remove bottomsheet
+                                    Get.toNamed(Routes.bankAccount);
+                                  },
+                                  icon: Assets.icon.fund,
+                                  text: "Dollar Bank Account",
+                                ),
+                                CategoriesWidget(
+                                  onTap: () async {
+                                    Navigator.pop(context); //Remove bottomsheet
+                                    // Fetch data from api
+                                    controller.categoriesData[6].onTap.call();
+                                  },
+                                  icon: Assets.icon.virtualCard,
+                                  text: "Naira Card",
+                                ),
+                                CategoriesWidget(
+                                  onTap: () async {
+                                    Navigator.pop(context); //Remove bottomsheet
+                                    // Fetch dollar card data from api
+                                    controller.categoriesData[6].onTap.call();
+                                  },
+                                  icon: Assets.icon.fund,
+                                  text: "Dollar Card",
+                                ),
+                              ],
+                            ),
+                            verticalSpace(Dimensions.heightSize)
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },),
                 categoryItem('Merchant', 'assets/hpcon/Icon (4).png',() => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('Airtime', 'assets/hpcon/Icon (5).png',() => Get.toNamed(Routes.mobileToUpScreen)),
                 categoryItem('Bill Pay', 'assets/hpcon/Icon (6).png', () => Get.toNamed(Routes.billPayScreen)),
-                categoryItem('More', 'assets/hpcon/Icon (7).png',() => Get.toNamed(Routes.billPayScreen)),
+                categoryItem('More', 'assets/hpcon/Icon (7).png',() async { showModalBottomSheet(
+    context: context,
+    builder: (BuildContext context) {
+      return Padding(
+        padding: EdgeInsets.only(
+          left: Dimensions.marginSizeHorizontal,
+          right: Dimensions.marginSizeVertical,
+        ),
+        child: Column(
+          mainAxisSize: mainMin,
+          children: [
+            Container(
+              width: Dimensions.widthSize * 4.5,
+              height: Dimensions.heightSize * 0.55,
+              margin: EdgeInsets.only(
+                top: Dimensions.heightSize,
+                bottom: Dimensions.heightSize * 1.5,
+              ),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(
+                  Dimensions.radius,
+                ),
+                color: Colors.grey.shade400,
+              ),
+            ),
+            GridView.count(
+              padding: const EdgeInsets.only(),
+              physics: const NeverScrollableScrollPhysics(),
+              scrollDirection: Axis.vertical,
+              crossAxisCount: 4,
+              crossAxisSpacing: 4.0,
+              mainAxisSpacing: 10.0,
+              childAspectRatio: 0.8,
+              shrinkWrap: true,
+              children: List.generate(
+                controller.categoriesData.length - 7,
+                    (index) {
+                  final adjustedIndex = index + 7;
+                  return CategoriesWidget(
+                    onTap: controller
+                        .categoriesData[adjustedIndex].onTap,
+                    icon: controller
+                        .categoriesData[adjustedIndex].icon,
+                    text: controller
+                        .categoriesData[adjustedIndex].text,
+                  );
+                },
+              ),
+            ),
+            verticalSpace(Dimensions.heightSize)
+          ],
+        ),
+      );
+    });
+                }),
 
               ],),
           )
@@ -260,58 +478,38 @@ class HolypayDashboard extends StatelessWidget {
   }
 
   _transactionWidget(BuildContext context) {
-    var data = controller.data;//.dashBoardModel.data.transactions;
+    var data = controller.dashBoardModel.data.transactions;
     return SizedBox(
       height: 200,
       child: data.isEmpty
           ? NoDataWidget(
         title: Strings.noTransaction.tr,
       )
-          : SizedBox(
-        height: 400,
-            child: ListView(
-                  padding:
-                  EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.8),
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: [
-            CustomTitleHeadingWidget(
-              text: Strings.recentTransactions,
-              style: Get.isDarkMode
-                  ? CustomStyle.darkHeading3TextStyle.copyWith(
-                fontSize: Dimensions.headingTextSize2,
-                fontWeight: FontWeight.w600,
-              )
-                  : CustomStyle.lightHeading3TextStyle.copyWith(
-                fontSize: Dimensions.headingTextSize2,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            verticalSpace(Dimensions.widthSize),
-            SizedBox(
-              height: MediaQuery
-                  .of(context)
-                  .size
-                  .height,
-              child: ListView.builder(
-                //controller: scrollController,
-                physics: const BouncingScrollPhysics(),
-                itemCount: data.length,
-                itemBuilder: (context, index) {
-                  return TransactionWidget(
-                    status: data[index].status!,
-                    amount: data[index].requestAmount!,
-                    payableAmount: data[index].payable!,
-                    title: data[index].transactionType!,
-                    dateText: DateFormat.d().format(data[index].dateTime!),
-                    transaction: data[index].trx!,
-                    monthText: DateFormat.MMM().format(data[index].dateTime!),
-                  );
-                },
-              ),
-            )
-                  ],
-                ).customGlassWidget(),
-          ),
+          :
+      SizedBox(
+        height: MediaQuery.of(context).size.height,
+        child: ListView.builder(
+          //controller: scrollController,
+          physics: const BouncingScrollPhysics(),
+          itemCount: data.length,
+          itemBuilder: (context, index) {
+            return TransactionWidget(
+              status: data[index].status!,
+              amount: data[index].requestAmount!,
+              payableAmount: data[index].payable!,
+              title: data[index].transactionType!,
+              dateText:
+              DateFormat.d().format(data[index].dateTime!),
+              transaction: data[index].trx!,
+              monthText:
+              DateFormat.MMM().format(data[index].dateTime!),
+            );
+          },
+          // ),
+          // )
+          //  ],
+        ).customGlassWidget(),
+      ),
     );
   }
 }

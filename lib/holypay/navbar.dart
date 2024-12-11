@@ -29,7 +29,9 @@ class HPBottomNavBarScreen extends StatelessWidget {
         bottomNavigationBar:
         buildHPBottomNavigationMenu(context,  hpBottomNavBarController),
         floatingActionButton: FloatingActionButton(
-          onPressed: () {  },
+          onPressed: () { 
+            Get.toNamed(Routes.qRCodeScreen);
+          },
           backgroundColor: Color(0xffFFAE58),
           shape: CircleBorder(),
           child: Container(

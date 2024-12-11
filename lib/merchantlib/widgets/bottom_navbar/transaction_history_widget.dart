@@ -11,7 +11,7 @@ import 'package:qrpay/merchantlib/utils/size.dart';
 import '../text_labels/title_heading5_widget.dart';
 
 class TransactionWidget extends StatelessWidget {
-  const TransactionWidget({
+ TransactionWidget({
     super.key,
     required this.amount,
     this.payableAmount = '',
@@ -26,9 +26,10 @@ class TransactionWidget extends StatelessWidget {
   final String title, monthText, dateText, amount, payableAmount, transaction;
   final String? status;
   final bool requestMoney;
-
+  final controller =  Get.put(MerchantLanguageController());
   @override
   Widget build(BuildContext context) {
+
     return Padding(
       padding: EdgeInsets.only(bottom: Dimensions.marginSizeVertical * 0.3),
       child: Container(
@@ -83,7 +84,7 @@ class TransactionWidget extends StatelessWidget {
                 mainAxisAlignment: mainCenter,
                 children: [
                   TitleHeading3Widget(
-                    text: Get.find<MerchantLanguageController>().getTranslation(
+                    text: Get.put(MerchantLanguageController()).getTranslation(
                       snakeCaseToCamelCase(title),
                     ),
                     fontSize: Dimensions.headingTextSize4,

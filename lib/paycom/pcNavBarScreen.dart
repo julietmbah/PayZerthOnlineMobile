@@ -46,7 +46,7 @@ color: Colors.white,
           children: [
             buildBottomNavigationBarItem('assets/pcicon/home (2) 1.png','Home', 0),
             buildBottomNavigationBarItem('assets/pcicon/Group 2.png','Scan', 1),
-            buildBottomNavigationBarItem('assets/pcicon/23.png','Chat', 2),
+            buildBottomNavigationBarItem('assets/hpcon/navIcon.png','History', 2),
             buildBottomNavigationBarItem('assets/pcicon/Vector2.png','More', 3),
           ]
           ),
@@ -84,7 +84,9 @@ color: Colors.white,
           ):
           InkWell(
           onTap: (){
+
             pcBottomNavBarController.selectedIndex.value = index;
+
           },
           child: Image.asset(icon, width: 24, height: 24, color: Color(0xff898989),),
         );

@@ -25,6 +25,14 @@ class DashBoardController extends GetxController {
   RxDouble rate = 0.0.obs;
   RxDouble limitMin = 0.0.obs;
   RxDouble limitMax = 0.0.obs;
+  bool obscure = true;
+
+
+  void setObscure(){
+    obscure = !obscure;
+    update();
+  }
+
 
   RxBool isFirst = true.obs;
   RxBool isLoggedIn = true.obs;
@@ -79,8 +87,9 @@ class DashBoardController extends GetxController {
 
       if (data.receiveMoney) {
         categoriesData.add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
-          Get.toNamed(Routes.moneyReceiveScreen);
-         // Get.toNamed(Routes.hpNavBarScreen);
+          //Get.toNamed(Routes.moneyReceiveScreen);
+      // Get.toNamed(Routes.hpNavBarScreen);
+          Get.toNamed(Routes.pcNavBarScreen);
         }));
       }
 
