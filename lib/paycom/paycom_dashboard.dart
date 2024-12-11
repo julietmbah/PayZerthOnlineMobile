@@ -28,7 +28,7 @@ class PaycomDashboard extends StatefulWidget {
 }
 
 class _PaycomDashboardState extends State<PaycomDashboard> {
-  final controller = Get.find<DashBoardController>();
+  final controller = Get.put(DashBoardController());
 
   @override
   Widget build(BuildContext context) {
@@ -409,7 +409,9 @@ class _PaycomDashboardState extends State<PaycomDashboard> {
 
   _transactionWidget(BuildContext context) {
     var data = controller.dashBoardModel.data.transactions;
+    setState(() {
 
+    });
     return SizedBox(
       height: 200,
       child: data.isEmpty
