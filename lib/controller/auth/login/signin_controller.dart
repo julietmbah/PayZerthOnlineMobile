@@ -116,7 +116,7 @@ class SignInController extends GetxController {
           LocalStorages.isLoginSuccess(isLoggedIn: true);
           LocalStorages.isLoggedIn();
           update();
-          Get.offAllNamed(Routes.bottomNavBarScreen);
+         Get.offAllNamed(Routes.bottomNavBarScreen);
         }
       }
 

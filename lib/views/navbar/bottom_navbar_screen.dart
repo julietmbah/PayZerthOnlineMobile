@@ -92,7 +92,7 @@ class BottomNavBarScreen extends StatelessWidget {
                     right: Dimensions.marginSizeHorizontal * 0.6),
                 child: GestureDetector(
                   onTap: () {
-                    Get.toNamed(Routes.profileScreen);
+                 Get.toNamed(Routes.profileScreen);
                   },
                   child: CustomImageWidget(
                     path: Assets.icon.profile,

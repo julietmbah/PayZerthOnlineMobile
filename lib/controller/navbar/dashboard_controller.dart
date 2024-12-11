@@ -72,13 +72,15 @@ class DashBoardController extends GetxController {
 
       if (data.sendMoney) {
         categoriesData.add(CategoriesModel(Assets.icon.send, Strings.send, () {
-          Get.toNamed(Routes.moneyTransferScreen);
+         Get.toNamed(Routes.moneyTransferScreen);
+
         }));
       }
 
       if (data.receiveMoney) {
         categoriesData.add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
           Get.toNamed(Routes.moneyReceiveScreen);
+         // Get.toNamed(Routes.hpNavBarScreen);
         }));
       }
 

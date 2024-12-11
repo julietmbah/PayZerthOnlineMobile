@@ -136,4 +136,12 @@ class Routes {
 
   //account
   static const String accountTransfer = '/accountTransfer';
+
+  //holypay
+  static const String holypayDashboard  = '/holypayDashboard';
+  static const String hpNavBarScreen = '/hpNavBarScreen';
+
+  //paycom
+  static const String paycomDashboard = '/paycomDashboard';
+  static const String pcNavBarScreen = '/pcNavBarScreen';
 }

@@ -143,4 +143,6 @@ flutter:
     - assets/logo/
     #    - assets/onboard/
     - assets/qr/
-    - lib\anew\download.png
+    - assets/hpcon/
+    - assets/pcicon/
+    - lib/anew/download.png

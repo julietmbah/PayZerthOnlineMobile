@@ -1,6 +1,10 @@
 import 'package:get/get.dart';
 import 'package:qrpay/anew/account_transfer_screen.dart';
+import 'package:qrpay/holypay/holypay_dashboard.dart';
+import 'package:qrpay/holypay/navbar.dart';
 import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/paycom/paycom_dashboard.dart';
+import 'package:qrpay/paycom/pcNavBarScreen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/views/auth/kyc_from/wait_for_approval_screen.dart';
 import 'package:qrpay/views/auth/login/otp_verification_screen.dart';
@@ -520,6 +524,22 @@ class RoutePageList {
     GetPage(
       name: Routes.paystackScreen,
       page: () => PaystackWebPaymentScreen(),
+    ),
+    GetPage(
+      name: Routes.holypayDashboard,
+      page: () => HolypayDashboard(),
+    ),
+    GetPage(
+      name: Routes.paycomDashboard,
+      page: () => PaycomDashboard(),
+    ),
+    GetPage(
+      name: Routes.hpNavBarScreen,
+      page: () => HPBottomNavBarScreen(),
+    ),
+    GetPage(
+      name: Routes.pcNavBarScreen,
+      page: () => PCBottomNavBarScreen(),
     ),
   ];
 }
