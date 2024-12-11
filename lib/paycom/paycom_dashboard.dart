@@ -9,7 +9,7 @@ import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
-import 'package:qrpay/merchantlib/widgets/bottom_navbar/transaction_history_widget.dart';
+import '../../widgets/bottom_navbar/transaction_history_widget.dart';
 import 'package:qrpay/paycom/controller/paycomdashboard_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
@@ -18,34 +18,31 @@ import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 
+import '../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../merchantlib/utils/strings.dart';
 
-class PaycomDashboard extends StatefulWidget {
-  PaycomDashboard({super.key});
-
-  @override
-  State<PaycomDashboard> createState() => _PaycomDashboardState();
-}
-
-class _PaycomDashboardState extends State<PaycomDashboard> {
-  final controller = Get.put(DashBoardController());
+class PaycomDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ResponsiveLayout(
-        mobileScaffold: Scaffold(
-    backgroundColor:  Color(0xff3629B7),
-      body: Stack(
-          children: [
-            _appBarWidget(context),
-        _bodyWidget( context),
+    return GetBuilder<DashBoardController>(
+      builder: (controller) {
+        return ResponsiveLayout(
+            mobileScaffold: Scaffold(
+        backgroundColor:  Color(0xff3629B7),
+          body: Stack(
+              children: [
+                _appBarWidget(context),
+            _bodyWidget( context, controller),
 
 
-      ]),
-    ));
+          ]),
+        ));
+      }
+    );
   }
 
-  _bodyWidget(BuildContext context) {
+  _bodyWidget(BuildContext context, DashBoardController controller) {
     return Container(
           height: 900,
           decoration: BoxDecoration(
@@ -108,9 +105,7 @@ class _PaycomDashboardState extends State<PaycomDashboard> {
                           InkWell(
                               onTap: () {
                                 controller.setObscure();
-                                setState(() {
 
-                                });
                               },
                               child: Icon(Icons.remove_red_eye_outlined)),
                         ],
@@ -127,7 +122,7 @@ class _PaycomDashboardState extends State<PaycomDashboard> {
                   ),
                 ],
               ),
-              _categoryGridWidget(context),
+              _categoryGridWidget(context, controller),
               Container(
                 height: 40,
                 child: Text(
@@ -167,7 +162,7 @@ class _PaycomDashboardState extends State<PaycomDashboard> {
                   ),)
                 ],
               ),
-              _transactionWidget(context),
+              _transactionWidget(context, controller),
             ],
           ),
         );
@@ -210,7 +205,7 @@ class _PaycomDashboardState extends State<PaycomDashboard> {
     );
   }
 
-  _categoryGridWidget(BuildContext context) {
+  _categoryGridWidget(BuildContext context,DashBoardController controller) {
     return SizedBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -407,42 +402,38 @@ class _PaycomDashboardState extends State<PaycomDashboard> {
     );
   }
 
-  _transactionWidget(BuildContext context) {
+  _transactionWidget(BuildContext context, DashBoardController controller) {
     var data = controller.dashBoardModel.data.transactions;
-    setState(() {
-
-    });
     return SizedBox(
       height: 200,
       child: data.isEmpty
           ? NoDataWidget(
               title: Strings.noTransaction.tr,
             )
-          :
-                  SizedBox(
-                    height: MediaQuery.of(context).size.height,
-                    child: ListView.builder(
-                      //controller: scrollController,
-                      physics: const BouncingScrollPhysics(),
-                      itemCount: data.length,
-                      itemBuilder: (context, index) {
-                        return TransactionWidget(
-                          status: data[index].status!,
-                          amount: data[index].requestAmount!,
-                          payableAmount: data[index].payable!,
-                          title: data[index].transactionType!,
-                          dateText:
-                              DateFormat.d().format(data[index].dateTime!),
-                          transaction: data[index].trx!,
-                          monthText:
-                              DateFormat.MMM().format(data[index].dateTime!),
-                        );
-                      },
-                   // ),
-                 // )
-              //  ],
-              ).customGlassWidget(),
-            ),
-    );
+          : SizedBox(
+                        height: MediaQuery.of(context).size.height,
+                        child: ListView.builder(
+                          //controller: scrollController,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: data.length,
+                          itemBuilder: (context, index) {
+                            return TransactionWidget(
+                              status: data[index].status!,
+                              amount: data[index].requestAmount!,
+                              payableAmount: data[index].payable!,
+                              title: data[index].transactionType!,
+                              dateText:
+                                  DateFormat.d().format(data[index].dateTime!),
+                              transaction: data[index].trx!,
+                              monthText:
+                                  DateFormat.MMM().format(data[index].dateTime!),
+                            );
+                          },
+                       // ),
+                                       // )
+                                    //  ],
+                                    ).customGlassWidget(),
+      ));
+
   }
 }

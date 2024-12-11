@@ -87,9 +87,9 @@ class DashBoardController extends GetxController {
 
       if (data.receiveMoney) {
         categoriesData.add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
-          //Get.toNamed(Routes.moneyReceiveScreen);
-       Get.toNamed(Routes.hpNavBarScreen);
-          //Get.toNamed(Routes.pcNavBarScreen);
+          Get.toNamed(Routes.moneyReceiveScreen);
+      // Get.toNamed(Routes.hpNavBarScreen);
+        //  Get.toNamed(Routes.pcNavBarScreen);
         }));
       }
 
