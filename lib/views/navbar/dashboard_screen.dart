@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import 'package:qrpay/anew/account_transfer_screen.dart';
+import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
@@ -297,7 +297,7 @@ class DashboardScreen extends StatelessWidget {
                                   Get.toNamed(Routes.moneyTransferScreen);
                                 },
                                 icon: Assets.icon.send,
-                                text: "Send Money",
+                                text: "Internal Fund Transfer",
                               ),
                               // bank transfer
                               CategoriesWidget(
@@ -306,7 +306,7 @@ class DashboardScreen extends StatelessWidget {
                                   Get.to(() => AccountTransferScreen());
                                 },
                                 icon: Assets.icon.transaction,
-                                text: "Bank Tranfer",
+                                text: "Bank Transfer (₦)",
                               ),
                             ],
                           ),

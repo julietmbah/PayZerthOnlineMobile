@@ -145,4 +145,4 @@ flutter:
     - assets/qr/
     - assets/hpcon/
     - assets/pcicon/
-    - lib/anew/download.png
+    - lib/ngn_bank_transfer/download.png

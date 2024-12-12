@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
-import 'package:qrpay/anew/account_transfer_screen.dart';
+import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/backend/utils/no_data_widget.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/utils/custom_style.dart';

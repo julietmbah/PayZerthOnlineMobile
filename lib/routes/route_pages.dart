@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:qrpay/anew/account_transfer_screen.dart';
+import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/holypay/holypay_dashboard.dart';
 import 'package:qrpay/holypay/navbar.dart';
 import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';

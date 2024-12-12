@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
-import 'package:qrpay/anew/send_screen.dart';
+import 'package:qrpay/ngn_bank_transfer/send_screen.dart';
 
 class AccountTransferScreen extends StatefulWidget {
   AccountTransferScreen({Key? key}) : super(key: key);

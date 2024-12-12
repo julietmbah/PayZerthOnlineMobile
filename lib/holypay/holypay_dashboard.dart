@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
-import 'package:qrpay/anew/account_transfer_screen.dart';
+import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/backend/utils/no_data_widget.dart';
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/holypay/controller/dashboard_controller.dart';
