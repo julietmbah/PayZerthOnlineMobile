@@ -10,7 +10,5 @@ class InitialScreenBindings extends Bindings {
   void dependencies() {
     Get.put(DashBoardController());
     Get.put(WalletsController());
-    Get.lazyPut(()=>HolyPayDashboardController());
-    Get.lazyPut(()=>PayComDashboardController());
   }
 }
