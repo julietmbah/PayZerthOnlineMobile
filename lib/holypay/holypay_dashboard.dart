@@ -23,7 +23,7 @@ import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 import '../merchantlib/utils/strings.dart';
 
 class HolypayDashboard extends StatelessWidget {
-  final controller = Get.put(DashBoardController());
+  final controller = Get.find<DashBoardController>();
   @override
   Widget build(BuildContext context) {
         return StreamBuilder<DashboardModel>(
