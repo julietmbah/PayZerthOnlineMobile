@@ -29,7 +29,13 @@ class PCBottomNavBarScreen extends StatelessWidget {
           () => Scaffold(
         bottomNavigationBar:
         buildPCBottomNavigationMenu(context,  pcBottomNavBarController),
-        body: pcBottomNavBarController
+        body: pcBottomNavBarController.selectedIndex.value == 2 ?
+        SingleChildScrollView(
+          child: Container(
+              height: 700,
+              child: pcBottomNavBarController
+                .page[pcBottomNavBarController.selectedIndex.value]
+        )) :  pcBottomNavBarController
             .page[pcBottomNavBarController.selectedIndex.value],
       ),
     );
@@ -91,6 +97,7 @@ color: Colors.white,
           child: Image.asset(icon, width: 24, height: 24, color: Color(0xff898989),),
         );
   }
+
 
 
 

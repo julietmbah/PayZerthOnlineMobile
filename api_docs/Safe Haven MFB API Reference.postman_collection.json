@@ -1,0 +1,966 @@
+{
+	"info": {
+		"_postman_id": "4f619df2-31f5-449b-85f8-a111e7b8d781",
+		"name": "Safe Haven MFB API Reference",
+		"description": "As a Safe Haven MFB customer, you can use our API to automate your business processes.\n\nFor example, you can create accounts, view balances, manage beneficiaries, and make transfers without manual effort in the WebUI interfaces. This saves time and reduces costs and errors.\n\nYou can get a Sandbox account to test your application before you push changes to production.\n\n[Sign Up for a Sandbox Account](https://online.sandbox.safehavenmfb.com)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31835621",
+		"_collection_link": "https://zerth-pay.postman.co/workspace/Zerth-Pay-Workspace~dc8b952e-0f7e-4e6b-8358-2c22e857d0c4/collection/34326903-4f619df2-31f5-449b-85f8-a111e7b8d781?action=share&source=collection_link&creator=31835621"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Exchange Client Credentials",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"eval(pm.environment.get('pmlib_code'));",
+									"",
+									"const baseUrl       = pm.environment.get(\"baseUrl\");",
+									"const clientId      = pm.environment.get(\"oAuth2ClientID\");",
+									"const privateKey    = pm.environment.get(\"oAuth2ClientPrivateKey\");",
+									"const iss           = pm.environment.get(\"oAuth2ClientAssertionIssuer\");",
+									"",
+									"const clientAssertionPayload = {",
+									"    \"iss\": iss,",
+									"    \"sub\": clientId,",
+									"    \"aud\": baseUrl",
+									"}",
+									"",
+									"const clientAssertion = pmlib.jwtSign(privateKey, clientAssertionPayload, {}, 600, \"RS256\");",
+									"",
+									"pm.environment.set(\"oAuth2ClientAssertion\", clientAssertion);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"oAuth2AccessToken\", jsonData.access_token);",
+									"postman.setEnvironmentVariable(\"oAuth2RefreshToken\", jsonData.refresh_token);",
+									"postman.setEnvironmentVariable(\"clientId\", jsonData.ibs_client_id);",
+									"postman.setEnvironmentVariable(\"userId\", jsonData.ibs_user_id);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "{{oAuth2ClientID}}",
+									"type": "text"
+								},
+								{
+									"key": "client_assertion_type",
+									"value": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+									"type": "text"
+								},
+								{
+									"key": "client_assertion",
+									"value": "{{oAuth2ClientAssertion}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/oauth2/token",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"oauth2",
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Access Token",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"eval(pm.environment.get('pmlib_code'));",
+									"",
+									"const baseUrl       = pm.environment.get(\"baseUrl\");",
+									"const clientId      = pm.environment.get(\"oAuth2ClientID\");",
+									"const privateKey    = pm.environment.get(\"oAuth2ClientPrivateKey\");",
+									"const iss           = pm.environment.get(\"oAuth2ClientAssertionIssuer\");",
+									"",
+									"const clientAssertionPayload = {",
+									"    \"iss\": iss,",
+									"    \"sub\": clientId,",
+									"    \"aud\": baseUrl",
+									"}",
+									"",
+									"const clientAssertion = pmlib.jwtSign(privateKey, clientAssertionPayload, {}, 600, \"RS256\");",
+									"",
+									"pm.environment.set(\"oAuth2ClientAssertion\", clientAssertion);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"oAuth2AccessToken\", jsonData.access_token);",
+									"postman.setEnvironmentVariable(\"clientId\", jsonData.ibs_client_id);",
+									"postman.setEnvironmentVariable(\"userId\", jsonData.ibs_user_id);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "refresh_token",
+									"type": "text"
+								},
+								{
+									"key": "refresh_token",
+									"value": "{{oAuth2RefreshToken}}",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "{{oAuth2ClientID}}",
+									"type": "text"
+								},
+								{
+									"key": "client_assertion_type",
+									"value": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+									"type": "text"
+								},
+								{
+									"key": "client_assertion",
+									"value": "{{oAuth2ClientAssertion}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/oauth2/token",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"oauth2",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Accounts",
+			"item": [
+				{
+					"name": "Create Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"accountType\": \"Savings\",\n    \"suffix\": \"House Rent\",\n    \"metadata\": {}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create SubAccount (Individual)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"phoneNumber\": \"+2348000000000\",\n    \"emailAddress\": \"john@doe.com\",\n    \"externalReference\": \"AC_12345\",\n    \"bvn\": \"22222222222\",\n    \"metadata\": {}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/subaccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"subaccount"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create SubAccount (Corporate)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"firstName\": \"Acme Inc\",\n    \"phoneNumber\": \"+2348000000000\",\n    \"emailAddress\": \"john@acme.inc\",\n    \"externalReference\": \"AC_12345\",\n    \"bvn\": \"22222222222\",\n    \"metadata\": {}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/subaccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"subaccount"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Virtual Account (Individual)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"phoneNumber\": \"+2348000000000\",\n    \"emailAddress\": \"john@doe.com\",\n    \"externalReference\": \"AC_12345\",\n    \"bvn\": \"22222222222\",\n    \"metadata\": {},\n    \"autoSweep\": true,\n    \"autoSweepDetails\": {\n        \"schedule\": \"Instant\",\n        \"accountNumber\": \"0111640841\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/subaccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"subaccount"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Virtual Account (Corporate)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"firstName\": \"Acme Inc\",\n    \"phoneNumber\": \"+2348000000000\",\n    \"emailAddress\": \"john@acme.inc\",\n    \"externalReference\": \"AC_12345\",\n    \"bvn\": \"22222222222\",\n    \"metadata\": {},\n    \"autoSweep\": true,\n    \"autoSweepDetails\": {\n        \"schedule\": \"Instant\",\n        \"accountNumber\": \"0111640841\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/subaccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"subaccount"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Accounts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/accounts?page=0&limit=25&isSubAccount=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "25",
+									"description": "Max 100"
+								},
+								{
+									"key": "isSubAccount",
+									"value": "false",
+									"description": "true || false"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/accounts/60d873158e848a3a4a09fabb",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"60d873158e848a3a4a09fabb"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Account",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"notificationSettings\": {\n        \"smsNotification\": true,\n        \"emailNotification\": true,\n        \"emailMonthlyStatement\": true,\n        \"smsMonthlyStatement\": true\n    }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/60d873158e848a3a4a09fabb",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"60d873158e848a3a4a09fabb"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account Statement",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/accounts/610c9ca079b680a8fd192418/statement?page=0&limit=25&fromDate=&toDate=&type=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"610c9ca079b680a8fd192418",
+								"statement"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0",
+									"description": "(Defaults to 0)"
+								},
+								{
+									"key": "limit",
+									"value": "25",
+									"description": "Max 100 (Defaults to 25)"
+								},
+								{
+									"key": "fromDate",
+									"value": "",
+									"description": "JS Date (Defaults to 1st Day of Month)"
+								},
+								{
+									"key": "toDate",
+									"value": "",
+									"description": "JS Date (Defaults to Last Day of Month)"
+								},
+								{
+									"key": "type",
+									"value": "",
+									"description": "Credit || Debit"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Accounts represent a store of funds, and have a list of transactions."
+		},
+		{
+			"name": "Transfers",
+			"item": [
+				{
+					"name": "Beneficiaries",
+					"item": [
+						{
+							"name": "Get Beneficiaries",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{oAuth2AccessToken}}",
+										"type": "text"
+									},
+									{
+										"key": "ClientID",
+										"value": "{{clientId}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/transfers/beneficiaries",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"transfers",
+										"beneficiaries"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Beneficiary",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{oAuth2AccessToken}}",
+										"type": "text"
+									},
+									{
+										"key": "ClientID",
+										"value": "{{clientId}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/transfers/beneficiaries/60f422338afe73000d132b69",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"transfers",
+										"beneficiaries",
+										"60f422338afe73000d132b69"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Bank List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/transfers/banks",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"transfers",
+								"banks"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Name Enquiry (Intra)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"bankCode\": \"999240\",\n    \"accountNumber\": \"0104695931\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/transfers/name-enquiry",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"transfers",
+								"name-enquiry"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Name Enquiry (NIP)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"bankCode\": \"999239\",\n    \"accountNumber\": \"1218850759\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/transfers/name-enquiry",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"transfers",
+								"name-enquiry"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer (Intra)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "/*\n    paymentReference: Optional\n*/\n{\n    \"nameEnquiryReference\": \"999240210824165216179017735887\",\n    \"debitAccountNumber\": \"0108083411\",\n    \"beneficiaryBankCode\": \"999240\",\n    \"beneficiaryAccountNumber\": \"0104695931\",\n    \"narration\": \"Test Transfer Narration 1.1\",\n    \"amount\": 1234.56,\n    \"saveBeneficiary\": false,\n    \"paymentReference\": \"123XYZ\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/transfers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"transfers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer (NIP)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "/*\n    paymentReference: Optional\n*/\n{\n    \"nameEnquiryReference\": \"999240210824165718491732633118\",\n    \"debitAccountNumber\": \"0108083411\",\n    \"beneficiaryBankCode\": \"999239\",\n    \"beneficiaryAccountNumber\": \"1218850759\",\n    \"narration\": \"Test Transfer\",\n    \"amount\": 1500.00,\n    \"saveBeneficiary\": false,\n    \"paymentReference\": \"123XYZ\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/transfers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"transfers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer TQS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"sessionId\": \"999240210824210932415577420239\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/transfers/tqs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"transfers",
+								"tqs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transfers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{oAuth2AccessToken}}",
+								"type": "text"
+							},
+							{
+								"key": "ClientID",
+								"value": "{{clientId}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/transfers?page=0&limit=25&fromDate=&toDate=&accountId=&type=&status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"transfers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0",
+									"description": "(Defaults to 0)"
+								},
+								{
+									"key": "limit",
+									"value": "25",
+									"description": "Max 100 (Defaults to 25)"
+								},
+								{
+									"key": "fromDate",
+									"value": "",
+									"description": "JS Date (Defaults to 1st Day of Month)"
+								},
+								{
+									"key": "toDate",
+									"value": "",
+									"description": "JS Date (Defaults to Last Day of Month)"
+								},
+								{
+									"key": "accountId",
+									"value": ""
+								},
+								{
+									"key": "type",
+									"value": "",
+									"description": "Inwards || Outwards"
+								},
+								{
+									"key": "status",
+									"value": "",
+									"description": "Created || Initiated || Processing || Completed || Canceled || Failed || Reversed"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "You can use transfers to move funds between your accounts or to any Nigerian bank account via NIP."
+		},
+		{
+			"name": "Webhooks",
+			"item": [
+				{
+					"name": "Transfer Notifications",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"transfer\",\n  \"data\": {\n    \"_id\": \"616f6ad6d5c1fb4ba1f00076\",\n    \"client\": \"61fbc386dab3430a31406018\",\n    \"account\": \"613bdab34c38b5140663001f\",\n    \"type\": \"Inwards\",\n    \"sessionId\": \"000004211020011401570815591371\",\n    \"nameEnquiryReference\": \"000004211020011401345232274414\",\n    \"paymentReference\": \"000004211020011401570815591371\",\n    \"mandateReference\": null,\n    \"isReversed\": false,\n    \"reversalReference\": null,\n    \"provider\": \"NIBSS\",\n    \"providerChannel\": \"NIP\",\n    \"providerChannelCode\": \"3\",\n    \"destinationInstitutionCode\": \"090286\",\n    \"creditAccountName\": \"JOHN DOE\",\n    \"creditAccountNumber\": \"1234567890\",\n    \"creditBankVerificationNumber\": null,\n    \"creditKYCLevel\": \"3\",\n    \"debitAccountName\": \"ACME LTD\",\n    \"debitAccountNumber\": \"0987654321\",\n    \"debitBankVerificationNumber\": null,\n    \"debitKYCLevel\": \"1\",\n    \"transactionLocation\": \"\",\n    \"narration\": \"MOB2/UTO/To JOHN DOE/Test Notification\",\n    \"amount\": 100,\n    \"fees\": 0,\n    \"vat\": 0,\n    \"stampDuty\": 0,\n    \"responseCode\": \"00\",\n    \"responseMessage\": \"Approved or completed successfully\",\n    \"status\": \"Completed\",\n    \"isDeleted\": false,\n    \"createdAt\": \"2021-10-20T01:14:04.054Z\",\n    \"updatedAt\": \"2021-10-20T01:15:10.954Z\",\n    \"__v\": 0,\n    \"approvedAt\": \"2021-10-20T01:15:10.954Z\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{webhookUrl}}",
+							"host": [
+								"{{webhookUrl}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

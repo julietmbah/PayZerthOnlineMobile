@@ -1,0 +1,1312 @@
+{
+	"info": {
+		"_postman_id": "807592b7-4157-4d22-96dd-903982189dbe",
+		"name": "Zerth",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31835621",
+		"_collection_link": "https://zerth-pay.postman.co/workspace/Zerth-Pay-Workspace~dc8b952e-0f7e-4e6b-8358-2c22e857d0c4/collection/34326903-807592b7-4157-4d22-96dd-903982189dbe?action=share&source=collection_link&creator=31835621"
+	},
+	"item": [
+		{
+			"name": "mobile-topup",
+			"item": [
+				{
+					"name": "Mobile topup info",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "omartins365@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "J@s08089810418",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/mobile-topup/info",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"mobile-topup",
+								"info"
+							]
+						},
+						"description": "_**IGNORE FOR NOW**_"
+					},
+					"response": []
+				},
+				{
+					"name": "Mobile topup pay",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "topup",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "currency",
+									"value": "naira",
+									"type": "text"
+								},
+								{
+									"key": "mobile_code",
+									"value": "234",
+									"type": "text"
+								},
+								{
+									"key": "mobile_number",
+									"value": "8089810418",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "2000",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/mobile-topup/confirmed",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"mobile-topup",
+								"confirmed"
+							]
+						},
+						"description": "_**IGNORE FOR NOW**_"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Bill Pay",
+			"item": [
+				{
+					"name": "Bill pay manual",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "topup",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "currency",
+									"value": "naira",
+									"type": "text"
+								},
+								{
+									"key": "mobile_code",
+									"value": "234",
+									"type": "text"
+								},
+								{
+									"key": "mobile_number",
+									"value": "8089810418",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "2000",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/confirmed",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"confirmed"
+							]
+						},
+						"description": "_**IGNORE FOR NOW**_"
+					},
+					"response": []
+				},
+				{
+					"name": "Automatic Bill Pay Reloadly",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "biller_item_type",
+									"value": "AUTOMATIC",
+									"type": "text"
+								},
+								{
+									"key": "bill_type",
+									"value": "7",
+									"type": "text"
+								},
+								{
+									"key": "bill_month",
+									"value": "May",
+									"type": "text"
+								},
+								{
+									"key": "bill_number",
+									"value": "8089810418",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "25015",
+									"type": "text"
+								},
+								{
+									"key": "currency",
+									"value": "USD",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/automatic-reload/pay",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"automatic-reload",
+								"pay"
+							]
+						},
+						"description": "_**IGNORE FOR NOW**_"
+					},
+					"response": []
+				},
+				{
+					"name": "Automatic Payscribe",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "biller_item_type",
+									"value": "AUTOMATIC",
+									"type": "text"
+								},
+								{
+									"key": "bill_type",
+									"value": "7",
+									"type": "text"
+								},
+								{
+									"key": "bill_month",
+									"value": "May",
+									"type": "text"
+								},
+								{
+									"key": "bill_number",
+									"value": "8089810418",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "2000",
+									"type": "text"
+								},
+								{
+									"key": "currency",
+									"value": "NGN",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/automatic-payscribe/pay",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"automatic-payscribe",
+								"pay"
+							]
+						},
+						"description": "_**IGNORE FOR NOW**_"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bill Types",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/info",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"info"
+							]
+						},
+						"description": "Get all the bill types provided by Our service"
+					},
+					"response": []
+				},
+				{
+					"name": "Automatic Bill Pay Payscribe",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "biller_item_type",
+									"value": "AUTOMATIC",
+									"type": "text"
+								},
+								{
+									"key": "bill_type",
+									"value": "7",
+									"type": "text"
+								},
+								{
+									"key": "bill_month",
+									"value": "May",
+									"type": "text"
+								},
+								{
+									"key": "bill_number",
+									"value": "8089810418",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "2000",
+									"type": "text"
+								},
+								{
+									"key": "currency",
+									"value": "NGN",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/automatic-payscribe/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"automatic-payscribe",
+								""
+							]
+						},
+						"description": "_**IGNORE FOR NOW**_"
+					},
+					"response": []
+				},
+				{
+					"name": "Select Bill Type",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "service",
+									"value": "61e9854bbce8e444a497663e",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/selectService",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"selectService"
+							]
+						},
+						"description": "**Select the type of bill payment you wan - airtime, data, tv, utility**"
+					},
+					"response": []
+				},
+				{
+					"name": "Select Data Bundle",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "serviceCategoryId",
+									"value": "61e989f20e69308aa37a7a9f",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/data/select-bundle",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"data",
+								"select-bundle"
+							]
+						},
+						"description": "**To select a databundle after inputing the network provider as serviceCategoryId**"
+					},
+					"response": []
+				},
+				{
+					"name": "Purchase Data Bundle",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "serviceCategoryId",
+									"value": "61e98a4dbce8e444a4976651",
+									"type": "text"
+								},
+								{
+									"key": "bundleCode",
+									"value": "200MB",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "200",
+									"type": "text"
+								},
+								{
+									"key": "phoneNumber",
+									"value": "08089810418",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/data/purchase-bundle",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"data",
+								"purchase-bundle"
+							]
+						},
+						"description": "**Purchase Data Bundle**"
+					},
+					"response": []
+				},
+				{
+					"name": "Purchase Airtime",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "serviceCategoryId",
+									"value": "61e988830e69308aa37a7a99",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "100",
+									"type": "text"
+								},
+								{
+									"key": "phoneNumber",
+									"value": "08089810418",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/airtime/purchase-airtime",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"airtime",
+								"purchase-airtime"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Meter Number",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "serviceCategoryId",
+									"value": "61e98d28ab69182f326e6dc2",
+									"type": "text"
+								},
+								{
+									"key": "meterNumber",
+									"value": "610124001395795",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/electricity/verify-meter-number",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"electricity",
+								"verify-meter-number"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pay Utility",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "serviceCategoryId",
+									"value": "61e98d28ab69182f326e6dc2",
+									"type": "text"
+								},
+								{
+									"key": "meterNumber",
+									"value": "610124001395795",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "201",
+									"type": "text"
+								},
+								{
+									"key": "vendType",
+									"value": "PREPAID",
+									"type": "text"
+								},
+								{
+									"key": "bill_number",
+									"value": "89746521546",
+									"type": "text"
+								},
+								{
+									"key": "bill_month",
+									"value": "Jan",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/electricity/pay-utility",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"electricity",
+								"pay-utility"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify CardNumber",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "serviceCategoryId",
+									"value": "61e98b3562d9b6a917f9302a",
+									"type": "text"
+								},
+								{
+									"key": "cardNumber",
+									"value": "8214869563",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/tv/verify-card-number",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"tv",
+								"verify-card-number"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Suscribe TV",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "serviceCategoryId",
+									"value": "61e98b3562d9b6a917f9302a",
+									"type": "text"
+								},
+								{
+									"key": "bundleCode",
+									"value": "NLTESE36",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "3600",
+									"type": "text"
+								},
+								{
+									"key": "cardNumber",
+									"value": "8214869563",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/tv/suscribe-tv-bundle",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"tv",
+								"suscribe-tv-bundle"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Virtual Account",
+			"item": [
+				{
+					"name": "Get",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "omartins365@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "J@s08089810418",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/virtual-account",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"virtual-account"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Virtual Account",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "account_currency",
+									"value": "USD",
+									"type": "text"
+								},
+								{
+									"key": "account_type",
+									"value": "Current",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/virtual-account/create",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"virtual-account",
+								"create"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Send Money",
+			"item": [
+				{
+					"name": "Transfer Money",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "bank",
+									"value": "999240",
+									"type": "text"
+								},
+								{
+									"key": "account_number",
+									"value": "8026496586",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "500",
+									"type": "text"
+								},
+								{
+									"key": "remark",
+									"value": "Money transfer from api endpoint",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/send-money/transfer-safe-haven",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"send-money",
+								"transfer-safe-haven"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Bank",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/send-money/info",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"send-money",
+								"info"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{userToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "email",
+							"value": "omartins365@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "J@s08089810418",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/user/dashboard",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"user",
+						"dashboard"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// pm.environment.set(\"userToken\", clientAssertion);\r",
+							"var jsonData = JSON.parse(responseBody);\r",
+							"pm.environment.set(\"userToken\", jsonData.data.token);\r",
+							"console.log(jsonData)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "email",
+							"value": "omartins365@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "J@s08089810418",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/user/login",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"user",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Token and ibs_client_id",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "f8d15bd91f9a8f52281d13ed0d04548f",
+							"type": "text"
+						},
+						{
+							"key": "client_assertion",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwYXl6ZXJ0aC5vbmxpbmUiLCJzdWIiOiJmOGQxNWJkOTFmOWE4ZjUyMjgxZDEzZWQwZDA0NTQ4ZiIsImF1ZCI6Imh0dHBzOi8vYXBpLnNhbmRib3guc2FmZWhhdmVubWZiLmNvbSIsImlhdCI6MTczMjI5MDA1MCwiZXhwIjoxNzM0ODgxOTA0fQ.HGMr4lIjrdh_Fy7T_hzugwezK56HPPJ2Gymv0DMjUg0YA-12mkUcQBNt6CGG-BQwqrMqWThpMItoQwcnpDpYRNGTBxUIkdJlUh271f3t1w2xbcCAOMzpK8pogFwSmVKfmCM6BeWh-VYaOUe5OKCxBKA3a-ZlC1yaAB-uCSoFWxA",
+							"type": "text"
+						},
+						{
+							"key": "client_assertion_type",
+							"value": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://api.sandbox.safehavenmfb.com/oauth2/token",
+					"protocol": "https",
+					"host": [
+						"api",
+						"sandbox",
+						"safehavenmfb",
+						"com"
+					],
+					"path": [
+						"oauth2",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get VAS",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2FwaS5zYW5kYm94LnNhZmVoYXZlbm1mYi5jb20iLCJzdWIiOiJmOGQxNWJkOTFmOWE4ZjUyMjgxZDEzZWQwZDA0NTQ4ZiIsImF1ZCI6InBheXplcnRoLm9ubGluZSIsImp0aSI6ImJiNjhiYjRmYzk3OGQ1MzY1OTY3NTA4NWExM2I4ZjVkIiwiZ3JhbnRfdHlwZSI6ImFjY2Vzc190b2tlbiIsInNjb3BlcyI6WyJSRUFEIiwiV1JJVEUiLCJQQVkiXSwiaWJzX2NsaWVudF9pZCI6IjY3M2YyMjVjZTk5NGJhMDAyNGNjZWQ2ZSIsImlic191c2VyX2lkIjoiNjczZjIxZGZlOTk0YmEwMDI0Y2NlY2Q4IiwiaWF0IjoxNzMyMjk1Mzg0LCJleHAiOjE3MzIyOTc3ODR9.2gct_kcvnq26hLksD9ZK495E7c50GJzidQUwDqnowpIv5SeGPPvV8C6JUk3a38Mz-mNxbR1i2G0fgztrSzvtivqrO9IB6mt7S6ULf7hicXuZQOwd6vW1l3SBrfTsTnpT6X9Qvy0OllUJ5S16D9-HWwe2Geep0mG7vNi8S_z61KQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "ClientID",
+						"value": "673f225ce994ba0024cced6e",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.sandbox.safehavenmfb.com/vas/services",
+					"protocol": "https",
+					"host": [
+						"api",
+						"sandbox",
+						"safehavenmfb",
+						"com"
+					],
+					"path": [
+						"vas",
+						"services"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "userToken",
+			"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzIiwianRpIjoiYjRkZTdjNmMxYTY5MjhhNGU3ZTFmYWZlZDYyOTEwNDAwYzQzOGIzZWRiZTFhZDVkZGQ1ZDY2NWE3NTJlZmZlODA1ZWJlNDAyYmExMTk1MjMiLCJpYXQiOjE3MzE5MzcxMzYuNTI1ODEyLCJuYmYiOjE3MzE5MzcxMzYuNTI1ODM3LCJleHAiOjE3NjM0NzMxMzUuMTUxNTQ5LCJzdWIiOiIyIiwic2NvcGVzIjpbXX0.xnwLZt46ZFVDtSNUN4nN9EBDRV8kMEYyiRcBqaMHA2_M6EbGXXVIdXF-Mu3F2NroCUAoIE2ks7o2OCV3Ebwn2KEwdR66j5GF6EV5lJfbEKfxohO5Sk5s4Lk5oN-Ai9ji-jEfb9cPwH0F2C-u2ODYdKKfY5ahshsm8gTYoVJ62Am1IE_ByGbaPdH8EqMJmSKNXAmXozShyx_kBroi3a6qZKzNkfG7Gjy7km9jVJL2YiqpIYfJVccN1CsQfBXwDlhuoMqo8bcGXNWV6yYiNWFsSLrOl2vTr8a_Zll8pKvhrJboNIoRdYYz19ipDFNXimBb4ffohzpXXiJMsxUq9ezwyE9_cEDq3bNpFbrYbRnqFE5b4MSIWpLWSlR53ppv3ABbrIk_qEjyQmOpMuBG1-oGDuYNqJqxNT2yFT6UsOpzrJQPwLjgsa0IiuFVBGmwTeRfyeKYnmPRXzlonXH2klHzJKTvzhRZWWxnwgKNxCjZbOZizFHFgcE6b5hfCFWaRfVkdXT0M4AtOMEc5fsdQIF8VA3IRCDrmYBS0EsUpaqm0dcoCsTyXENFZgwJVqbehjhEBlPjn5knWbAWjiKHP8i8Twa11CDd_gLBt49p6d6dw6dogFN3XUtG0aKjV17A_uI7Gf8ut-8Qpq2QfhESPfL4rwwVcuUW-wLyyC0-WgkpEqk"
+		}
+	]
+}

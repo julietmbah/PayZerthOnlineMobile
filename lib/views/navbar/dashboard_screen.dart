@@ -6,7 +6,6 @@ import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
-import 'package:qrpay/widgets/admob/interstitial_ad_widget.dart';
 import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 

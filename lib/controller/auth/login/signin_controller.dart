@@ -116,9 +116,10 @@ class SignInController extends GetxController {
           LocalStorages.isLoginSuccess(isLoggedIn: true);
           LocalStorages.isLoggedIn();
           update();
+          print('::::::::::::::::::Here HERE HERE!!!!!!!!!!');
          Get.offAllNamed(Routes.bottomNavBarScreen);
-        //  Get.offAllNamed(Routes.hpNavBarScreen);
-        //  Get.offAllNamed(Routes.pcNavBarScreen);
+         //Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
+        //  Get.offAllNamed(Routes.pcNavBarScreen); // To swtch to paycom
         }
       }
 

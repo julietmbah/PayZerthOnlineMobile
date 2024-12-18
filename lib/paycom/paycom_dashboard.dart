@@ -3,12 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
+import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/backend/utils/no_data_widget.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
+import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import '../../widgets/bottom_navbar/transaction_history_widget.dart';
 import 'package:qrpay/paycom/controller/paycomdashboard_controller.dart';
 import 'package:qrpay/routes/routes.dart';
@@ -22,23 +24,38 @@ import '../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../merchantlib/utils/strings.dart';
 
 class PaycomDashboard extends StatelessWidget {
+  final controller = Get.put(DashBoardController());
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DashBoardController>(
-      builder: (controller) {
-        return ResponsiveLayout(
-            mobileScaffold: Scaffold(
-        backgroundColor:  Color(0xff3629B7),
-          body: Stack(
-              children: [
-                _appBarWidget(context),
-            _bodyWidget( context, controller),
+
+    return StreamBuilder<DashboardModel>(
+        stream: controller.getDashboardDataStream(),
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text(Strings.somethingWentWrong));
+          }
+          if (snapshot.hasData) {
+            return GetBuilder<DashBoardController>(
+                builder: (controller) {
+                  return ResponsiveLayout(
+                      mobileScaffold: Scaffold(
+                        backgroundColor: Color(0xff3629B7),
+                        body: Stack(
+                            children: [
+                              _appBarWidget(context),
+                              _bodyWidget(context, controller),
 
 
-          ]),
-        ));
-      }
+                            ]),
+                      ));
+                }
+            );
+          }
+          return const Align(
+              alignment: Alignment.center,
+              child: CustomLoadingAPI());
+        }
     );
   }
 
@@ -58,7 +75,8 @@ class PaycomDashboard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   InkWell(
-                    onTap: () => Get.toNamed(Routes.myWalletScreen),
+                    // onTap: () => Get.toNamed(Routes.myWalletScreen), //walletsScreen
+                    onTap: () => Get.toNamed(Routes.walletsScreen), //walletsScreen
                     child: Container(
                       height: 40,
                       width: 121,
@@ -95,7 +113,7 @@ class PaycomDashboard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            controller.obscure ? "*****" : '₦ 15,901.50 ',
+                            controller.obscure ? "**********" : '₦ 15,901.50 ',
                             style: TextStyle(
                                 fontFamily: 'DM Sans',
                                 fontSize: 15,
@@ -114,7 +132,7 @@ class PaycomDashboard extends StatelessWidget {
                         'Your available balance',
                         style: TextStyle(
                             fontFamily: 'DM Sans',
-                            fontSize: 14,
+                            fontSize: 12,
                             fontWeight: FontWeight.w400,
                             color: Color(0xff8f92a1)),
                       ),
@@ -123,17 +141,10 @@ class PaycomDashboard extends StatelessWidget {
                 ],
               ),
               _categoryGridWidget(context, controller),
-              Container(
-                height: 40,
-                child: Text(
-                  'Google Ads', //TODO: replace wth actual ad
-                  style: TextStyle(
-                      fontFamily: 'DM Sans',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0xff030319)),
-                ),
+              SizedBox(
+                height: 6,
               ),
+              const BannerAdWidget(),
               SizedBox(
                 height: 24,
               ),
@@ -269,7 +280,7 @@ class PaycomDashboard extends StatelessWidget {
                                                 Routes.moneyTransferScreen);
                                           },
                                           icon: Assets.icon.send,
-                                          text: "Send Money",
+                                          text: "Internal Fund Transfer",
                                         ),
                                         // bank transfer
                                         CategoriesWidget(
@@ -280,7 +291,7 @@ class PaycomDashboard extends StatelessWidget {
                                                 AccountTransferScreen());
                                           },
                                           icon: Assets.icon.transaction,
-                                          text: "Bank Tranfer",
+                                          text: "Bank Transfer (₦)",
                                         ),
                                       ],
                                     ),
