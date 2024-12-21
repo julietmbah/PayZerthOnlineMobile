@@ -84,13 +84,13 @@ class ApiServices {
       Map<String, dynamic>? mapResponse;
 
       if (method == 'POST') {
-        mapResponse = await ApiMethod(isBasic: isBasic).post(
+        mapResponse = await ApiMethod(isBasic: isBasic, isSafe: false).post(
           apiEndpoint,
           body ?? {},
           code: statusCode,
         );
       } else if (method == 'GET') {
-        mapResponse = await ApiMethod(isBasic: isBasic).get(
+        mapResponse = await ApiMethod(isBasic: isBasic, isSafe: false).get(
           apiEndpoint,
           showResult: showResult,
         );
@@ -114,7 +114,7 @@ class ApiServices {
   static Future<AppSettingsModel?> appSettingsApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).get(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).get(
         ApiEndpoint.appSettingsURL,
         showResult: true,
       );
@@ -135,7 +135,7 @@ class ApiServices {
   static Future<LoginModel?> loginApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).post(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).post(
         ApiEndpoint.loginURL,
         body,
         code: 200,
@@ -157,7 +157,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> logOut() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.logOutURL,
         code: 200,
       );
@@ -177,7 +177,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> sendOTPEmailApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.sendOTPEmailURL,
         body,
         code: 200,
@@ -199,7 +199,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> verifyEmailApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.verifyEmailURL,
         body,
         code: 200,
@@ -221,7 +221,7 @@ class ApiServices {
   static Future<CheckRegisterUserModel?> checkRegisterApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).post(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).post(
         ApiEndpoint.checkRegisterURL,
         body,
         code: 200,
@@ -245,7 +245,7 @@ class ApiServices {
   static Future<ResetPasswordModel?> resetPasswordApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).post(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).post(
         ApiEndpoint.resetPasswordURL,
         body,
         code: 200,
@@ -270,7 +270,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> sendRegisterOTPEmailApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).post(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).post(
         ApiEndpoint.sendRegisterEmailOTPURL,
         body,
         code: 200,
@@ -292,7 +292,7 @@ class ApiServices {
   static Future<CheckUserModel?> checkUserApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).post(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).post(
         ApiEndpoint.checkingUserURL,
         body,
         code: 200,
@@ -314,7 +314,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> verifyRegisterEmailApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).post(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).post(
         ApiEndpoint.verifyRegisterEmailOTPURL,
         body,
         code: 200,
@@ -336,7 +336,7 @@ class ApiServices {
   static Future<BasicDataModel?> basicData() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).get(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).get(
         ApiEndpoint.basicDataURL,
         code: 200,
       );
@@ -361,7 +361,7 @@ class ApiServices {
   }) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).multipartMultiFile(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).multipartMultiFile(
         ApiEndpoint.registerURL,
         body,
         showResult: true,
@@ -387,7 +387,7 @@ class ApiServices {
   static Future<DashboardModel?> dashboardApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(ApiEndpoint.dashboardURL, code: 200, isNotStream: false);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(ApiEndpoint.dashboardURL, code: 200, isNotStream: false);
       if (mapResponse != null) {
         DashboardModel dashboardModel = DashboardModel.fromJson(mapResponse);
 
@@ -398,14 +398,15 @@ class ApiServices {
       CustomSnackBar.error('Something went Wrong! in Dashboard Api');
       return null;
     }
-    return null;
+    print("::::::::::DSF::::${DashboardModel.fromJson(mapResponse!)}");
+    return DashboardModel.fromJson(mapResponse);
   }
 
   /// get notification process
   static Future<NotificationModel?> getNotificationAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.notificationsURL,
         code: 200,
         showResult: false,
@@ -428,7 +429,7 @@ class ApiServices {
   static Future<ProfileModel?> profileAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.dashboardURL,
         code: 200,
       );
@@ -451,7 +452,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> updateProfileWithoutImageApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.updateProfileApi,
         body,
         code: 200,
@@ -475,7 +476,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> updateProfileWithImageApi({required Map<String, String> body, required String filepath}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).multipart(ApiEndpoint.updateProfileApi, body, filepath, 'image', code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).multipart(ApiEndpoint.updateProfileApi, body, filepath, 'image', code: 200);
 
       if (mapResponse != null) {
         CommonSuccessModel profileUpdateModel = CommonSuccessModel.fromJson(mapResponse);
@@ -497,7 +498,7 @@ class ApiServices {
   static Future<AddMoneyPaymentGatewayModel?> addMoneyPaymentGatewayAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.addMoneyInfoURL,
         code: 200,
         showResult: false,
@@ -519,7 +520,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> passwordUpdateApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.passwordUpdate, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.passwordUpdate, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
 
@@ -538,7 +539,7 @@ class ApiServices {
   static Future<AddMoneyPaypalInsertModel?> sendMoneyInsertPaypalApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         AddMoneyPaypalInsertModel sendMoneyPaypalInsertModel = AddMoneyPaypalInsertModel.fromJson(mapResponse);
         // CustomSnackBar.success(
@@ -557,7 +558,7 @@ class ApiServices {
   static Future<AddMoneyFlutterWavePaymentModel?> sendMoneyInsertFlutterWaveApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         AddMoneyFlutterWavePaymentModel sendMoneyFlutterWaveInsertModel = AddMoneyFlutterWavePaymentModel.fromJson(mapResponse);
         // CustomSnackBar.success(
@@ -576,7 +577,7 @@ class ApiServices {
   static Future<CoinGateInsertModel?> addMoneyCoinGateProcessApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         CoinGateInsertModel result = CoinGateInsertModel.fromJson(mapResponse);
 
@@ -594,7 +595,7 @@ class ApiServices {
   static Future<AddMoneySslInsertModel?> addMoneySslProcessApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         AddMoneySslInsertModel result = AddMoneySslInsertModel.fromJson(mapResponse);
 
@@ -612,7 +613,7 @@ class ApiServices {
   static Future<AddMoneyRazorPayInsertModel?> addMoneyInsertRazorPayApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         AddMoneyRazorPayInsertModel result = AddMoneyRazorPayInsertModel.fromJson(mapResponse);
 
@@ -630,7 +631,7 @@ class ApiServices {
   static Future<AddMoneyStripeInsertModel?> addMoneyInsertStripeApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         AddMoneyStripeInsertModel sendMoneyStripeInsertModel = AddMoneyStripeInsertModel.fromJson(mapResponse);
         // CustomSnackBar.success(
@@ -649,7 +650,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> addMoneyStripeConfirmApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyStripeConfirmURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyStripeConfirmURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel sendMoneyStripeConfirmModel = CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(
@@ -668,7 +669,7 @@ class ApiServices {
   static Future<AddMoneyManualInsertModel?> addMoneyManualInsertApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         AddMoneyManualInsertModel sendMoneyManualInsertModel = AddMoneyManualInsertModel.fromJson(mapResponse);
         // CustomSnackBar.success(
@@ -691,7 +692,7 @@ class ApiServices {
   }) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false)
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false)
           .multipartMultiFile(ApiEndpoint.sendMoneyManualConfirmURL, body, fieldList: fieldList, pathList: pathList, code: 200);
 
       if (mapResponse != null) {
@@ -712,7 +713,7 @@ class ApiServices {
   static Future<AddMoneyPagaditoInsertModel?> addMoneyInsertPagaditoApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         AddMoneyPagaditoInsertModel result = AddMoneyPagaditoInsertModel.fromJson(mapResponse);
 
@@ -736,7 +737,7 @@ class ApiServices {
   static Future<CardInfoModel?> cardInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.cardInfoURL,
         code: 200,
         showResult: false,
@@ -758,7 +759,7 @@ class ApiServices {
   static Future<CardDetailsModel?> cardDetailsApi({required String id}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.cardDetailsURL + id}&lang=${GetStorage().read('selectedLanguage')}",
         code: 200,
         showResult: false,
@@ -780,7 +781,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> cardBlockApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.cardBlockURL,
         body,
         code: 200,
@@ -803,7 +804,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> cardUnBlockApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.cardUnBlockURL,
         body,
         code: 200,
@@ -826,7 +827,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> carAddFundApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.cardAddFundURL,
         body,
         code: 200,
@@ -850,7 +851,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> createCardApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.createCardURL,
         body,
         code: 200,
@@ -873,7 +874,7 @@ class ApiServices {
   static Future<CardTransactionModel?> cardTransactionApi({required String id}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.cardTransactionURL + id}&lang=${GetStorage().read('selectedLanguage')}",
         code: 200,
         duration: 45,
@@ -902,7 +903,7 @@ class ApiServices {
   static Future<ReceiveMoneyModel?> receiveMoneyApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.receiveMoneyURL,
         code: 200,
         showResult: false,
@@ -930,7 +931,7 @@ class ApiServices {
   static Future<SendMoneyInfoModel?> sendMoneyInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.sendMoneyInfoURL,
         code: 200,
         showResult: false,
@@ -952,7 +953,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> checkUserExistApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.checkUserExistURL,
         body,
         code: 200,
@@ -975,7 +976,7 @@ class ApiServices {
   static Future<CheckUserWithQrCodeModel?> checkUserWithQrCodeApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.checkUserWithQeCodeURL,
         body,
         code: 200,
@@ -998,7 +999,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> sendMoneyApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.sendMoneyURL,
         body,
         code: 200,
@@ -1021,7 +1022,7 @@ class ApiServices {
   static Future<WithdrawInfoModel?> withdrawInfoAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.withdrawInfoURL,
         code: 200,
         showResult: false,
@@ -1043,7 +1044,7 @@ class ApiServices {
   static Future<FlutterWaveBanksModel?> getFlutterWaveBanksApi(String trx) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.flutterWaveBanksURL}$trx&lang=${GetStorage().read('selectedLanguage')}",
         code: 200,
         showResult: false,
@@ -1065,7 +1066,7 @@ class ApiServices {
   static Future<WithdrawManualInsertModel?> withdrawManualInsertApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.withdrawInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.withdrawInsertURL, body, code: 200);
       if (mapResponse != null) {
         WithdrawManualInsertModel sendMoneyManualInsertModel = WithdrawManualInsertModel.fromJson(mapResponse);
         // // CustomSnackBar.success(
@@ -1084,7 +1085,7 @@ class ApiServices {
   static Future<WithdrawFlutterWaveInsertModel?> withdrawAutomaticFluuerwaveInsertApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.withdrawInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.withdrawInsertURL, body, code: 200);
       if (mapResponse != null) {
         WithdrawFlutterWaveInsertModel sendMoneyManualInsertModel = WithdrawFlutterWaveInsertModel.fromJson(mapResponse);
         // // CustomSnackBar.success(
@@ -1103,7 +1104,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> withdrawFluuerwaveConfirmApiApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.automaticWithdrawConfirmURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.automaticWithdrawConfirmURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel sendMoneyManualInsertModel = CommonSuccessModel.fromJson(mapResponse);
         // // CustomSnackBar.success(
@@ -1122,7 +1123,7 @@ class ApiServices {
   static Future<FlutterwaveAccountCheckModel?> flutterwaveAccountCheackerApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.checkFlutterwaveAccountURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.checkFlutterwaveAccountURL, body, code: 200);
       if (mapResponse != null) {
         FlutterwaveAccountCheckModel sendMoneyManualInsertModel = FlutterwaveAccountCheckModel.fromJson(mapResponse);
         // // CustomSnackBar.success(
@@ -1145,7 +1146,7 @@ class ApiServices {
   }) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false)
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false)
           .multipartMultiFile(ApiEndpoint.manualWithdrawConfirmURL, body, fieldList: fieldList, pathList: pathList, code: 200);
 
       if (mapResponse != null) {
@@ -1162,17 +1163,18 @@ class ApiServices {
   }
 
   /// bill pay all process
-  static Future<BillPayInfoModel?> billPayInfoAPi({MainUserWallet? mainUserWallet}) async {
+  static Future<BillPayInfoModel?> billPayInfoAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = ApiEndpoint.billPayInfoURL;
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         billPayInfoURL,
         code: 200,
-        showResult: false,
+        showResult: true,
       );
       if (mapResponse != null) {
         BillPayInfoModel modelData = BillPayInfoModel.fromJson(mapResponse);
+        print(mapResponse);
 
         return modelData;
       }
@@ -1188,7 +1190,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> billPayConfirmedApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.billPayConfirmedURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.billPayConfirmedURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -1207,7 +1209,7 @@ class ApiServices {
     Map<String, dynamic>? mapResponse;
     try {
       final topupInfoURL = ApiEndpoint.topupInfoURL;
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         topupInfoURL,
         code: 200,
         showResult: false,
@@ -1233,7 +1235,7 @@ class ApiServices {
   }) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.checkOperatorURL}mobile_code=$mobileCode&mobile_number=$mobileNumber&country_code=$countryCode",
         code: 200,
         showResult: true,
@@ -1255,7 +1257,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> topupConfirmedApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.topupConfirmedURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.topupConfirmedURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -1275,7 +1277,7 @@ class ApiServices {
   }) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.topUpAutomaticConfirmedURL,
         body,
         code: 200,
@@ -1297,7 +1299,7 @@ class ApiServices {
   static Future<AllRecipientModel?> allRecipientAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.allRecipientURL,
         code: 200,
         showResult: false,
@@ -1318,7 +1320,7 @@ class ApiServices {
   static Future<RecipientSaveInfoModel?> saveRecipientInfoAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.recipientSaveInfoURL,
         code: 200,
         showResult: false,
@@ -1339,7 +1341,7 @@ class ApiServices {
   static Future<RecipientDynamicFieldModel?> recipientDynamicFieldAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.recipientDynamicFieldURL,
         code: 200,
         showResult: false,
@@ -1360,7 +1362,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> recipientStoreApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.recipientStoreURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.recipientStoreURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -1377,7 +1379,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> recipientUpdateApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.recipientUpdateURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.recipientUpdateURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -1394,7 +1396,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> recipientDeleteApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.recipientDeleteURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.recipientDeleteURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -1411,7 +1413,7 @@ class ApiServices {
   static Future<RecipientEditModel?> recipientEditAPi({required String id}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.recipientEditURL + id,
         code: 200,
         showResult: false,
@@ -1433,7 +1435,7 @@ class ApiServices {
   static Future<RemittanceInfoModel?> remittanceInfoAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.remittanceInfoURL,
         code: 200,
         showResult: false,
@@ -1454,7 +1456,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> remittanceConfirmAPi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.remittanceConfirmedURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.remittanceConfirmedURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -1471,7 +1473,7 @@ class ApiServices {
   static Future<RemittanceGetRecipientModel?> remittanceGetRecipientAPi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.remittanceGetRecipientURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.remittanceGetRecipientURL, body, code: 200);
       if (mapResponse != null) {
         RemittanceGetRecipientModel modelData = RemittanceGetRecipientModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -1489,7 +1491,7 @@ class ApiServices {
   static Future<TransactionLogModel?> getTransactionLogAPi({String type = ""}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.transactionLogURL + type,
         code: 200,
         showResult: false,
@@ -1511,7 +1513,7 @@ class ApiServices {
   static Future<UpdateKycModel?> getUserKYCInfo() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.userKycURL,
         code: 200,
       );
@@ -1533,7 +1535,7 @@ class ApiServices {
   static Future<TwoFaInfoModel?> getTwoFAInfoAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.twoFAInfoURL,
         code: 200,
         showResult: false,
@@ -1554,7 +1556,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> twoFAVerifyAPi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.twoFAVerifyURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.twoFAVerifyURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         CustomSnackBar.success(modelData.message.success.first.toString());
@@ -1573,7 +1575,7 @@ class ApiServices {
   static Future<MakePaymentInfoModel?> makePaymentInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.makePaymentInfoURL,
         code: 200,
         showResult: false,
@@ -1595,7 +1597,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> checkMerchantExistApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.checkMerchantExistURL,
         body,
         code: 200,
@@ -1618,7 +1620,7 @@ class ApiServices {
   static Future<CheckMercantWithQrCodeModel?> checkMerchantWithQrCodeApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.checkMerchantWithQeCodeURL,
         body,
         code: 200,
@@ -1641,7 +1643,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> makePaymentApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.makePaymentURL,
         body,
         code: 200,
@@ -1664,7 +1666,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> smsVerifyApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.smsVerifyURL,
         body,
         code: 200,
@@ -1687,7 +1689,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> deleteAccountApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.deleteAccountURL,
         body,
         code: 200,
@@ -1709,7 +1711,7 @@ class ApiServices {
   static Future<CheckRecipientModel?> checkRecipientApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.checkRecipientURL,
         body,
         code: 200,
@@ -1732,7 +1734,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> sendForgotOTPEmailApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: true).post(
+      mapResponse = await ApiMethod(isBasic: true, isSafe: false).post(
         ApiEndpoint.sendForgotOTPEmailURL,
         body,
         code: 200,
@@ -1754,7 +1756,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> verifyForgotEmailApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.verifyForgotOTPEmailURL,
         body,
         code: 200,
@@ -1782,7 +1784,7 @@ class ApiServices {
   static Future<VirtualCardSudoInfoModel?> sudoCardInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.sudoCardInfoURL,
         code: 200,
         showResult: false,
@@ -1804,7 +1806,7 @@ class ApiServices {
   static Future<VirtualCardPayScribeInfoModel?> payScribeCardInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.payScribeCardInfoURL,
         code: 200,
         showResult: false,
@@ -1826,7 +1828,7 @@ class ApiServices {
   static Future<SudoCardDetailsModel?> sudoCardDetailsApi({required String id}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.sudoCardDetailsURL + id,
         code: 200,
         showResult: false,
@@ -1848,7 +1850,7 @@ class ApiServices {
   static Future<PayScribeCardDetailsModel?> payScribeCardDetailsApi({required String id}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.payScribeCardDetailsURL + id,
         code: 200,
         showResult: false,
@@ -1870,7 +1872,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> sudoCardBlockApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.sudoCardBlockURL,
         body,
         code: 200,
@@ -1893,7 +1895,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> payScribeCardBlockApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.payScribeCardBlockURL,
         body,
         code: 200,
@@ -1916,7 +1918,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> sudoCardUnBlockApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.sudoCardUnBlockURL,
         body,
         code: 200,
@@ -1939,7 +1941,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> payScribeCardUnBlockApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.payScribeCardUnBlockURL,
         body,
         code: 200,
@@ -1962,7 +1964,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> sudoCardMakeOrRemoveDefaultApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.sudoCardMakeOrRemoveDefaultFundURL,
         body,
         code: 200,
@@ -1985,7 +1987,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> payScribeCardMakeOrRemoveDefaultApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.payScribeCardMakeOrRemoveDefaultFundURL,
         body,
         code: 200,
@@ -2008,7 +2010,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> flutterWaveCardMakeOrRemoveDefaultApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.flutterWaveCardMakeOrRemoveDefaultFundURL,
         body,
         code: 200,
@@ -2031,7 +2033,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> sudoCreateCardApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.sudoCreateCardURL,
         body,
         code: 200,
@@ -2054,7 +2056,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> payScribeCreateCardApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.payScribeCreateCardURL,
         body,
         code: 200,
@@ -2081,7 +2083,7 @@ class ApiServices {
   }) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).multipartMultiFile(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).multipartMultiFile(
         ApiEndpoint.updateKYCApi,
         body,
         showResult: true,
@@ -2110,7 +2112,7 @@ class ApiServices {
   static Future<StripeCardInfoModel?> stripeCardInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.stripeCardInfoURL,
         code: 200,
         showResult: false,
@@ -2132,7 +2134,7 @@ class ApiServices {
   static Future<StripeCardDetailsModel?> stripeCardDetailsApi(String id) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.stripeCardDetailsURL + id,
         code: 200,
         showResult: false,
@@ -2154,7 +2156,7 @@ class ApiServices {
   static Future<StripeCardTransactionModel?> stripeCardTransactionApi(String cardId) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.stripeCardTransactionURL}$cardId",
         showResult: true,
       );
@@ -2176,7 +2178,7 @@ class ApiServices {
   static Future<StripeSensitiveModel?> stripeSensitiveApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.stripeSensitiveURl,
         body,
         code: 200,
@@ -2199,7 +2201,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> stripeInactiveApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.stripeInactiveURl,
         body,
         code: 200,
@@ -2222,7 +2224,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> stripeActiveApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.stripeActiveURl,
         body,
         code: 200,
@@ -2245,7 +2247,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> stripeBuyCardApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.stripeBuyCardURl,
         body,
         showResult: true,
@@ -2268,7 +2270,7 @@ class ApiServices {
   static Future<TatumGatewayModel?> tatumInsertApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.addMoneySubmitData,
         body,
         code: 200,
@@ -2292,7 +2294,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> tatumConfirmApiProcess({required Map<String, dynamic> body, required String url}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(url, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(url, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel result = CommonSuccessModel.fromJson(mapResponse);
         CustomSnackBar.success(result.message.success.first.toString());
@@ -2311,7 +2313,7 @@ class ApiServices {
   static Future<AgentMoneyOutInfoModel?> agentMoneyOutInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.agentMoneyOutInfoURL,
         code: 200,
         showResult: false,
@@ -2333,7 +2335,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> checkAgentExistApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.agentMoneyCheckURL,
         body,
         code: 200,
@@ -2356,7 +2358,7 @@ class ApiServices {
   static Future<CheckAgentWithQrCodeModel?> checkAgentWithQrCodeApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.qrCodeScanAgentMoneyOutURL,
         body,
         code: 200,
@@ -2379,7 +2381,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> agentMoneyOutConfirmApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.agentMoneyOutConfirm,
         body,
         code: 200,
@@ -2402,7 +2404,7 @@ class ApiServices {
   static Future<WalletsModel?> walletsInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.walletsURL,
         showResult: true,
       );
@@ -2423,7 +2425,7 @@ class ApiServices {
   static Future<AddMoneyPaystackInsertModel?> addMoneyInsertPaystackPayApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
       if (mapResponse != null) {
         AddMoneyPaystackInsertModel result = AddMoneyPaystackInsertModel.fromJson(mapResponse);
 

@@ -13,6 +13,8 @@ const String tokenKey = "tokenKey";
 
 const String emailKey = "emailKey";
 
+const String passwordKey = "passwordKey";
+
 const String imageKey = "imageKey";
 
 const String countryCode = "countryCode";
@@ -105,6 +107,12 @@ class LocalStorages {
     final box = GetStorage();
 
     await box.write(emailKey, email);
+  }
+
+  static Future<void> savePassword({required String password}) async {
+    final box = GetStorage();
+
+    await box.write(passwordKey, password);
   }
 
   static Future<void> saveToken({required String token}) async {
@@ -216,6 +224,10 @@ class LocalStorages {
 
   static String? getEmail() {
     return GetStorage().read(emailKey);
+  }
+
+  static String? getPassword() {
+    return GetStorage().read(passwordKey);
   }
 
   static String? getToken() {

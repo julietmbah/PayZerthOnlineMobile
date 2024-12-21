@@ -17,7 +17,7 @@ mixin PaymentLinkApiServices {
   Future<PaymentLinkModel?> getPaymentLinkProcessApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.paymentLinkGetURL,
         code: 200,
       );
@@ -40,7 +40,7 @@ mixin PaymentLinkApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false)
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false)
           .post(ApiEndpoint.paymentLinkStoreURL, body, code: 200);
       if (mapResponse != null) {
         PaymentLinkStoreModel result =
@@ -62,7 +62,7 @@ mixin PaymentLinkApiServices {
       {required Map<String, String> body, required dynamic filepath}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).multipart(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).multipart(
           ApiEndpoint.paymentLinkStoreURL, body, filepath, 'image',
           code: 200);
 
@@ -88,7 +88,7 @@ mixin PaymentLinkApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false)
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false)
           .post(ApiEndpoint.statusURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel result = CommonSuccessModel.fromJson(mapResponse);
@@ -109,7 +109,7 @@ mixin PaymentLinkApiServices {
   Future<PaymentLinkEditModel?> getPaymentEditLinkProcessApi(int target) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.paymentLinkEditGetURL}$target&&lang=${GetStorage().read('selectedLanguage')}",
         code: 200,
       );
@@ -134,7 +134,7 @@ mixin PaymentLinkApiServices {
       {required Map<String, String> body, required dynamic filepath}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).multipart(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).multipart(
           ApiEndpoint.paymentLinkUpdateURL, body, filepath, 'image',
           code: 200);
 
@@ -158,7 +158,7 @@ mixin PaymentLinkApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false)
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false)
           .post(ApiEndpoint.paymentLinkUpdateURL, body, code: 200);
       if (mapResponse != null) {
         PaymentLinkUpdateModel result =

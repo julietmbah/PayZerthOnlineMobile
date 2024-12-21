@@ -9,7 +9,7 @@ class PusherApiServices {
   static Future<PusherBeamsModel?> getPusherBeamsAuth(String userId) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.pusherBeamsAuthURL}$userId",
         code: 200,
       );

@@ -90,7 +90,7 @@ class ApiEndpoint {
   static String automaticWithdrawConfirmURL = '/user/withdraw/automatic/confirmed'.addBaseURl();
 
   static String billPayInfoURL = '/user/bill-pay/info'.addBaseURl();
-  static String billPayConfirmedURL = '/user/bill-pay/confirmed'.addBaseURl();
+  static String billPayConfirmedURL = '/user/bill-pay/automatic-reload/pay'.addBaseURl();
 
   static String topupInfoURL = '/user/mobile-topup/info'.addBaseURl();
   static String topupConfirmedURL = '/user/mobile-topup/confirmed'.addBaseURl();

@@ -12,7 +12,7 @@ mixin MoneyExchangeApiServices {
   Future<MoneyExchangeInfoModel?> getMoneyExchangeInfoProcessApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.moneyExchangeInfoURL,
         code: 200,
       );
@@ -36,7 +36,7 @@ mixin MoneyExchangeApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.moneyExchangeSubmitURL,
         body,
         code: 200,

@@ -14,7 +14,7 @@ mixin RequestMoneyApiServices {
   Future<RequestMoneyInfoModel?> getRequestMoneyInfoProcessApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.requestMoneyInfoURL,
         code: 200,
       );
@@ -38,7 +38,7 @@ mixin RequestMoneyApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.requestMoneyCheckUserURL,
         body,
         code: 200,
@@ -63,7 +63,7 @@ mixin RequestMoneyApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.requestMoneyQrScanURL,
         body,
         code: 200,
@@ -89,7 +89,7 @@ mixin RequestMoneyApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.requestMoneySubmitURL,
         body,
         code: 200,
@@ -111,7 +111,7 @@ mixin RequestMoneyApiServices {
   Future<RequestMoneyLogModel?> getRequestMoneyLogApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.requestMoneyLogsURL,
         code: 200,
       );
@@ -135,7 +135,7 @@ mixin RequestMoneyApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.requestMoneyLogsRejectURL,
         body,
         code: 200,
@@ -160,7 +160,7 @@ mixin RequestMoneyApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.requestMoneyLogsApproveURL,
         body,
         code: 200,

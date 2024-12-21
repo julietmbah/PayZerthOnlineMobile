@@ -14,7 +14,7 @@ class StrowalletApiServices {
   static Future<StrowalletCardModel?> strowalletCardInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.strowalletCardURL,
         code: 200,
         showResult: false,
@@ -35,7 +35,7 @@ class StrowalletApiServices {
       String id) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.strowalletCardDetailsURL + id,
         code: 200,
         showResult: false,
@@ -57,7 +57,7 @@ class StrowalletApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.strowalletCardUnBlockURL,
         body,
         code: 200,
@@ -79,7 +79,7 @@ class StrowalletApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.strowalletCardBLockURL,
         body,
         code: 200,
@@ -102,7 +102,7 @@ class StrowalletApiServices {
       String cardId) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.strowalletCardTransactionURL}$cardId",
         showResult: true,
       );
@@ -123,7 +123,7 @@ class StrowalletApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.strowalletCardFundURL,
         body,
         showResult: true,
@@ -142,7 +142,7 @@ class StrowalletApiServices {
   static Future<StrowalletChargeModel?> strollerCardChargesApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.strowalletCardChargeURL,
         showResult: true,
       );
@@ -162,7 +162,7 @@ class StrowalletApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.strowalletBuyCardURL,
         body,
         showResult: true,
@@ -184,7 +184,7 @@ class StrowalletApiServices {
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.strowalletCardMakeOrRemoveDefaultFundURL,
         body,
         code: 200,

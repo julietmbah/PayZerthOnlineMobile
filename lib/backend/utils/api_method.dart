@@ -28,10 +28,21 @@ Future<Map<String, String>> bearerHeaderInfo() async {
   };
 }
 
+Future<Map<String, String>> bearerSafeHeaderInfo() async {
+  String userToken = LocalStorages.getToken()!;
+
+  return {
+    HttpHeaders.acceptHeader: "application/json",
+    HttpHeaders.contentTypeHeader: "application/json",
+    HttpHeaders.authorizationHeader: "Bearer $userToken",
+  };
+}
+
 class ApiMethod {
-  ApiMethod({required this.isBasic});
+  ApiMethod({required this.isBasic, required this.isSafe});
 
   bool isBasic;
+  bool isSafe;
 
   // Get method
   Future<Map<String, dynamic>?> get(
@@ -49,7 +60,7 @@ class ApiMethod {
       final response = await http
           .get(
             Uri.parse(url),
-            headers: isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
+            headers: isBasic ? basicHeaderInfo() : isSafe ? await bearerSafeHeaderInfo() : await bearerHeaderInfo(),
           )
           .timeout(Duration(seconds: duration));
 
@@ -130,7 +141,7 @@ class ApiMethod {
           .post(
             Uri.parse(url),
             body: jsonEncode(body),
-            headers: isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
+            headers: isBasic ? basicHeaderInfo() : isSafe ? await bearerSafeHeaderInfo() : await bearerHeaderInfo(),
           )
           .timeout(Duration(seconds: duration));
 
@@ -213,7 +224,7 @@ class ApiMethod {
       final response = await http
           .get(
             Uri.parse(url).replace(queryParameters: body),
-            headers: isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
+            headers: isBasic ? basicHeaderInfo() : isSafe ? await bearerSafeHeaderInfo() : await bearerHeaderInfo(),
           )
           .timeout(const Duration(seconds: 15));
 
@@ -294,7 +305,7 @@ class ApiMethod {
       )
         ..fields.addAll(body)
         ..headers.addAll(
-          isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
+          isBasic ? basicHeaderInfo() : isSafe ? await bearerSafeHeaderInfo() : await bearerHeaderInfo(),
         )
         ..files.add(await http.MultipartFile.fromPath(filedName, filepath));
       var response = await request.send();
@@ -385,7 +396,7 @@ class ApiMethod {
       )
         ..fields.addAll(body)
         ..headers.addAll(
-          isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
+          isBasic ? basicHeaderInfo() : isSafe ? await bearerSafeHeaderInfo() : await bearerHeaderInfo(),
         );
 
       for (int i = 0; i < fieldList.length; i++) {

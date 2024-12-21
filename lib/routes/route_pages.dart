@@ -272,7 +272,8 @@ class RoutePageList {
       page: () => const MobilePreviewScreen(),
     ),
     GetPage(
-      name: Routes.billPayScreen,
+      name: Routes.
+      billPayScreen,
       page: () => const BillPayScreen(),
     ),
     GetPage(

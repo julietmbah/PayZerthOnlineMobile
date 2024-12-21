@@ -11,7 +11,7 @@ class GiftCardApiServices {
   static Future<MyGiftCardModel?> myGiftCardInfoProcess() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.myGiftCardURL,
         code: 200,
         showResult: false,
@@ -30,7 +30,7 @@ class GiftCardApiServices {
       String page, String countryCode) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         countryCode == ''
             ? "${ApiEndpoint.allGiftCardURL}?page=$page"
             : "${ApiEndpoint.allGiftCardURL}?page=$page&country=$countryCode",
@@ -54,7 +54,7 @@ class GiftCardApiServices {
   ) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         "${ApiEndpoint.giftCardDetailsURL}$productId",
         code: 200,
         showResult: false,
@@ -74,7 +74,7 @@ class GiftCardApiServices {
   }) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false).post(
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.giftCardOrderURL,
         body,
         showResult: true,

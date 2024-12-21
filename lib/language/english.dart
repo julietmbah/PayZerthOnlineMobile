@@ -289,15 +289,17 @@ class Strings {
   // Bill Pay
   static const String selectBillCategory = 'selectBillCategory';
   static const String enterBillNumber = 'enterBillNumber';
+  static const String enterMeterNumber = 'enter Meter Number';
   static const String billType = 'billType';
   static const String billNumber = 'billNumber';
+  static const String meterNumber = 'Meter Number';
   static const String accountNumber = 'accountNumber';
   static const String enterAccountNumber = 'enterAccountNumber';
   static const String bankName = 'bankName';
   static const String enterBankName = 'enterBankName';
   static const String payBill = 'payBill';
   static const String paymentSuccess = 'paymentSuccess';
-  static const String electricity = 'electicity';
+  static const String electricity = 'electricity';
   static const String charge = 'charge';
   static const String receivedAmount = 'receivedAmount';
   static const String bN135678951 = 'bN135678951';
