@@ -53,7 +53,7 @@ class HolypayDashboard extends StatelessWidget {
                                           crossAxisAlignment: CrossAxisAlignment
                                               .start,
                                           children: [
-<<<<<<< HEAD
+/*<<<<<<< HEAD*/
                                             Container(
                                               width: Dimensions.widthSize * 4.5,
                                               height: Dimensions.heightSize * 0.55,
@@ -103,8 +103,8 @@ class HolypayDashboard extends StatelessWidget {
                                                 ),
                                               ],
                                             ),
-                                            verticalSpace(Dimensions.heightSize)
-=======
+                                            verticalSpace(Dimensions.heightSize),
+//=======
                                             Text('Hello Andrew,',
                                               style: TextStyle(
                                                   fontFamily: 'DM Sans',
@@ -120,7 +120,7 @@ class HolypayDashboard extends StatelessWidget {
                                                   fontWeight: FontWeight.w400,
                                                   color: Color(0xff8f92a1)
                                               ),),
->>>>>>> 984bb1196578ad7ca970bfc55deff71a6690003b
+//>>>>>>> 984bb1196578ad7ca970bfc55deff71a6690003b
                                           ],
                                         ),
                                         Row(

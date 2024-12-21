@@ -268,6 +268,7 @@ class User {
   dynamic firebaseToken;
   dynamic emailVerifiedAt;
   dynamic deletedAt;
+  dynamic sudo;
   DateTime createdAt;
   DateTime updatedAt;
   dynamic fullname;
@@ -275,6 +276,7 @@ class User {
   StringStatus stringStatus;
   dynamic lastLogin;
   StringStatus kycStringStatus;
+
 
   User({
     required this.id,
@@ -301,6 +303,7 @@ class User {
     this.firebaseToken,
     this.emailVerifiedAt,
     this.deletedAt,
+    this.sudo,
     required this.createdAt,
     required this.updatedAt,
     required this.fullname,
@@ -322,6 +325,7 @@ class User {
         refferalUserId: json["refferal_user_id"] ?? '',
         image: json["image"] ?? '',
         status: json["status"] ?? '',
+        sudo: json['sudo_customer'] ?? '',
         address: Address.fromJson(json["address"]),
         emailVerified: json["email_verified"] ?? '',
         smsVerified: json["sms_verified"] ?? '',
@@ -366,6 +370,7 @@ class User {
         "two_factor_status": twoFactorStatus,
         "two_factor_secret": twoFactorSecret,
         "device_id": deviceId,
+        "sudo_customer": sudo,
         "firebase_token": firebaseToken,
         "email_verified_at": emailVerifiedAt,
         "deleted_at": deletedAt,

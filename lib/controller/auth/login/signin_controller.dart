@@ -105,6 +105,7 @@ class SignInController extends GetxController {
       } else {
         _goToSavedUser(_loginModel);
 
+
         /// this is for 2fa check
         if (twoFaStatus.value == 1 && twoFaVerified.value == 0) {
           debugPrint("1 : 0");
@@ -115,6 +116,8 @@ class SignInController extends GetxController {
         } else {
           LocalStorages.isLoginSuccess(isLoggedIn: true);
           LocalStorages.isLoggedIn();
+
+
           update();
           print('::::::::::::::::::Here HERE HERE!!!!!!!!!!');
          Get.offAllNamed(Routes.bottomNavBarScreen);
