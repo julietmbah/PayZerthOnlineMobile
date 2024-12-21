@@ -1,13 +1,22 @@
+import 'dart:ui';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/model/categories/ngn_bll_model/ngn_bll_model.dart';
+import 'package:qrpay/backend/model/categories/ngn_bll_model/verifyMeterModel.dart';
 import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import '../../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
+import '../../../backend/model/categories/ngn_bll_model/billCountryModel.dart';
 import '../../../backend/model/common/common_success_model.dart';
 import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../backend/services/api_services.dart';
+import '../../../backend/services/safehaven/safehaven_servce.dart';
 import '../../../backend/utils/logger.dart';
+import '../../../merchantlib/utils/strings.dart';
+import '../../../widgets/others/congratulation_widget.dart';
 
 final log = logger(BillPayController);
 
@@ -15,10 +24,12 @@ class BillPayController extends GetxController {
   RxString billMethodselected = "".obs;
   RxString selectedBillMonths = "".obs;
   RxString type = "".obs;
+  RxString serv = "".obs;
   List<BillType> billList = [];
   List<String> billMonthsList = [];
 
   final billNumberController = TextEditingController();
+  final meterNumberController = TextEditingController();
   final amountController = TextEditingController();
   final walletsController = Get.find<WalletsController>();
 
@@ -63,13 +74,24 @@ class BillPayController extends GetxController {
 
   bool get isLoading => _isLoading.value;
 
-  final _isInsertLoading = false.obs;
+  final isInsertLoading = false.obs;
 
-  bool get isInsertLoading => _isInsertLoading.value;
+  bool get isInsertLoadin => isInsertLoading.value;
+
+  NgnBillPayInfoModel? ngnBillPayInfoData;
+
+  VerifyMeterModel? verifyMeterModel;
+
+  BillCountryModel? billCountryModelData;
 
   late BillPayInfoModel _billPayInfoData;
 
   BillPayInfoModel get billPayInfoData => _billPayInfoData;
+
+
+  late CommonSuccessModel _successDatya;
+
+  CommonSuccessModel get successDatya => _successDatya;
 
   List<MainUserWallet> get userWallets {
     return walletsController.walletsInfoModel.data.userWallets;
@@ -168,12 +190,12 @@ class BillPayController extends GetxController {
     return _billPayInfoData;
   }
 
-  Future<BillPayInfoModel> updateBillPayInfoData({required MainUserWallet mainUserWallet}) async {
+  Future<BillPayInfoModel> updateBillPayInfoData() async {
     _isLoading.value = true;
     update();
 
     try {
-      final value = await ApiServices.billPayInfoAPi(mainUserWallet: mainUserWallet);
+      final value = await ApiServices.billPayInfoAPi();
 
       if (value != null) {
         _billPayInfoData = value;
@@ -259,9 +281,103 @@ class BillPayController extends GetxController {
     return _billPayInfoData;
   }
 
-  late CommonSuccessModel _successDatya;
+  Future<NgnBillPayInfoModel?> updateNgnBillPayInfoData() async {
+    _isLoading.value = true;
+    update();
 
-  CommonSuccessModel get successDatya => _successDatya;
+    try {
+      final value = await SafehavenServices.ngnBillPayInfoAPi();
+
+      if (value != null) {
+       ngnBillPayInfoData = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    _isLoading.value = false;
+    update();
+    return ngnBillPayInfoData;
+  }
+
+
+  Future<BillCountryModel?> getBillCountryModelData() async {
+    _isLoading.value = true;
+    update();
+
+    try {
+      final value = await SafehavenServices.billCountryApi();
+
+      if (value != null) {
+        billCountryModelData = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    _isLoading.value = false;
+    update();
+    return billCountryModelData;
+  }
+
+  Future<VerifyMeterModel?> verifyMeterApiProcess(BuildContext context,) async {
+    isInsertLoading.value = true;
+    update();
+
+    Map<String, dynamic> inputBody = {
+      'serviceCategoryId': serv.value,
+      'meterNumber':meterNumberController.text,
+    };
+    // calling login api from api service
+    await SafehavenServices.ngnVerifyMeterApi(body: inputBody).then((value) {
+        verifyMeterModel = value!;
+      isInsertLoading.value = false;
+      update();
+
+    }).catchError((onError) {
+      log.e(onError);
+    });
+    isInsertLoading.value = false;
+    update();
+    return verifyMeterModel;
+  }
+
+
+  Future<CommonSuccessModel> ngnBillPayApiProcess({
+    required BuildContext context,
+    required String amount,
+    required String billNumber,
+  }) async {
+    isInsertLoading.value = true;
+    update();
+
+    Map<String, dynamic> inputBody = {
+      'vendType': 'PREPAID',
+      'bill_number': billNumber,
+      'amount': amount,
+      'bill_month': selectedBillMonths.value,
+      'meterNumber': meterNumberController.text,
+      'serviceCategoryId': serv.value,
+
+    };
+    // calling login api from api service
+    await SafehavenServices.ngnBillPayApi(body: inputBody).then((value) {
+      _successDatya = value!;
+      isInsertLoading.value = false;
+      update();
+    }).catchError((onError) {
+      log.e(onError);
+    });
+
+    isInsertLoading.value = false;
+    update();
+    return _successDatya;
+  }
+
+
+
 
   // Login process function
   Future<CommonSuccessModel> billPayApiProcess({
@@ -269,7 +385,7 @@ class BillPayController extends GetxController {
     required String amount,
     required String billNumber,
   }) async {
-    _isInsertLoading.value = true;
+    isInsertLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
@@ -283,13 +399,13 @@ class BillPayController extends GetxController {
     // calling login api from api service
     await ApiServices.billPayConfirmedApi(body: inputBody).then((value) {
       _successDatya = value!;
-      _isInsertLoading.value = false;
+      isInsertLoading.value = false;
       update();
     }).catchError((onError) {
       log.e(onError);
     });
 
-    _isInsertLoading.value = false;
+    isInsertLoading.value = false;
     update();
     return _successDatya;
   }

@@ -1,9 +1,11 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qrpay/backend/model/categories/ngn_bll_model/billCountryModel.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/utils/dimensions.dart';
@@ -24,7 +26,9 @@ import '../../../language/english.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/custom_color.dart';
 import '../../../utils/custom_style.dart';
+import '../../../widgets/dropdown/custom_country_dropdown.dart';
 import '../../../widgets/dropdown/custom_input_drop_down.dart';
+import '../../../widgets/dropdown/custom_ngn_bll_dropdown.dart';
 import '../../../widgets/inputs/primary_text_input_widget.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 import '../../../widgets/text_labels/custom_title_heading_widget.dart';
@@ -37,17 +41,19 @@ class BillPayScreen extends StatefulWidget {
 }
 
 class _BillPayScreenState extends State<BillPayScreen> {
-  late BillPayController controller;
+  BillPayController controller = Get.put(BillPayController());
   late final WalletsController walletsController;
 
   Rx<MainUserWallet?>? selectedWallet;
+  String selectedCountry = '';
 
   @override
   void initState() {
     super.initState();
     selectedWallet = null;
     walletsController = Get.find<WalletsController>();
-    controller = Get.put(BillPayController());
+    controller.getBillCountryModelData();
+    controller.updateNgnBillPayInfoData();
   }
 
   @override
@@ -67,7 +73,7 @@ class _BillPayScreenState extends State<BillPayScreen> {
       onRefresh: () async {
         final mainUserWallet = selectedWallet?.value;
         if (mainUserWallet != null) {
-          await controller.updateBillPayInfoData(mainUserWallet: mainUserWallet);
+          await controller.updateBillPayInfoData();
         }
       },
       child: ListView(
@@ -76,27 +82,64 @@ class _BillPayScreenState extends State<BillPayScreen> {
         ),
         children: [
           CustomTitleHeadingWidget(
-            text: "Select Wallet",
+            text: "Select Country",
             style: CustomStyle.darkHeading4TextStyle.copyWith(
               fontWeight: FontWeight.w600,
               color: Get.isDarkMode ? CustomColor.primaryDarkTextColor.withOpacity(0.7) : CustomColor.primaryTextColor,
             ),
           ),
           verticalSpace(Dimensions.heightSize * 0.5),
-          CustomMainWalletDropDown(
-            itemsList: walletsController.walletsInfoModel.data.userWallets,
-            selectMethod: RxString(selectedWallet?.value?.title ?? ""),
+          CustomCountryDropDown(
+            itemsList: controller.billCountryModelData!.data!,
+            selectMethod: RxString(selectedCountry ?? ""),
             onChanged: ((value) async {
               if (value != null) {
-                final mainUserWallet = value;
-                await controller.updateBillPayInfoData(mainUserWallet: mainUserWallet);
+                if (value.name == 'Nigeria') {
+                  await controller.updateNgnBillPayInfoData();
+                }
+                else {
+                  await controller.updateBillPayInfoData();
+                }
+
                 setState(() {
-                  selectedWallet = Rx<MainUserWallet>(mainUserWallet);
+                  selectedCountry = value.name ?? '';
                 });
               }
             }),
           ),
-          if (selectedWallet != null) BillPayListWidget(selectedWallet: selectedWallet),
+          selectedCountry == 'Nigeria' && selectedWallet == null ?
+            NgnBillPayListWidget(selectedCountry: selectedCountry)
+           :  SizedBox(),
+          verticalSpace(Dimensions.heightSize * 0.5),
+          selectedCountry != 'Nigeria'?
+          CustomTitleHeadingWidget(
+                text: "Select Wallet",
+                style: CustomStyle.darkHeading4TextStyle.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: Get.isDarkMode
+                      ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
+                      : CustomColor.primaryTextColor,
+                ),
+              ): SizedBox(),
+              verticalSpace(Dimensions.heightSize * 0.5),
+          selectedCountry != 'Nigeria' ?
+          CustomMainWalletDropDown(
+                itemsList: walletsController.walletsInfoModel.data.userWallets,
+                selectMethod: RxString(selectedWallet?.value?.title ?? " "),
+                onChanged: ((value) async {
+                  if (value != null) {
+                    final mainUserWallet = value;
+                    print(value);
+                    await controller.updateBillPayInfoData();
+                    setState(() {
+                      selectedWallet = Rx<MainUserWallet>(mainUserWallet);
+                    });
+                  }
+                }),
+              ): SizedBox(),
+         selectedCountry != 'Nigeria'  && selectedWallet != null ?
+                BillPayListWidget(selectedWallet: selectedWallet) : SizedBox(),
+
         ],
       ),
     );
@@ -126,10 +169,11 @@ class BillPayListWidget extends StatelessWidget {
     );
   }
 
+
   // Drop down input, bill number input ,and amount input
   _inputWidget(BuildContext context) {
     int precision =
-        controller.selectMainWallet.value!.currency.type == 'FIAT' ? LocalStorages.getFiatPrecision() : LocalStorages.getCryptoPrecision();
+        controller.selectMainWallet.value?.currency.type == 'FIAT' ? LocalStorages.getFiatPrecision() : LocalStorages.getCryptoPrecision();
     return Container(
       margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 0.8),
       child: Column(
@@ -205,7 +249,7 @@ class BillPayListWidget extends StatelessWidget {
                 child: Obx(
                   () => DropdownButton<MainUserWallet>(
                     hint: Text(
-                      controller.selectMainWallet.value!.currency.code,
+                      controller.selectMainWallet.value?.currency.code ?? 'NGN',
                       style: GoogleFonts.inter(
                         color: CustomColor.whiteColor,
                         fontSize: 16.sp,
@@ -247,13 +291,13 @@ class BillPayListWidget extends StatelessWidget {
               () {
                 return controller.isAutomatic.value
                     ? LimitWidget(
-                        fee: '${controller.automaticTotalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
+                        fee: '${controller.automaticTotalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
                         limit:
-                            '${controller.automaticLimitMin.value.toStringAsFixed(precision)} - ${controller.automaticLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}')
+                            '${controller.automaticLimitMin.value.toStringAsFixed(precision)} - ${controller.automaticLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}')
                     : LimitWidget(
-                        fee: '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
+                        fee: '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
                         limit:
-                            '${controller.manualLimitMin.value.toStringAsFixed(precision)} - ${controller.manualLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value!.currency.code}',
+                            '${controller.manualLimitMin.value.toStringAsFixed(precision)} - ${controller.manualLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
                       );
               },
             ),
@@ -268,12 +312,12 @@ class BillPayListWidget extends StatelessWidget {
       margin: EdgeInsets.symmetric(
         vertical: Dimensions.marginSizeVertical * 2,
       ),
-      child: controller.isInsertLoading
+      child: controller.isInsertLoading.value
           ? const CustomLoadingAPI()
           : PrimaryButton(
               title: Strings.payBill.tr,
               onPressed: () async {
-                controller.type.value = controller.getType(controller.billMethodselected.value)!;
+                controller.type.value = controller.getType(controller.billMethodselected.value) ?? '';
                 controller
                     .billPayApiProcess(
                         amount: controller.amountController.text, billNumber: controller.billNumberController.text, type: controller.type.value)
@@ -305,6 +349,187 @@ class BillPayListWidget extends StatelessWidget {
         verticalSpace(Dimensions.heightSize * 0.5),
         InputDropDown(
           itemsList: controller.billMonthsList,
+          selectMethod: controller.selectedBillMonths,
+          onChanged: ((v) => controller.selectedBillMonths.value = v!),
+        ),
+        verticalSpace(Dimensions.heightSize),
+      ],
+    );
+  }
+}
+
+
+
+
+class NgnBillPayListWidget extends StatelessWidget {
+  NgnBillPayListWidget({
+    super.key, this.selectedCountry,
+  });
+
+  final String? selectedCountry;
+  final BillPayController controller = Get.put(BillPayController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Visibility(
+      visible: selectedCountry != null,
+      child: Column(
+        children: [
+          _inputWidget(context),
+          _buttonWidget(context),
+          const BannerAdWidget(),
+        ],
+      ),
+    );
+  }
+
+
+  // Drop down input, bill number input ,and amount input
+  _inputWidget(BuildContext context) {
+    int precision =  LocalStorages.getFiatPrecision();
+    return Container(
+      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 0.8),
+      child: Column(
+        crossAxisAlignment: crossStart,
+        children: [
+          if (selectedCountry != null) ...[
+            CustomTitleHeadingWidget(
+              text: Strings.billType.tr,
+              style: CustomStyle.darkHeading4TextStyle.copyWith(
+                fontWeight: FontWeight.w600,
+                color: Get.isDarkMode ? CustomColor.primaryDarkTextColor.withOpacity(0.7) : CustomColor.primaryTextColor,
+              ),
+            ),
+            verticalSpace(Dimensions.heightSize * 0.5),
+            CustomNgnBillDropDown(
+              itemsList: controller.ngnBillPayInfoData!.data!,
+              selectMethod: controller.billMethodselected,
+              onChanged: ((vd) {
+                final billType = vd;
+                if (billType != null) {
+                  controller.billMethodselected.value = billType.name!;
+                  controller.serv.value = billType.service!;
+                    controller.isAutomatic.value = true;
+                    controller.exchangeRateUpdate();
+                    controller.getAutomaticFee();
+                  } else {
+                    controller.isAutomatic.value = false;
+                    controller.getFee(rate: controller.rate.value);
+                  }
+                }
+              ),
+            ),
+            verticalSpace(Dimensions.heightSize),
+            _billMonthWidget(context),
+            //bill number input
+            PrimaryInputWidget(
+              controller: controller.billNumberController,
+              hint: Strings.enterBillNumber.tr,
+              label: Strings.billNumber,
+            ),
+            verticalSpace(Dimensions.heightSize),
+
+            PrimaryInputWidget(
+              controller: controller.meterNumberController,
+              hint: Strings.enterMeterNumber.tr,
+              label: Strings.meterNumber,
+            ),
+            verticalSpace(Dimensions.heightSize),
+
+            PrimaryTextInputWidget(
+              controller: controller.amountController,
+              hint: Strings.zero00,
+              labelText: Strings.amount,
+              onChanged: (v) {
+                  controller.exchangeRateUpdate();
+                  controller.getAutomaticFee();
+                  controller.getFee(rate: controller.rate.value);
+              },
+              suffixIcon: Container(
+                height: Dimensions.inputBoxHeight,
+                alignment: Alignment.center,
+                width: Dimensions.widthSize * 7.5,
+                decoration: BoxDecoration(
+                  color: CustomColor.primaryLightColor,
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(Dimensions.radius * 0.5),
+                    bottomRight: Radius.circular(Dimensions.radius * 0.5),
+                  ),
+                ),
+                child:  Text(
+                      'NGN',
+                      style: GoogleFonts.inter(
+                        color: CustomColor.whiteColor,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+
+            Obx(
+                  () {
+                return controller.isAutomatic.value
+                    ? LimitWidget(
+                    fee: '${controller.automaticTotalFee.value.toStringAsFixed(precision)} NGN',
+                    limit:
+                    '${controller.automaticLimitMin.value.toStringAsFixed(precision)} - ${controller.automaticLimitMax.value.toStringAsFixed(precision)} NGN')
+                    : LimitWidget(
+                  fee: '${controller.totalFee.value.toStringAsFixed(precision)} NGN',
+                  limit:
+                  '${controller.manualLimitMin.value.toStringAsFixed(precision)} - ${controller.manualLimitMax.value.toStringAsFixed(precision)} NGN',
+                );
+              },
+            ),
+          ]
+        ],
+      ),
+    );
+  }
+
+  _buttonWidget(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.symmetric(
+        vertical: Dimensions.marginSizeVertical * 2,
+      ),
+      child: controller.isInsertLoading.value
+          ? const CustomLoadingAPI()
+          : PrimaryButton(
+        title: Strings.payBill.tr,
+        onPressed: () async {
+         await controller.verifyMeterApiProcess(context);
+          controller.ngnBillPayApiProcess(
+            context: context,
+            amount: controller.amountController.text,
+            billNumber: controller.billNumberController.text,
+          ).then(
+                (value) => StatusScreen.show(
+              context: context,
+              subTitle: Strings.yourBillPaySuccess.tr,
+              onPressed: () {
+                Get.offAllNamed(Routes.bottomNavBarScreen);
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  _billMonthWidget(BuildContext context) {
+    return Column(
+      crossAxisAlignment: crossStart,
+      children: [
+        CustomTitleHeadingWidget(
+          text: Strings.billMonths.tr,
+          style: CustomStyle.darkHeading4TextStyle.copyWith(
+            fontWeight: FontWeight.w600,
+            color: Get.isDarkMode ? CustomColor.primaryDarkTextColor.withOpacity(0.7) : CustomColor.primaryTextColor,
+          ),
+        ),
+        verticalSpace(Dimensions.heightSize * 0.5),
+        InputDropDown(
+          itemsList: ['January', 'February', 'March','April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
           selectMethod: controller.selectedBillMonths,
           onChanged: ((v) => controller.selectedBillMonths.value = v!),
         ),
