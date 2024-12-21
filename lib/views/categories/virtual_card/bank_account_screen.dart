@@ -1,103 +1,60 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:qrpay/agentlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/utils/responsive_layout.dart';
 import 'package:qrpay/agentlib/utils/size.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/virtual_account_model.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/controller/categories/virtual_account/virtual_account_controller.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
+import 'package:share_plus/share_plus.dart';
 
-sealed class BankAccount {
-  final double availableBalance;
+import '../../../backend/utils/custom_snackbar.dart';
 
-  final double pendingBalance;
 
-  BankAccount.naira({
-    required this.availableBalance,
-    required this.pendingBalance,
-  });
-
-  BankAccount.dollar({
-    required this.availableBalance,
-    required this.pendingBalance,
-  });
-
-  bool get isDollar {
-    return this is DollarBankAccount;
-  }
-
-  bool get isNaira {
-    return this is NairaBankAccount;
-  }
-}
-
-final class NairaBankAccount extends BankAccount {
-  String accountHolder;
-  String accountNumber;
-  String bankName;
-  NairaBankAccount.naira({
-    required super.availableBalance,
-    required super.pendingBalance,
-    required this.accountHolder,
-    required this.accountNumber,
-    required this.bankName,
-  }) : super.naira();
-}
-
-final class DollarBankAccount extends BankAccount {
-  String accountHolder;
-  String accountNumber;
-  String bankName;
-  DollarBankAccount.dollar({
-    required super.availableBalance,
-    required super.pendingBalance,
-    required this.accountHolder,
-    required this.accountNumber,
-    required this.bankName,
-  }) : super.dollar();
-}
 
 class BankAccountScreen extends StatefulWidget {
-  const BankAccountScreen({super.key, this.bankAccount});
+  const BankAccountScreen({super.key,});
 
-  final BankAccount? bankAccount;
 
   @override
   State<BankAccountScreen> createState() => _BankAccountScreenState();
 }
 
 class _BankAccountScreenState extends State<BankAccountScreen> {
-  BankAccount? selectedBankAccount;
+
   bool isLoading = false;
+  bool isDollar = false;
+  bool isNaira = false;
+  final VirtualAccountController controller = Get.put(VirtualAccountController());
+
   @override
   void initState() {
     super.initState();
-    selectedBankAccount = widget.bankAccount;
+
   }
 
-  FutureOr<void> setToNairaState() async {
+  FutureOr<void> setToNairaState(VirtualAccountController controller) async {
     // Get naira data
 
     setState(() {
       isLoading = true;
     });
     // Simulate api
-    await Future.delayed(const Duration(seconds: 2));
+        controller.getVirtualAccountData();
 
-    final result = NairaBankAccount.naira(
-      availableBalance: 7.90,
-      pendingBalance: 0.0,
-      accountHolder: "OMEIZA JAMES IDOWU",
-      accountNumber: "7650319318",
-      bankName: "Wema Bank",
-    );
     setState(() {
-      selectedBankAccount = result;
+
       isLoading = false;
-    });
+      isDollar = false;
+      isNaira = true;
+  });
   }
 
   FutureOr<void> setToDollarState() async {
@@ -109,16 +66,10 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
     // Simulate api
     await Future.delayed(const Duration(seconds: 2));
 
-    final result = DollarBankAccount.dollar(
-      availableBalance: 30,
-      pendingBalance: 23.0,
-      accountHolder: "Billy JAMES IDOWU",
-      accountNumber: "1234567890",
-      bankName: "New York Bank",
-    );
     setState(() {
-      selectedBankAccount = result;
       isLoading = false;
+      isNaira = false;
+      isDollar = true;
     });
   }
 
@@ -141,10 +92,10 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                   children: [
                     Expanded(
                       child: Opacity(
-                        opacity: (selectedBankAccount?.isNaira ?? false) ? 1 : 0.4,
+                        opacity: isNaira == true  ? 1 : 0.4,
                         child: TextButton(
                           onPressed: () async {
-                            await setToNairaState();
+                            await setToNairaState(controller);
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -164,7 +115,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                     ),
                     Expanded(
                       child: Opacity(
-                        opacity: (selectedBankAccount?.isDollar ?? false) ? 1 : 0.4,
+                        opacity: isDollar == true ? 1 : 0.4,
                         child: TextButton(
                           onPressed: () async {
                             await setToDollarState();
@@ -190,104 +141,112 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                 Expanded(
                   child: isLoading
                       ? const CustomLoadingAPI()
-                      : ListView(
-                          padding: const EdgeInsets.only(left: 3, right: 3),
-                          children: [
-                            verticalSpace(5),
-                            verticalSpace(10),
-                            const Padding(
-                              padding: EdgeInsets.all(4.0),
-                              child: Text("Available Balance"),
-                            ),
-                            verticalSpace(0),
-                            Padding(
-                              padding: const EdgeInsets.all(4.0),
-                              child: Text.rich(
-                                TextSpan(
-                                  children: [
-                                    WidgetSpan(child: Builder(
-                                      builder: (context) {
-                                        if (selectedBankAccount is NairaBankAccount) {
-                                          return Text('N${selectedBankAccount?.availableBalance ?? ''}');
-                                        }
-                                        if (selectedBankAccount is DollarBankAccount) {
-                                          return Text('\$${selectedBankAccount?.availableBalance ?? ''}');
-                                          // return SvgPicture.asset(Assets.icon.fund);
-                                        }
-                                        return const SizedBox.shrink();
-                                      },
-                                    )),
-                                  ],
-                                ),
-                                textScaler: const TextScaler.linear(2),
+                      :  GetBuilder<VirtualAccountController>(
+                        builder: (controller) => ListView.builder(
+                              padding: const EdgeInsets.only(left: 3, right: 3),
+                                              itemCount: isNaira == true ? controller.virtualAccountModel?.data?.totalAccounts ?? 1 : 1,
+                                              itemBuilder: (BuildContext context, int index) {
+                                              return  Container(
+                            child: Column(
+                            children: [
+                              verticalSpace(5),
+                              verticalSpace(10),
+                              const Padding(
+                                padding: EdgeInsets.all(4.0),
+                                child: Text("Available Balance"),
                               ),
-                            ),
-                            verticalSpace(0),
-                            Padding(
-                              padding: const EdgeInsets.all(4.0),
-                              child: Text.rich(
-                                TextSpan(
-                                  children: [
-                                    const TextSpan(text: "Pending Balance:\t"),
-                                    WidgetSpan(child: Builder(
-                                      builder: (context) {
-                                        if (selectedBankAccount is NairaBankAccount) {
-                                          return Text('N${selectedBankAccount?.pendingBalance ?? ''}');
-                                        }
-                                        if (selectedBankAccount is DollarBankAccount) {
-                                          return Text('\$${selectedBankAccount?.pendingBalance ?? ''}');
-                                          // return SvgPicture.asset(Assets.icon.fund);
-                                        }
-                                        return const SizedBox.shrink();
-                                      },
-                                    )),
-                                  ],
+                              verticalSpace(0),
+                              Padding(
+                                padding: const EdgeInsets.all(4.0),
+                                child: Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      WidgetSpan(child: Builder(
+                                        builder: (context) {
+                                          if (isNaira == true) {
+                                            return Text('N${double.parse(controller.virtualAccountModel?.data?.myVirtualAccounts?[index].availableBalance ?? '0')}');
+                                          }
+                                          if (isDollar == true) {
+                                            return Text('\$${0.0 ?? ''}');
+                                            // return SvgPicture.asset(Assets.icon.fund);
+                                          }
+                                          return const SizedBox.shrink();
+                                        },
+                                      )),
+                                    ],
+                                  ),
+                                  textScaler: const TextScaler.linear(2),
                                 ),
-                                textScaler: const TextScaler.linear(1),
                               ),
-                            ),
-                            verticalSpace(10),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () {},
-                                    style: ElevatedButton.styleFrom(
-                                      foregroundColor: CustomColor.whiteColor,
-                                      backgroundColor: CustomColor.primaryLightColor,
-                                    ),
-                                    child: const Text("Account Statements"),
+                              verticalSpace(0),
+                              Padding(
+                                padding: const EdgeInsets.all(4.0),
+                                child: Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      const TextSpan(text: "Pending Balance:\t"),
+                                      WidgetSpan(child: Builder(
+                                        builder: (context) {
+                                          if (isNaira == true) {
+                                            return Text('N${double.parse(controller.virtualAccountModel?.data?.myVirtualAccounts?[index].currentBalance ?? '0')}');
+                                          }
+                                          if (isDollar == true) {
+                                            return Text('\$${ 0.0?? ''}');
+                                            // return SvgPicture.asset(Assets.icon.fund);
+                                          }
+                                          return const SizedBox.shrink();
+                                        },
+                                      )),
+                                    ],
                                   ),
+                                  textScaler: const TextScaler.linear(1),
                                 ),
-                                const SizedBox(width: 2),
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () {},
-                                    style: ElevatedButton.styleFrom(
-                                      foregroundColor: CustomColor.whiteColor,
-                                      backgroundColor: CustomColor.primaryLightColor,
+                              ),
+                              verticalSpace(10),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ElevatedButton.styleFrom(
+                                        foregroundColor: CustomColor.whiteColor,
+                                        backgroundColor: CustomColor.primaryLightColor,
+                                      ),
+                                      child: const Text("Account Statements"),
                                     ),
-                                    child: const Text("Proof of account"),
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 2),
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ElevatedButton.styleFrom(
+                                        foregroundColor: CustomColor.whiteColor,
+                                        backgroundColor: CustomColor.primaryLightColor,
+                                      ),
+                                      child: const Text("Proof of account"),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              verticalSpace(15),
+                              Builder(
+                                builder: (context) {
+                                  if (isNaira == true) {
+                                    final account = controller.virtualAccountModel?.data?.myVirtualAccounts?[index];
+                                    return BankCardWidget.fromNaira(context, nairaBankAccount: account);
+                                  } else if (isDollar == true) {
+                                    final account = controller.virtualAccountModel?.data?.myVirtualAccounts?[index];
+                                    return BankCardWidget.fromDollar(context, dollarBankAccount: account);
+                                  }
+                                  return const SizedBox.shrink();
+                                },
+                              )
+                            ],
+                          ));
+                                              },
                             ),
-                            verticalSpace(15),
-                            Builder(
-                              builder: (context) {
-                                if (selectedBankAccount is NairaBankAccount) {
-                                  final account = selectedBankAccount as NairaBankAccount;
-                                  return BankCardWidget.fromNaira(context, nairaBankAccount: account);
-                                } else if (selectedBankAccount is DollarBankAccount) {
-                                  final account = selectedBankAccount as DollarBankAccount;
-                                  return BankCardWidget.fromDollar(context, dollarBankAccount: account);
-                                }
-                                return const SizedBox.shrink();
-                              },
-                            )
-                          ],
-                        ),
-                ),
+                      ),
+                      ),
               ],
             ),
           ),
@@ -298,7 +257,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
 }
 
 class BankCardWidget {
-  static Widget fromNaira(BuildContext context, {required NairaBankAccount nairaBankAccount}) {
+  static Widget fromNaira(BuildContext context, {required, MyVirtualAccounts? nairaBankAccount }) {
     return Card(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -306,34 +265,65 @@ class BankCardWidget {
           ListTile(
             title: const Text("Account Holder"),
             subtitle: Text(
-              nairaBankAccount.accountHolder,
+              nairaBankAccount?.accountName ?? '',
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
             ),
-            trailing: SvgPicture.asset(Assets.icon.details),
+            trailing: InkWell(
+                onTap: (){
+                  Clipboard.setData(
+                      ClipboardData(text: nairaBankAccount?.accountName ?? ''))
+                      .then(
+                        (value) =>  CustomSnackBar.success(
+                      'Copied',
+                    ),
+                  );
+                },child: SvgPicture.asset(Assets.icon.details),
+            )
           ),
           ListTile(
             title: const Text("Account number"),
             subtitle: Text(
-              nairaBankAccount.accountNumber,
+              nairaBankAccount?.accountNumber ?? '',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            trailing: SvgPicture.asset(Assets.icon.details),
+            trailing: InkWell(
+              onTap: (){
+    Clipboard.setData(
+    ClipboardData(text: nairaBankAccount?.accountNumber ?? ''))
+        .then(
+    (value) =>  CustomSnackBar.success(
+    'Copied',
+    ),
+    );
+    },
+                child: SvgPicture.asset(Assets.icon.details)),
           ),
           ListTile(
             title: const Text("Bank name"),
             subtitle: Text(
-              nairaBankAccount.bankName,
+              nairaBankAccount?.bankCode ?? '',
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
             ),
-            trailing: SvgPicture.asset(Assets.icon.details),
+            trailing: InkWell(
+            onTap: (){
+    Clipboard.setData(
+    ClipboardData(text: nairaBankAccount?.bankCode ?? ''))
+        .then(
+    (value) =>  CustomSnackBar.success(
+    'Copied',
+    ),
+    );
+    },child: SvgPicture.asset(Assets.icon.details)),
           ),
           verticalSpace(7),
           TextButton(
-            onPressed: () {},
+            onPressed: () async{
+             await Share.share("Account Holder: ${nairaBankAccount?.accountName }  Account Number:${nairaBankAccount?.accountNumber} Bank Name:${nairaBankAccount?.bankCode}");
+            },
             child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -357,15 +347,14 @@ class BankCardWidget {
     );
   }
 
-  static Widget fromDollar(BuildContext context, {required DollarBankAccount dollarBankAccount}) {
+  static Widget fromDollar(BuildContext context, {required MyVirtualAccounts? dollarBankAccount}) {
     return Card(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           ListTile(
             title: const Text("Account Holder"),
-            subtitle: Text(
-              dollarBankAccount.accountHolder,
+            subtitle: Text('N/A',
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
@@ -374,8 +363,7 @@ class BankCardWidget {
           ),
           ListTile(
             title: const Text("Account number"),
-            subtitle: Text(
-              dollarBankAccount.accountNumber,
+            subtitle: Text('N/A',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             trailing: SvgPicture.asset(Assets.icon.details),
@@ -383,7 +371,7 @@ class BankCardWidget {
           ListTile(
             title: const Text("Bank name"),
             subtitle: Text(
-              dollarBankAccount.bankName,
+             "N/A",
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
