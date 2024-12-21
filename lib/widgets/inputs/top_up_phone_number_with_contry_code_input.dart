@@ -191,7 +191,7 @@ class _PrimaryInputWidgetState extends State<TopUpPhoneNumberInputWidget> {
               decoration: BoxDecoration(
                   color: CustomColor.blackColor,
                   borderRadius: BorderRadius.circular(Dimensions.radius)),
-              height: MediaQuery.of(context).size.height * 0.5,
+              height: MediaQuery.of(context).size.height * 0.7,
               width: MediaQuery.of(context).size.width * 0.8,
               alignment: Alignment.bottomCenter,
               child: ListView.builder(

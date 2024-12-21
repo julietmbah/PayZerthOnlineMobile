@@ -108,7 +108,18 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                 title: Strings.topUpNow,
                 disable: controller.selectTopUpType.value == "AUTOMATIC" && controller.isGettingOperator.value == false,
                 onPressed: () {
-                  if (controller.selectTopUpType.value == "AUTOMATIC" && controller.isGettingOperator.value == true) {
+                  if (selectedWallet!.value!.currency.country == 'Nigeria')
+                    controller.ngnTopUpApiProcess()
+                      .then(
+                        (value) => StatusScreen.show(
+                      context: context,
+                      subTitle: Strings.yourTopUpSuccess.tr,
+                      onPressed: () {
+                        Get.offAllNamed(Routes.bottomNavBarScreen);
+                      },
+                    ),
+                  );
+                  if (selectedWallet!.value!.currency.country != 'Nigeria' && controller.selectTopUpType.value == "AUTOMATIC" && controller.isGettingOperator.value == true) {
                     controller.mobileTopUpAutomaticProcess().then(
                           (value) => StatusScreen.show(
                             context: context,

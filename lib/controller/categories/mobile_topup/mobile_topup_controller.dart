@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/services/safehaven/safehaven_servce.dart';
 import 'package:qrpay/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/backend/utils/logger.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import '../../../backend/model/auth/registation/basic_data_model.dart';
@@ -10,6 +12,10 @@ import '../../../backend/model/common/common_success_model.dart';
 import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../backend/services/api_services.dart';
 import '../../wallets/wallets_controller.dart';
+
+
+final log = logger(MobileTopupController);
+
 
 class MobileTopupController extends GetxController {
   final walletsController = Get.find<WalletsController>();
@@ -183,6 +189,7 @@ class MobileTopupController extends GetxController {
 
   CommonSuccessModel get successDatya => _successDatya;
 
+
   Future<CommonSuccessModel> topUpApiProcess({
     required String type,
     required String amount,
@@ -200,6 +207,33 @@ class MobileTopupController extends GetxController {
     };
     // calling login api from api service
     await ApiServices.topupConfirmedApi(body: inputBody).then((value) {
+      _successDatya = value!;
+      _isInsertLoading.value = false;
+      update();
+
+      // Get.offAllNamed(Routes.bottomNavBarScreen);
+    }).catchError((onError) {
+      log.e(onError);
+    });
+
+    _isInsertLoading.value = false;
+    update();
+    return _successDatya;
+  }
+
+  Future<CommonSuccessModel> ngnTopUpApiProcess() async {
+    _isInsertLoading.value = true;
+    update();
+
+    Map<String, dynamic> inputBody = {
+      'topup_type': '1',
+      'mobile_number': mobileNumberController.text,
+      'amount': amountController.text,
+      'currency': selectMainWallet.value!.currency.code,
+      'mobile_code': countryCode.value,
+    };
+    // calling login api from api service
+    await SafehavenServices.ngnTopupConfirmedApi(body: inputBody).then((value) {
       _successDatya = value!;
       _isInsertLoading.value = false;
       update();
