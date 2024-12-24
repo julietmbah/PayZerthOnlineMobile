@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/model/categories/ngn_bll_model/bll_response.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/ngn_bll_model.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/verifyMeterModel.dart';
 import 'package:qrpay/controller/wallets/wallets_controller.dart';
@@ -88,6 +89,9 @@ class BillPayController extends GetxController {
 
   BillPayInfoModel get billPayInfoData => _billPayInfoData;
 
+  late BillResponseModel _billResponseModel;
+
+  BillResponseModel get billResponseModel => _billResponseModel;
 
   late CommonSuccessModel _successDatya;
 
@@ -323,7 +327,7 @@ class BillPayController extends GetxController {
   }
 
   Future<VerifyMeterModel?> verifyMeterApiProcess(BuildContext context,) async {
-    isInsertLoading.value = true;
+    _isLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
@@ -333,24 +337,24 @@ class BillPayController extends GetxController {
     // calling login api from api service
     await SafehavenServices.ngnVerifyMeterApi(body: inputBody).then((value) {
         verifyMeterModel = value!;
-      isInsertLoading.value = false;
+      _isLoading.value = false;
       update();
 
     }).catchError((onError) {
       log.e(onError);
     });
-    isInsertLoading.value = false;
+    _isLoading.value = false;
     update();
     return verifyMeterModel;
   }
 
 
-  Future<CommonSuccessModel> ngnBillPayApiProcess({
+  Future<BillResponseModel> ngnBillPayApiProcess({
     required BuildContext context,
     required String amount,
     required String billNumber,
   }) async {
-    isInsertLoading.value = true;
+    _isLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
@@ -364,16 +368,16 @@ class BillPayController extends GetxController {
     };
     // calling login api from api service
     await SafehavenServices.ngnBillPayApi(body: inputBody).then((value) {
-      _successDatya = value!;
-      isInsertLoading.value = false;
+      _billResponseModel = value!;
+      _isLoading.value = false;
       update();
     }).catchError((onError) {
       log.e(onError);
     });
 
-    isInsertLoading.value = false;
+    _isLoading.value = false;
     update();
-    return _successDatya;
+    return _billResponseModel;
   }
 
 

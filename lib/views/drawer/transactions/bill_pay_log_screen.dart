@@ -89,6 +89,7 @@ class BillPayLogScreen extends StatelessWidget {
                         title: Strings.billNumber.tr,
                         value: data[i].billNumber,
                       ),
+
                       ExpendedItemWidget(
                         title: Strings.feesAndCharges.tr,
                         value: data[i].totalCharge,

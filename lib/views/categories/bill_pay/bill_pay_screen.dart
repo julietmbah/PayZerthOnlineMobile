@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/billCountryModel.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
@@ -408,7 +409,7 @@ class NgnBillPayListWidget extends StatelessWidget {
                 final billType = vd;
                 if (billType != null) {
                   controller.billMethodselected.value = billType.name!;
-                  controller.serv.value = billType.service!;
+                  controller.serv.value = billType.sId!;
                     controller.isAutomatic.value = true;
                     controller.exchangeRateUpdate();
                     controller.getAutomaticFee();
@@ -503,13 +504,10 @@ class NgnBillPayListWidget extends StatelessWidget {
             amount: controller.amountController.text,
             billNumber: controller.billNumberController.text,
           ).then(
-                (value) => StatusScreen.show(
-              context: context,
-              subTitle: Strings.yourBillPaySuccess.tr,
-              onPressed: () {
-                Get.offAllNamed(Routes.bottomNavBarScreen);
-              },
-            ),
+                (value) => Get.dialog(_bllSuccessDalog(context))
+             // onPressed: () {
+             //
+            //  },
           );
         },
       ),
@@ -535,6 +533,110 @@ class NgnBillPayListWidget extends StatelessWidget {
         ),
         verticalSpace(Dimensions.heightSize),
       ],
+    );
+  }
+
+  Widget _bllSuccessDalog(BuildContext context) {
+    return Material(
+      child: Card(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Text(
+                    'Utility bill payment Details',
+                    style: GoogleFonts.inter(
+                      color: CustomColor.blackColor,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                    )
+                ),
+              ),
+              verticalSpace(Dimensions.heightSize * 0.4),
+              Text(
+                  'Copy and Save token for future reference',
+                  style: GoogleFonts.inter(
+                    color: CustomColor.blackColor,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                  )
+              ),
+              verticalSpace(Dimensions.heightSize * 0.6),
+              Text(
+                  'Status: ${controller.billResponseModel.data.billData?.status}',
+                  style: GoogleFonts.inter(
+                    color: CustomColor.blackColor,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w400,
+                  )
+              ),
+              verticalSpace(Dimensions.heightSize * 0.6),
+              Text(
+                  'Reference number: ${controller.billResponseModel.data.billData?.reference}',
+                  style: GoogleFonts.inter(
+                    color: CustomColor.blackColor,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w400,
+                  )
+              ),
+              verticalSpace(Dimensions.heightSize * 0.6),
+              Text(
+                  'Units: ${controller.billResponseModel.data.billData?.metaData?.units}',
+                  style: GoogleFonts.inter(
+                    color: CustomColor.blackColor,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w400,
+                  )
+              ),
+              verticalSpace(Dimensions.heightSize * 0.6),
+              Text(
+                  'Receipt Number: ${controller.billResponseModel.data.billData?.metaData?.receiptNo}',
+                  style: GoogleFonts.inter(
+                    color: CustomColor.blackColor,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w400,
+                  )
+              ),
+              verticalSpace(Dimensions.heightSize * 0.6),
+              InkWell(
+                onTap: (){
+                  Clipboard.setData(
+                    ClipboardData(text: controller.billResponseModel.data.billData?.metaData?.token ?? ''))
+                    .then(
+                      (value) =>  CustomSnackBar.success(
+                    'Copied',
+                  ),
+                );
+
+                },
+                child: Text(
+                    'Token: ${controller.billResponseModel.data.billData?.metaData?.token}',
+                    style: GoogleFonts.inter(
+                      color: CustomColor.blackColor,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                    )
+                ),
+              ),
+              verticalSpace(Dimensions.heightSize * 5),
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Get.offAllNamed(Routes.bottomNavBarScreen);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: CustomColor.whiteColor,
+                    backgroundColor: CustomColor.primaryLightColor,
+                  ),
+                  child: const Text("Go to Dashboard"),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
