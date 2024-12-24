@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/model/categories/bill_pay_model/bill_pay_model.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/billCountryModel.dart';
+import 'package:qrpay/backend/model/categories/ngn_bll_model/bll_response.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/ngn_bll_model.dart';
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/virtual_account_model.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
@@ -35,6 +36,28 @@ class SafehavenServices{
         // CustomSnackBar.success(loginModel.message.success.first.toString());
         print("::::::::::DSF::::${mapResponse}");
       return vcModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from VirtualAccount api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in VirtualAccountModel');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<VirtualAccountModel?> createVirtualAccountApi( Map<String, dynamic> body) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+        SafehavenApiEndpoint.createNgnVirtualAccountUrl,
+        body,
+        code: 200,
+      );
+      if (mapResponse != null) {
+        VirtualAccountModel vcModel = VirtualAccountModel.fromJson(mapResponse);
+        // CustomSnackBar.success(loginModel.message.success.first.toString());
+        print("::::::::::DSF::::${mapResponse}");
+        return vcModel;
       }
     } catch (e) {
       log.e('🐞🐞🐞 err from VirtualAccount api service ==> $e 🐞🐞🐞');
@@ -106,12 +129,14 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<CommonSuccessModel?> ngnBillPayApi({required Map<String, dynamic> body}) async {
+  static Future<BillResponseModel?> ngnBillPayApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.billPayElectricURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+          SafehavenApiEndpoint.billPayElectricURL, body, code: 200, showResult: false
+      );
       if (mapResponse != null) {
-        CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
+        BillResponseModel modelData = BillResponseModel.fromJson(mapResponse);
 
         return modelData;
       }

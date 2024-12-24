@@ -65,13 +65,17 @@ class Strings {
   static const String resendCode = 'resendCode';
 
 // KYC
-  static const String kYCForm = 'kYCForm';
-  static const String kYCFormDetails = 'kYCFormDetails';
+  static const String kYCForm = 'KYC Form';
+  static const String kYCFormDetails = 'KYC Form Details';
   static const String firstName = 'firstName';
+  static const String iDNumber = 'ID Number';
+  static const String iDtype = 'ID Type';
   static const String lastName = 'lastName';
   static const String enterFirstName = 'enterFirstName';
   static const String enterLastName = 'enterLastName';
   static const String enterEmailAddress = 'enterEmailAddress';
+  static const String enterIDNumber = 'xxxx';
+  static const String enterIDType = 'BVN or NIN';
   static const String selectCountry = 'selectCountry';
   static const String selectCity = 'selectCity';
   static const String enterCity = 'enterCity';

@@ -9,20 +9,20 @@ import 'package:qrpay/backend/services/safehaven/safehaven_servce.dart';
 class VirtualAccountController extends GetxController{
 
   var vc = {};
-  final _isLoading = false.obs;
+  final isLoading = false.obs;
  VirtualAccountModel? virtualAccountModel;
 
 
 
   Future<VirtualAccountModel?>  getVirtualAccountData() async {
-    _isLoading.value = true;
+    isLoading.value = true;
     update();
     try {
       final value = await SafehavenServices.virtualAccountApi();
 
       if (value != null) {
         virtualAccountModel = value;
-        _isLoading.value = false;
+        isLoading.value = false;
         update();
         return virtualAccountModel;
       }
@@ -31,4 +31,30 @@ class VirtualAccountController extends GetxController{
     }
   }
 
+
+  Future<VirtualAccountModel?>  createVirtualAccount( String type) async {
+    isLoading.value = true;
+    update();
+    Map<String, dynamic> payload ={
+      "account_currency" : "NGN",
+      "account_type" : type,
+    };
+    try {
+      final value = await SafehavenServices.createVirtualAccountApi(
+        payload
+      );
+
+      if (value != null) {
+        virtualAccountModel = value;
+        isLoading.value = false;
+        update();
+        return virtualAccountModel;
+      }
+    } catch (onError) {
+      log.e(onError);
+      isLoading.value = false;
+      update();
     }
+  }
+
+}

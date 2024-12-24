@@ -2,6 +2,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/model/add_money/add_money_ssl_insert_model.dart';
 import 'package:qrpay/backend/model/auth/login/reset_password.dart';
+
+import '../../../backend/model/categories/virtual_card/virtual_account/autoKyc_model.dart';
 import 'package:qrpay/backend/model/auth/registation/basic_data_model.dart';
 import 'package:qrpay/backend/model/categories/receive_money/receive_money_model.dart';
 import 'package:qrpay/backend/model/categories/send_money/send_money_info_model.dart';
@@ -382,6 +384,30 @@ class ApiServices {
     return null;
   }
 
+  static Future<AutoKYCModel?> startKYCAutoApi({
+    required Map<String, String> body,
+  }) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
+        ApiEndpoint.userAutoKycURL,
+        body,
+        code: 200,
+        showResult: true,
+      );
+      if (mapResponse != null) {
+        AutoKYCModel registrationModel = AutoKYCModel.fromJson(mapResponse);
+      //  CustomSnackBar.success(registrationModel.messa.toString());
+        return registrationModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from start kyc api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in update kyc Model');
+      return null;
+    }
+    return null;
+  }
+
 //!  dashboard Api method
 
   static Future<DashboardModel?> dashboardApi() async {
@@ -430,8 +456,9 @@ class ApiServices {
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
-        ApiEndpoint.dashboardURL,
+        ApiEndpoint.profileURL,
         code: 200,
+        showResult: true
       );
       if (mapResponse != null) {
         ProfileModel profileModel = ProfileModel.fromJson(mapResponse);
@@ -2103,6 +2130,28 @@ class ApiServices {
     return null;
   }
 
+  static Future<RegistrationWithKycModel?> updateKYCAutoApi({
+    required Map<String, String> body,
+  }) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
+        ApiEndpoint.updateAutoKYCApi,
+        body,
+        showResult: true,
+      );
+      if (mapResponse != null) {
+        RegistrationWithKycModel registrationModel = RegistrationWithKycModel.fromJson(mapResponse);
+        CustomSnackBar.success(registrationModel.message.success.first.toString());
+        return registrationModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from update kyc api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in update kyc Model');
+      return null;
+    }
+    return null;
+  }
   // ---------------------------------------------------------------------------
 //                              Virtual Card Stripe
 // ---------------------------------------------------------------------------
