@@ -327,7 +327,7 @@ class BillPayController extends GetxController {
   }
 
   Future<VerifyMeterModel?> verifyMeterApiProcess(BuildContext context,) async {
-    _isLoading.value = true;
+    isInsertLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
@@ -337,13 +337,13 @@ class BillPayController extends GetxController {
     // calling login api from api service
     await SafehavenServices.ngnVerifyMeterApi(body: inputBody).then((value) {
         verifyMeterModel = value!;
-      _isLoading.value = false;
+      isInsertLoading.value = false;
       update();
 
     }).catchError((onError) {
       log.e(onError);
     });
-    _isLoading.value = false;
+    isInsertLoading.value = false;
     update();
     return verifyMeterModel;
   }
@@ -354,7 +354,7 @@ class BillPayController extends GetxController {
     required String amount,
     required String billNumber,
   }) async {
-    _isLoading.value = true;
+    isInsertLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
@@ -369,13 +369,13 @@ class BillPayController extends GetxController {
     // calling login api from api service
     await SafehavenServices.ngnBillPayApi(body: inputBody).then((value) {
       _billResponseModel = value!;
-      _isLoading.value = false;
+      isInsertLoading.value = false;
       update();
     }).catchError((onError) {
       log.e(onError);
     });
 
-    _isLoading.value = false;
+    isInsertLoading.value = false;
     update();
     return _billResponseModel;
   }

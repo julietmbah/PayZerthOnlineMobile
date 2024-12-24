@@ -104,6 +104,7 @@ class _BillPayScreenState extends State<BillPayScreen> {
 
                 setState(() {
                   selectedCountry = value.name ?? '';
+                  selectedWallet = null;
                 });
               }
             }),
@@ -313,7 +314,8 @@ class BillPayListWidget extends StatelessWidget {
       margin: EdgeInsets.symmetric(
         vertical: Dimensions.marginSizeVertical * 2,
       ),
-      child: controller.isInsertLoading.value
+      child: Obx(
+              () => controller.isInsertLoading.value
           ? const CustomLoadingAPI()
           : PrimaryButton(
               title: Strings.payBill.tr,
@@ -333,6 +335,7 @@ class BillPayListWidget extends StatelessWidget {
                     );
               },
             ),
+      )
     );
   }
 
@@ -493,7 +496,8 @@ class NgnBillPayListWidget extends StatelessWidget {
       margin: EdgeInsets.symmetric(
         vertical: Dimensions.marginSizeVertical * 2,
       ),
-      child: controller.isInsertLoading.value
+      child: Obx(
+              () => controller.isInsertLoading.value
           ? const CustomLoadingAPI()
           : PrimaryButton(
         title: Strings.payBill.tr,
@@ -511,7 +515,7 @@ class NgnBillPayListWidget extends StatelessWidget {
           );
         },
       ),
-    );
+    ));
   }
 
   _billMonthWidget(BuildContext context) {
