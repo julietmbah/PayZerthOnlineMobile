@@ -140,6 +140,7 @@ class ApiServices {
       mapResponse = await ApiMethod(isBasic: true, isSafe: false).post(
         ApiEndpoint.loginURL,
         body,
+        showResult: true,
         code: 200,
       );
       if (mapResponse != null) {

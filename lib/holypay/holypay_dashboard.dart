@@ -54,58 +54,8 @@ class HolypayDashboard extends StatelessWidget {
                                               .start,
                                           children: [
 /*<<<<<<< HEAD*/
-                                            Container(
-                                              width: Dimensions.widthSize * 4.5,
-                                              height: Dimensions.heightSize * 0.55,
-                                              margin: EdgeInsets.only(
-                                                top: Dimensions.heightSize,
-                                                bottom: Dimensions.heightSize * 1.5,
-                                              ),
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(
-                                                  Dimensions.radius,
-                                                ),
-                                                color: Colors.grey.shade400,
-                                              ),
-                                            ),
-                                            GridView.count(
-                                              padding: const EdgeInsets.only(),
-                                              physics: const NeverScrollableScrollPhysics(),
-                                              scrollDirection: Axis.vertical,
-                                              crossAxisCount: 4,
-                                              crossAxisSpacing: 4.0,
-                                              mainAxisSpacing: 10.0,
-                                              childAspectRatio: 0.8,
-                                              shrinkWrap: true,
-                                              children: [
-                                                //send
-                                                CategoriesWidget(
-                                                  onTap: () async {
-                                                    //
-                                                    Navigator.pop(
-                                                        context); //Remove bottomsheet
-                                                    Get.toNamed(
-                                                        Routes.moneyTransferScreen);
-                                                  },
-                                                  icon: Assets.icon.send,
-                                                  text: "Internal Fund Transfer",
-                                                ),
-                                                // bank transfer
-                                                CategoriesWidget(
-                                                  onTap: () async {
-                                                    Navigator.pop(
-                                                        context); //Remove bottomsheet
-                                                    Get.to(() =>
-                                                        AccountTransferScreen());
-                                                  },
-                                                  icon: Assets.icon.transaction,
-                                                  text: "Bank Transfer (₦)",
-                                                ),
-                                              ],
-                                            ),
-                                            verticalSpace(Dimensions.heightSize),
-//=======
-                                            Text('Hello Andrew,',
+
+                                            Text('Hello ${controller.dashBoardModel.data.user.fullname},',
                                               style: TextStyle(
                                                   fontFamily: 'DM Sans',
                                                   fontSize: 18,
@@ -113,7 +63,6 @@ class HolypayDashboard extends StatelessWidget {
                                                   color: Color(0xff030319)
                                               ),),
                                             Text('Your available balance',
-                                              //TODO: replace wth actual ad
                                               style: TextStyle(
                                                   fontFamily: 'DM Sans',
                                                   fontSize: 14,
@@ -133,7 +82,8 @@ class HolypayDashboard extends StatelessWidget {
                                                     .remove_red_eye_outlined)),
                                             Text(controller.obscure
                                                 ? "*****"
-                                                : '₦ 15,901.50',
+                                                : ' ₦'
+                                                ' ${controller.walletController.walletsInfoModel.data.userWallets.first.balance.toDouble()}',
                                               style: TextStyle(
                                                   fontFamily: 'DM Sans',
                                                   fontSize: 15,

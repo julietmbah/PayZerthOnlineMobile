@@ -99,6 +99,7 @@ class ApiEndpoint {
   static String topUpAutomaticConfirmedURL = '/user/mobile-topup/automatic/pay'.addBaseURl();
   static String automaticPayURL = '/user/mobile-topup/automatic/pay'.addBaseURl();
   static String checkOperatorURL = '/user/mobile-topup/automatic/check-operator?'.addDBaseURl();
+/////////////////////////////////////////////////
 
   /// recipient
   static String allRecipientURL = '/user/recipient/list'.addBaseURl();
