@@ -3,6 +3,9 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/tv/tv_info_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/data/data_info_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/tv/verfy_tv_model.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/bll_response.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/ngn_bll_model.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/verifyMeterModel.dart';
@@ -23,14 +26,18 @@ final log = logger(BillPayController);
 
 class BillPayController extends GetxController {
   RxString billMethodselected = "".obs;
+  RxString billTypeSelected = "".obs;
   RxString selectedBillMonths = "".obs;
   RxString type = "".obs;
   RxString serv = "".obs;
+  RxString code = "".obs;
   List<BillType> billList = [];
   List<String> billMonthsList = [];
 
   final billNumberController = TextEditingController();
   final meterNumberController = TextEditingController();
+  final cardNumberController = TextEditingController();
+  final phoneNumberController = TextEditingController();
   final amountController = TextEditingController();
   final walletsController = Get.find<WalletsController>();
 
@@ -79,6 +86,9 @@ class BillPayController extends GetxController {
 
   bool get isInsertLoadin => isInsertLoading.value;
 
+  final _isVerifyLoading = false.obs;
+  bool get isVerifyLoading => _isVerifyLoading.value;
+
   NgnBillPayInfoModel? ngnBillPayInfoData;
 
   VerifyMeterModel? verifyMeterModel;
@@ -89,6 +99,14 @@ class BillPayController extends GetxController {
 
   BillPayInfoModel get billPayInfoData => _billPayInfoData;
 
+  late DataInfoModel _dataInfoModel;
+  DataInfoModel get dataInfoModel => _dataInfoModel;
+
+  late TVInfoModel _tvInfoModel;
+  TVInfoModel get tvInfoModel => _tvInfoModel;
+
+  late VerifiedTvModel _verifiedTvModel;
+  VerifiedTvModel get verifiedTvModel => _verifiedTvModel;
   late BillResponseModel _billResponseModel;
 
   BillResponseModel get billResponseModel => _billResponseModel;
@@ -285,15 +303,41 @@ class BillPayController extends GetxController {
     return _billPayInfoData;
   }
 
-  Future<NgnBillPayInfoModel?> updateNgnBillPayInfoData() async {
+  Future<DataInfoModel?> updateNgnDataInfoData() async {
     _isLoading.value = true;
     update();
 
     try {
-      final value = await SafehavenServices.ngnBillPayInfoAPi();
+      final value = await SafehavenServices.ngnAllDataAPi();
 
       if (value != null) {
-       ngnBillPayInfoData = value;
+        _dataInfoModel = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    _isLoading.value = false;
+    update();
+    return dataInfoModel;
+  }
+
+  Future<NgnBillPayInfoModel?> selectNgnData() async {
+    _isLoading.value = true;
+    update();
+    Map<String, dynamic> inputBody = {
+      'serviceCategoryId': serv.value,
+
+    };
+
+    try {
+      final value = await SafehavenServices.ngnSelectDataAPi(
+        inputBody
+      );
+
+      if (value != null) {
+        ngnBillPayInfoData = value;
         update();
       }
     } catch (onError) {
@@ -305,6 +349,157 @@ class BillPayController extends GetxController {
     return ngnBillPayInfoData;
   }
 
+  Future<CommonSuccessModel> payNgnData() async {
+    isInsertLoading.value = true;
+    update();
+
+    Map<String, dynamic> inputBody = {
+      'bundleCode': code,
+      'amount': amountController.text,
+      'cardNumber': cardNumberController.text,
+      'serviceCategoryId': serv.value,
+
+    };
+
+    try {
+      final value = await SafehavenServices.ngnDataPayAPi(
+        inputBody
+      );
+
+      if (value != null) {
+        _successDatya = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    isInsertLoading.value = false;
+    update();
+    return _successDatya;
+  }
+
+  Future<TVInfoModel?> updateNgnTVInfoData() async {
+    _isLoading.value = true;
+    update();
+
+    try {
+      final value = await SafehavenServices.ngnTVInfoAPi();
+
+      if (value != null) {
+        _tvInfoModel = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    _isLoading.value = false;
+    update();
+    return _tvInfoModel;
+  }
+
+  Future<NgnBillPayInfoModel?> selectNgnTv() async {
+    _isLoading.value = true;
+    update();
+    Map<String, dynamic> inputBody = {
+      'serviceCategoryId': serv.value,
+
+    };
+
+    try {
+      final value = await SafehavenServices.ngnSelectTvAPi(
+          inputBody
+      );
+
+      if (value != null) {
+        ngnBillPayInfoData = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    _isLoading.value = false;
+    update();
+    return ngnBillPayInfoData;
+  }
+
+  Future<VerifiedTvModel?> verfyNgnTVInfo() async {
+    _isVerifyLoading.value = true;
+    update();
+    Map<String, dynamic> inputBody = {
+      'serviceCategoryId': serv.value,
+      'cardNumber':cardNumberController.text,
+    };
+
+    try {
+      final value = await SafehavenServices.ngnVerifyTVAPi(
+        inputBody
+      );
+
+      if (value != null) {
+        _verifiedTvModel = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    _isVerifyLoading.value = false;
+    update();
+    return _verifiedTvModel;
+  }
+
+  Future<CommonSuccessModel> payNgnTV() async {
+    isInsertLoading.value = true;
+    update();
+
+    Map<String, dynamic> inputBody = {
+      'bundleCode': code,
+      'amount': amountController.text,
+      'phoneNumber': phoneNumberController.text,
+      'serviceCategoryId': serv.value,
+
+    };
+
+    try {
+      final value = await SafehavenServices.ngnTVPayAPi(
+        inputBody
+      );
+
+      if (value != null) {
+        _successDatya = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    isInsertLoading.value = false;
+    update();
+    return _successDatya;
+  }
+
+  Future<NgnBillPayInfoModel?> updateNgnBillPayInfoData() async {
+    _isLoading.value = true;
+    update();
+
+    try {
+      final value = await SafehavenServices.ngnBillPayInfoAPi();
+
+      if (value != null) {
+        ngnBillPayInfoData = value;
+        update();
+      }
+    } catch (onError) {
+      log.e(onError);
+    }
+
+    _isLoading.value = false;
+    update();
+    return ngnBillPayInfoData;
+  }
 
   Future<BillCountryModel?> getBillCountryModelData() async {
     _isLoading.value = true;
@@ -327,7 +522,7 @@ class BillPayController extends GetxController {
   }
 
   Future<VerifyMeterModel?> verifyMeterApiProcess(BuildContext context,) async {
-    isInsertLoading.value = true;
+    _isVerifyLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
@@ -337,13 +532,13 @@ class BillPayController extends GetxController {
     // calling login api from api service
     await SafehavenServices.ngnVerifyMeterApi(body: inputBody).then((value) {
         verifyMeterModel = value!;
-      isInsertLoading.value = false;
+        _isVerifyLoading.value = false;
       update();
 
     }).catchError((onError) {
       log.e(onError);
     });
-    isInsertLoading.value = false;
+    _isVerifyLoading.value = false;
     update();
     return verifyMeterModel;
   }
@@ -482,3 +677,4 @@ class BillPayController extends GetxController {
     automaticLimitMax.value = automaticMax.value / exchangeRate.value;
   }
 }
+

@@ -1,7 +1,10 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:qrpay/backend/model/categories/bill_pay_model/tv/tv_info_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/bill_pay_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/data/data_info_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/tv/verfy_tv_model.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/billCountryModel.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/bll_response.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/ngn_bll_model.dart';
@@ -111,7 +114,165 @@ class SafehavenServices{
     return null;
   }
 
-  //  money out manual insert  Api method
+  static Future<NgnBillPayInfoModel?> ngnSelectDataAPi( Map<String, dynamic> body ) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      final billPayInfoURL = SafehavenApiEndpoint.billPayDataSelectURL;
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+          billPayInfoURL,
+          body,
+          showResult: true
+      );
+      if (mapResponse != null) {
+        NgnBillPayInfoModel modelData = NgnBillPayInfoModel.fromJson(mapResponse);
+        print("::::::::::DSF::::${mapResponse}");
+        return modelData;
+      }
+    } catch (e) {
+      print("::::::::::DSF::::${mapResponse}");
+      log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in bill pay info Api');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<CommonSuccessModel?> ngnTVPayAPi(Map<String, dynamic> body) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      final billPayInfoURL = SafehavenApiEndpoint.billPayTVURL;
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
+          billPayInfoURL,
+          showResult: true
+      );
+      if (mapResponse != null) {
+        CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
+        print("::::::::::DSF::::${mapResponse}");
+        return modelData;
+      }
+    } catch (e) {
+      print("::::::::::DSF::::${mapResponse}");
+      log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in bill pay info Api');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<VerifiedTvModel?> ngnVerifyTVAPi( Map<String, dynamic> body ) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      final billPayInfoURL = SafehavenApiEndpoint.billPayTVVerifyURL;
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+          billPayInfoURL,
+          body,
+          showResult: false
+      );
+      if (mapResponse != null) {
+        VerifiedTvModel modelData = VerifiedTvModel.fromJson(mapResponse);
+        print("::::::::::DSF::::${mapResponse}");
+        return modelData;
+      }
+    } catch (e) {
+      print("::::::::::DSF::::${mapResponse}");
+      log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in bill pay info Api');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<NgnBillPayInfoModel?> ngnSelectTvAPi( Map<String, dynamic> body ) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      final billPayInfoURL = SafehavenApiEndpoint.billPayTvSelectURL;
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+          billPayInfoURL,
+          body,
+          showResult: true
+      );
+      if (mapResponse != null) {
+        NgnBillPayInfoModel modelData = NgnBillPayInfoModel.fromJson(mapResponse);
+        print("::::::::::DSF::::${mapResponse}");
+        return modelData;
+      }
+    } catch (e) {
+      print("::::::::::DSF::::${mapResponse}");
+      log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in bill pay info Api');
+      return null;
+    }
+    return null;
+  }
+
+
+  static Future<CommonSuccessModel?> ngnDataPayAPi( Map<String, dynamic> body ) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      final billPayInfoURL = SafehavenApiEndpoint.billPayDataURL;
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+          billPayInfoURL,
+          body,
+          showResult: false
+      );
+      if (mapResponse != null) {
+        CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
+        print("::::::::::DSF::::${mapResponse}");
+        return modelData;
+      }
+    } catch (e) {
+      print("::::::::::DSF::::${mapResponse}");
+      log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in bill pay info Api');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<DataInfoModel?> ngnAllDataAPi() async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      final billPayInfoURL = SafehavenApiEndpoint.billAllDataInfoURL;
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
+          billPayInfoURL,
+          showResult: false
+      );
+      if (mapResponse != null) {
+        DataInfoModel modelData = DataInfoModel.fromJson(mapResponse);
+        print("::::::::::DSF::::${mapResponse}");
+        return modelData;
+      }
+    } catch (e) {
+      print("::::::::::DSF::::${mapResponse}");
+      log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in bill pay info Api');
+      return null;
+    }
+    return null;
+  }
+  static Future<TVInfoModel?> ngnTVInfoAPi() async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      final billPayInfoURL = SafehavenApiEndpoint.billPayTVInfoURL;
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
+          billPayInfoURL,
+          showResult: false
+      );
+      if (mapResponse != null) {
+        TVInfoModel modelData = TVInfoModel.fromJson(mapResponse);
+        print("::::::::::DSF::::${mapResponse}");
+        return modelData;
+      }
+    } catch (e) {
+      print("::::::::::DSF::::${mapResponse}");
+      log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in bill pay info Api');
+      return null;
+    }
+    return null;
+  }
+
+
   static Future<VerifyMeterModel?> ngnVerifyMeterApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {

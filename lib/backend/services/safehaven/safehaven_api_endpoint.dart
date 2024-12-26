@@ -18,7 +18,13 @@ class SafehavenApiEndpoint {
   static String billPayBillerURL = '/user/bill-pay/electricity/nigerian-electricity'.addBaseURl();
   static String billPayVerifyMeterURL = '/user/bill-pay/electricity/verify-meter-number'.addBaseURl();
   static String billPayElectricURL = '/user/bill-pay/electricity/pay-utility'.addBaseURl();
-  static String billPayConfirmedURL = '/user/bill-pay/confirmed'.addBaseURl();
+  static String billAllDataInfoURL = '/user/bill-pay/data'.addBaseURl();
+  static String billPayDataSelectURL = '/user/bill-pay/data/select-bundle'.addBaseURl();
+  static String billPayDataURL = '/user/bill-pay/data/purchase-bundle'.addBaseURl();
+  static String billPayTVInfoURL = '/user/bill-pay/tv'.addBaseURl();
+  static String billPayTvSelectURL = '/user/bill-pay/tv/select-bundle'.addBaseURl();
+  static String billPayTVVerifyURL = '/user/bill-pay/tv/verify-card-number'.addBaseURl();
+  static String billPayTVURL = '/user/bill-pay/tv/suscribe-tv-bundle'.addBaseURl();
 
   static String topupInfoURL = '/user/mobile-topup/info'.addBaseURl();
   static String topupConfirmedURL = '/user/mobile-topup/confirmed'.addBaseURl();
