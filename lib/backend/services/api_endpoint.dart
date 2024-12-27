@@ -17,6 +17,7 @@ class ApiEndpoint {
   static String basicDataURL = '/get/basic/data'.addBaseURl();
   static String userKycURL = '/user/kyc'.addBaseURl();
   static String registerURL = '/user/register'.addBaseURl();
+  static String userAutoKycURL = '/user/kyc/submit/automatic'.addBaseURl();
   static String sendRegisterEmailOTPURL = '/user/register/send/otp'.addBaseURl();
   static String verifyRegisterEmailOTPURL = '/user/register/verify/otp'.addBaseURl();
   //! navbar
@@ -27,6 +28,7 @@ class ApiEndpoint {
   static String profileURL = '/user/profile'.addBaseURl();
   static String updateProfileApi = '/user/profile/update'.addBaseURl();
   static String updateKYCApi = '/user/kyc/submit'.addBaseURl();
+  static String updateAutoKYCApi = '/user/kyc/otp/automatic'.addBaseURl();
 
   //! categories
   static String addMoneyInfoURL = '/user/add-money/information'.addBaseURl();
@@ -97,6 +99,7 @@ class ApiEndpoint {
   static String topUpAutomaticConfirmedURL = '/user/mobile-topup/automatic/pay'.addBaseURl();
   static String automaticPayURL = '/user/mobile-topup/automatic/pay'.addBaseURl();
   static String checkOperatorURL = '/user/mobile-topup/automatic/check-operator?'.addDBaseURl();
+/////////////////////////////////////////////////
 
   /// recipient
   static String allRecipientURL = '/user/recipient/list'.addBaseURl();

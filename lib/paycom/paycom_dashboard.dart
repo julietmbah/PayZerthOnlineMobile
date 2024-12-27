@@ -113,7 +113,7 @@ class PaycomDashboard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            controller.obscure ? "**********" : '₦ 15,901.50 ',
+                            controller.obscure ? "**********" : '₦ ${controller.walletController.walletsInfoModel.data.userWallets.first.balance.toDouble()} ',
                             style: TextStyle(
                                 fontFamily: 'DM Sans',
                                 fontSize: 15,
@@ -187,14 +187,21 @@ class PaycomDashboard extends StatelessWidget {
       child: Row(
         //mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
+          controller.dashBoardModel.data.user.image == '' ?
           Image.asset(
             'assets/pcicon/Girl.png',
             width: 39.08,
             height: 39.08,
+          ) : CircleAvatar(
+            child: Image.network(
+              controller.dashBoardModel.data.user.image,
+              width: 39.08,
+              height: 39.08,
+            ),
           ),
           SizedBox(width: 16,),
           Text(
-            'Hi, Esther Bukola',
+            'Hi, ${controller.dashBoardModel.data.user.fullname}',
             style: TextStyle(
               fontFamily: 'DM Sans',
               fontSize: 16,

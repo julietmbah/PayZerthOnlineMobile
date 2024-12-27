@@ -71,6 +71,8 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
           selectMethod: RxString(selectedWallet?.value?.title ?? ""),
           onChanged: ((value) async {
             if (value != null) {
+             // selectedWallet?.value.currency.code == "NGN" ?
+                //  controller.
               final mainUserWallet = value;
               await controller.updateTopUpInfoData(mainUserWallet: mainUserWallet);
               setState(() {
@@ -108,7 +110,8 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                 title: Strings.topUpNow,
                 disable: controller.selectTopUpType.value == "AUTOMATIC" && controller.isGettingOperator.value == false,
                 onPressed: () {
-                  if (selectedWallet!.value!.currency.country == 'Nigeria')
+                  if (selectedWallet!.value!.currency.code == 'NGN') {
+                    print('"::::::::::memmeme');
                     controller.ngnTopUpApiProcess()
                       .then(
                         (value) => StatusScreen.show(
@@ -119,7 +122,8 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                       },
                     ),
                   );
-                  if (selectedWallet!.value!.currency.country != 'Nigeria' && controller.selectTopUpType.value == "AUTOMATIC" && controller.isGettingOperator.value == true) {
+                  }
+                   if (selectedWallet!.value!.currency.code != 'NGN' && controller.selectTopUpType.value == "AUTOMATIC" && controller.isGettingOperator.value == true) {
                     controller.mobileTopUpAutomaticProcess().then(
                           (value) => StatusScreen.show(
                             context: context,
@@ -129,7 +133,7 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                             },
                           ),
                         );
-                  } else if (controller.selectTopUpType.value == "MANUAL") {
+                  } else if (selectedWallet!.value!.currency.code != 'NGN' && controller.selectTopUpType.value == "MANUAL") {
                     controller.type.value = controller.getType(controller.billMethodselected.value)!;
                     controller
                         .topUpApiProcess(

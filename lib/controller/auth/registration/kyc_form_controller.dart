@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/model/common/common_success_model.dart';
 import 'package:qrpay/controller/auth/registration/registration_controller.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
 import '../../../backend/model/auth/registation/basic_data_model.dart';
 import '../../../backend/model/auth/registation/registration_with_kyc_model.dart';
+import '../../../backend/model/categories/virtual_card/virtual_account/autoKyc_model.dart';
 import '../../../backend/services/api_services.dart';
 import '../../../backend/utils/logger.dart';
 import '../../../language/english.dart';
@@ -36,6 +38,8 @@ class BasicDataController extends GetxController {
   final backPartController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
+  final idNumberController = TextEditingController();
+  final otpController = TextEditingController();
 
   @override
   void dispose() {
@@ -214,6 +218,9 @@ class BasicDataController extends GetxController {
   }
 
   //
+  late AutoKYCModel _autoKYCModel;
+
+  AutoKYCModel get autoKYCModel => _autoKYCModel;
 
   late RegistrationWithKycModel _registrationModel;
 
@@ -264,6 +271,63 @@ class BasicDataController extends GetxController {
     return _registrationModel;
   }
 
+
+  Future<RegistrationWithKycModel?> kycAutoSubmitProcess() async {
+    _isLoading.value = true;
+    update();
+
+    Map<String, String> inputBody = {
+      "verifiedType" : _autoKYCModel.data!.verifiedType!,
+      "initiateId" : _autoKYCModel.data!.initiateId!,
+      "otpNumber" : otpController.text
+    };
+
+
+    await ApiServices.updateKYCAutoApi(
+      body: inputBody, )
+        .then((value) {
+      _registrationModel = value!;
+      _isLoading.value = false;
+      Get.offAllNamed(Routes.bottomNavBarScreen);
+      update();
+      return _registrationModel;
+
+    }).catchError((onError) {
+      log.e(onError);
+      _isLoading.value = false;
+      update();
+
+    });
+
+  }
+
+
+  Future<AutoKYCModel?> kycStartProcess() async {
+    _isLoading.value = true;
+    update();
+
+    Map<String, String> inputBody = {
+    "identityType" : selectedIDType.value,
+    "idNumber" : idNumberController.text
+    };
+try{
+
+    final value = await ApiServices.startKYCAutoApi(
+      body: inputBody, );
+
+      _autoKYCModel = value!;
+      _isLoading.value = false;
+      update();
+      Get.toNamed(Routes.otpKycScreen);
+      return _autoKYCModel;
+
+    }catch (onError) {
+      log.e(onError);
+      _isLoading.value = false;
+      update();
+    };
+
+  }
   _goToSavedUser(RegistrationWithKycModel loginModel) {
     LocalStorages.saveToken(token: loginModel.data.token.toString());
     LocalStorages.isLoginSuccess(isLoggedIn: true);

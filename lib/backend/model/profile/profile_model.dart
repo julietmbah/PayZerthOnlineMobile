@@ -59,6 +59,7 @@ class User {
     required this.emailVerified,
     required this.smsVerified,
     required this.kycVerified,
+    this.kycnfo,
     this.verCode,
     this.verCodeSendAt,
     required this.twoFactorVerified,
@@ -92,6 +93,7 @@ class User {
   int emailVerified;
   int smsVerified;
   int kycVerified;
+  dynamic kycnfo;
   dynamic verCode;
   dynamic verCodeSendAt;
   int twoFactorVerified;
@@ -125,6 +127,7 @@ class User {
         emailVerified: json["email_verified"],
         smsVerified: json["sms_verified"],
         kycVerified: json["kyc_verified"],
+        kycnfo: json["kyc_info"],
         verCode: json["ver_code"] ??"",
         verCodeSendAt: json["ver_code_send_at"] ??"",
         twoFactorVerified: json["two_factor_verified"],

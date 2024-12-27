@@ -17,12 +17,14 @@ import 'package:qrpay/views/categories/remittance/remitance_preview_screen.dart'
 import 'package:qrpay/views/categories/send_money/qr_code_screen.dart';
 import 'package:qrpay/views/categories/send_money/send_money_preview_screen.dart';
 import 'package:qrpay/views/categories/send_money/send_money_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/auto_yc_verfy.dart';
 import 'package:qrpay/views/categories/virtual_card/bank_account_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/add_fund_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/card_details_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/fund_preview_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_add_fund_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_card_details_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/yc_otp_screen.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_preview_screen.dart';
 import 'package:qrpay/views/drawer/bill_payment_log_screen.dart';
 import 'package:qrpay/views/drawer/change_password_screen.dart';
@@ -541,6 +543,14 @@ class RoutePageList {
     GetPage(
       name: Routes.pcNavBarScreen,
       page: () => PCBottomNavBarScreen(),
+    ),
+    GetPage(
+      name: Routes.autoKycScreen,
+      page: () =>  AutoKycScreen(),
+    ),
+    GetPage(
+      name: Routes.otpKycScreen,
+      page: () => KycOtpScreen(),
     ),
   ];
 }

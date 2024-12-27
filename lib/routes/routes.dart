@@ -54,6 +54,8 @@ class Routes {
   static const String billPayScreen = '/billPayScreen';
   static const String billPayPreviewScreen = '/billPayPreviewScreen';
   static const String addMoneyScreen = '/depositScreen';
+  static const String autoKycScreen = '/autoKycScreen';
+  static const String otpKycScreen = '/otpKycScreen';
   static const String depositPreviewScreen = '/depositPreviewScreen';
   static const String mobileToUpScreen = '/mobileTopUpScreen';
   static const String mobilePreviewScreen = '/mobilePreviewScreen';

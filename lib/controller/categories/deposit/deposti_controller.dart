@@ -72,7 +72,7 @@ class DepositController extends GetxController {
 
   RxString qrAddress = "".obs;
 
-  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  Rxn<MainUserWallet?> selectMainWallet = Rxn<MainUserWallet>();
   List<MainUserWallet> walletsList = [];
   List<Currency> currencyList = [];
   final depositMethod = TextEditingController();
@@ -84,7 +84,7 @@ class DepositController extends GetxController {
   final cardHolderNameController = TextEditingController();
   final cardExpiryDateController = TextEditingController();
   final cardCvvController = TextEditingController();
-  final walletsController = Get.find<WalletsController>();
+  final walletsController = Get.put(WalletsController());
 
   void gotoPreview() {
     Get.toNamed(Routes.depositPreviewScreen);

@@ -20,8 +20,8 @@ final log = logger(MobileTopupController);
 class MobileTopupController extends GetxController {
   final walletsController = Get.find<WalletsController>();
   RxString billMethodselected = "".obs;
-  RxString countryCode = ''.obs;
-  RxString isoCode = ''.obs;
+  RxString countryCode = 'NGN'.obs;
+  RxString isoCode = 'NGN'.obs;
   RxInt selectedAmount = (-1).obs;
 
   RxString type = "".obs;
