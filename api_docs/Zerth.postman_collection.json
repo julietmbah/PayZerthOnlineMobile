@@ -4,7 +4,7 @@
 		"name": "Zerth",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "31835621",
-		"_collection_link": "https://zerth-pay.postman.co/workspace/Zerth-Pay-Workspace~dc8b952e-0f7e-4e6b-8358-2c22e857d0c4/collection/34326903-807592b7-4157-4d22-96dd-903982189dbe?action=share&source=collection_link&creator=31835621"
+		"_collection_link": "https://zerth-pay.postman.co/workspace/dc8b952e-0f7e-4e6b-8358-2c22e857d0c4/collection/34326903-807592b7-4157-4d22-96dd-903982189dbe?action=share&source=collection_link&creator=31835621"
 	},
 	"item": [
 		{
@@ -83,13 +83,13 @@
 							"mode": "urlencoded",
 							"urlencoded": [
 								{
-									"key": "topup",
+									"key": "topup_type",
 									"value": "1",
 									"type": "text"
 								},
 								{
 									"key": "currency",
-									"value": "naira",
+									"value": "NGN",
 									"type": "text"
 								},
 								{
@@ -361,7 +361,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://127.0.0.1:8000/api/user/bill-pay/info",
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/",
 							"protocol": "http",
 							"host": [
 								"127",
@@ -374,7 +374,7 @@
 								"api",
 								"user",
 								"bill-pay",
-								"info"
+								""
 							]
 						},
 						"description": "Get all the bill types provided by Our service"
@@ -382,7 +382,7 @@
 					"response": []
 				},
 				{
-					"name": "Automatic Bill Pay Payscribe",
+					"name": "Get Payscribe",
 					"protocolProfileBehavior": {
 						"disableBodyPruning": true
 					},
@@ -901,6 +901,196 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Select Country Biller",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "biller_item_type",
+									"value": "AUTOMATIC",
+									"type": "text"
+								},
+								{
+									"key": "bill_type",
+									"value": "7",
+									"type": "text"
+								},
+								{
+									"key": "bill_month",
+									"value": "May",
+									"type": "text"
+								},
+								{
+									"key": "bill_number",
+									"value": "8089810418",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "2000",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "currency_code",
+									"value": "NGN",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/biller",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"biller"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Select Country",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "biller_item_type",
+									"value": "AUTOMATIC",
+									"type": "text"
+								},
+								{
+									"key": "bill_type",
+									"value": "7",
+									"type": "text"
+								},
+								{
+									"key": "bill_month",
+									"value": "May",
+									"type": "text"
+								},
+								{
+									"key": "bill_number",
+									"value": "8089810418",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "2000",
+									"type": "text"
+								},
+								{
+									"key": "currency",
+									"value": "NGN",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Select TV Package",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "serviceCategoryId",
+									"value": "61e98b6462d9b6a917f9302d",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/user/bill-pay/tv/tv-packages",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"user",
+								"bill-pay",
+								"tv",
+								"tv-packages"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -1164,6 +1354,58 @@
 			"response": []
 		},
 		{
+			"name": "profile",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{userToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "email",
+							"value": "omartins365@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "J@s08089810418",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/user/dashboard",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"user",
+						"dashboard"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Login",
 			"event": [
 				{
@@ -1212,6 +1454,18 @@
 						"api",
 						"user",
 						"login"
+					],
+					"query": [
+						{
+							"key": "email",
+							"value": "omartins365@gmail.com",
+							"disabled": true
+						},
+						{
+							"key": "password",
+							"value": "J@s08089810418",
+							"disabled": true
+						}
 					]
 				}
 			},
