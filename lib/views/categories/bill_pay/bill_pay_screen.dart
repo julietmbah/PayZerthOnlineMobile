@@ -15,14 +15,17 @@ import 'package:qrpay/utils/size.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
+import 'package:qrpay/widgets/dropdown/custom_bundle_dropdown.dart';
 import 'package:qrpay/widgets/dropdown/custom_data_dropdown.dart';
 import 'package:qrpay/widgets/dropdown/custom_mainwallets_input_drop_down.dart';
+import 'package:qrpay/widgets/dropdown/custom_pacage_dropdown.dart';
 import 'package:qrpay/widgets/dropdown/custom_tv_dropdown.dart';
 import 'package:qrpay/widgets/dropdown/input_dropdown.dart';
 import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
+import '../../../backend/model/categories/bill_pay_model/tv/select_tv_model.dart';
 import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../controller/categories/bill_pay/bill_pay_controller.dart';
 import '../../../language/english.dart';
@@ -459,7 +462,8 @@ class NgnBillPayListWidget extends StatelessWidget {
               ),
             ),
             //   verticalSpace(Dimensions.heightSize * 0.5),
-            if (controller.billTypeSelected.value == 'TV Subscription') ...[
+            if (controller.billTypeSelected.value == 'TV Subscription') ...
+            [
               CustomTvDropDown(
                 itemsList: controller.tvInfoModel.data!.data!,
                 selectMethod: controller.billMethodselected,
@@ -468,11 +472,12 @@ class NgnBillPayListWidget extends StatelessWidget {
                   if (providerType != null) {
                     controller.billMethodselected.value = providerType.name!;
                     controller.serv.value = providerType.sId!;
+                    controller.selectNgnTv();
                   }
                 }),
               ),
               verticalSpace(Dimensions.heightSize),
-              CustomTitleHeadingWidget(
+              controller.selectTvData == null ? SizedBox() :   CustomTitleHeadingWidget(
                 text: 'Package',
                 style: CustomStyle.darkHeading4TextStyle.copyWith(
                   fontWeight: FontWeight.w600,
@@ -482,16 +487,16 @@ class NgnBillPayListWidget extends StatelessWidget {
                 ),
               ),
               verticalSpace(Dimensions.heightSize * 0.5),
-              CustomTvDropDown(
-                itemsList: controller.tvInfoModel.data!.data!,
-                selectMethod: controller.billMethodselected,
+              controller.selectTvData == null ? SizedBox() :  CustomPackageDropDown(
+                itemsList: controller.selectTvData!.data!,
+                selectMethod: controller.billBundleselected,
                 onChanged: ((vd) {
                   final package = vd;
                   if (package != null) {
-                    controller.billMethodselected.value = package.name!;
-                    controller.serv.value = package.sId!;
-                    controller.amountController.text = package.identifier!;
-                    controller.selectNgnTv();
+                    controller.billBundleselected.value = package.bundleCode!;
+                    controller.code.value = package.bundleCode!;
+                    controller.amountController.text = package.amount.toString();
+
                   }
                 }),
               ),
@@ -504,10 +509,11 @@ class NgnBillPayListWidget extends StatelessWidget {
                   onFieldSubmitted: (v) {
                     controller.verfyNgnTVInfo();
                   }),
-              Text(controller.verifyMeterModel!.data!.message ==
-                      "Tv Data verified successfully."
-                  ? 'Power Data verified successfully.'
-                  : 'verification failed'),
+              Text(controller.verifiedTvModel?.data?.message ==
+                      "Cable TV number verified successfully."
+                  ? 'Cable TV number verified successfully.'
+                  : controller.verifiedTvModel?.data?.message == 'Failed to verify Cable Tv Card. Please try again.'
+                  ? 'verification failed' : ''),
               verticalSpace(Dimensions.heightSize),
               if (controller.isVerifyLoading) ...[
                 Padding(
@@ -567,7 +573,8 @@ class NgnBillPayListWidget extends StatelessWidget {
                         );
                 },
               ),
-            ] else if (controller.billTypeSelected.value == 'Data') ...[
+            ]
+            else if (controller.billTypeSelected.value == 'Data') ...[
               CustomDataDropDown(
                 itemsList: controller.dataInfoModel.data!.data!,
                 selectMethod: controller.billMethodselected,
@@ -581,7 +588,7 @@ class NgnBillPayListWidget extends StatelessWidget {
                 }),
               ),
               verticalSpace(Dimensions.heightSize),
-              CustomTitleHeadingWidget(
+              controller.selectDataModel == null ? SizedBox() :  CustomTitleHeadingWidget(
                 text: 'Bundle Plan',
                 style: CustomStyle.darkHeading4TextStyle.copyWith(
                   fontWeight: FontWeight.w600,
@@ -591,16 +598,16 @@ class NgnBillPayListWidget extends StatelessWidget {
                 ),
               ),
               verticalSpace(Dimensions.heightSize * 0.5),
-              CustomDataDropDown(
-                itemsList: controller.dataInfoModel.data!.data!,
-                selectMethod: controller.billMethodselected,
+              controller.selectDataModel == null ? SizedBox() : CustomBundleDropDown(
+                itemsList: controller.selectDataModel!.data!,
+                selectMethod: controller.billBundleselected,
                 onChanged: ((vd) {
                   final bundle = vd;
                   if (bundle != null) {
-                    controller.billMethodselected.value = bundle.name!;
-                    controller.serv.value = bundle.sId!;
-                    controller.amountController.text = bundle.identifier!;
-                    controller.selectNgnData();
+                    controller.billBundleselected.value = bundle.bundleCode!;
+                    controller.code.value = bundle.bundleCode!;
+                    controller.amountController.text = bundle.amount!;
+
                   }
                 }),
               ),
@@ -658,7 +665,8 @@ class NgnBillPayListWidget extends StatelessWidget {
                         );
                 },
               ),
-            ] else if (controller.billTypeSelected.value == 'Electricity') ...[
+            ]
+            else if (controller.billTypeSelected.value == 'Electricity') ...[
               CustomNgnBillDropDown(
                 itemsList: controller.ngnBillPayInfoData!.data!,
                 selectMethod: controller.billMethodselected,
@@ -697,10 +705,11 @@ class NgnBillPayListWidget extends StatelessWidget {
                 label: 'Confirmed Meter Number',
                 readOnly: true,
               ),
-              Text(controller.verifyMeterModel!.data!.message ==
+              Text(controller.verifyMeterModel?.data?.message ==
                       "Power Data verified successfully."
                   ? 'Power Data verified successfully.'
-                  : 'verification failed'),
+                  : controller.verifyMeterModel?.data?.message == '"Failed to verify Power Data. Please try again.'
+                  ? 'verification failed' : ''),
               verticalSpace(Dimensions.heightSize),
               PrimaryTextInputWidget(
                 controller: controller.amountController,
@@ -767,7 +776,7 @@ class NgnBillPayListWidget extends StatelessWidget {
               : PrimaryButton(
                   title: Strings.payBill.tr,
                   onPressed: () async {
-                    controller.billTypeSelected.value == 'Tv'
+                    controller.billTypeSelected.value == 'TV Subscription'
                         ? controller.payNgnTV().then(
                               (value) => StatusScreen.show(
                                 context: context,
@@ -789,17 +798,17 @@ class NgnBillPayListWidget extends StatelessWidget {
                                   ),
                                 )
                             :
-                            //  controller.ngnBillPayApiProcess(
-                            //    context: context,
-                            //    amount: controller.amountController.text,
-                            //     billNumber: controller.billNumberController.text,
-                            //   ).then(
-                            //      (value) =>
-                            Get.dialog(_bllSuccessDalog(context));
+                             controller.ngnBillPayApiProcess(
+                               context: context,
+                              amount: controller.amountController.text,
+                                 billNumber: controller.billNumberController.text,
+                               ).then(
+                                  (value) =>
+                            Get.dialog(_bllSuccessDalog(context))
                     // onPressed: () {
                     //
                     //  },
-                    //);
+                    );
                   },
                 ),
         ));

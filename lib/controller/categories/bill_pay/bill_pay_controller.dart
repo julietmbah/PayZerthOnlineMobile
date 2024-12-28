@@ -3,6 +3,12 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/data/data_success_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/tv/select_tv_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/tv/tv_info_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/data/data_info_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/tv/verfy_tv_model.dart';
@@ -13,6 +19,8 @@ import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import '../../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
+import '../../../backend/model/categories/bill_pay_model/data/select_data_model.dart';
+import '../../../backend/model/categories/bill_pay_model/data/select_data_model.dart';
 import '../../../backend/model/categories/ngn_bll_model/billCountryModel.dart';
 import '../../../backend/model/common/common_success_model.dart';
 import '../../../backend/model/wallets/wallets_model.dart';
@@ -26,6 +34,7 @@ final log = logger(BillPayController);
 
 class BillPayController extends GetxController {
   RxString billMethodselected = "".obs;
+  RxString billBundleselected = "".obs;
   RxString billTypeSelected = "".obs;
   RxString selectedBillMonths = "".obs;
   RxString type = "".obs;
@@ -102,11 +111,18 @@ class BillPayController extends GetxController {
   late DataInfoModel _dataInfoModel;
   DataInfoModel get dataInfoModel => _dataInfoModel;
 
+  SelectDataModel? selectDataModel;
+
   late TVInfoModel _tvInfoModel;
   TVInfoModel get tvInfoModel => _tvInfoModel;
 
-  late VerifiedTvModel _verifiedTvModel;
-  VerifiedTvModel get verifiedTvModel => _verifiedTvModel;
+  SelectTvModel? selectTvData;
+
+  VerifiedTvModel? verifiedTvModel;
+
+  late DataSuccessModel _dataSuccessModel;
+  DataSuccessModel get dataSuccessModel => _dataSuccessModel;
+
   late BillResponseModel _billResponseModel;
 
   BillResponseModel get billResponseModel => _billResponseModel;
@@ -323,7 +339,7 @@ class BillPayController extends GetxController {
     return dataInfoModel;
   }
 
-  Future<NgnBillPayInfoModel?> selectNgnData() async {
+  Future<SelectDataModel?> selectNgnData() async {
     _isLoading.value = true;
     update();
     Map<String, dynamic> inputBody = {
@@ -337,7 +353,7 @@ class BillPayController extends GetxController {
       );
 
       if (value != null) {
-        ngnBillPayInfoData = value;
+        selectDataModel = value;
         update();
       }
     } catch (onError) {
@@ -346,17 +362,17 @@ class BillPayController extends GetxController {
 
     _isLoading.value = false;
     update();
-    return ngnBillPayInfoData;
+    return selectDataModel;
   }
 
-  Future<CommonSuccessModel> payNgnData() async {
+  Future<DataSuccessModel> payNgnData() async {
     isInsertLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
-      'bundleCode': code,
+      'bundleCode': code.value,
       'amount': amountController.text,
-      'cardNumber': cardNumberController.text,
+      'phoneNumber': phoneNumberController.text,
       'serviceCategoryId': serv.value,
 
     };
@@ -367,7 +383,7 @@ class BillPayController extends GetxController {
       );
 
       if (value != null) {
-        _successDatya = value;
+        _dataSuccessModel = value;
         update();
       }
     } catch (onError) {
@@ -376,7 +392,7 @@ class BillPayController extends GetxController {
 
     isInsertLoading.value = false;
     update();
-    return _successDatya;
+    return _dataSuccessModel;
   }
 
   Future<TVInfoModel?> updateNgnTVInfoData() async {
@@ -399,7 +415,7 @@ class BillPayController extends GetxController {
     return _tvInfoModel;
   }
 
-  Future<NgnBillPayInfoModel?> selectNgnTv() async {
+  Future<SelectTvModel?> selectNgnTv() async {
     _isLoading.value = true;
     update();
     Map<String, dynamic> inputBody = {
@@ -413,7 +429,7 @@ class BillPayController extends GetxController {
       );
 
       if (value != null) {
-        ngnBillPayInfoData = value;
+        selectTvData = value;
         update();
       }
     } catch (onError) {
@@ -422,7 +438,7 @@ class BillPayController extends GetxController {
 
     _isLoading.value = false;
     update();
-    return ngnBillPayInfoData;
+    return selectTvData;
   }
 
   Future<VerifiedTvModel?> verfyNgnTVInfo() async {
@@ -439,7 +455,7 @@ class BillPayController extends GetxController {
       );
 
       if (value != null) {
-        _verifiedTvModel = value;
+        verifiedTvModel = value;
         update();
       }
     } catch (onError) {
@@ -448,7 +464,7 @@ class BillPayController extends GetxController {
 
     _isVerifyLoading.value = false;
     update();
-    return _verifiedTvModel;
+    return verifiedTvModel;
   }
 
   Future<CommonSuccessModel> payNgnTV() async {
@@ -456,9 +472,9 @@ class BillPayController extends GetxController {
     update();
 
     Map<String, dynamic> inputBody = {
-      'bundleCode': code,
+      'bundleCode': code.value,
       'amount': amountController.text,
-      'phoneNumber': phoneNumberController.text,
+      'cardNumber': cardNumberController.text,
       'serviceCategoryId': serv.value,
 
     };
@@ -542,7 +558,6 @@ class BillPayController extends GetxController {
     update();
     return verifyMeterModel;
   }
-
 
   Future<BillResponseModel> ngnBillPayApiProcess({
     required BuildContext context,
