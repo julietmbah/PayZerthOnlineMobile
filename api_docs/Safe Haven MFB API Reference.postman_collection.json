@@ -5,7 +5,7 @@
 		"description": "As a Safe Haven MFB customer, you can use our API to automate your business processes.\n\nFor example, you can create accounts, view balances, manage beneficiaries, and make transfers without manual effort in the WebUI interfaces. This saves time and reduces costs and errors.\n\nYou can get a Sandbox account to test your application before you push changes to production.\n\n[Sign Up for a Sandbox Account](https://online.sandbox.safehavenmfb.com)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "31835621",
-		"_collection_link": "https://zerth-pay.postman.co/workspace/Zerth-Pay-Workspace~dc8b952e-0f7e-4e6b-8358-2c22e857d0c4/collection/34326903-4f619df2-31f5-449b-85f8-a111e7b8d781?action=share&source=collection_link&creator=31835621"
+		"_collection_link": "https://zerth-pay.postman.co/workspace/dc8b952e-0f7e-4e6b-8358-2c22e857d0c4/collection/34326903-4f619df2-31f5-449b-85f8-a111e7b8d781?action=share&source=collection_link&creator=31835621"
 	},
 	"item": [
 		{
