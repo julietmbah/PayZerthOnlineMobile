@@ -22,12 +22,12 @@ class SafehavenApiEndpoint {
   static String billPayDataSelectURL = '/user/bill-pay/data/select-bundle'.addBaseURl();
   static String billPayDataURL = '/user/bill-pay/data/purchase-bundle'.addBaseURl();
   static String billPayTVInfoURL = '/user/bill-pay/tv'.addBaseURl();
-  static String billPayTvSelectURL = '/user/bill-pay/tv/select-bundle'.addBaseURl();
+  static String billPayTvSelectURL = '/user/bill-pay/tv/tv-packages'.addBaseURl();
   static String billPayTVVerifyURL = '/user/bill-pay/tv/verify-card-number'.addBaseURl();
   static String billPayTVURL = '/user/bill-pay/tv/suscribe-tv-bundle'.addBaseURl();
 
-  static String topupInfoURL = '/user/mobile-topup/info'.addBaseURl();
-  static String topupConfirmedURL = '/user/mobile-topup/confirmed'.addBaseURl();
+  static String topupInfoURL = '/user/mobile-topup/automatic-ngn'.addBaseURl();
+  static String topupConfirmedURL = '/user/mobile-topup/automatic-ngn/buy-airtime-safe'.addBaseURl();
 
 
 }

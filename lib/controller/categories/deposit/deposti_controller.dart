@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/model/add_money/add_money_razorpay_insert_model.dart';
+import 'package:qrpay/backend/model/categories/deposit/safehaven_web_model.dart';
+import 'package:qrpay/backend/services/safehaven/safehaven_servce.dart';
+import 'package:qrpay/backend/utils/logger.dart';
+import 'package:qrpay/controller/profile/update_profile_controller.dart';
 
 import '../../../backend/model/add_money/add_money_pagadito_insert_model.dart';
 import '../../../backend/model/add_money/add_money_payment_gateway_model.dart';
@@ -29,6 +33,9 @@ import '../../../widgets/others/congratulation_widget.dart';
 import '../../../widgets/payment_link/custom_drop_down.dart';
 import '../../../widgets/text_labels/custom_title_heading_widget.dart';
 import '../../wallets/wallets_controller.dart';
+
+
+final log = logger(DepositController);
 
 class DepositController extends GetxController {
   final copyInputController = TextEditingController();
@@ -85,6 +92,7 @@ class DepositController extends GetxController {
   final cardExpiryDateController = TextEditingController();
   final cardCvvController = TextEditingController();
   final walletsController = Get.put(WalletsController());
+  final profController = Get.put(UpdateProfileController());
 
   void gotoPreview() {
     Get.toNamed(Routes.depositPreviewScreen);
@@ -95,6 +103,49 @@ class DepositController extends GetxController {
     getAddMoneyPaymentGatewayData();
     amountTextController.text = '0.0';
     super.onInit();
+  }
+
+
+  late SafeHavenDataModel _addMoneyInsertSafeHavenModel;
+
+  SafeHavenDataModel get addMoneyInsertSafeHavenModel =>
+      _addMoneyInsertSafeHavenModel;
+
+  // --------------------------- Api function ----------------------------------
+  // add money safehaven
+  Future<SafeHavenDataModel>
+  addMoneySafeHavenInsertProcess() async {
+    _isInsertLoading.value = true;
+    update();
+
+    Map<String, dynamic> inputBody = {
+      'amount': amountTextController.text,
+      'currency': selectedCurrencyAlias.value,
+      'wallet_currency': selectMainWallet.value!.currency.code,
+      'lastname' : profController.profileModel.data.user.lastname,
+          'firstname': profController.profileModel.data.user.firstname,
+    'email': profController.profileModel.data.user.email,
+        'full_mobile' : profController.profileModel.data.user.fullMobile ,
+
+    };
+
+    await SafehavenServices.sendMoneyInsertSafeHavenApi(body: inputBody)
+        .then((value) {
+      _addMoneyInsertSafeHavenModel = value!;
+    //  final data = _addMoneyInsertSafeHavenModel.data!.paymentInformation;
+     // enteredAmount = data!.requestAmount!;
+     // transferFeeAmount = data.totalCharge!;
+     // totalCharge = data.totalCharge!;
+      //youWillGet = data.willGet!;
+      //payableAmount = data.payableAmount!;
+      gotoPreview();
+      update();
+    }).catchError((onError) {
+      log.e(onError);
+    });
+    _isInsertLoading.value = false;
+    update();
+    return _addMoneyInsertSafeHavenModel;
   }
 
   // ---------------------------- AddMoneyPaymentGatewayModel ------------------
@@ -535,6 +586,10 @@ class DepositController extends GetxController {
 
   goToWebFlutterWavePaymentViewScreen() {
     Get.toNamed(Routes.flutterWaveWebPaymentScreen);
+  }
+
+  goToWebSafeHavenPaymentViewScreen() {
+    Get.toNamed(Routes.safehavenWebPaymentScreen);
   }
 
   goToStripeScreen() {

@@ -11,6 +11,7 @@ import 'package:qrpay/views/auth/login/otp_verification_screen.dart';
 import 'package:qrpay/views/auth/registration/email_otp_screen.dart';
 import 'package:qrpay/views/auth/registration/registration_screen.dart';
 import 'package:qrpay/views/categories/add_money/add_money_preview_screen.dart';
+import 'package:qrpay/views/categories/add_money/safehave_web_payment.dart';
 import 'package:qrpay/views/categories/bill_pay/bill_pay_screen.dart';
 import 'package:qrpay/views/categories/mobile_topup/mobile_topup_screen.dart';
 import 'package:qrpay/views/categories/remittance/remitance_preview_screen.dart';
@@ -551,6 +552,10 @@ class RoutePageList {
     GetPage(
       name: Routes.otpKycScreen,
       page: () => KycOtpScreen(),
+    ),
+    GetPage(
+      name: Routes.safehavenWebPaymentScreen,
+      page: () => SafeHavenWebPaymentScreen(),
     ),
   ];
 }

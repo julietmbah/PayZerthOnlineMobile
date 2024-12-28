@@ -62,7 +62,7 @@ class Routes {
   static const String withdrawScreen = '/withdrawScreen';
   static const String withdrawPreviewScreen = '/withdrawPreviewScreen';
   static const String pagaditoWebPaymentScreen = '/pagaditoWebPaymentScreen';
-
+  static const String safehavenWebPaymentScreen = '/safehavenWebPaymentScreen';
   //! drawer screens
   static const String settingScreen = '/settingScreen';
   static const String helpCenterScreen = '/helpCenterScreen';

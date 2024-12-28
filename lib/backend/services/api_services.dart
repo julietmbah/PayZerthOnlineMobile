@@ -586,7 +586,7 @@ class ApiServices {
   static Future<AddMoneyFlutterWavePaymentModel?> sendMoneyInsertFlutterWaveApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.sendMoneyInsertURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         AddMoneyFlutterWavePaymentModel sendMoneyFlutterWaveInsertModel = AddMoneyFlutterWavePaymentModel.fromJson(mapResponse);
         // CustomSnackBar.success(
