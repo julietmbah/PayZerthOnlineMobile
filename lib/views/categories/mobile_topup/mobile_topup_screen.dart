@@ -7,6 +7,7 @@ import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/dropdown/custom_mainwallets_input_drop_down.dart';
+import 'package:qrpay/widgets/dropdown/custom_topup_dropdown.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
@@ -71,9 +72,9 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
           selectMethod: RxString(selectedWallet?.value?.title ?? ""),
           onChanged: ((value) async {
             if (value != null) {
-             // selectedWallet?.value.currency.code == "NGN" ?
-                //  controller.
               final mainUserWallet = value;
+              value.currency.code == 'NGN' ?
+                  await controller.updateNgnTopUpInfoData() :
               await controller.updateTopUpInfoData(mainUserWallet: mainUserWallet);
               setState(() {
                 selectedWallet = Rx<MainUserWallet>(mainUserWallet);
@@ -225,7 +226,9 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
         InputDropDown(
           itemsList: controller.topUpTypeList,
           selectMethod: controller.selectTopUpType,
-          onChanged: ((p0) => controller.selectTopUpType.value = p0!),
+          onChanged: selectedWallet!.value!.currency.code == 'NGN' ? (p0) {} : (p0) {
+            controller.selectTopUpType.value = p0!;
+    }
         ),
       ],
     );
@@ -261,6 +264,26 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
               ),
             )
           ],
+          selectedWallet!.value!.currency.code == 'NGN' ?   CustomTitleHeadingWidget(
+            text: 'Operator',
+            style: CustomStyle.darkHeading4TextStyle.copyWith(
+              fontWeight: FontWeight.w600,
+              color: Get.isDarkMode ? CustomColor.primaryDarkTextColor : CustomColor.primaryTextColor,
+            ),
+          ) : SizedBox(),
+          selectedWallet!.value!.currency.code == 'NGN' ? verticalSpace(Dimensions.heightSize * 0.5) : SizedBox(),
+          selectedWallet!.value!.currency.code == 'NGN' ? CustomTopupDropDown(
+            itemsList: controller.topupNgnInfoModel.data!.billType!,
+            selectMethod: controller.operatorSelected,
+            onChanged: (v){
+              if ( v != null){
+                final operator = v;
+                controller.operatorSelected.value = operator.name!;
+                controller.serv.value = operator.sId!;
+              }
+            },
+          ): SizedBox(),
+          selectedWallet!.value!.currency.code == 'NGN' ? verticalSpace(Dimensions.heightSize * 0.5) : SizedBox(),
           if (controller.isGettingOperator.value) ...[
             verticalSpace(Dimensions.heightSize * 0.5),
             if (controller.detectOperatorModel.data.data!.denominationType != 'FIXED')
@@ -342,6 +365,8 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
       ),
     );
   }
+
+
 
   _walletsWidget(BuildContext context) {
     return Container(

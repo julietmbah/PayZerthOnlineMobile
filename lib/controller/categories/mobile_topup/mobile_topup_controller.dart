@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/model/categories/topup/ngn_topup_model.dart';
 import 'package:qrpay/backend/services/safehaven/safehaven_servce.dart';
 import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/backend/utils/logger.dart';
@@ -20,8 +21,8 @@ final log = logger(MobileTopupController);
 class MobileTopupController extends GetxController {
   final walletsController = Get.find<WalletsController>();
   RxString billMethodselected = "".obs;
-  RxString countryCode = 'NGN'.obs;
-  RxString isoCode = 'NGN'.obs;
+  RxString countryCode = ''.obs;
+  RxString isoCode = ''.obs;
   RxInt selectedAmount = (-1).obs;
 
   RxString type = "".obs;
@@ -52,8 +53,10 @@ class MobileTopupController extends GetxController {
   RxDouble operatorTotalFee = 0.0.obs;
   RxString operatorCurrency = "".obs;
   RxString operatorId = "".obs;
-
+  RxString serv = "".obs;
   RxDouble exchangeRate = 0.0.obs;
+  RxString operatorSelected = "".obs;
+
 
   RxBool isGettingOperator = false.obs;
   Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
@@ -73,8 +76,10 @@ class MobileTopupController extends GetxController {
   bool get isLoading => _isLoading.value;
 
   late TopUpInfoModel _topUpInfoData;
-
   TopUpInfoModel get topUpInfoData => _topUpInfoData;
+
+  late TopupNgnInfoModel _topupNgnInfoModel;
+  TopupNgnInfoModel get topupNgnInfoModel => _topupNgnInfoModel;
 
   // --------------------------- Api function ----------------------------------
   // get bill pay data function
@@ -158,9 +163,73 @@ class MobileTopupController extends GetxController {
     return _topUpInfoData;
   }
 
+  Future<TopupNgnInfoModel> updateNgnTopUpInfoData() async {
+    _isLoading.value = true;
+    update();
+
+    await SafehavenServices.ngnTopupInfoApi().then((value) async {
+      _topupNgnInfoModel = value!;
+      await getNgnBasicData();
+
+      // Get wallet information
+      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        walletsList.add(
+          MainUserWallet(
+            balance: element.balance,
+            currency: element.currency,
+            status: element.status,
+          ),
+        );
+      }
+      baseCurrency.value = _topUpInfoData.data.baseCurr;
+      limitMin.value = _topUpInfoData.data.topupCharge.minLimit;
+      limitMax.value = _topUpInfoData.data.topupCharge.maxLimit;
+      percentCharge.value = _topUpInfoData.data.topupCharge.percentCharge;
+      fixedCharge.value = _topUpInfoData.data.topupCharge.fixedCharge;
+      rate.value = _topUpInfoData.data.baseCurrRate;
+
+      billMethodselected.value = _topUpInfoData.data.topupTypes.first.name;
+      for (var element in _topUpInfoData.data.topupTypes) {
+        billList.add(element.name);
+      }
+      update();
+    }).catchError((onError) {
+      log.e(onError);
+    });
+
+    // _isLoading.value = false;
+    update();
+    return _topupNgnInfoModel;
+  }
+
+
+
+
+
   late BasicDataModel _basicDataModel;
 
   BasicDataModel get basicDataModel => _basicDataModel;
+
+  Future<BasicDataModel> getNgnBasicData() async {
+    update();
+
+    // calling  from api service
+    await ApiServices.basicData().then((value) {
+      _basicDataModel = value!;
+      countryCode.value = '234';
+      isoCode.value = 'NG';
+      _isLoading.value = false;
+      update();
+    }).catchError(
+          (onError) {
+        log.e(onError);
+      },
+    );
+    update();
+    return _basicDataModel;
+  }
+
 
   Future<BasicDataModel> getBasicData() async {
     update();
@@ -226,11 +295,9 @@ class MobileTopupController extends GetxController {
     update();
 
     Map<String, dynamic> inputBody = {
-      'topup_type': '1',
-      'mobile_number': mobileNumberController.text,
+      'phone_number': mobileNumberController.text,
       'amount': amountController.text,
-      'currency': selectMainWallet.value!.currency.code,
-      'mobile_code': countryCode.value,
+      'serviceCategoryId' : serv.value,
     };
     // calling login api from api service
     await SafehavenServices.ngnTopupConfirmedApi(body: inputBody).then((value) {
