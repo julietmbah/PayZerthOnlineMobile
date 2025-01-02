@@ -289,7 +289,10 @@ class _SignInScreenState extends State<SignInScreen> {
                     await Authentication.authenticateWithBiometrics();
 
                 if (isAuthenticated) {
-                  Get.offAndToNamed(Routes.bottomNavBarScreen);
+                  ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
+                //  Get.offAndToNamed(Routes.bottomNavBarScreen);
+                //  Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
+                  Get.offAllNamed(Routes.pcNavBarScreen);
                 } else {
                   debugPrint('isAuthenticated : false');
                 }

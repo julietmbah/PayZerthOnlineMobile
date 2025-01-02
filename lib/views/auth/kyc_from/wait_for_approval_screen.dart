@@ -24,7 +24,11 @@ class WaitForApprovalScreen extends StatelessWidget {
         canPop: false,
         onPopInvoked: (value) async {
           if (!value) {
-            Get.offAllNamed(Routes.bottomNavBarScreen);
+            ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
+           // Get.offAllNamed(Routes.bottomNavBarScreen);
+          //  Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
+            Get.offAllNamed(Routes.pcNavBarScreen); // To swtch to paycom
+
           }
         },
         child: Scaffold(

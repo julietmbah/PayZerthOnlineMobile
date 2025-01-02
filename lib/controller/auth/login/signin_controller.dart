@@ -119,11 +119,11 @@ class SignInController extends GetxController {
 
 
           update();
-          print('::::::::::::::::::Here HERE HERE!!!!!!!!!!');
+          ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
          // print('::::::::${loginModel.data.token.toString()}');
-         //Get.offAllNamed(Routes.bottomNavBarScreen);
-         Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
-          //Get.offAllNamed(Routes.pcNavBarScreen); // To swtch to paycom
+        // Get.offAllNamed(Routes.bottomNavBarScreen);
+         //Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
+          Get.offAllNamed(Routes.pcNavBarScreen); // To swtch to paycom
         }
       }
 
