@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../custom_assets/assets.gen.dart';
 import '../../language/english.dart';
 import '../../language/language_controller.dart';
+import '../../routes/routes.dart';
 import '../../utils/custom_color.dart';
 import '../../utils/dimensions.dart';
 import '../../utils/size.dart';
@@ -60,7 +61,12 @@ class StatusScreen {
                   verticalSpace(32),
                   PrimaryButton(
                     title: Strings.okay.tr,
-                    onPressed: onPressed,
+                    onPressed: (){
+                      ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
+                     // Get.offAllNamed(Routes.bottomNavBarScreen);
+                     // Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
+                      Get.offAllNamed(Routes.pcNavBarScreen); // To swtch to paycom
+                    },
                     borderColor: CustomColor.primaryLightColor,
                     buttonColor: CustomColor.primaryLightColor,
                   )
