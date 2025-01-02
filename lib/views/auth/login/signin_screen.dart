@@ -290,9 +290,9 @@ class _SignInScreenState extends State<SignInScreen> {
 
                 if (isAuthenticated) {
                   ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-                //  Get.offAndToNamed(Routes.bottomNavBarScreen);
+                //  Get.offAndToNamed(Routes.bottomNavBarScreen); // To swtch to ZERTH PAY
                 //  Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
-                  Get.offAllNamed(Routes.pcNavBarScreen);
+                  Get.offAllNamed(Routes.pcNavBarScreen); // To swtch to Paycom
                 } else {
                   debugPrint('isAuthenticated : false');
                 }
