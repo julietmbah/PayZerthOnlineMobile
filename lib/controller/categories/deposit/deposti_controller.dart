@@ -122,10 +122,10 @@ class DepositController extends GetxController {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
       'wallet_currency': selectMainWallet.value!.currency.code,
-      'lastname' : profController.profileModel.data.user.lastname,
-          'firstname': profController.profileModel.data.user.firstname,
-    'email': profController.profileModel.data.user.email,
-        'full_mobile' : profController.profileModel.data.user.fullMobile ,
+      'lastname' : profController.profileModel.data?.user.lastname,
+          'firstname': profController.profileModel.data?.user.firstname,
+    'email': profController.profileModel.data?.user.email,
+        'full_mobile' : profController.profileModel.data?.user.fullMobile ,
 
     };
 

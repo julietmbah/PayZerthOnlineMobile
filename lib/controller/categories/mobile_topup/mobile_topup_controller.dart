@@ -78,7 +78,7 @@ class MobileTopupController extends GetxController {
   late TopUpInfoModel _topUpInfoData;
   TopUpInfoModel get topUpInfoData => _topUpInfoData;
 
-  late TopupNgnInfoModel _topupNgnInfoModel;
+  TopupNgnInfoModel _topupNgnInfoModel = TopupNgnInfoModel();
   TopupNgnInfoModel get topupNgnInfoModel => _topupNgnInfoModel;
 
   // --------------------------- Api function ----------------------------------

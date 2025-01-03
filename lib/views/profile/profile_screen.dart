@@ -53,9 +53,9 @@ class ProfileScreen extends StatelessWidget {
     var data = controller.profileModel.data;
 
     final image =
-        '${ApiEndpoint.mainDomain}/${data.imagePath}/${data.user.image}';
+        '${ApiEndpoint.mainDomain}/${data?.imagePath}/${data?.user.image}';
     final defaultImage =
-        '${ApiEndpoint.mainDomain}/${data.imagePath}/${data.defaultImage}';
+        '${ApiEndpoint.mainDomain}/${data?.imagePath}/${data?.defaultImage}';
     return Column(
       mainAxisAlignment: mainCenter,
       children: [
@@ -80,7 +80,7 @@ class ProfileScreen extends StatelessWidget {
                 width: double.infinity,
                 fit: BoxFit.cover,
                 image: NetworkImage(
-                    data.imagePath.isNotEmpty ? image : defaultImage),
+                    data?.imagePath.isNotEmpty ? image : defaultImage),
                 placeholder: AssetImage(
                   Assets.clipart.user.path,
                 ),
@@ -97,12 +97,12 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
         TitleHeading1Widget(
-          text: data.user.username,
+          text: data?.user.username,
           fontSize: Dimensions.headingTextSize2,
           color: CustomColor.primaryLightColor,
         ),
         TitleHeading4Widget(
-          text: data.user.email,
+          text: data?.user.email,
           fontWeight: FontWeight.w500,
           color: CustomColor.primaryLightColor,
           fontSize: Dimensions.headingTextSize3,

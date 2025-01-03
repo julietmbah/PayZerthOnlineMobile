@@ -126,9 +126,9 @@ class ImagePickerWidget extends StatelessWidget {
     var data = controller.profileModel.data;
 
     final image =
-        '${ApiEndpoint.mainDomain}/${data.imagePath}/${data.user.image}';
+        '${ApiEndpoint.mainDomain}/${data?.imagePath}/${data?.user.image}';
     final defaultImage =
-        '${ApiEndpoint.mainDomain}/${data.imagePath}/${data.defaultImage}';
+        '${ApiEndpoint.mainDomain}/${data?.imagePath}/${data?.defaultImage}';
     return Stack(
       children: [
         Center(
@@ -152,7 +152,7 @@ class ImagePickerWidget extends StatelessWidget {
                 width: double.infinity,
                 fit: BoxFit.cover,
                 image: NetworkImage(
-                    data.imagePath.isNotEmpty ? image : defaultImage),
+                    data?.imagePath.isNotEmpty ? image : defaultImage),
                 placeholder: AssetImage(
                   Assets.clipart.user.path,
                 ),

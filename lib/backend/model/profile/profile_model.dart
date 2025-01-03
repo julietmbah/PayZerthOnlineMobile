@@ -1,11 +1,11 @@
 class ProfileModel {
   ProfileModel({
-    required this.message,
-    required this.data,
+    this.message,
+   this.data,
   });
 
-  Message message;
-  Data data;
+  Message? message;
+  Data? data;
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) => ProfileModel(
         message: Message.fromJson(json["message"]),
@@ -13,8 +13,8 @@ class ProfileModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 

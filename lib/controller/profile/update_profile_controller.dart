@@ -64,7 +64,7 @@ class UpdateProfileController extends GetxController {
 
   bool get isLoading => _isLoading.value;
 
-  late ProfileModel _profileModel;
+  ProfileModel _profileModel = ProfileModel();
   ProfileModel get profileModel => _profileModel;
 
   Future<ProfileModel> getProfileData() async {
@@ -74,11 +74,11 @@ class UpdateProfileController extends GetxController {
     await ApiServices.profileAPi().then((value) {
       _profileModel = value!;
 
-      var data = profileModel.data.user;
-      firstNameController.text = data.firstname;
-      lastNameController.text = data.lastname;
-      emailController.text = data.email;
-      phoneCode.value = data.mobileCode.toString();
+      var data = profileModel.data?.user;
+      firstNameController.text = data?.firstname;
+      lastNameController.text = data?.lastname;
+      emailController.text = data?.email;
+      phoneCode.value = data!.mobileCode.toString();
       countryController.text = data.address.country;
       phoneController.text = data.mobile;
       cityController.text = data.address.city;

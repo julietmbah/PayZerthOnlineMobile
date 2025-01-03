@@ -37,14 +37,15 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
   bool isDollar = false;
   bool isNaira = true;
   final VirtualAccountController controller = Get.put(VirtualAccountController());
-  final UpdateProfileController dbController = Get.put(UpdateProfileController());
+  final UpdateProfileController profController = Get.put(UpdateProfileController());
+  final DashBoardController dbController = Get.put(DashBoardController());
 
 
   @override
   void initState() {
     super.initState();
     controller.getVirtualAccountData();
-    dbController.getProfileData();
+    profController.getProfileData();
   }
 
   FutureOr<void> setToNairaState(VirtualAccountController controller) async {
@@ -197,7 +198,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                         WidgetSpan(child: Builder(
                                           builder: (context) {
                                             if (isNaira == true) {
-                                              return Text('₦${double.parse(controller.virtualAccountModel?.data?.myVirtualAccounts?[index].availableBalance ?? '0')}');
+                                              return Text('₦${double.parse(dbController.walletController.walletsInfoModel.data.userWallets.first.balance.toString() ?? '0')}');
                                             }
                                             if (isDollar == true) {
                                               return Text('\$${0.0 ?? ''}');
@@ -329,12 +330,12 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                   ),
 
                   SizedBox(height: 12),
-dbController.profileModel.data.user.kycnfo == null ?  Text('In order to proceed kindly verify your id and also ensure your account is funded as a fee is required for the verification',
+                  profController.profileModel.data?.user.kycnfo == null ?  Text('In order to proceed kindly verify your id and also ensure your account is funded as a fee is required for the verification',
                     style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w500
                     ),) : SizedBox(),
-                  dbController.profileModel.data.user.kycnfo == null ?  ElevatedButton(
+                  profController.profileModel.data?.user.kycnfo == null ?  ElevatedButton(
                     onPressed: () {
                       Get.toNamed(Routes.autoKycScreen);
                     },
@@ -441,7 +442,7 @@ class BankCardWidget {
           ListTile(
             title: const Text("Bank name"),
             subtitle: Text(
-              nairaBankAccount?.bankCode ?? '',
+              nairaBankAccount?.provider ?? '',
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
@@ -449,7 +450,7 @@ class BankCardWidget {
             trailing: InkWell(
             onTap: (){
     Clipboard.setData(
-    ClipboardData(text: nairaBankAccount?.bankCode ?? ''))
+    ClipboardData(text: nairaBankAccount?.provider?? ''))
         .then(
     (value) =>  CustomSnackBar.success(
     'Copied',

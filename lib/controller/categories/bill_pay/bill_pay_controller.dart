@@ -108,12 +108,12 @@ class BillPayController extends GetxController {
 
   BillPayInfoModel get billPayInfoData => _billPayInfoData;
 
-  late DataInfoModel _dataInfoModel;
+  DataInfoModel _dataInfoModel = DataInfoModel();
   DataInfoModel get dataInfoModel => _dataInfoModel;
 
   SelectDataModel? selectDataModel;
 
-  late TVInfoModel _tvInfoModel;
+  TVInfoModel _tvInfoModel = TVInfoModel();
   TVInfoModel get tvInfoModel => _tvInfoModel;
 
   SelectTvModel? selectTvData;

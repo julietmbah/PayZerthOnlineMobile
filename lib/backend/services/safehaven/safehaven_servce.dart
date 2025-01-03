@@ -284,7 +284,6 @@ class SafehavenServices{
     return null;
   }
 
-
   static Future<VerifyMeterModel?> ngnVerifyMeterApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {

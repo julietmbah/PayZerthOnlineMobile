@@ -39,9 +39,9 @@ class DrawerScreen extends StatelessWidget{
     var data = controller.profileModel.data;
 
     final image =
-        '${ApiEndpoint.mainDomain}/${data.imagePath}/${data.user.image}';
+        '${ApiEndpoint.mainDomain}/${data?.imagePath}/${data?.user.image}';
     final defaultImage =
-        '${ApiEndpoint.mainDomain}/${data.imagePath}/${data.defaultImage}';
+        '${ApiEndpoint.mainDomain}/${data?.imagePath}/${data?.defaultImage}';
     return Center(
       child: Container(
         margin: EdgeInsets.only(
@@ -62,7 +62,7 @@ class DrawerScreen extends StatelessWidget{
             width: double.infinity,
             fit: BoxFit.cover,
             image:
-            NetworkImage(data.user.image.isNotEmpty ? image : defaultImage),
+            NetworkImage(data?.user.image.isNotEmpty ? image : defaultImage),
             placeholder: AssetImage(
               Assets.clipart.user.path,
             ),
@@ -85,7 +85,7 @@ class DrawerScreen extends StatelessWidget{
     return Column(
       children: [
         TitleHeading3Widget(
-          text: data.user.username,
+          text: data?.user.username,
           fontSize: Dimensions.headingTextSize2,
         ),
         FittedBox(
@@ -94,7 +94,7 @@ class DrawerScreen extends StatelessWidget{
               horizontal: Dimensions.marginSizeHorizontal * 0.5,
             ),
             child: TitleHeading4Widget(
-              text: data.user.email,
+              text: data?.user.email,
               fontWeight: FontWeight.w500,
               color: CustomColor.primaryLightColor,
               fontSize: Dimensions.headingTextSize3,
