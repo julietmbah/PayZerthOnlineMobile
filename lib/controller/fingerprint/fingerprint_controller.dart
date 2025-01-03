@@ -23,8 +23,8 @@ class FingerprintController extends GetxController {
       if (isAuthenticated) {
         //  Get.offAndToNamed(Routes.bottomNavBarScreen);
         //  Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
-        //  Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-        Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
+        Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
+        // Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
       } else {
         debugPrint('isAuthenticated : false');
       }

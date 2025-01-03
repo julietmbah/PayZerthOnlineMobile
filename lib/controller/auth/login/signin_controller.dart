@@ -122,8 +122,8 @@ class SignInController extends GetxController {
           ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
          // print('::::::::${loginModel.data.token.toString()}');
         // Get.offAllNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
-         //Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-          Get.offAllNamed(Routes.pcNavBarScreen); // To switch to paycom
+         Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
+         //  Get.offAllNamed(Routes.pcNavBarScreen); // To switch to paycom
         }
       }
 
