@@ -197,7 +197,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                         WidgetSpan(child: Builder(
                                           builder: (context) {
                                             if (isNaira == true) {
-                                              return Text('N${double.parse(controller.virtualAccountModel?.data?.myVirtualAccounts?[index].availableBalance ?? '0')}');
+                                              return Text('₦${double.parse(controller.virtualAccountModel?.data?.myVirtualAccounts?[index].availableBalance ?? '0')}');
                                             }
                                             if (isDollar == true) {
                                               return Text('\$${0.0 ?? ''}');
@@ -251,7 +251,9 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                     const SizedBox(width: 2),
                                     Expanded(
                                       child: ElevatedButton(
-                                        onPressed: () {},
+                                        onPressed: () {
+                                          Get.offAllNamed(Routes.transactionHistoryScreen);
+                                        },
                                         style: ElevatedButton.styleFrom(
                                           foregroundColor: CustomColor.whiteColor,
                                           backgroundColor: CustomColor.primaryLightColor,
@@ -292,6 +294,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
           );
             },
           backgroundColor: CustomColor.primaryLightColor,
+          // child: Icon(Icons.add, color: Colors.white), ),
           child: Icon(Icons.add, color: Colors.white), ),
       ),
     );
