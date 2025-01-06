@@ -22,6 +22,7 @@ class WebScreen extends StatelessWidget {
         homeButtonShow: false,
         text: title,
         onTapLeading: () {
+          Get.back();
           ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
           // Get.offAllNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
           //Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
