@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 class TransactionLogModel {
-  Message message;
-  Data data;
+  Message? message;
+  Data? data;
 
   TransactionLogModel({
-    required this.message,
-    required this.data,
+    this.message,
+    this.data,
   });
 
   factory TransactionLogModel.fromRawJson(String str) =>
@@ -21,8 +21,8 @@ class TransactionLogModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 

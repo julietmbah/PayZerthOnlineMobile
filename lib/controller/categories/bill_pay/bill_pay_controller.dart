@@ -131,8 +131,8 @@ class BillPayController extends GetxController {
 
   CommonSuccessModel get successDatya => _successDatya;
 
-  List<MainUserWallet> get userWallets {
-    return walletsController.walletsInfoModel.data.userWallets;
+  List<MainUserWallet>? get userWallets {
+    return walletsController.walletsInfoModel.data?.userWallets;
   }
 
   // --------------------------- Api function ----------------------------------
@@ -161,8 +161,8 @@ class BillPayController extends GetxController {
         automaticSelectedCurrency.value = data.billTypes.first.receiverCurrencyCode;
 
         // Get wallet information
-        selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
-        for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
+        for (var element in walletsController.walletsInfoModel.data!.userWallets) {
           walletsList.add(
             MainUserWallet(
               balance: element.balance,
@@ -252,8 +252,8 @@ class BillPayController extends GetxController {
         automaticSelectedCurrency.value = data.billTypes.first.receiverCurrencyCode;
 
         // Get wallet information
-        selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
-        for (var element in walletsController.walletsInfoModel.data.userWallets) {
+        selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
+        for (var element in walletsController.walletsInfoModel.data!.userWallets) {
           walletsList.add(
             MainUserWallet(
               balance: element.balance,

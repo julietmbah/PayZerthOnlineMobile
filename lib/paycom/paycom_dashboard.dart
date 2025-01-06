@@ -113,7 +113,7 @@ class PaycomDashboard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            controller.obscure ? "**********" : '₦ ${controller.walletController.walletsInfoModel.data.userWallets.first.balance.toDouble()} ',
+                            controller.obscure ? "**********" : '₦ ${controller.walletController.walletsInfoModel.data?.userWallets.first.balance.toDouble()} ',
                             style: TextStyle(
                                 fontFamily: 'DM Sans',
                                 fontSize: 15,

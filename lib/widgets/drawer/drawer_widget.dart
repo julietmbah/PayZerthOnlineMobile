@@ -102,7 +102,7 @@ class CustomDrawer extends StatelessWidget {
     return Column(
       children: [
         TitleHeading3Widget(
-          text: data?.user.username,
+          text: data?.user.username ?? '',
           fontSize: Dimensions.headingTextSize2,
         ),
         FittedBox(
@@ -111,7 +111,7 @@ class CustomDrawer extends StatelessWidget {
               horizontal: Dimensions.marginSizeHorizontal * 0.5,
             ),
             child: TitleHeading4Widget(
-              text: data?.user.email,
+              text: data?.user.email ?? '',
               fontWeight: FontWeight.w500,
               color: CustomColor.primaryLightColor,
               fontSize: Dimensions.headingTextSize3,

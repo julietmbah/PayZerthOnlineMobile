@@ -198,7 +198,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                         WidgetSpan(child: Builder(
                                           builder: (context) {
                                             if (isNaira == true) {
-                                              return Text('₦${double.parse(dbController.walletController.walletsInfoModel.data.userWallets.first.balance.toString() ?? '0')}');
+                                              return Text('₦${double.parse(dbController.walletController.walletsInfoModel.data?.userWallets.first.balance.toString() ?? '0')}');
                                             }
                                             if (isDollar == true) {
                                               return Text('\$${0.0 ?? ''}');

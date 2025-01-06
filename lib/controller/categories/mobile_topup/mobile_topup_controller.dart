@@ -67,8 +67,8 @@ class MobileTopupController extends GetxController {
     // await getTopUpInfoData();
   }
 
-  List<MainUserWallet> get userWallets {
-    return walletsController.walletsInfoModel.data.userWallets;
+  List<MainUserWallet>? get userWallets {
+    return walletsController.walletsInfoModel.data?.userWallets;
   }
 
   final _isLoading = false.obs;
@@ -92,8 +92,8 @@ class MobileTopupController extends GetxController {
       getBasicData();
 
       // Get wallet information
-      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -132,8 +132,8 @@ class MobileTopupController extends GetxController {
       await getBasicData();
 
       // Get wallet information
-      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -172,8 +172,8 @@ class MobileTopupController extends GetxController {
       await getNgnBasicData();
 
       // Get wallet information
-      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

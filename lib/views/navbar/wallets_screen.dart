@@ -20,7 +20,7 @@ class WalletsScreen extends StatelessWidget {
   }
 
   Widget _bodyWidget(BuildContext context) {
-    var wallets = controller.walletsInfoModel.data.userWallets;
+    var wallets = controller.walletsInfoModel.data?.userWallets;
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -29,7 +29,7 @@ class WalletsScreen extends StatelessWidget {
         child: Wrap(
           spacing: Dimensions.marginSizeHorizontal * 0.5,
           runSpacing: Dimensions.marginSizeHorizontal * 0.5,
-          children: List.generate(wallets.length, (index) {
+          children: List.generate(wallets?.length ?? 0, (index) {
             return Container(
               width: MediaQuery.of(context).size.width / 2 -
                   Dimensions.marginSizeHorizontal,
@@ -43,7 +43,7 @@ class WalletsScreen extends StatelessWidget {
                     : CustomColor.primaryLightColor.withOpacity(0.06),
                 borderRadius: BorderRadius.circular(Dimensions.radius * 1.4),
               ),
-              child: _buildWalletItem(wallets[index]),
+              child: _buildWalletItem(wallets?[index]),
             );
           }),
         ),

@@ -53,32 +53,8 @@ class HPBottomNavBarScreen extends StatelessWidget {
             child: hpBottomNavBarController
                   .page[hpBottomNavBarController.selectedIndex.value],
           ),
-        ) : hpBottomNavBarController.selectedIndex.value == 2 ?
-        Padding(
-          padding: const EdgeInsets.only(top: 34.0),
-          child: Column(
-            children: [
-              Container(
-                padding: EdgeInsets.only(left: Dimensions.marginSizeHorizontal),
-                child: TitleHeading4Widget(
-                  text: Strings.notification,
-                  textAlign: TextAlign.center,
-                  fontWeight: FontWeight.w500,
-                  fontSize: Dimensions.headingTextSize1 * 0.8,
-                  color: Get.isDarkMode
-                      ? CustomColor.whiteColor
-                      : CustomColor.primaryLightColor,
-                ),
-              ),
-              Container(
-                height: 535,
-                child: hpBottomNavBarController
-                    .page[hpBottomNavBarController.selectedIndex.value],
-              )
-
-            ],
-          ),
-        ): hpBottomNavBarController
+        ) :
+       hpBottomNavBarController
             .page[hpBottomNavBarController.selectedIndex.value],
       ),
     );

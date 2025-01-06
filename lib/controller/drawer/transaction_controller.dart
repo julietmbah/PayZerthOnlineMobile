@@ -17,7 +17,7 @@ class TransactionController extends GetxController {
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
 
-  late TransactionLogModel _transactioData;
+ TransactionLogModel _transactioData = TransactionLogModel();
   TransactionLogModel get transactioData => _transactioData;
 
   @override
@@ -56,9 +56,9 @@ class TransactionController extends GetxController {
     update();
 
     Map<String, String> inputBody = {};
-    final data = _transactioData.data.transactions.addMoney[1].dynamicInputs;
+    final data = _transactioData.data?.transactions.addMoney[1].dynamicInputs;
 
-    for (int i = 0; i < data.length; i += 1) {
+    for (int i = 0; i < data!.length; i += 1) {
       if (data[i].type != 'file') {
         inputBody[data[i].name] = inputFieldControllers[i].text;
       }

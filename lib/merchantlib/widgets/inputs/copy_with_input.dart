@@ -12,7 +12,6 @@ import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
-import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class CopyInputWidget extends StatefulWidget {
   final String hint, icon, label, suffixIcon;

@@ -18,7 +18,7 @@ class RemittanceLogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data.transactions.remittance;
+    var data = controller.transactioData.data?.transactions.remittance;
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Column(
@@ -29,16 +29,16 @@ class RemittanceLogScreen extends StatelessWidget {
           ),
           SizedBox(
             height: MediaQuery.of(context).size.height * 0.78,
-            child: data.isNotEmpty
+            child: data == null
                 ? ListView.separated(
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.symmetric(
                       horizontal: Dimensions.paddingSize * .3,
                     ),
                     separatorBuilder: (_, index) => verticalSpace(4),
-                    itemCount: data.length,
+                    itemCount: data?.length ?? 0,
                     itemBuilder: (_, i) {
-                      return _mainListWidget(i, data, context);
+                      return _mainListWidget(i, data!, context);
                     },
                   )
                 : NoDataWidget(

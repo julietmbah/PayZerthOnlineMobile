@@ -167,7 +167,7 @@ class _BillPayScreenState extends State<BillPayScreen> {
           selectedCountry != 'Nigeria'
               ? CustomMainWalletDropDown(
                   itemsList:
-                      walletsController.walletsInfoModel.data.userWallets,
+                      walletsController.walletsInfoModel.data?.userWallets ?? <MainUserWallet>[],
                   selectMethod: RxString(selectedWallet?.value?.title ?? " "),
                   onChanged: ((value) async {
                     if (value != null) {

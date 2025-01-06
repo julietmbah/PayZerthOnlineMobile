@@ -120,8 +120,8 @@ class VirtualSudoCardController extends GetxController {
           ),
         );
       }
-      selectMainWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

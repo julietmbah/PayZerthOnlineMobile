@@ -73,9 +73,9 @@ class SendMoneyController extends GetxController {
     await ApiServices.sendMoneyInfoApi().then((value) {
       _sendMoneyInfoModel = value!;
       selectReceiverWallet.value =
-          walletsController.walletsInfoModel.data.userWallets.first;
+          walletsController.walletsInfoModel.data?.userWallets.first;
       selectSenderWallet.value =
-          walletsController.walletsInfoModel.data.userWallets.first;
+          walletsController.walletsInfoModel.data?.userWallets.first;
 
       limitMin.value = _sendMoneyInfoModel.data.sendMoneyCharge.minLimit;
       limitMax.value = _sendMoneyInfoModel.data.sendMoneyCharge.maxLimit;
@@ -85,7 +85,7 @@ class SendMoneyController extends GetxController {
       receiverExchangeRate.value = walletsController.exchangeRate.value;
       senderExchangeRate.value = walletsController.exchangeRate.value;
 
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

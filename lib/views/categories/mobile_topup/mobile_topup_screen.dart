@@ -68,7 +68,7 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
         ),
         verticalSpace(Dimensions.heightSize * 0.5),
         CustomMainWalletDropDown(
-          itemsList: controller.userWallets,
+          itemsList: controller.userWallets ?? <MainUserWallet>[],
           selectMethod: RxString(selectedWallet?.value?.title ?? ""),
           onChanged: ((value) async {
             if (value != null) {

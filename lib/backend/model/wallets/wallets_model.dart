@@ -8,12 +8,12 @@ WalletsModel walletsModelFromJson(String str) =>
 String walletsModelToJson(WalletsModel data) => json.encode(data.toJson());
 
 class WalletsModel {
-  Message message;
-  Data data;
+  Message? message;
+  Data? data;
 
   WalletsModel({
-    required this.message,
-    required this.data,
+    this.message,
+    this.data,
   });
 
   factory WalletsModel.fromJson(Map<String, dynamic> json) => WalletsModel(
@@ -22,8 +22,8 @@ class WalletsModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 

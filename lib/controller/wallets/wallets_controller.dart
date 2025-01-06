@@ -14,7 +14,7 @@ class WalletsController extends GetxController {
 
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
-  late WalletsModel _walletsInfoModel;
+   WalletsModel _walletsInfoModel = WalletsModel();
   WalletsModel get walletsInfoModel => _walletsInfoModel;
   Future<WalletsModel> getWalletsInfoProcess() async {
     _isLoading.value = true;
@@ -24,7 +24,7 @@ class WalletsController extends GetxController {
       final value = await ApiServices.walletsInfoApi();
 
       _walletsInfoModel = value!;
-      double currencyRate = _walletsInfoModel.data.userWallets.first.currency.rate;
+      double currencyRate = _walletsInfoModel.data?.userWallets.first.currency.rate;
       exchangeRate.value = (currencyRate * currencyRate);
       update();
       _isLoading.value = false;

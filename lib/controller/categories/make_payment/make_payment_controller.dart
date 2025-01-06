@@ -97,10 +97,10 @@ class MakePaymentController extends GetxController {
 
       // Get payment
       selectReceiverWallet.value =
-          walletsController.walletsInfoModel.data.userWallets.first;
+          walletsController.walletsInfoModel.data?.userWallets.first;
       selectSenderWallet.value =
-          walletsController.walletsInfoModel.data.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+          walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

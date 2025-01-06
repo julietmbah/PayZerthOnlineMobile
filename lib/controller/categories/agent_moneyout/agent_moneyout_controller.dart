@@ -67,12 +67,12 @@ class AgentMoneyOutController extends GetxController {
     await ApiServices.agentMoneyOutInfoApi().then((value) {
       _agentMoneyOutInfoModel = value!;
       // Get wallet information
-      selectReceiverWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
-      selectSenderWallet.value = walletsController.walletsInfoModel.data.userWallets.first;
+      selectReceiverWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
+      selectSenderWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
       receiverExchangeRate.value = walletsController.exchangeRate.value;
       senderExchangeRate.value = walletsController.exchangeRate.value;
 
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

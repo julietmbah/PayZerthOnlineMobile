@@ -38,7 +38,7 @@ class DashBoardController extends GetxController {
   RxBool isLoggedIn = true.obs;
   Stream<DashboardModel> getDashboardDataStream() async* {
     while (isLoggedIn.value) {
-      await Future.delayed(Duration(seconds: isFirst.value ? 0 : 1000));
+      await Future.delayed(Duration(seconds: isFirst.value ? 0 : 10));
       if (isLoggedIn.value) {
         DashboardModel data = await getDashboardData();
         await walletController.getWalletsInfoProcess();
@@ -88,8 +88,6 @@ class DashBoardController extends GetxController {
       if (data.receiveMoney) {
         categoriesData.add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
           Get.toNamed(Routes.moneyReceiveScreen);
-          // Get.toNamed(Routes.hpNavBarScreen);
-          // Get.toNamed(Routes.pcNavBarScreen);
         }));
       }
 

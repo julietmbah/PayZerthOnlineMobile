@@ -24,18 +24,34 @@ class BottomNavBarScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => Scaffold(
+      () {
+        if (bottomNavBarController.selectedIndex.value == 0) { return
+        Scaffold(
         drawer: CustomDrawer(),
         key: scaffoldKey,
         appBar: appBarWidget(context),
         extendBody: true,
         backgroundColor: CustomColor.primaryLightColor,
         bottomNavigationBar:
-            buildBottomNavigationMenu(context, bottomNavBarController),
+        buildBottomNavigationMenu(context, bottomNavBarController),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         body: bottomNavBarController
             .page[bottomNavBarController.selectedIndex.value],
-      ),
+        );
+      } else {
+          return Scaffold(
+          drawer: CustomDrawer(),
+          key: scaffoldKey,
+          extendBody: true,
+          backgroundColor: CustomColor.primaryLightColor,
+          bottomNavigationBar:
+          buildBottomNavigationMenu(context, bottomNavBarController),
+          floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+          body: bottomNavBarController
+              .page[bottomNavBarController.selectedIndex.value],
+        );
+        }
+      },
     );
   }
 
@@ -48,8 +64,7 @@ class BottomNavBarScreen extends StatelessWidget {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       elevation: bottomNavBarController.selectedIndex.value == 0 ? 0 : 0,
       centerTitle: true,
-      leading: bottomNavBarController.selectedIndex.value == 0
-          ? GestureDetector(
+      leading: GestureDetector(
               onTap: () {
                 scaffoldKey.currentState!.openDrawer();
               },
@@ -69,25 +84,11 @@ class BottomNavBarScreen extends StatelessWidget {
                       : CustomColor.blackColor,
                 ),
               ),
-            )
-          : Container(),
-      title: bottomNavBarController.selectedIndex.value == 0
-          ? BasicLogoWidget(isDashBoard: true)
-          : Container(
-              padding: EdgeInsets.only(left: Dimensions.marginSizeHorizontal),
-              child: TitleHeading4Widget(
-                text: Strings.notification,
-                textAlign: TextAlign.center,
-                fontWeight: FontWeight.w500,
-                fontSize: Dimensions.headingTextSize1 * 0.8,
-                color: Get.isDarkMode
-                    ? CustomColor.whiteColor
-                    : CustomColor.primaryLightColor,
-              ),
             ),
+      title: BasicLogoWidget(isDashBoard: true),
+
       actions: [
-        bottomNavBarController.selectedIndex.value == 0
-            ? Padding(
+        Padding(
                 padding: EdgeInsets.only(
                     right: Dimensions.marginSizeHorizontal * 0.6),
                 child: GestureDetector(
@@ -104,7 +105,7 @@ class BottomNavBarScreen extends StatelessWidget {
                   ),
                 ),
               )
-            : Container(),
+
       ],
     );
   }

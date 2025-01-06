@@ -378,7 +378,7 @@ class DashboardScreen extends StatelessWidget {
   }
 
   _walletsWidget(BuildContext context) {
-    var wallets = controller.walletController.walletsInfoModel.data.userWallets
+    var wallets = controller.walletController.walletsInfoModel.data?.userWallets
         .where(
           (e) =>
               e.currency.type ==
@@ -405,7 +405,7 @@ class DashboardScreen extends StatelessWidget {
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
             children: List.generate(
-              wallets.length,
+              wallets?.length ?? 0,
               (index) => Container(
                 margin: EdgeInsets.only(
                   left: index == 0 ? Dimensions.marginSizeHorizontal * 0.8 : 0,
@@ -428,7 +428,7 @@ class DashboardScreen extends StatelessWidget {
                     CircleAvatar(
                       radius: Dimensions.radius * 1.5,
                       backgroundImage: NetworkImage(
-                        wallets[index].currency.currencyImage,
+                        wallets![index].currency.currencyImage,
                       ),
                     ),
                     horizontalSpace(Dimensions.widthSize),
@@ -437,7 +437,7 @@ class DashboardScreen extends StatelessWidget {
                       mainAxisAlignment: mainCenter,
                       children: [
                         TitleHeading4Widget(
-                          text: wallets[index].currency.country,
+                          text: wallets![index].currency.country,
                           fontSize: Dimensions.headingTextSize4,
                           color: Get.isDarkMode ? Colors.white : Colors.black,
                         ),
@@ -453,7 +453,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                             horizontalSpace(Dimensions.widthSize * 0.5),
                             TitleHeading3Widget(
-                              text: wallets[index].currency.code,
+                              text: wallets![index].currency.code,
                               color:
                                   Get.isDarkMode ? Colors.white : Colors.black,
                               opacity: 0.6,

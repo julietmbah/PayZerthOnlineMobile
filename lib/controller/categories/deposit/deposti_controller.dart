@@ -169,7 +169,7 @@ class DepositController extends GetxController {
       _addMoneyPaymentGatewayModel = value!;
 
       selectMainWallet.value =
-          walletsController.walletsInfoModel.data.userWallets.first;
+          walletsController.walletsInfoModel.data?.userWallets.first;
 
       currencyWalletCode.value = _addMoneyPaymentGatewayModel
           .data.gateways.first.currencies.first.currencyCode;
@@ -212,7 +212,7 @@ class DepositController extends GetxController {
 
       gatewayRate.value = double.parse(currency.rate.toString());
       walletsCurrencyRate.value = double.parse(walletsController
-          .walletsInfoModel.data.userWallets.first.currency.rate
+          .walletsInfoModel.data!.userWallets.first.currency.rate
           .toString());
 
       exchangeRate.value = gatewayRate.value / walletsCurrencyRate.value;
@@ -225,7 +225,7 @@ class DepositController extends GetxController {
 
       // Base Currency
       baseCurrency.value = _addMoneyPaymentGatewayModel.data.baseCurr;
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

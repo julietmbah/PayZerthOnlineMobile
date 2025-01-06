@@ -59,13 +59,13 @@ class MoneyExchangeController extends GetxController
       _moneyExchangeInfoModel = value!;
       // Get wallet information
       selectFromWallet.value =
-          walletsController.walletsInfoModel.data.userWallets.first;
+          walletsController.walletsInfoModel.data?.userWallets.first;
 
       // Automatically select a different wallet for selectToWallet
-      selectToWallet.value = walletsController.walletsInfoModel.data.userWallets
+      selectToWallet.value = walletsController.walletsInfoModel.data?.userWallets
           .firstWhere((wallet) => wallet != selectFromWallet.value);
 
-      for (var element in walletsController.walletsInfoModel.data.userWallets) {
+      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
