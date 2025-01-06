@@ -7,12 +7,12 @@ String requestMoneyLogModelToJson(RequestMoneyLogModel data) =>
     json.encode(data.toJson());
 
 class RequestMoneyLogModel {
-  Message message;
-  Data data;
+  Message? message;
+  Data? data;
 
   RequestMoneyLogModel({
-    required this.message,
-    required this.data,
+    this.message,
+    this.data,
   });
 
   factory RequestMoneyLogModel.fromJson(Map<String, dynamic> json) =>
@@ -22,8 +22,8 @@ class RequestMoneyLogModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 

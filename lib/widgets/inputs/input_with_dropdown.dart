@@ -173,7 +173,7 @@ class _PrimaryInputWidgetState extends State<SendMoneyInputWithDropdown> {
                         padding: const EdgeInsets.only(right: 10),
                         child: DropdownButton<MainUserWallet>(
                           hint: Text(
-                            widget.selectWallet.value!.currency.code,
+                            widget.selectWallet.value?.currency.code ?? 'NGN',
                             style: GoogleFonts.inter(
                               color: CustomColor.whiteColor,
                               fontSize: 16.sp,

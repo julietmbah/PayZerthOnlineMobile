@@ -40,6 +40,7 @@ class SafehavenServices{
       mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
         SafehavenApiEndpoint.ngnVirtualAccountUrl,
         code: 200,
+        showResult: true
       );
       if (mapResponse != null) {
         VirtualAccountModel vcModel = VirtualAccountModel.fromJson(mapResponse);

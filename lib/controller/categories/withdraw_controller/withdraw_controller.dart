@@ -120,7 +120,7 @@ class WithdrawController extends GetxController {
 
   bool get isLoading => _isLoading.value;
 
-  late WithdrawInfoModel _moneyOutPaymentGatewayModel;
+  WithdrawInfoModel _moneyOutPaymentGatewayModel = WithdrawInfoModel();
 
   WithdrawInfoModel get moneyOutPaymentGatewayModel =>
       _moneyOutPaymentGatewayModel;
@@ -135,9 +135,9 @@ class WithdrawController extends GetxController {
       _moneyOutPaymentGatewayModel = value!;
 
       currencyWalletCode.value = _moneyOutPaymentGatewayModel
-          .data.gateways.first.currencies.first.currencyCode;
+          .data!.gateways.first.currencies.first.currencyCode;
 
-      for (var gateways in _moneyOutPaymentGatewayModel.data.gateways) {
+      for (var gateways in _moneyOutPaymentGatewayModel.data!.gateways) {
         for (var currency in gateways.currencies) {
           currencyList.add(
             Currency(
@@ -163,8 +163,8 @@ class WithdrawController extends GetxController {
       }
 
       Currency currency =
-          _moneyOutPaymentGatewayModel.data.gateways.first.currencies.first;
-      Gateway gateway = _moneyOutPaymentGatewayModel.data.gateways.first;
+          _moneyOutPaymentGatewayModel.data!.gateways.first.currencies.first;
+      Gateway gateway = _moneyOutPaymentGatewayModel.data!.gateways.first;
 
       selectedCurrencyAlias.value = currency.alias;
       selectedCurrencyType.value = currency.type;

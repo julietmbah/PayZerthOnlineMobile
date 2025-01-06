@@ -164,6 +164,7 @@ class MyVirtualAccounts {
   String? accountType;
   String? accountNumber;
   String? bankCode;
+  String? bankName;
   String? currentBalance;
   String? availableBalance;
   String? provider;
@@ -177,7 +178,7 @@ class MyVirtualAccounts {
   String? updatedAt;
   int? isDefault;
 
-  MyVirtualAccounts({this.id, this.userId, this.vaId, this.business, this.customerId, this.type, this.currency, this.accountName, this.accountType, this.accountNumber, this.bankCode, this.currentBalance, this.availableBalance, this.provider, this.providerReference, this.referenceCode, this.charges, this.isActive, this.funding, this.terminate, this.createdAt, this.updatedAt, this.isDefault});
+  MyVirtualAccounts({this.id, this.userId, this.vaId, this.business, this.customerId, this.type, this.currency, this.accountName, this.accountType, this.accountNumber, this.bankCode, this.currentBalance, this.availableBalance, this.provider, this.providerReference, this.referenceCode, this.charges, this.isActive, this.funding, this.terminate, this.createdAt, this.updatedAt, this.bankName, this.isDefault});
 
   MyVirtualAccounts.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -191,6 +192,7 @@ class MyVirtualAccounts {
     accountType = json['accountType'];
     accountNumber = json['accountNumber'];
     bankCode = json['bankCode'];
+    bankName = json['bank_name'];
     currentBalance = json['currentBalance'];
     availableBalance = json['availableBalance'];
     provider = json['provider'];
@@ -218,6 +220,7 @@ class MyVirtualAccounts {
     data['accountType'] = accountType;
     data['accountNumber'] = accountNumber;
     data['bankCode'] = bankCode;
+    data['bank_name'] = bankName;
     data['currentBalance'] = currentBalance;
     data['availableBalance'] = availableBalance;
     data['provider'] = provider;

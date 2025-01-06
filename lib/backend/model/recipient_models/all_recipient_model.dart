@@ -8,12 +8,12 @@ String allRecipientModelToJson(AllRecipientModel data) =>
 
 class AllRecipientModel {
   AllRecipientModel({
-    required this.message,
-    required this.data,
+     this.message,
+     this.data,
   });
 
-  Message message;
-  Data data;
+  Message? message;
+  Data? data;
 
   factory AllRecipientModel.fromJson(Map<String, dynamic> json) =>
       AllRecipientModel(
@@ -22,21 +22,21 @@ class AllRecipientModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 
 class Data {
   Data({
-    required this.recipients,
-    required this.countryFlugPath,
-    required this.receiverCountries,
+    this.recipients,
+   this.countryFlugPath,
+    this.receiverCountries,
   });
 
-  List<Recipient> recipients;
-  String countryFlugPath;
-  List<ReceiverCountry> receiverCountries;
+  List<Recipient>? recipients;
+  String? countryFlugPath;
+  List<ReceiverCountry>? receiverCountries;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         recipients: List<Recipient>.from(
@@ -47,10 +47,10 @@ class Data {
       );
 
   Map<String, dynamic> toJson() => {
-        "recipients": List<dynamic>.from(recipients.map((x) => x.toJson())),
+        "recipients": List<dynamic>.from(recipients!.map((x) => x.toJson())),
         "countryFlugPath": countryFlugPath,
         "receiverCountries":
-            List<dynamic>.from(receiverCountries.map((x) => x.toJson())),
+            List<dynamic>.from(receiverCountries!.map((x) => x.toJson())),
       };
 }
 

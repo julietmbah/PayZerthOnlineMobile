@@ -21,7 +21,7 @@ class RequestMoneyLogsController extends GetxController
   bool get isApproveLoading => _isApproveLoading.value;
 
   /// Request money logs process api
-  late RequestMoneyLogModel _requestMoneyLogModel;
+  RequestMoneyLogModel _requestMoneyLogModel = RequestMoneyLogModel();
   RequestMoneyLogModel get requestMoneyInfoModel => _requestMoneyLogModel;
   Future<RequestMoneyLogModel> getRequestMoneyLogData() async {
     _isLoading.value = true;

@@ -42,7 +42,7 @@ class SaveRecipientScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
-    return controller.allRecepientData.data.recipients.isEmpty
+    return controller.allRecepientData.data?.recipients == null || controller.allRecepientData.data?.recipients == []
         ? InkWell(
             onTap: () {
               Get.toNamed(Routes.addRecipientScreen);
@@ -56,23 +56,23 @@ class SaveRecipientScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             padding:
                 EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.76),
-            itemCount: controller.allRecepientData.data.recipients.length,
+            itemCount: controller.allRecepientData.data?.recipients?.length,
             itemBuilder: (context, index) {
-              var data = controller.allRecepientData.data.recipients[index].obs;
+              var data = controller.allRecepientData.data?.recipients?[index].obs;
               return SaveRecipientWidget(
-                title: "${data.value.firstname} ${data.value.lastname}",
-                subTitle: data.value.mobile,
-                type: data.value.trxTypeName,
+                title: "${data?.value.firstname} ${data?.value.lastname}",
+                subTitle: data?.value.mobile ?? '',
+                type: data?.value.trxTypeName ?? '',
                 onTap: (value) {
                   Get.back();
                   if (value == "Remove Recipient") {
                     controller
-                        .recipientDeleteApiProcess(id: data.value.id.toString())
+                        .recipientDeleteApiProcess(id: data?.value.id.toString() ?? '')
                         .then((value) =>
                             Get.offAllNamed(Routes.bottomNavBarScreen));
                   } else if (value == "Edit Recipient") {
                     controller.recipientEditApiProcess(
-                        id: data.value.id.toString());
+                        id: data?.value.id.toString() ?? '');
                   } else if (value == "Send") {
                   } else {}
                 },

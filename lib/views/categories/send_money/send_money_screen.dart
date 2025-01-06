@@ -44,7 +44,7 @@ class MoneyTransferScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
-    int precision = controller.selectSenderWallet.value!.currency.type == 'FIAT'
+    int precision = controller.selectSenderWallet.value?.currency.type == 'FIAT'
         ? LocalStorages.getFiatPrecision()
         : LocalStorages.getCryptoPrecision();
     return ListView(
@@ -55,9 +55,9 @@ class MoneyTransferScreen extends StatelessWidget {
         Obx(() {
           return LimitWidget(
               fee:
-                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
+                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value?.currency.code  ?? 'NGN'}',
               limit:
-                  '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}');
+                  '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value?.currency.code  ?? 'NGN'}');
         }),
         const BannerAdWidget(),
         _buttonWidget(context),

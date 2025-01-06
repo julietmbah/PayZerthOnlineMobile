@@ -442,7 +442,7 @@ class BankCardWidget {
           ListTile(
             title: const Text("Bank name"),
             subtitle: Text(
-              nairaBankAccount?.provider ?? '',
+              nairaBankAccount?.bankName ?? '',
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),

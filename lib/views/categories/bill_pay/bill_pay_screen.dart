@@ -101,7 +101,7 @@ class _BillPayScreenState extends State<BillPayScreen> {
           ),
           verticalSpace(Dimensions.heightSize * 0.5),
           CustomCountryDropDown(
-            itemsList: controller.billCountryModelData!.data!,
+            itemsList: controller.billCountryModelData?.data ?? <Country>[],
             selectMethod: RxString(selectedCountry ?? ""),
             onChanged: ((value) async {
               if (value != null) {

@@ -7,12 +7,12 @@ String myGiftCardModelToJson(MyGiftCardModel data) =>
     json.encode(data.toJson());
 
 class MyGiftCardModel {
-  final Message message;
-  final Data data;
+  final Message? message;
+  final Data? data;
 
   MyGiftCardModel({
-    required this.message,
-    required this.data,
+   this.message,
+  this.data,
   });
 
   factory MyGiftCardModel.fromJson(Map<String, dynamic> json) =>
@@ -22,8 +22,8 @@ class MyGiftCardModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 

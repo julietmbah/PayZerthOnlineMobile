@@ -6,12 +6,12 @@ String withdrawInfoModelToJson(WithdrawInfoModel data) =>
     json.encode(data.toJson());
 
 class WithdrawInfoModel {
-  final Message message;
-  final Data data;
+  final Message? message;
+  final Data? data;
 
   WithdrawInfoModel({
-    required this.message,
-    required this.data,
+     this.message,
+    this.data,
   });
 
   factory WithdrawInfoModel.fromJson(Map<String, dynamic> json) =>
@@ -21,8 +21,8 @@ class WithdrawInfoModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 

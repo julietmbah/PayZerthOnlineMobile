@@ -39,9 +39,9 @@ class GiftCardScreen extends StatelessWidget {
           horizontal: Dimensions.marginSizeHorizontal * 0.6,
         ),
         children: List.generate(
-          controller.myGiftCardModel.data.giftCards.length,
+          controller.myGiftCardModel.data?.giftCards.length ?? 0,
           (index) => GiftCardLog(
-            giftCard: controller.myGiftCardModel.data.giftCards[index],
+            giftCard: controller.myGiftCardModel.data!.giftCards[index],
           ),
         ),
       ),

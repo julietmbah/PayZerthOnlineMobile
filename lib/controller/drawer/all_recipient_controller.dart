@@ -21,7 +21,7 @@ class AllRecipientController extends GetxController {
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
 
-  late AllRecipientModel _allRecepientData;
+  AllRecipientModel _allRecepientData = AllRecipientModel();
   AllRecipientModel get allRecepientData => _allRecepientData;
 
   // --------------------------- Api function ----------------------------------
