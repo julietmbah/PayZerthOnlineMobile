@@ -294,8 +294,7 @@ class PaycomDashboard extends StatelessWidget {
                                           onTap: () async {
                                             Navigator.pop(
                                                 context); //Remove bottomsheet
-                                            Get.to(() =>
-                                                AccountTransferScreen());
+                                            Get.toNamed(Routes.withdrawScreen);
                                           },
                                           icon: Assets.icon.transaction,
                                           text: "Bank Transfer (₦)",

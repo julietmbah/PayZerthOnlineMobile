@@ -33,7 +33,7 @@ class AddMoneyLogScreen extends StatelessWidget {
           ),
           SizedBox(
             height: MediaQuery.of(context).size.height * 0.78,
-            child: data == null
+            child: data != null
                 ? ListView.separated(
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.symmetric(

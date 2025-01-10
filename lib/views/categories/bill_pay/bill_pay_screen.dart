@@ -58,6 +58,8 @@ class _BillPayScreenState extends State<BillPayScreen> {
   void initState() {
     super.initState();
     selectedWallet = null;
+    selectedCountry = 'Nigeria';
+
     walletsController = Get.find<WalletsController>();
     controller.getBillCountryModelData();
     //controller.updateNgnBillPayInfoData();
@@ -419,19 +421,25 @@ class BillPayListWidget extends StatelessWidget {
   }
 }
 
-class NgnBillPayListWidget extends StatelessWidget {
+class NgnBillPayListWidget extends StatefulWidget {
   NgnBillPayListWidget({
     super.key,
     this.selectedCountry,
   });
 
   final String? selectedCountry;
+
+  @override
+  State<NgnBillPayListWidget> createState() => _NgnBillPayListWidgetState();
+}
+
+class _NgnBillPayListWidgetState extends State<NgnBillPayListWidget> {
   final BillPayController controller = Get.put(BillPayController());
 
   @override
   Widget build(BuildContext context) {
     return Visibility(
-      visible: selectedCountry != null,
+      visible: widget.selectedCountry != null,
       child: Column(
         children: [
           _inputWidget(context),
@@ -450,7 +458,7 @@ class NgnBillPayListWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: crossStart,
         children: [
-          if (selectedCountry != null &&
+          if (widget.selectedCountry != null &&
               controller.billTypeSelected.value != '') ...[
             CustomTitleHeadingWidget(
               text: 'Provider',
@@ -507,24 +515,30 @@ class NgnBillPayListWidget extends StatelessWidget {
                   label: Strings.cardNumber,
                   keyboardType: TextInputType.number,
                   onFieldSubmitted: (v) {
-                    controller.verfyNgnTVInfo();
+                    controller.verfyNgnTVInfo().then((value)
+                    {
+                      setState(() {
+                        controller.cardName.value = value!.data!.data!.name!;
+                        controller.cardSucess.value = value.message!.success!.first;
+                      });
+
+
+                    });
+
                   }),
-              Text(controller.verifiedTvModel?.data?.message ==
-                      "Cable TV number verified successfully."
-                  ? 'Cable TV number verified successfully.'
-                  : controller.verifiedTvModel?.data?.message == 'Failed to verify Cable Tv Card. Please try again.'
-                  ? 'verification failed' : ''),
+              Text("${controller.cardName.value}  ${controller.cardSucess.value}"),
               verticalSpace(Dimensions.heightSize),
-              if (controller.isVerifyLoading) ...[
-                Padding(
-                  padding: EdgeInsets.only(
-                    top: Dimensions.paddingVerticalSize * 0.35,
-                  ),
-                  child: CustomSwitchLoading(
-                    color: CustomColor.primaryDarkColor,
-                  ),
+              controller.isVerifyLoading  ?
+              Padding(
+                padding: EdgeInsets.only(
+                  top: Dimensions.paddingVerticalSize * 0.35,
                 ),
-              ],
+                child: CustomSwitchLoading(
+                  color: CustomColor.primaryDarkColor,
+                ),
+              )
+              :
+              SizedBox(),
               verticalSpace(Dimensions.heightSize),
               PrimaryTextInputWidget(
                 controller: controller.amountController,
@@ -686,9 +700,17 @@ class NgnBillPayListWidget extends StatelessWidget {
                   label: Strings.meterNumber,
                   onFieldSubmitted: (v) {
                     controller.billNumberController.text = v;
-                    controller.verifyMeterApiProcess(context);
+                    controller.verifyMeterApiProcess(context).then((value)
+    {
+    setState(() {
+    controller.cardName.value = value!.data!.data!.name!;
+    controller.cardSucess.value = value.message!.success!.first;
+    });
+
+
+    });
                   }),
-              if (controller.isVerifyLoading) ...[
+             controller.isVerifyLoading ?
                 Padding(
                   padding: EdgeInsets.only(
                     top: Dimensions.paddingVerticalSize * 0.35,
@@ -696,8 +718,7 @@ class NgnBillPayListWidget extends StatelessWidget {
                   child: CustomSwitchLoading(
                     color: CustomColor.primaryDarkColor,
                   ),
-                ),
-              ],
+                ): SizedBox(),
               verticalSpace(Dimensions.heightSize),
               PrimaryInputWidget(
                 controller: controller.billNumberController,
@@ -705,11 +726,7 @@ class NgnBillPayListWidget extends StatelessWidget {
                 label: 'Confirmed Meter Number',
                 readOnly: true,
               ),
-              Text(controller.verifyMeterModel?.data?.message ==
-                      "Power Data verified successfully."
-                  ? 'Power Data verified successfully.'
-                  : controller.verifyMeterModel?.data?.message == '"Failed to verify Power Data. Please try again.'
-                  ? 'verification failed' : ''),
+    Text("${controller.cardName.value}  ${controller.cardSucess.value}"),
               verticalSpace(Dimensions.heightSize),
               PrimaryTextInputWidget(
                 controller: controller.amountController,

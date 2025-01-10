@@ -129,7 +129,7 @@ class DepositController extends GetxController {
 
     };
 
-    await SafehavenServices.sendMoneyInsertSafeHavenApi(body: inputBody)
+    await SafehavenServices.depostInsertSafeHavenApi(body: inputBody)
         .then((value) {
       _addMoneyInsertSafeHavenModel = value!;
      final data = _addMoneyInsertSafeHavenModel.data!.paymentInformation;

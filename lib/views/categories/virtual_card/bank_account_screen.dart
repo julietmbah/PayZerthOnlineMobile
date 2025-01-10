@@ -180,48 +180,72 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                 padding: const EdgeInsets.only(left: 3, right: 3),
                                                 itemCount: isNaira == true ? controller.virtualAccountModel?.data?.totalAccounts ?? 0 : 1,
                                                 itemBuilder: (BuildContext context, int index) {
-                                                return  Container(
-                              child: Column(
-                              children: [
-                                verticalSpace(5),
-                                verticalSpace(10),
-                                const Padding(
-                                  padding: EdgeInsets.all(4.0),
-                                  child: Text("Available Balance"),
-                                ),
-                                verticalSpace(0),
-                                Padding(
-                                  padding: const EdgeInsets.all(4.0),
-                                  child: Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        WidgetSpan(child: Builder(
+                                                  return Container(
+                                                      child: Column(
+                                                        children: [
+                                                          verticalSpace(5),
+                                                          verticalSpace(10),
+                                                          const Padding(
+                                                            padding: EdgeInsets
+                                                                .all(4.0),
+                                                            child: Text(
+                                                                "Available Balance"),
+                                                          ),
+                                                          verticalSpace(0),
+                                                          Padding(
+                                                            padding: const EdgeInsets
+                                                                .all(4.0),
+                                                            child: Text.rich(
+                                                              TextSpan(
+                                                                children: [
+                                                                  WidgetSpan(
+                                                                      child: Builder(
+                                                                        builder: (
+                                                                            context) {
+                                                                          if (isNaira ==
+                                                                              true) {
+                                                                            return Text(
+                                                                                '₦${double
+                                                                                    .parse(
+                                                                                    dbController
+                                                                                        .walletController
+                                                                                        .walletsInfoModel
+                                                                                        .data
+                                                                                        ?.userWallets
+                                                                                        .first
+                                                                                        .balance
+                                                                                        .toString() ??
+                                                                                        '0')}');
+                                                                          }
+                                                                          if (isDollar ==
+                                                                              true) {
+                                                                            return Text(
+                                                                                '\$${0.0 ??
+                                                                                    ''}');
+                                                                            // return SvgPicture.asset(Assets.icon.fund);
+                                                                          }
+                                                                          return const SizedBox
+                                                                              .shrink();
+                                                                        },
+                                                                      )),
+                                                                ],
+                                                              ),
+                                                              textScaler: const TextScaler
+                                                                  .linear(2),
+                                                            ),
+                                                          ),
+                                                          verticalSpace(0),
+                                                          Padding(
+                                                            padding: const EdgeInsets
+                                                                .all(4.0),
+                                                            child: Text.rich(
+                                                              TextSpan(
+                                                                children: [
+                                                                  const TextSpan(
+                                                                      text: "Any money transferred to the account below will reflect in your naira wallet"),
+                                                                  /* WidgetSpan(child: Builder(
                                           builder: (context) {
-                                            if (isNaira == true) {
-                                              return Text('₦${double.parse(dbController.walletController.walletsInfoModel.data?.userWallets.first.balance.toString() ?? '0')}');
-                                            }
-                                            if (isDollar == true) {
-                                              return Text('\$${0.0 ?? ''}');
-                                              // return SvgPicture.asset(Assets.icon.fund);
-                                            }
-                                            return const SizedBox.shrink();
-                                          },
-                                        )),
-                                      ],
-                                    ),
-                                    textScaler: const TextScaler.linear(2),
-                                  ),
-                                ),
-                                verticalSpace(0),
-                                Padding(
-                                  padding: const EdgeInsets.all(4.0),
-                                  child: Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        const TextSpan(text: "Pending Balance:\t"),
-                                        WidgetSpan(child: Builder(
-                                          builder: (context) {
-                                            if (isNaira == true) {
+                                           if (isNaira == true) {
                                               return Text('N${double.parse(controller.virtualAccountModel?.data?.myVirtualAccounts?[index].currentBalance ?? '0')}');
                                             }
                                             if (isDollar == true) {
@@ -230,57 +254,113 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                             }
                                             return const SizedBox.shrink();
                                           },
-                                        )),
-                                      ],
-                                    ),
-                                    textScaler: const TextScaler.linear(1),
-                                  ),
-                                ),
-                                verticalSpace(10),
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: ElevatedButton(
-                                        onPressed: () {},
-                                        style: ElevatedButton.styleFrom(
-                                          foregroundColor: CustomColor.whiteColor,
-                                          backgroundColor: CustomColor.primaryLightColor,
-                                        ),
-                                        child: const Text("Account Statements"),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 2),
-                                    Expanded(
-                                      child: ElevatedButton(
-                                        onPressed: () {
-                                          Get.offAllNamed(Routes.transactionHistoryScreen);
-                                        },
-                                        style: ElevatedButton.styleFrom(
-                                          foregroundColor: CustomColor.whiteColor,
-                                          backgroundColor: CustomColor.primaryLightColor,
-                                        ),
-                                        child: const Text("Proof of account"),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                verticalSpace(15),
-                                Builder(
-                                  builder: (context) {
-                                    if (isNaira == true) {
-                                      final account = controller.virtualAccountModel?.data?.myVirtualAccounts?[index];
-                                      return BankCardWidget.fromNaira(context, nairaBankAccount: account);
-                                    } else if (isDollar == true) {
-                                      final account = controller.virtualAccountModel?.data?.myVirtualAccounts?[index];
-                                      return BankCardWidget.fromDollar(context, dollarBankAccount: account);
-                                    }
-                                    return const SizedBox.shrink();
-                                  },
-                                )
-                              ],
-                            ));
-                                                },
-                              ),
+                                        )),*/
+                                                                ],
+                                                              ),
+                                                              textScaler: const TextScaler
+                                                                  .linear(1),
+                                                            ),
+                                                          ),
+                                                          verticalSpace(10),
+                                                          Row(
+                                                            children: [
+                                                              Expanded(
+                                                                child: ElevatedButton(
+                                                                  onPressed: () {
+                                                                    Get.toNamed(
+                                                                        Routes
+                                                                            .transactionLogScreen);
+                                                                  },
+                                                                  style: ElevatedButton
+                                                                      .styleFrom(
+                                                                    foregroundColor: CustomColor
+                                                                        .whiteColor,
+                                                                    backgroundColor: CustomColor
+                                                                        .primaryLightColor,
+                                                                  ),
+                                                                  child: const Text(
+                                                                      "Account Statements"),
+                                                                ),
+                                                              ),
+                                                              const SizedBox(
+                                                                  width: 2),
+                                                              Expanded(
+                                                                child: ElevatedButton(
+                                                                  onPressed: () {
+
+                                                                  },
+                                                                  style: ElevatedButton
+                                                                      .styleFrom(
+                                                                    foregroundColor: CustomColor
+                                                                        .whiteColor,
+                                                                    backgroundColor: CustomColor
+                                                                        .primaryLightColor,
+                                                                  ),
+                                                                  child: const Text(
+                                                                      "Print Statement"),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                          verticalSpace(15),
+                                                          Expanded(
+                                                            child: ListView
+                                                                .builder(
+                                                                padding: const EdgeInsets
+                                                                    .only(
+                                                                    left: 3,
+                                                                    right: 3),
+                                                                itemCount: isNaira ==
+                                                                    true
+                                                                    ? controller
+                                                                    .virtualAccountModel
+                                                                    ?.data
+                                                                    ?.totalAccounts ??
+                                                                    0
+                                                                    : 1,
+                                                                itemBuilder: (
+                                                                    BuildContext context,
+                                                                    int index) {
+                                                                  return
+
+                                                                    Builder(
+                                                                      builder: (
+                                                                          context) {
+                                                                        if (isNaira ==
+                                                                            true) {
+                                                                          final account = controller
+                                                                              .virtualAccountModel
+                                                                              ?.data
+                                                                              ?.myVirtualAccounts?[index];
+                                                                          return BankCardWidget
+                                                                              .fromNaira(
+                                                                              context,
+                                                                              nairaBankAccount: account);
+                                                                        } else
+                                                                        if (isDollar ==
+                                                                            true) {
+                                                                          final account = controller
+                                                                              .virtualAccountModel
+                                                                              ?.data
+                                                                              ?.myVirtualAccounts?[index];
+                                                                          return BankCardWidget
+                                                                              .fromDollar(
+                                                                              context,
+                                                                              dollarBankAccount: account);
+                                                                        }
+                                                                        return const SizedBox
+                                                                            .shrink();
+                                                                      },
+                                                                    );
+                                                                }
+                                                            ),
+                                                          )
+                                                        ],
+                                                      )
+
+                                                  );
+                                                }
+                                                  ),
                         ),
                 ],
               ),
@@ -442,7 +522,7 @@ class BankCardWidget {
           ListTile(
             title: const Text("Bank name"),
             subtitle: Text(
-              nairaBankAccount?.bankName ?? '',
+              nairaBankAccount?.provider ?? '',
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
@@ -461,7 +541,7 @@ class BankCardWidget {
           verticalSpace(7),
           TextButton(
             onPressed: () async{
-             await Share.share("Account Holder: ${nairaBankAccount?.accountName }  Account Number:${nairaBankAccount?.accountNumber} Bank Name:${nairaBankAccount?.bankCode}");
+             await Share.share("Account Holder: ${nairaBankAccount?.accountName }  Account Number:${nairaBankAccount?.accountNumber} Bank Name:${nairaBankAccount?.provider}");
             },
             child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,

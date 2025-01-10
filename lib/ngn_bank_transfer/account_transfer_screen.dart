@@ -75,16 +75,7 @@ class _AccountTransferScreenState extends State<AccountTransferScreen> {
                   children: [
                     _buildBankItem("Guaranty Trust Bank Plc",
                         "lib/anew/download.png", context),
-                    _buildBankItem(
-                        "Access Bank Plc", "assets/access_logo.png", context),
-                    _buildBankItem("Opay Digital Services",
-                        "assets/opay_logo.png", context),
-                    _buildBankItem("First Bank Of Nigeria Plc",
-                        "assets/firstbank_logo.png", context),
-                    _buildBankItem(
-                        "Zenith Bank Plc", "assets/zenith_logo.png", context),
-                    _buildBankItem(
-                        "Find more banks", "assets/bank_logo.png", context),
+
                   ],
                 ),
               ),

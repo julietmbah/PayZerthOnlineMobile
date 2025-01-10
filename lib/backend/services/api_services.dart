@@ -414,7 +414,7 @@ class ApiServices {
   static Future<DashboardModel?> dashboardApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(ApiEndpoint.dashboardURL, code: 200, isNotStream: false);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(ApiEndpoint.dashboardURL, code: 200, isNotStream: false, showResult: false);
       if (mapResponse != null) {
         DashboardModel dashboardModel = DashboardModel.fromJson(mapResponse);
 

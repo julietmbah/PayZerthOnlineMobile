@@ -13,6 +13,8 @@ import 'package:qrpay/backend/model/categories/deposit/safehaven_web_model.dart'
 import 'package:qrpay/backend/model/categories/ngn_bll_model/billCountryModel.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/bll_response.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/ngn_bll_model.dart';
+import 'package:qrpay/backend/model/categories/send_money/banlst.dart';
+import 'package:qrpay/backend/model/categories/send_money/validated_bank_user_model.dart';
 import 'package:qrpay/backend/model/categories/topup/ngn_topup_model.dart';
 import 'package:qrpay/backend/model/categories/topup/topup_info_model.dart';
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/virtual_account_model.dart';
@@ -24,6 +26,7 @@ import 'package:qrpay/backend/utils/api_method.dart';
 import 'package:qrpay/backend/utils/logger.dart';
 
 import '../../model/categories/ngn_bll_model/verifyMeterModel.dart';
+import '../../model/categories/withdraw/withdraw_flutterwave_insert_model.dart';
 import '../../utils/custom_snackbar.dart';
 
 final log = logger(SafehavenServices);
@@ -355,10 +358,10 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<SafeHavenDataModel?> sendMoneyInsertSafeHavenApi({required Map<String, dynamic> body}) async {
+  static Future<SafeHavenDataModel?> depostInsertSafeHavenApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(SafehavenApiEndpoint.sendMoneyInsertURL, body, code: 200, showResult: true);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(SafehavenApiEndpoint.addMoneyInsertURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         SafeHavenDataModel sendMoneySafehavenInsertModel = SafeHavenDataModel.fromJson(mapResponse);
         // CustomSnackBar.success(
@@ -367,6 +370,78 @@ class SafehavenServices{
       }
     } catch (e) {
       log.e('err from send money flutter wave api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<BankListModel?> getBansSafeHavenApi() async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(SafehavenApiEndpoint.sendMoneyBansURL, code: 200, showResult: true);
+      if (mapResponse != null) {
+        BankListModel bankListModel = BankListModel.fromJson(mapResponse);
+        // CustomSnackBar.success(
+        //     sendMoneyFlutterWaveInsertModel.message.success.first.toString());
+        return bankListModel;
+      }
+    } catch (e) {
+      log.e('err from get BankList api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<ValidatedBankUserModel?> confrmAccountSafeHavenApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.sendMoneyeConfirmAccountURL, body, code: 200, showResult: true);
+      if (mapResponse != null) {
+        ValidatedBankUserModel validatedBankUserModel = ValidatedBankUserModel.fromJson(mapResponse);
+        // CustomSnackBar.success(
+        //     sendMoneyFlutterWaveInsertModel.message.success.first.toString());
+        return validatedBankUserModel;
+      }
+    } catch (e) {
+      log.e('err from send money flutter wave api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<CommonSuccessModel?> sendMoneySafeHavenApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.sendMoneyURL, body, code: 200, showResult: true);
+      if (mapResponse != null) {
+        CommonSuccessModel sendMoneyCommonSuccessModel = CommonSuccessModel.fromJson(mapResponse);
+        // CustomSnackBar.success(
+        //     sendMoneyFlutterWaveInsertModel.message.success.first.toString());
+        return sendMoneyCommonSuccessModel;
+      }
+    } catch (e) {
+      log.e('err from send money flutter wave api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<WithdrawFlutterWaveInsertModel?> withdrawSafeHavenApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.withdrawURL, body, code: 200);
+      if (mapResponse != null) {
+        WithdrawFlutterWaveInsertModel sendMoneyManualInsertModel = WithdrawFlutterWaveInsertModel.fromJson(mapResponse);
+        // // CustomSnackBar.success(
+        //     sendMoneyManualInsertModel.message.success.first.toString());
+        return sendMoneyManualInsertModel;
+      }
+    } catch (e) {
+      log.e('err from money out manual api service ==> $e');
       CustomSnackBar.error('Something went Wrong!');
       return null;
     }

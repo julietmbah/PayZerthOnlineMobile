@@ -27,6 +27,7 @@ import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_
 import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_card_details_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/yc_otp_screen.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_preview_screen.dart';
+import 'package:qrpay/views/categories/withdraw/withdraw_safehaven_screen.dart';
 import 'package:qrpay/views/drawer/bill_payment_log_screen.dart';
 import 'package:qrpay/views/drawer/change_password_screen.dart';
 import 'package:qrpay/views/drawer/mobile_log_screen.dart';
@@ -159,7 +160,10 @@ class RoutePageList {
       name: Routes.notificationScreen,
       page: () => NotificationScreen(),
     ),
-
+    GetPage(
+      name: Routes.withdrawSafehavenScreen,
+      page: () => WithdrawSafeHavenScreen(),
+    ),
     GetPage(
       name: Routes.qRCodeScreen,
       page: () => const QRCodeScreen(),

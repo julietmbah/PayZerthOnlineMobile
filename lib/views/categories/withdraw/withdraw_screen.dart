@@ -42,6 +42,10 @@ class WithdrawScreen extends StatelessWidget {
                     .contains('flutterwave')) {
                   controller.automaticPaymentFlutterwaveInsertProcess();
                 }
+                else if (controller.selectedCurrencyAlias.value
+                    .contains('zerth')) {
+                  controller.automaticPaymentSafeHavenInsertProcess();
+                }
               } else {
                 controller.manualPaymentGetGatewaysProcess();
               }

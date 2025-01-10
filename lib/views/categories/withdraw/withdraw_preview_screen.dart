@@ -51,7 +51,7 @@ class WithdrawPreviewScreen extends StatelessWidget {
       received: Strings.recipientReceived,
       receivedRow: controller.youWillGet,
       total: Strings.totalPayable,
-      totalRow: controller.enteredAmount,
+      totalRow: controller.payableAmount,
     );
   }
 
@@ -67,6 +67,10 @@ class WithdrawPreviewScreen extends StatelessWidget {
               if (controller.selectedCurrencyAlias.value
                   .contains('flutterwave')) {
                 Get.toNamed(Routes.withdrawFlutterwaveScreen);
+              }
+              else if (controller.selectedCurrencyAlias.value
+                  .contains('zerth')) {
+                Get.toNamed(Routes.withdrawSafehavenScreen);
               }
             } else {
               Get.toNamed(Routes.withdrawManualPaymentScreen);

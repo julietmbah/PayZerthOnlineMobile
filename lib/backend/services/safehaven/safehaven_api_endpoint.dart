@@ -10,10 +10,13 @@ class SafehavenApiEndpoint {
   static String createNgnVirtualAccountUrl = '/user/virtual-account/create'.addBaseURl();
 
   //! send money
-  static String sendMoneyInsertURL = '/user/add-money/submit-data'.addBaseURl();
-  static String sendMoneyStripeConfirmURL = '/user/add-money/stripe/payment/confirm'.addBaseURl();
-  static String sendMoneyManualConfirmURL = '/user/add-money/manual/payment/confirmed'.addBaseURl();
+  static String addMoneyInsertURL = '/user/add-money/submit-data'.addBaseURl();
+  static String sendMoneyBansURL = '/user/bank-transfer'.addBaseURl();
+  static String sendMoneyeConfirmAccountURL = '/user/bank-transfer/confirm-user-account'.addBaseURl();
+  static String sendMoneyURL = '/user/bank-transfer/transfer'.addBaseURl();
 
+  //wthdraw
+  static String withdrawURL = '/user/withdraw/insert'.addBaseURl();
   static String billPayCountryURL = '/user/bill-pay'.addBaseURl();
   static String billPayBillerURL = '/user/bill-pay/electricity/nigerian-electricity'.addBaseURl();
   static String billPayVerifyMeterURL = '/user/bill-pay/electricity/verify-meter-number'.addBaseURl();

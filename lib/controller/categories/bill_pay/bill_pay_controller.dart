@@ -5,9 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/data/data_success_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
-import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
-import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
-import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/tv/select_tv_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/tv/tv_info_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/data/data_info_model.dart';
@@ -19,8 +16,6 @@ import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import '../../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
-import '../../../backend/model/categories/bill_pay_model/data/select_data_model.dart';
-import '../../../backend/model/categories/bill_pay_model/data/select_data_model.dart';
 import '../../../backend/model/categories/ngn_bll_model/billCountryModel.dart';
 import '../../../backend/model/common/common_success_model.dart';
 import '../../../backend/model/wallets/wallets_model.dart';
@@ -37,6 +32,8 @@ class BillPayController extends GetxController {
   RxString billBundleselected = "".obs;
   RxString billTypeSelected = "".obs;
   RxString selectedBillMonths = "".obs;
+  RxString cardSucess = "".obs;
+  RxString cardName = "".obs;
   RxString type = "".obs;
   RxString serv = "".obs;
   RxString code = "".obs;
@@ -456,6 +453,7 @@ class BillPayController extends GetxController {
 
       if (value != null) {
         verifiedTvModel = value;
+        _isVerifyLoading.value = false;
         update();
       }
     } catch (onError) {
