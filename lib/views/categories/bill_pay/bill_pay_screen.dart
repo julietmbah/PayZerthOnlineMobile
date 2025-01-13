@@ -519,7 +519,7 @@ class _NgnBillPayListWidgetState extends State<NgnBillPayListWidget> {
                     {
                       setState(() {
                         controller.cardName.value = value!.data!.data!.name!;
-                        controller.cardSucess.value = value.message!.success!.first;
+                        controller.cardSucess.value = value.data!.message!;
                       });
 
 
@@ -704,7 +704,7 @@ class _NgnBillPayListWidgetState extends State<NgnBillPayListWidget> {
     {
     setState(() {
     controller.cardName.value = value!.data!.data!.name!;
-    controller.cardSucess.value = value.message!.success!.first;
+    controller.cardSucess.value = value.data!.message!;
     });
 
 
