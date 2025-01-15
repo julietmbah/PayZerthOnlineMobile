@@ -29,6 +29,9 @@ class VirtualAccountController extends GetxController{
     } catch (onError) {
       log.e(onError);
     }
+    isLoading.value = false;
+    update();
+    return null;
   }
 
 
@@ -45,16 +48,21 @@ class VirtualAccountController extends GetxController{
       );
 
       if (value != null) {
-        virtualAccountModel = value;
         isLoading.value = false;
         update();
+        getVirtualAccountData();
+
+        update();
         return virtualAccountModel;
+
       }
     } catch (onError) {
       log.e(onError);
-      isLoading.value = false;
       update();
+
     }
+    isLoading.value = false;
+    update();
     return null;
   }
 

@@ -160,7 +160,13 @@ class ApiMethod {
       }
       if (response.statusCode == code) {
         return jsonDecode(response.body);
-      } else {
+      } else if (response.statusCode == 400) {
+        return jsonDecode(response.body);
+      }
+      else if (response.statusCode == 500) {
+        return jsonDecode(response.body);
+      }
+      else {
         log.e('🐞🐞🐞 Error Alert On Status Code 🐞🐞🐞');
 
         log.e('unknown error hitted in status code ${jsonDecode(response.body)}');

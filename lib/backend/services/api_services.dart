@@ -398,7 +398,7 @@ class ApiServices {
       );
       if (mapResponse != null) {
         AutoKYCModel registrationModel = AutoKYCModel.fromJson(mapResponse);
-      //  CustomSnackBar.success(registrationModel.messa.toString());
+      // CustomSnackBar.success(registrationModel.messa.toString());
         return registrationModel;
       }
     } catch (e) {
@@ -2139,6 +2139,7 @@ class ApiServices {
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.updateAutoKYCApi,
         body,
+        code: 200,
         showResult: true,
       );
       if (mapResponse != null) {

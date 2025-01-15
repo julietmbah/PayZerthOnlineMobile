@@ -54,7 +54,7 @@ class DepositScreen extends StatelessWidget {
             controller.addMoneyPerfectMoneyInsertProcess();
           } else if (controller.selectedCurrencyAlias.contains('tatum')) {
             controller.tatumProcess();
-          } else if (controller.selectedCurrencyAlias.contains('safehaven')) {
+          } else if (controller.selectedCurrencyAlias.contains('zerth')) {
             controller.addMoneySafeHavenInsertProcess();
           }
           else if (controller.selectedCurrencyAlias.contains('paystack')) {
