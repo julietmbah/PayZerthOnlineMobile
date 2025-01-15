@@ -32,7 +32,7 @@ class PCBottomNavBarScreen extends StatelessWidget {
         body: pcBottomNavBarController.selectedIndex.value == 2 ?
         SingleChildScrollView(
           child: Container(
-              height: 700,
+              height: 790,
               child: pcBottomNavBarController
                 .page[pcBottomNavBarController.selectedIndex.value]
         )) :  pcBottomNavBarController

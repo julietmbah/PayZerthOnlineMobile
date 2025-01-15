@@ -362,13 +362,15 @@ class DashboardScreen extends StatelessWidget {
                   itemCount: data.length,
                   itemBuilder: (context, index) {
                     return TransactionWidget(
-                      status: data[index].status!,
-                      amount: data[index].requestAmount!,
-                      payableAmount: data[index].payable!,
-                      title: data[index].transactionType!,
-                      dateText: DateFormat.d().format(data[index].dateTime!),
-                      transaction: data[index].trx!,
-                      monthText: DateFormat.MMM().format(data[index].dateTime!),
+                      status: data[index].status ?? '',
+                      amount: data[index].requestAmount ?? '',
+                      payableAmount: data[index].payable ?? '',
+                      title: data[index].transactionType?? '',
+                      dateText:
+                      DateFormat.d().format(data[index].dateTime ?? DateTime.timestamp()),
+                      transaction: data[index].trx ?? '',
+                      monthText:
+                      DateFormat.MMM().format(data[index].dateTime ?? DateTime.timestamp()),
                     );
                   },
                 ),
@@ -437,7 +439,7 @@ class DashboardScreen extends StatelessWidget {
                       mainAxisAlignment: mainCenter,
                       children: [
                         TitleHeading4Widget(
-                          text: wallets![index].currency.country,
+                          text: wallets[index].currency.country,
                           fontSize: Dimensions.headingTextSize4,
                           color: Get.isDarkMode ? Colors.white : Colors.black,
                         ),
@@ -453,7 +455,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                             horizontalSpace(Dimensions.widthSize * 0.5),
                             TitleHeading3Widget(
-                              text: wallets![index].currency.code,
+                              text: wallets[index].currency.code,
                               color:
                                   Get.isDarkMode ? Colors.white : Colors.black,
                               opacity: 0.6,

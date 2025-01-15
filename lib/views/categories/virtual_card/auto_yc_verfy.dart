@@ -2,15 +2,16 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/agentlib/widgets/dropdown/input_dropdown.dart';
-import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/appbar/back_button.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
+import 'package:qrpay/widgets/dropdown/input_dropdown.dart';
 import 'package:qrpay/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/widgets/inputs/phone_number_with_contry_code_input.dart';
 import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
+
 
 import '../../../../controller/auth/registration/kyc_form_controller.dart';
 import '../../../../language/english.dart';

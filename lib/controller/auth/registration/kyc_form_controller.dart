@@ -288,7 +288,6 @@ class BasicDataController extends GetxController {
         .then((value) {
       _registrationModel = value!;
       _isLoading.value = false;
-      Get.offAllNamed(Routes.bottomNavBarScreen);
       update();
       return _registrationModel;
 

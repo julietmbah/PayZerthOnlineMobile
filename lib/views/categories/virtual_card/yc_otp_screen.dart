@@ -1,14 +1,14 @@
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/controller/auth/registration/kyc_form_controller.dart';
-import 'package:qrpay/merchantlib/backend/utils/custom_loading_api.dart';
-import 'package:qrpay/merchantlib/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 
 import '../../../controller/auth/registration/otp_email_controoler.dart';
-import '../../../controller/auth/registration/registration_controller.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/responsive_layout.dart';
 import '../../../widgets/appbar/back_button.dart';
+import '../../../widgets/others/congratulation_widget.dart';
 
 class KycOtpScreen extends StatelessWidget {
   KycOtpScreen({super.key});
@@ -169,9 +169,17 @@ class KycOtpScreen extends StatelessWidget {
             title: Strings.verifyOTP,
             onPressed: () {
               if (emailOtpFormKey.currentState!.validate()) {
-                kycController.kycAutoSubmitProcess();
+                kycController.kycAutoSubmitProcess().then((value)
+                =>  StatusScreen.show(
+                  context: context,
+                  subTitle: Strings.yourTopUpSuccess.tr,
+                  onPressed: () {
+                    Get.offAllNamed(
+                        Routes.bottomNavBarScreen);
+                  },
+                ));
               } else {
-                CustomSnackBar.error(Strings.theCodeisNotValid.tr);
+                CustomSnackBar.error(Strings.pleaseFillOutTheField.tr);
               }
             },
           ),

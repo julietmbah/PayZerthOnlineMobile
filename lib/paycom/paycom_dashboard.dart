@@ -187,7 +187,7 @@ class PaycomDashboard extends StatelessWidget {
       child: Row(
         //mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          controller.dashBoardModel.data.user.image == '' ?
+          controller.dashBoardModel.data.user.image == null ?
           Image.asset(
             'assets/pcicon/Girl.png',
             width: 39.08,
@@ -435,15 +435,15 @@ class PaycomDashboard extends StatelessWidget {
                           itemCount: data.length,
                           itemBuilder: (context, index) {
                             return TransactionWidget(
-                              status: data[index].status!,
-                              amount: data[index].requestAmount!,
-                              payableAmount: data[index].payable!,
-                              title: data[index].transactionType!,
+                              status: data[index].status ?? '',
+                              amount: data[index].requestAmount ?? '',
+                              payableAmount: data[index].payable ?? '',
+                              title: data[index].transactionType?? '',
                               dateText:
-                                  DateFormat.d().format(data[index].dateTime!),
-                              transaction: data[index].trx!,
+                              DateFormat.d().format(data[index].dateTime ?? DateTime.timestamp()),
+                              transaction: data[index].trx ?? '',
                               monthText:
-                                  DateFormat.MMM().format(data[index].dateTime!),
+                              DateFormat.MMM().format(data[index].dateTime ?? DateTime.timestamp()),
                             );
                           },
                        // ),

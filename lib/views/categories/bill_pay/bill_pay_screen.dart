@@ -25,7 +25,6 @@ import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
 import 'package:qrpay/widgets/others/limit_widget.dart';
 
 import '../../../backend/local_storage/local_storage.dart';
-import '../../../backend/model/categories/bill_pay_model/tv/select_tv_model.dart';
 import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../controller/categories/bill_pay/bill_pay_controller.dart';
 import '../../../language/english.dart';
@@ -518,8 +517,8 @@ class _NgnBillPayListWidgetState extends State<NgnBillPayListWidget> {
                     controller.verfyNgnTVInfo().then((value)
                     {
                       setState(() {
-                        controller.cardName.value = value!.data!.data!.name!;
-                        controller.cardSucess.value = value.data!.message!;
+                        controller.cardName.value = value?.data?.data?.name ?? '';
+                        controller.cardSucess.value = value?.data?.message ?? 'An error occurred';
                       });
 
 
@@ -703,8 +702,8 @@ class _NgnBillPayListWidgetState extends State<NgnBillPayListWidget> {
                     controller.verifyMeterApiProcess(context).then((value)
     {
     setState(() {
-    controller.cardName.value = value!.data!.data!.name!;
-    controller.cardSucess.value = value.data!.message!;
+      controller.cardName.value = value?.data?.data?.name ?? '';
+      controller.cardSucess.value = value?.data?.message ?? 'An error occurred';
     });
 
 
