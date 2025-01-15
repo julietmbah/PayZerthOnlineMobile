@@ -170,14 +170,10 @@ class KycOtpScreen extends StatelessWidget {
             onPressed: () {
               if (emailOtpFormKey.currentState!.validate()) {
                 kycController.kycAutoSubmitProcess().then((value)
-                =>  StatusScreen.show(
-                  context: context,
-                  subTitle: Strings.yourTopUpSuccess.tr,
-                  onPressed: () {
-                    Get.offAllNamed(
-                        Routes.bottomNavBarScreen);
-                  },
-                ));
+                =>
+                    Get.toNamed(
+                        Routes.bankAccount)
+                );
               } else {
                 CustomSnackBar.error(Strings.pleaseFillOutTheField.tr);
               }

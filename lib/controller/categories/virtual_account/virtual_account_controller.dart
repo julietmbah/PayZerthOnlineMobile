@@ -55,6 +55,7 @@ class VirtualAccountController extends GetxController{
       isLoading.value = false;
       update();
     }
+    return null;
   }
 
 }

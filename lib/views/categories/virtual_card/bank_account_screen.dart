@@ -439,6 +439,8 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
 
                       });
 
+
+                      controller.createVirtualAccount('current');
                       Get.back();
                     },
                     child:
@@ -455,8 +457,9 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                       setState(() {
 
                       });
-                      //  Get.back();
 
+                      controller.createVirtualAccount('savings');
+                      Get.back();
                     },
                     child:
                         Text('Savings',
