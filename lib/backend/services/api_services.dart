@@ -1544,6 +1544,7 @@ class ApiServices {
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.userKycURL,
         code: 200,
+        showResult: true
       );
       if (mapResponse != null) {
         UpdateKycModel basicDataModel = UpdateKycModel.fromJson(mapResponse);

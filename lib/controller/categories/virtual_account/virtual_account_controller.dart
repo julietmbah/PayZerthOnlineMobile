@@ -3,15 +3,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/init_va_model.dart';
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/virtual_account_model.dart';
 import 'package:qrpay/backend/services/safehaven/safehaven_servce.dart';
 
+import '../../../routes/routes.dart';
+
 class VirtualAccountController extends GetxController{
 
-  var vc = {};
+  final otpController = TextEditingController();
+  VirtualAccountModel? virtualAccountModel;
+  InitVAModel?  initVAModel;
   final isLoading = false.obs;
- VirtualAccountModel? virtualAccountModel;
-
 
 
   Future<VirtualAccountModel?>  getVirtualAccountData() async {
@@ -35,12 +38,15 @@ class VirtualAccountController extends GetxController{
   }
 
 
-  Future<VirtualAccountModel?>  createVirtualAccount( String type) async {
+  Future<VirtualAccountModel?>  createVirtualAccount() async {
     isLoading.value = true;
     update();
     Map<String, dynamic> payload ={
       "account_currency" : "NGN",
-      "account_type" : type,
+      "verify_client_type": initVAModel?.data?.verifyClientType,
+      "verify_client_id": initVAModel?.data?.verifyClientId,
+      "otp": otpController.text,
+      //"account_type" : type,
     };
     try {
       final value = await SafehavenServices.createVirtualAccountApi(
@@ -50,7 +56,7 @@ class VirtualAccountController extends GetxController{
       if (value != null) {
         isLoading.value = false;
         update();
-        getVirtualAccountData();
+
 
         update();
         return virtualAccountModel;
@@ -66,4 +72,35 @@ class VirtualAccountController extends GetxController{
     return null;
   }
 
+
+  Future<InitVAModel?> initiateVirtualAccount() async {
+    isLoading.value = true;
+    update();
+    Map<String, dynamic> payload ={
+      "account_currency" : "NGN",
+
+    };
+    try {
+      final value = await SafehavenServices.initiateVirtualAccountApi(
+          payload
+      );
+
+      if (value != null) {
+        initVAModel = value;
+        isLoading.value = false;
+        Get.toNamed(
+            Routes.vaKycScreen);
+        update();
+        return initVAModel;
+
+      }
+    } catch (onError) {
+      log.e(onError);
+      update();
+
+    }
+    isLoading.value = false;
+    update();
+    return null;
+  }
 }

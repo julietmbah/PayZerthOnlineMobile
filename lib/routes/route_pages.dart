@@ -25,6 +25,7 @@ import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/ca
 import 'package:qrpay/views/categories/virtual_card/flutter_wave_virtual_card/fund_preview_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_add_fund_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_card_details_screen.dart';
+import 'package:qrpay/views/categories/virtual_card/va_otp_screen.dart';
 import 'package:qrpay/views/categories/virtual_card/yc_otp_screen.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_preview_screen.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_safehaven_screen.dart';
@@ -560,6 +561,10 @@ class RoutePageList {
     GetPage(
       name: Routes.safehavenWebPaymentScreen,
       page: () => SafeHavenWebPaymentScreen(),
+    ),
+    GetPage(
+      name: Routes.vaKycScreen,
+      page: () => VAOtpScreen(),
     ),
   ];
 }

@@ -17,6 +17,7 @@ import '../../widgets/text_labels/title_heading4_widget.dart';
 
 class UpdateKycController extends GetxController {
   List<TextEditingController> inputFieldControllers = [];
+  final idNumberController = TextEditingController();
   List<String> listImagePath = [];
   List<String> listFieldName = [];
   String translatedFieldName = '';
@@ -166,7 +167,10 @@ class UpdateKycController extends GetxController {
     _isUpdateLoading.value = true;
     update();
 
-    Map<String, String> inputBody = {};
+    Map<String, String> inputBody = {
+      "identityType" : selectedIDType.value,
+      "idNumber" : idNumberController.text
+    };
     final data = kycModelData.data.userKyc;
 
     for (int i = 0; i < data.length; i += 1) {

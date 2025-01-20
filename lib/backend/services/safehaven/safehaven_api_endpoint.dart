@@ -8,6 +8,9 @@ class SafehavenApiEndpoint {
   // vrtual account
   static String ngnVirtualAccountUrl = '/user/virtual-account'.addBaseURl();
   static String createNgnVirtualAccountUrl = '/user/virtual-account/create'.addBaseURl();
+  static String initiateNgnVirtualAccount = '/user/virtual-account/initiate-create'.addBaseURl();
+
+
 
   //! send money
   static String addMoneyInsertURL = '/user/add-money/submit-data'.addBaseURl();
@@ -17,6 +20,8 @@ class SafehavenApiEndpoint {
 
   //wthdraw
   static String withdrawURL = '/user/withdraw/insert'.addBaseURl();
+
+  //bllpay
   static String billPayCountryURL = '/user/bill-pay'.addBaseURl();
   static String billPayBillerURL = '/user/bill-pay/electricity/nigerian-electricity'.addBaseURl();
   static String billPayVerifyMeterURL = '/user/bill-pay/electricity/verify-meter-number'.addBaseURl();
@@ -29,6 +34,7 @@ class SafehavenApiEndpoint {
   static String billPayTVVerifyURL = '/user/bill-pay/tv/verify-card-number'.addBaseURl();
   static String billPayTVURL = '/user/bill-pay/tv/suscribe-tv-bundle'.addBaseURl();
 
+  //topup
   static String topupInfoURL = '/user/mobile-topup/automatic-ngn'.addBaseURl();
   static String topupConfirmedURL = '/user/mobile-topup/automatic-ngn/buy-airtime-safe'.addBaseURl();
 

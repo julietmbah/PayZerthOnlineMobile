@@ -17,6 +17,7 @@ import 'package:qrpay/backend/model/categories/send_money/banlst.dart';
 import 'package:qrpay/backend/model/categories/send_money/validated_bank_user_model.dart';
 import 'package:qrpay/backend/model/categories/topup/ngn_topup_model.dart';
 import 'package:qrpay/backend/model/categories/topup/topup_info_model.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/init_va_model.dart';
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/virtual_account_model.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
 import 'package:qrpay/backend/model/wallets/wallets_model.dart';
@@ -50,6 +51,29 @@ class SafehavenServices{
         // CustomSnackBar.success(loginModel.message.success.first.toString());
         print("::::::::::DSF::::${mapResponse}");
       return vcModel;
+      }
+    } catch (e) {
+      log.e('🐞🐞🐞 err from VirtualAccount api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in VirtualAccountModel');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<InitVAModel?> initiateVirtualAccountApi( Map<String, dynamic> body) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+        SafehavenApiEndpoint.initiateNgnVirtualAccount,
+        body,
+        code: 200,
+        showResult: true
+      );
+      if (mapResponse != null) {
+        InitVAModel vcModel = InitVAModel.fromJson(mapResponse);
+        // CustomSnackBar.success(loginModel.message.success.first.toString());
+        print("::::::::::DSF::::${mapResponse}");
+        return vcModel;
       }
     } catch (e) {
       log.e('🐞🐞🐞 err from VirtualAccount api service ==> $e 🐞🐞🐞');
