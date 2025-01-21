@@ -9,11 +9,11 @@ class DrawerUtils {
       'icon': Assets.icon.wallet,
       'route': Routes.walletsScreen,
     },
-    {
+    /*{
       'title': Strings.giftCard,
       'icon': Assets.icon.giftLog,
       'route': Routes.giftCardScreen,
-    },
+    },*/
     {
       'title': Strings.savedReceipients,
       'icon': Assets.icon.userRecipient,
