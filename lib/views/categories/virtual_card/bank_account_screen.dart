@@ -364,7 +364,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                 SizedBox(height: 12),
                 InkWell(
                   onTap: () async{
-                   controller.initiateVirtualAccount();
+                    controller.initiateVirtualAccount();
                     Get.back();
 
                   },

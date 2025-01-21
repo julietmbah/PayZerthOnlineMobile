@@ -57,6 +57,9 @@ class DepositScreen extends StatelessWidget {
           } else if (controller.selectedCurrencyAlias.contains('zerth')) {
             controller.addMoneySafeHavenInsertProcess();
           }
+          else if (controller.selectedCurrencyAlias.contains('safehaven')) {
+            controller.addMoneySafeHavenInsertProcess();
+          }
           else if (controller.selectedCurrencyAlias.contains('paystack')) {
             debugPrint("==============> this is working ");
             controller.addMoneyPayStackInsertProcess();
