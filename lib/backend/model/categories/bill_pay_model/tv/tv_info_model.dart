@@ -1,13 +1,18 @@
 class TVInfoModel {
   Message? message;
-  Data? data;
+  List<Tv>? data;
 
   TVInfoModel({this.message, this.data});
 
   TVInfoModel.fromJson(Map<String, dynamic> json) {
     message =
     json['message'] != null ? Message.fromJson(json['message']) : null;
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    if (json['data'] != null) {
+      data = <Tv>[];
+      json['data'].forEach((v) {
+        data?.add(Tv.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -16,7 +21,7 @@ class TVInfoModel {
       data['message'] = message?.toJson();
     }
     if (this.data != null) {
-      data['data'] = this.data?.toJson();
+      data['data'] = this.data?.map((v) => v.toJson()).toList();
     }
     return data;
   }
