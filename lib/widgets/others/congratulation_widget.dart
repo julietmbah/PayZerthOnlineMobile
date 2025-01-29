@@ -19,7 +19,9 @@ class StatusScreen {
     required BuildContext context,
     required String subTitle,
     required VoidCallback onPressed,
+    VoidCallback? download,
     bool ifSuccess = true,
+    bool showrecept = false,
     bool showAppName = true,
   }) {
     var widget = PopScope(
@@ -59,6 +61,14 @@ class StatusScreen {
                     crossAxisAlignment: crossCenter,
                   ),
                   verticalSpace(32),
+                  showrecept == true ? PrimaryButton(
+                    title: 'Download Receipt'.tr,
+                    onPressed:
+                    download!,
+                    borderColor: CustomColor.secondaryLightColor,
+                    buttonColor: CustomColor.secondaryLightColor,
+                  ) : SizedBox(),
+                  verticalSpace(22),
                   PrimaryButton(
                     title: Strings.okay.tr,
                     onPressed: (){

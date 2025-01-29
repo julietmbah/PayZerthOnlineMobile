@@ -37,7 +37,8 @@ dependencies:
   http: 1.2.1
   flutter_inappwebview: 6.0.0
   #  flutter_inappwebview: 5.8.0
-
+  pdf: ^3.8.4
+  flutter_pdfview: ^1.2.5
   flutter_html: 3.0.0-beta.2
   share_plus: 7.2.2
   local_auth: 2.3.0

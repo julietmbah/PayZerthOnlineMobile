@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/utils/custom_switch_loading_api.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/dropdown/custom_mainwallets_input_drop_down.dart';
@@ -31,7 +32,7 @@ class MobileTopUpScreen extends StatefulWidget {
 
 class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
   final controller = Get.put(MobileTopupController());
-
+  PdfReceiptService receiptService = PdfReceiptService();
   Rx<MainUserWallet?>? selectedWallet;
 
   @override
@@ -84,12 +85,13 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
         ),
         const SizedBox(height: 10),
         if (selectedWallet != null) ...[
-          _selectedTopUpType(context),
+          _automaticInputWidget(context),
+          /*_selectedTopUpType(context),
           if (controller.selectTopUpType.value == "AUTOMATIC") ...[
             _automaticInputWidget(context),
           ] else if (controller.selectTopUpType.value == "MANUAL") ...[
             _inputWidget(context),
-          ],
+          ],*/
           if (controller.selectTopUpType.value == "MANUAL" || controller.selectTopUpType.value == "AUTOMATIC") ...[
             _buttonWidget(context),
           ],
@@ -121,6 +123,14 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                       onPressed: () {
                         Get.offAllNamed(Routes.bottomNavBarScreen);
                       },
+                          showrecept: true,
+                          download: () async {
+                            final receipt = await receiptService
+                                .downloadTopupReceipt(controller.successDatya, controller.amountController.text,
+                              controller.mobileNumberController.text, );
+                            receiptService.saveReceipt(
+                                'ZerthPay_${controller.successDatya.message.success.first}', receipt);
+                          },
                     ),
                   );
                   }
@@ -264,6 +274,7 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
               ),
             )
           ],
+          verticalSpace(Dimensions.heightSize * 0.5),
           selectedWallet!.value!.currency.code == 'NGN' ?   CustomTitleHeadingWidget(
             text: 'Operator',
             style: CustomStyle.darkHeading4TextStyle.copyWith(

@@ -60,7 +60,7 @@ class PrimaryTextInputWidget extends StatelessWidget {
           cursorColor: Theme.of(context).primaryColor,
           maxLines: maxLine,
           style: CustomStyle.lightHeading4TextStyle
-              .copyWith(color: Theme.of(context).primaryColor),
+              .copyWith(color: CustomColor.primaryLightColor),
           readOnly: readOnly!,
           // style: CustomStyle.textStyle,
           controller: controller,
@@ -70,7 +70,7 @@ class PrimaryTextInputWidget extends StatelessWidget {
               return Get.find<LanguageController>().isLoading
                   ? ""
                   : Get.find<LanguageController>()
-                      .getTranslation(Strings.pleaseFillOutTheField);
+                  .getTranslation(Strings.pleaseFillOutTheField);
             } else {
               return null;
             }
@@ -80,12 +80,12 @@ class PrimaryTextInputWidget extends StatelessWidget {
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
               borderSide: BorderSide(
-                  color: Theme.of(context).primaryColor.withOpacity(0.2),
+                  color: CustomColor.primaryLightColor.withOpacity(0.2),
                   width: enabledBorderWidth),
             ),
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
-                  color: Theme.of(context).primaryColor,
+                  color: CustomColor.primaryLightColor,
                   width: focusedBorderWidth),
             ),
             errorBorder: OutlineInputBorder(
@@ -99,21 +99,21 @@ class PrimaryTextInputWidget extends StatelessWidget {
             filled: true,
             fillColor: color,
             contentPadding:
-                const EdgeInsets.only(left: 16, right: 10, top: 10, bottom: 10),
+            const EdgeInsets.only(left: 16, right: 10, top: 10, bottom: 10),
             hintText: Get.find<LanguageController>().isLoading
                 ? ""
                 : "${Get.find<LanguageController>().getTranslation(Strings.enter)} ${Get.find<LanguageController>().getTranslation(labelText)}",
             hintStyle: Get.isDarkMode
                 ? CustomStyle.darkHeading3TextStyle.copyWith(
-                    color: CustomColor.primaryDarkTextColor.withOpacity(0.2),
-                    fontWeight: FontWeight.w500,
-                    fontSize: Dimensions.headingTextSize3,
-                  )
+              color: CustomColor.primaryDarkTextColor.withOpacity(0.2),
+              fontWeight: FontWeight.w500,
+              fontSize: Dimensions.headingTextSize3,
+            )
                 : CustomStyle.lightHeading3TextStyle.copyWith(
-                    color: CustomColor.primaryLightTextColor.withOpacity(0.2),
-                    fontWeight: FontWeight.w500,
-                    fontSize: Dimensions.headingTextSize3,
-                  ),
+              color: CustomColor.primaryLightTextColor.withOpacity(0.2),
+              fontWeight: FontWeight.w500,
+              fontSize: Dimensions.headingTextSize3,
+            ),
             suffixIcon: suffixIcon,
             prefixIcon: prefixIcon,
           ),

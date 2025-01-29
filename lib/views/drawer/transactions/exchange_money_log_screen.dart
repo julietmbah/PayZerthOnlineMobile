@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
 
 import '../../../backend/model/transaction_log/transaction_log_model.dart';
 import '../../../backend/utils/no_data_widget.dart';
@@ -10,11 +11,14 @@ import '../../../utils/custom_color.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/size.dart';
 import '../../../widgets/bottom_navbar/transaction_history_widget.dart';
+import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/expended_item_widget.dart';
 
 class ExchangeMoneyLogScreen extends StatelessWidget {
-  const ExchangeMoneyLogScreen({super.key, required this.controller});
+   ExchangeMoneyLogScreen({super.key, required this.controller});
   final TransactionController controller;
+
+  PdfReceiptService receiptService = PdfReceiptService();
 
   @override
   Widget build(BuildContext context) {
@@ -98,6 +102,15 @@ class ExchangeMoneyLogScreen extends StatelessWidget {
                         value:
                             DateFormat('yyyy-MM-dd').format(data[i].dateTime),
                       ),
+                      PrimaryButton(
+                        title: "Receipt",
+                        onPressed: () async {
+                          final receipt = await receiptService
+                              .downloadTransReceipt(data[i].status, data[i].requestAmount, data[i].transactionType, data[i].trx, data[i].dateTime, data[i].dateTime );
+                          receiptService.saveReceipt(
+                              'ZerthPay_${data[i].trx}', receipt);
+                        },
+                      )
                     ],
                   ),
                 ),

@@ -14,6 +14,7 @@ import 'package:qrpay/views/categories/add_money/add_money_preview_screen.dart';
 import 'package:qrpay/views/categories/add_money/safehave_web_payment.dart';
 import 'package:qrpay/views/categories/bill_pay/bill_pay_screen.dart';
 import 'package:qrpay/views/categories/mobile_topup/mobile_topup_screen.dart';
+import 'package:qrpay/views/categories/pdf/pdf_viewer.dart';
 import 'package:qrpay/views/categories/remittance/remitance_preview_screen.dart';
 import 'package:qrpay/views/categories/send_money/qr_code_screen.dart';
 import 'package:qrpay/views/categories/send_money/send_money_preview_screen.dart';
@@ -565,6 +566,11 @@ class RoutePageList {
     GetPage(
       name: Routes.vaKycScreen,
       page: () => VAOtpScreen(),
+    ),
+    GetPage(
+        name: Routes.pdfViewer,
+        page: () => PdfViewerView(file: Get.arguments[0], name: Get.arguments[1], ),
+        arguments: <String>[]
     ),
   ];
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
 
 import '../../../backend/model/transaction_log/transaction_log_model.dart';
 import '../../../backend/utils/custom_loading_api.dart';
@@ -17,8 +18,10 @@ import '../../../widgets/expended_item_widget.dart';
 import '../../../widgets/inputs/primary_input_filed.dart';
 
 class AddMoneyLogScreen extends StatelessWidget {
-  const AddMoneyLogScreen({super.key, required this.controller});
+   AddMoneyLogScreen({super.key, required this.controller});
   final TransactionController controller;
+
+  PdfReceiptService receiptService = PdfReceiptService();
 
   @override
   Widget build(BuildContext context) {
@@ -133,6 +136,15 @@ class AddMoneyLogScreen extends StatelessWidget {
                     ExpendedItemWidget(
                       title: Strings.timeAndDate.tr,
                       value: DateFormat('yyyy-MM-dd').format(data.dateTime),
+                    ),
+                    PrimaryButton(
+                      title: "Receipt",
+                      onPressed: () async {
+                        final receipt = await receiptService
+                            .downloadTransReceipt(data[i].status, data[i].requestAmount, data[i].transactionType, data[i].trx, data[i].dateTime, data[i].dateTime );
+                        receiptService.saveReceipt(
+                            'ZerthPay_${data[i].trx}', receipt);
+                      }
                     ),
                     _tatumInputField(data, context),
                   ],

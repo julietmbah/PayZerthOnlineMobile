@@ -12,6 +12,7 @@ import 'package:qrpay/controller/wallets/wallets_controller.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
@@ -49,6 +50,7 @@ class BillPayScreen extends StatefulWidget {
 class _BillPayScreenState extends State<BillPayScreen> {
   BillPayController controller = Get.put(BillPayController());
   late final WalletsController walletsController;
+  PdfReceiptService receiptService = PdfReceiptService();
 
   Rx<MainUserWallet?>? selectedWallet;
   String selectedCountry = '';
@@ -559,6 +561,14 @@ Visibility NgnBillPayListWidget({
                                 onPressed: () {
                                   Get.offAllNamed(Routes.bottomNavBarScreen);
                                 },
+                                showrecept: true,
+                                download: () async {
+                                  final receipt = await receiptService
+                                      .downloadTvReceipt(controller.billResponseModel);
+                                  receiptService.saveReceipt(
+                                      'ZerthPay_${controller.billResponseModel.data.billData?.metaData?.receiptNo}',
+                                      receipt);
+                                },
                               ),
                             )
                         : controller.billTypeSelected.value == 'Data'
@@ -569,6 +579,14 @@ Visibility NgnBillPayListWidget({
                                     onPressed: () {
                                       Get.offAllNamed(
                                           Routes.bottomNavBarScreen);
+                                    },
+                                    showrecept: true,
+                                    download: () async {
+                                      final receipt = await receiptService
+                                          .downloadTvReceipt(controller.billResponseModel);
+                                      receiptService.saveReceipt(
+                                          'ZerthPay_${controller.billResponseModel.data.billData?.metaData?.receiptNo}',
+                                          receipt);
                                     },
                                   ),
                                 )
@@ -720,15 +738,33 @@ Visibility NgnBillPayListWidget({
                 ),
                 verticalSpace(Dimensions.heightSize * 5),
                 Center(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Get.offAllNamed(Routes.bottomNavBarScreen);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      foregroundColor: CustomColor.whiteColor,
-                      backgroundColor: CustomColor.primaryLightColor,
-                    ),
-                    child: const Text("Go to Dashboard"),
+                  child: Row(
+                    children: [
+                      ElevatedButton(
+                        onPressed: () async {
+                          final receipt = await receiptService
+                              .downloadEleReceipt(controller.billResponseModel);
+                          receiptService.saveReceipt(
+                              'ZerthPay_${controller.billResponseModel.data.billData?.metaData?.receiptNo}',
+                              receipt);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          foregroundColor: CustomColor.whiteColor,
+                          backgroundColor: CustomColor.primaryLightColor,
+                        ),
+                        child: const Text("Download Receipt"),
+                      ),
+                      ElevatedButton(
+                        onPressed: () async {
+                          Get.offAllNamed(Routes.bottomNavBarScreen);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          foregroundColor: CustomColor.whiteColor,
+                          backgroundColor: CustomColor.primaryLightColor,
+                        ),
+                        child: const Text("Go to Dashboard"),
+                      ),
+                    ],
                   ),
                 )
               ],

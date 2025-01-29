@@ -37,15 +37,15 @@ class DashBoardController extends GetxController {
   RxBool isFirst = true.obs;
   RxBool isLoggedIn = true.obs;
   Stream<DashboardModel> getDashboardDataStream() async* {
-    while (isLoggedIn.value) {
-      await Future.delayed(Duration(seconds: isFirst.value ? 0 : 100));
-      if (isLoggedIn.value) {
-        DashboardModel data = await getDashboardData();
-        await walletController.getWalletsInfoProcess();
-        isFirst.value = false;
-        yield data;
-      }
+    //  while (isLoggedIn.value) {
+    //   await Future.delayed(Duration(seconds: isFirst.value ? 0 : 1000));
+    if (isLoggedIn.value) {
+      DashboardModel data = await getDashboardData();
+      await walletController.getWalletsInfoProcess();
+      isFirst.value = false;
+      yield data;
     }
+    // }
   }
 
   final _isLoading = false.obs;

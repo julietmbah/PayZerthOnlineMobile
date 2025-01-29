@@ -65,13 +65,16 @@ class Routes {
   static const String withdrawPreviewScreen = '/withdrawPreviewScreen';
   static const String pagaditoWebPaymentScreen = '/pagaditoWebPaymentScreen';
   static const String safehavenWebPaymentScreen = '/safehavenWebPaymentScreen';
+
+  static const String pdfViewer = '/pdfViewer';
+
   //! drawer screens
   static const String settingScreen = '/settingScreen';
   static const String helpCenterScreen = '/helpCenterScreen';
   static const String aboutUsScreen = '/aboutUsScreen';
   static const String privacyScreen = '/privacyScreen';
   static const String changePasswordScreen = '/changePasswordScreen';
-  static const String mobileLogScreen = '/mobileLogScreen';
+  static const String mobileLogScreen = '/mobileLogzScreen';
   static const String billPaymentLogScreen = '/billPaymentLogScreen';
   static const String giftCardLogScreen = '/giftCardLogScreen';
   static const String transactionLogScreen = '/transactionLogScreen';
