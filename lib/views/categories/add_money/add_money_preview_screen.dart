@@ -86,11 +86,11 @@ class DepositPreviewScreen extends StatelessWidget {
                   .contains('perfect-money')) {
                 controller.goToPerfectMoneyScreen();
               } else if (controller.selectedCurrencyAlias
-                  .contains('safehaven')) {
+                  .contains('zerth')) {
                 controller.goToWebSafeHavenPaymentViewScreen();
               }
               else if (controller.selectedCurrencyAlias
-                  .contains('zerth')) {
+                  .contains('safehaven')) {
                 controller.goToWebSafeHavenPaymentViewScreen();
               }
               else if (controller.selectedCurrencyAlias.contains('tatum')) {
