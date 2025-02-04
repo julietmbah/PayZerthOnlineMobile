@@ -37,6 +37,7 @@ class WithdrawController extends GetxController {
   final amountTextController = TextEditingController();
   final amountPayableController = TextEditingController();
   final beneficiaryNameController = TextEditingController();
+  final otpController = TextEditingController();
   final walletsController = Get.find<WalletsController>();
   List<String> totalAmount = [];
 
@@ -529,6 +530,7 @@ class WithdrawController extends GetxController {
       'amount': amountTextController.text,
       'remark': remarTextController.text,
       'sessionID': sessionId.value,
+      'pin': otpController.text
     };
 
     await SafehavenServices.sendMoneySafeHavenApi(body: inputBody)

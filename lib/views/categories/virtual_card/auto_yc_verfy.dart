@@ -95,7 +95,11 @@ class AutoKycScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: crossStart,
         children: [
-
+          Text('In order to proceed kindly verify your id and also ensure your account is funded as a fee is required for the verification',
+            style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500
+            ),),
           PrimaryInputWidget(
             hint: Strings.enterIDNumber.tr,
             label: Strings.iDNumber.tr,

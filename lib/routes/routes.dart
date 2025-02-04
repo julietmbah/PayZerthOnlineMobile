@@ -74,6 +74,11 @@ class Routes {
   static const String aboutUsScreen = '/aboutUsScreen';
   static const String privacyScreen = '/privacyScreen';
   static const String changePasswordScreen = '/changePasswordScreen';
+  static const String changePinScreen = '/changePinScreen';
+  static const String resetPinScreen = '/resetPinScreen';
+  static const String verEmalPinScreen = '/verEmalPinScreen';
+  static const String verOtpPinScreen = '/verOtpPinScreen';
+  static const String createPinScreen = '/createPinScreen';
   static const String mobileLogScreen = '/mobileLogzScreen';
   static const String billPaymentLogScreen = '/billPaymentLogScreen';
   static const String giftCardLogScreen = '/giftCardLogScreen';

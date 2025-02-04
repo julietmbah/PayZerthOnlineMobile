@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/dimensions.dart';
@@ -11,9 +12,11 @@ import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/dropdown/safehaven_banks_drop_down.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
 
 import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
 import '../../../language/english.dart';
+import '../../../utils/custom_color.dart';
 import '../../../widgets/inputs/primary_input_filed.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 
@@ -30,7 +33,8 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
       mobileScaffold: Scaffold(
         appBar: const AppBarWidget(text: "Account Transfer"),
         body: Obx(
-              () => controller.isLoading
+              () =>
+          controller.isLoading
               ? const CustomLoadingAPI()
               : _bodyWidget(context),
         ),
@@ -77,14 +81,16 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
                     controller.sessionId.value =
                     controller.validatedBankUserModel.data!.sessionId!;
                   }
-                  ): null;
+                  ) : null;
                 },
               ),
               verticalSpace(Dimensions.heightSize * .8),
-              controller.isInsertLoading ? const CustomLoadingAPI() : SizedBox(),
+              controller.isInsertLoading
+                  ? const CustomLoadingAPI()
+                  : SizedBox(),
               verticalSpace(Dimensions.heightSize * .8),
               PrimaryInputWidget(
-                controller: controller.beneficiaryNameController ,
+                controller: controller.beneficiaryNameController,
                 hint: '',
                 label: Strings.beneficiaryName.tr,
                 readOnly: true,
@@ -120,13 +126,15 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
     return Container(
       margin: EdgeInsets.all(Dimensions.paddingSize * .5),
       child: Obx(
-            () => controller.isLoading
+            () =>
+        controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
             title: Strings.confirm,
             onPressed: () {
               if (formKey.currentState!.validate()) {
-                controller.safeHavenWithdrawalProcess().then(
+                Get.dialog(_authorzeSheet(context, controller));
+                /*      controller.safeHavenWithdrawalProcess().then(
                       (value) {
                     if (context.mounted) {
                       StatusScreen.show(
@@ -153,10 +161,119 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
                       );
                     }
                   },
+                );*/
+              }
+            }),
+      ),
+    );
+  }
+
+
+  _buttonProceedWidget(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.all(Dimensions.paddingSize * .5),
+      child: Obx(
+            () =>
+        controller.isLoading
+            ? const CustomLoadingAPI()
+            : PrimaryButton(
+            title: Strings.confirm,
+            onPressed: () {
+              if (formKey.currentState!.validate()) {
+                controller.safeHavenWithdrawalProcess().then(
+                      (value) {
+                    if (context.mounted) {
+                      StatusScreen.show(
+                        context: context,
+                        subTitle: controller.safehavenSuccessModel
+                            .message.success.first,
+                        onPressed: () {
+                          controller.isButtonEnable.value = false;
+                          Get.offAllNamed(Routes.bottomNavBarScreen);
+                        },
+                        showrecept: true,
+                        download: () async {
+                          final receipt = await receiptService
+                              .downloadTransferReceipt(
+                              controller.safehavenSuccessModel,
+                              controller.accountNumberController.text,
+                              controller.amountTextController.text,
+                              controller.bankNameController.text,
+                              controller.remarTextController.text,
+                              controller.beneficiaryNameController.text);
+                          receiptService.saveReceipt(
+                              'ZerthPay_${(Random().nextDouble() / 35)
+                                  .toStringAsFixed(7)}',
+                              receipt);
+                        },
+                      );
+                    }
+                  },
                 );
               }
             }),
       ),
     );
   }
+
+
+  Widget _authorzeSheet(BuildContext context, WithdrawController controller) {
+    return Material(
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: Dimensions.marginSizeHorizontal,
+            right: Dimensions.marginSizeVertical,
+          ),
+          child: Column(
+              mainAxisSize: mainMin,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: Dimensions.widthSize * 4.5,
+                    height: Dimensions.heightSize * 0.55,
+                    margin: EdgeInsets.only(
+                      top: Dimensions.heightSize,
+                      bottom: Dimensions.heightSize * 1.5,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        Dimensions.radius,
+                      ),
+                      color: Colors.grey.shade400,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+                const Text(
+                  'Enter your transaction Pin to authorize ths transaction',
+                  style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500
+                  ),),
+                const SizedBox(height: 16),
+                PinInputFieldWidget(controller: controller.otpController,),
+                const SizedBox(height: 20),
+
+                InkWell(
+                  onTap: () {
+                    Get.toNamed(Routes.verEmalPinScreen);
+                  },
+                  child: const Text("Forgot Pin?",
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500
+                    ),),
+                ),
+                const SizedBox(height: 40),
+
+                _buttonProceedWidget(context)
+              ]
+
+          ),
+        )
+    );
+  }
+
 }

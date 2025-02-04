@@ -33,6 +33,10 @@ import 'package:qrpay/views/categories/withdraw/withdraw_safehaven_screen.dart';
 import 'package:qrpay/views/drawer/bill_payment_log_screen.dart';
 import 'package:qrpay/views/drawer/change_password_screen.dart';
 import 'package:qrpay/views/drawer/mobile_log_screen.dart';
+import 'package:qrpay/views/drawer/pn/change_pn_screen.dart';
+import 'package:qrpay/views/drawer/pn/reset_pn_screen.dart';
+import 'package:qrpay/views/drawer/pn/verfy_emal.dart';
+import 'package:qrpay/views/drawer/pn/verfy_otp.dart';
 import 'package:qrpay/views/drawer/saved_recipient_screen.dart';
 import 'package:qrpay/views/drawer/setting_screen.dart';
 import 'package:qrpay/views/drawer/transaction_logs_screen.dart';
@@ -329,6 +333,25 @@ class RoutePageList {
     GetPage(
       name: Routes.changePasswordScreen,
       page: () => ChangePasswordScreen(),
+    ),
+    GetPage(
+      name: Routes.changePinScreen,
+      page: () => ChangePinScreen(),
+    ),
+
+    GetPage(
+      name: Routes.verEmalPinScreen,
+      page: () => VerifyEmailPinScreen(),
+    ),
+
+    GetPage(
+      name: Routes.verOtpPinScreen,
+      page: () => VerifyOTPPinScreen(),
+    ),
+
+    GetPage(
+      name: Routes.resetPinScreen,
+      page: () => ResetPinScreen(),
     ),
 
     //!profile screen

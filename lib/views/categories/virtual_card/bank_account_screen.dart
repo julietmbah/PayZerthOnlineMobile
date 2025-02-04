@@ -22,6 +22,7 @@ import '../../../utils/dimensions.dart';
 import '../../../utils/responsive_layout.dart';
 import '../../../utils/size.dart';
 import '../../../widgets/appbar/appbar_widget.dart';
+import '../../../widgets/inputs/primary_input_filed.dart';
 
 
 
@@ -41,6 +42,8 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
   final VirtualAccountController controller = Get.put(VirtualAccountController());
   final UpdateProfileController profController = Get.put(UpdateProfileController());
   final DashBoardController dbController = Get.put(DashBoardController());
+
+  bool corporate = false;
 
 
   @override
@@ -151,13 +154,16 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
+                          const Text(
                             'You have no virtual account',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                            style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           ElevatedButton(
                             onPressed: () {
-                              Get.bottomSheet(_accountTypeSheet(context), isDismissible: true);
+                              profController.profileModel.data?.user.kycnfo == null ?
+                              Get.toNamed(Routes.autoKycScreen) :
+                             // controller.initiateVirtualAccount();
+                              Get.dialog(_accountTypeSheet(context));
                             },
                             style: ElevatedButton.styleFrom(
                               foregroundColor: CustomColor.whiteColor,
@@ -189,7 +195,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                           return Text('₦${double.parse(dbController.walletController.walletsInfoModel.data?.userWallets.first.balance.toString() ?? '0')}');
                                         }
                                         if (isDollar == true) {
-                                          return Text('\$${0.0 ?? ''}');
+                                          return const Text('\$${0.0 ?? ''}');
                                           // return SvgPicture.asset(Assets.icon.fund);
                                         }
                                         return const SizedBox.shrink();
@@ -201,12 +207,12 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                               ),
                             ),
                             verticalSpace(0),
-                            Padding(
-                              padding: const EdgeInsets.all(4.0),
+                            const Padding(
+                              padding: EdgeInsets.all(4.0),
                               child: Text.rich(
                                 TextSpan(
                                   children: [
-                                    const TextSpan(text: "Any money transferred to the account below will reflect in your naira wallet"),
+                                    TextSpan(text: "Any money transferred to the account below will reflect in your naira wallet"),
                                     /* WidgetSpan(child: Builder(
                                           builder: (context) {
                                            if (isNaira == true) {
@@ -221,7 +227,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                         )),*/
                                   ],
                                 ),
-                                textScaler: const TextScaler.linear(1),
+                                textScaler: TextScaler.linear(1),
                               ),
                             ),
                             verticalSpace(10),
@@ -286,101 +292,108 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
           ),
         ),
         floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            Get.bottomSheet(_accountTypeSheet(context), isDismissible: true);
-          },
+            onPressed: () {
+              profController.profileModel.data?.user.kycnfo == null ?
+              Get.toNamed(Routes.autoKycScreen) :
+                  // chec if initiate has been called before and if true create account if false call initiate
+              //controller.initiateVirtualAccount();
+             Get.dialog(_accountTypeSheet(context) );
+            },
           backgroundColor: CustomColor.primaryLightColor,
           // child: Icon(Icons.add, color: Colors.white), ),
-          child: Icon(Icons.add, color: Colors.white), ),
+          child: const Icon(Icons.add, color: Colors.white), ),
       ),
     );
   }
 
   Widget _accountTypeSheet(BuildContext context) {
-    return Material(
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: Dimensions.marginSizeHorizontal,
-            right: Dimensions.marginSizeVertical,
-          ),
-          child: Column(
-              mainAxisSize: mainMin,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: Dimensions.widthSize * 4.5,
-                    height: Dimensions.heightSize * 0.55,
-                    margin: EdgeInsets.only(
-                      top: Dimensions.heightSize,
-                      bottom: Dimensions.heightSize * 1.5,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        Dimensions.radius,
+    return SizedBox(
+      height: 100,
+      child: Material(
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: Dimensions.marginSizeHorizontal,
+              right: Dimensions.marginSizeVertical,
+            ),
+            child: Column(
+                mainAxisSize: mainMin,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: Dimensions.widthSize * 4.5,
+                      height: Dimensions.heightSize * 0.55,
+                      margin: EdgeInsets.only(
+                        top: Dimensions.heightSize,
+                        bottom: Dimensions.heightSize * 1.5,
                       ),
-                      color: Colors.grey.shade400,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          Dimensions.radius,
+                        ),
+                        color: Colors.grey.shade400,
+                      ),
                     ),
                   ),
-                ),
 
-                SizedBox(height: 12),
-                profController.profileModel.data?.user.kycnfo == null ?  Text('In order to proceed kindly verify your id and also ensure your account is funded as a fee is required for the verification',
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500
-                  ),) : SizedBox(),
-                profController.profileModel.data?.user.kycnfo == null ?  ElevatedButton(
-                  onPressed: () {
-                    Get.toNamed(Routes.autoKycScreen);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: CustomColor.whiteColor,
-                    backgroundColor: CustomColor.primaryLightColor,
+                  const SizedBox(height: 16),
+                  const Text('Choose your preferred account type below:',
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500
+                    ),),
+                  const SizedBox(height: 16),
+
+                  InkWell(
+                    onTap: (){
+
+                     setState(() {
+                       corporate = true;
+                     });
+                    },
+                    child:
+                    const Text('Corporate',
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500
+                      ),),
+
                   ),
-                  child: const Text("Auto verify your id"),
-                ): SizedBox(),
-                SizedBox(height: 16),
-                Text('Choose your account type',
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500
-                  ),),
-                SizedBox(height: 16),
+                 corporate == true ? PrimaryInputWidget(
+                    controller: controller.regTextController,
+                    hint: 'Enter your company registration number'.tr,
+                    label: 'Company Registration Number'.tr,
+                    onFieldSubmitted: (v){
+                      controller.createVirtualAccount();
+                      Get.back();
+                    },
+                  ) : SizedBox(),
 
-                InkWell(
-                  onTap: (){
-                   controller.initiateVirtualAccount();
-                    Get.back();
-                  },
-                  child:
-                  Text('Current',
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500
-                    ),),
+                  const SizedBox(height: 12),
+                  InkWell(
+                    onTap: () async{
+                      controller.createVirtualAccount();
+                      Get.back();
+                      setState(() {
+                        corporate = false;
+                      });
 
-                ),
-                SizedBox(height: 12),
-                InkWell(
-                  onTap: () async{
-                    controller.initiateVirtualAccount();
-                    Get.back();
 
-                  },
-                  child:
-                  Text('Savings',
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500
-                    ),),
+                    },
+                    child:
+                  const Text('Individual',
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500
+                      ),),
 
-                ),
-                SizedBox(height: 20),
-              ]
+                  ),
+                  const SizedBox(height: 20),
+                ]
 
-          ),
-        )
+            ),
+          )
+      ),
     );
   }
 }
@@ -463,7 +476,7 @@ class BankCardWidget {
   color: CustomColor.primaryLightColor,
   ),
   ),
-  SizedBox(width: 4),
+  const SizedBox(width: 4),
   Icon(
   Icons.ios_share,
   color: CustomColor.primaryLightColor,
@@ -483,8 +496,8 @@ class BankCardWidget {
   children: [
   ListTile(
   title: const Text("Account Holder"),
-  subtitle: Text('N/A',
-  style: const TextStyle(
+  subtitle: const Text('N/A',
+  style: TextStyle(
   fontWeight: FontWeight.bold,
   ),
   ),
@@ -492,8 +505,8 @@ class BankCardWidget {
   ),
   ListTile(
   title: const Text("Account number"),
-  subtitle: Text('N/A',
-  style: const TextStyle(fontWeight: FontWeight.bold),
+  subtitle: const Text('N/A',
+  style: TextStyle(fontWeight: FontWeight.bold),
   ),
   trailing: SvgPicture.asset(Assets.icon.details),
   ),
@@ -520,7 +533,7 @@ class BankCardWidget {
   color: CustomColor.primaryLightColor,
   ),
   ),
-  SizedBox(width: 4),
+  const SizedBox(width: 4),
   Icon(
   Icons.ios_share,
   color: CustomColor.primaryLightColor,

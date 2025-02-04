@@ -562,6 +562,91 @@ class ApiServices {
     return null;
   }
 
+  static Future<CommonSuccessModel?> pinUpdateApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.pinUpdate, body, code: 200);
+      if (mapResponse != null) {
+        CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return updateProfileModel;
+      }
+    } catch (e) {
+      log.e('err from update pn api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<CommonSuccessModel?> pinChangeApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.changePin, body, code: 200);
+      if (mapResponse != null) {
+        CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return updateProfileModel;
+      }
+    } catch (e) {
+      log.e('err from update pn api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<CommonSuccessModel?> pinVerfyEmalApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.verifyEmail, body, code: 200);
+      if (mapResponse != null) {
+        CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return updateProfileModel;
+      }
+    } catch (e) {
+      log.e('err from update pn api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<CommonSuccessModel?> pinVerfyOtpApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.verifyCode, body, code: 200);
+      if (mapResponse != null) {
+        CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return updateProfileModel;
+      }
+    } catch (e) {
+      log.e('err from update pn api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
+  static Future<CommonSuccessModel?> pinCreateApi({required Map<String, dynamic> body}) async {
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.createPin, body, code: 200);
+      if (mapResponse != null) {
+        CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
+
+        return updateProfileModel;
+      }
+    } catch (e) {
+      log.e('err from update pn api service ==> $e');
+      CustomSnackBar.error('Something went Wrong!');
+      return null;
+    }
+    return null;
+  }
+
   /// ---
 //  send money insert paypal  Api method
   static Future<AddMoneyPaypalInsertModel?> sendMoneyInsertPaypalApi({required Map<String, dynamic> body}) async {

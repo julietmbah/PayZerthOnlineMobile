@@ -122,7 +122,7 @@ class VAOtpScreen extends StatelessWidget {
 
   _timerWidget(BuildContext context) {
     return Obx(
-          () => Column(
+      () => Column(
         children: [
           Visibility(
               visible: controller.enableResend.value,
@@ -133,7 +133,7 @@ class VAOtpScreen extends StatelessWidget {
             visible: !controller.enableResend.value,
             child: Container(
               margin:
-              EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical),
+                  EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -144,7 +144,7 @@ class VAOtpScreen extends StatelessWidget {
                   SizedBox(width: Dimensions.widthSize * 0.4),
                   CustomTitleHeadingWidget(
                     text: controller.secondsRemaining.value >= 0 &&
-                        controller.secondsRemaining.value <= 9
+                            controller.secondsRemaining.value <= 9
                         ? '00:0${controller.secondsRemaining.value}'
                         : '00:${controller.secondsRemaining.value}',
                     style: CustomStyle.darkHeading4TextStyle.copyWith(
@@ -164,36 +164,34 @@ class VAOtpScreen extends StatelessWidget {
     return Column(
       children: [
         Obx(
-              () => vaController.isLoading.value
+          () => vaController.isLoading.value
               ? const CustomLoadingAPI()
               : PrimaryButton(
-            title: Strings.verifyOTP,
-            onPressed: () {
-              if (emailOtpFormKey.currentState!.validate()) {
-                vaController.createVirtualAccount().then((value)
-                => StatusScreen.show(
-                  context: context,
-                  subTitle: 'Virtual Account created Successfully'.tr,
+                  title: Strings.verifyOTP,
                   onPressed: () {
-                    Get.offAllNamed(
-                        Routes.bottomNavBarScreen);
+                    if (emailOtpFormKey.currentState!.validate()) {
+                      vaController.createVirtualAccount().then(
+                            (value) => StatusScreen.show(
+                              context: context,
+                              subTitle:
+                                  'Virtual Account created Successfully'.tr,
+                              onPressed: () {
+                                Get.offAllNamed(Routes.bottomNavBarScreen);
+                              },
+                            ),
+                          );
+                    } else {
+                      CustomSnackBar.error(Strings.pleaseFillOutTheField.tr);
+                    }
                   },
                 ),
-                );
-              } else {
-                CustomSnackBar.error(Strings.pleaseFillOutTheField.tr);
-              }
-            },
-          ),
         ),
         verticalSpace(Dimensions.heightSize * 2),
         Obx(
-              () => Visibility(
+          () => Visibility(
             visible: controller.enableResend.value,
             child: InkWell(
-              onTap: () {
-
-              },
+              onTap: () {},
               child: CustomTitleHeadingWidget(
                 text: Strings.resendCode,
                 style: CustomStyle.darkHeading4TextStyle.copyWith(

@@ -49,6 +49,7 @@ class User {
     required this.lastname,
     required this.username,
     required this.email,
+    required this.pin,
     required this.mobileCode,
     required this.mobile,
     required this.fullMobile,
@@ -88,6 +89,7 @@ class User {
   dynamic fullMobile;
   dynamic refferalUserId;
   dynamic image;
+  dynamic pin;
   int status;
   Address address;
   int emailVerified;
@@ -117,6 +119,7 @@ class User {
         lastname: json["lastname"] ?? "",
         username: json["username"] ?? "",
         email: json["email"] ?? "",
+        pin: json["pin"] ?? '',
         mobileCode: json["mobile_code"] ?? "",
         mobile: json["mobile"] ?? "",
         fullMobile: json["full_mobile"] ?? "",

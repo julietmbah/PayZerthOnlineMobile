@@ -40,6 +40,8 @@ class SettingScreen extends StatelessWidget {
       child: Column(
         children: [
           _changePasswordText(context),
+          _changePinText(context),
+          _resetPinText(context),
           _changeLanguageWidget(context),
           _changeTheme(context),
           _deleteAccountWidget(context),
@@ -90,6 +92,62 @@ class SettingScreen extends StatelessWidget {
             },
             child: TitleHeading4Widget(
               text: Strings.changePassword,
+              fontWeight: FontWeight.w500,
+              fontSize: Dimensions.headingTextSize3,
+              color: Get.isDarkMode
+                  ? CustomColor.whiteColor
+                  : CustomColor.primaryLightColor,
+            ),
+          ),
+        ),
+        verticalSpace(Dimensions.heightSize),
+        Divider(
+          height: 1.5,
+          color: CustomColor.primaryLightColor.withOpacity(0.1),
+        ),
+      ],
+    );
+  }
+  _changePinText(BuildContext context) {
+    return Column(
+      crossAxisAlignment: crossStart,
+      children: [
+        Container(
+          margin: EdgeInsets.only(top: Dimensions.marginSizeVertical),
+          child: InkWell(
+            onTap: () {
+              Get.toNamed(Routes.changePinScreen);
+            },
+            child: TitleHeading4Widget(
+              text: 'Change Pin',
+              fontWeight: FontWeight.w500,
+              fontSize: Dimensions.headingTextSize3,
+              color: Get.isDarkMode
+                  ? CustomColor.whiteColor
+                  : CustomColor.primaryLightColor,
+            ),
+          ),
+        ),
+        verticalSpace(Dimensions.heightSize),
+        Divider(
+          height: 1.5,
+          color: CustomColor.primaryLightColor.withOpacity(0.1),
+        ),
+      ],
+    );
+  }
+  _resetPinText(BuildContext context) {
+    return Column(
+      crossAxisAlignment: crossStart,
+      children: [
+        Container(
+          margin: EdgeInsets.only(top: Dimensions.marginSizeVertical),
+          child: InkWell(
+            onTap: () {
+              Get.toNamed(Routes.verEmalPinScreen);
+            },
+            child: TitleHeading4Widget(
+              text: 'Forget Pin'.tr,
               fontWeight: FontWeight.w500,
               fontSize: Dimensions.headingTextSize3,
               color: Get.isDarkMode

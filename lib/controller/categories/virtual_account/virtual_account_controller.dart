@@ -12,6 +12,7 @@ import '../../../routes/routes.dart';
 class VirtualAccountController extends GetxController{
 
   final otpController = TextEditingController();
+  final regTextController = TextEditingController();
   VirtualAccountModel? virtualAccountModel;
   InitVAModel?  initVAModel;
   final isLoading = false.obs;
@@ -42,10 +43,8 @@ class VirtualAccountController extends GetxController{
     isLoading.value = true;
     update();
     Map<String, dynamic> payload ={
-      "account_currency" : "NGN",
-      "verify_client_type": initVAModel?.data?.verifyClientType,
-      "verify_client_id": initVAModel?.data?.verifyClientId,
-      "otp": otpController.text,
+      "companyRegistrationNumber": regTextController.text ?? '',
+     // "otp": otpController.text,
       //"account_type" : type,
     };
     try {
