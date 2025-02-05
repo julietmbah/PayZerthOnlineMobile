@@ -141,9 +141,9 @@ class AddMoneyLogScreen extends StatelessWidget {
                       title: "Receipt",
                       onPressed: () async {
                         final receipt = await receiptService
-                            .downloadTransReceipt(data[i].status, data[i].requestAmount, data[i].transactionType, data[i].trx, data[i].dateTime, data[i].dateTime );
+                            .downloadTransReceipt(data.status, data.requestAmount, data.transactionType, data.trx, data.dateTime, data.dateTime );
                         receiptService.saveReceipt(
-                            'ZerthPay_${data[i].trx}', receipt);
+                            'ZerthPay_${data.trx}', receipt);
                       }
                     ),
                     _tatumInputField(data, context),

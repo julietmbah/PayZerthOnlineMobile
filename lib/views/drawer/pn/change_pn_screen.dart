@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/controller/drawer/pin_controller.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
@@ -12,6 +13,7 @@ import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
 
 import '../../../controller/drawer/change_password_controller.dart';
 import '../../../language/english.dart';
+import '../../../widgets/text_labels/title_heading4_widget.dart';
 
 class ChangePinScreen extends StatelessWidget {
   ChangePinScreen({super.key});
@@ -46,17 +48,33 @@ class ChangePinScreen extends StatelessWidget {
     return Form(
       key: pinKey,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           verticalSpace(Dimensions.heightSize * 2),
+          TitleHeading4Widget(
+            text: 'Old Pin',
+            fontWeight: FontWeight.w600,
+          ),
+          verticalSpace(7),
           PinInputFieldWidget(
             controller: controller.oldPinController,
           ),
           verticalSpace(Dimensions.heightSize),
+          TitleHeading4Widget(
+            text: 'New Pin',
+            fontWeight: FontWeight.w600,
+          ),
+          verticalSpace(7),
           PinInputFieldWidget(
             controller: controller.newPinController,
 
           ),
           verticalSpace(Dimensions.heightSize),
+          TitleHeading4Widget(
+            text: 'Confirm Pin',
+            fontWeight: FontWeight.w600,
+          ),
+          verticalSpace(7),
           PinInputFieldWidget(
             controller: controller.confirmPinController,
 
@@ -76,10 +94,15 @@ class ChangePinScreen extends StatelessWidget {
           onPressed: () {
             // controller.gotoNavigation();
             if (pinKey.currentState!.validate()) {
-              controller.changePinProcess();
-            }
+              if (controller.newPinController.text != controller.confirmPinController.text){
+                CustomSnackBar.error('New pin and confirm pin does not match');
+              }
+              else {
+                      controller.changePinProcess();
+                    }
+                  }
           },
-          title: Strings.changePassword,
+          title: "Change Pin",
         ),
       ),
     );

@@ -35,7 +35,7 @@ class ApiEndpoint {
 
   //! drawer
   static String passwordUpdate = '/user/password/update'.addBaseURl();
-  static String createPin = '/user/user/create-pin '.addBaseURl();
+  static String createPin = '/user/user/create-pin'.addBaseURl();
   static String changePin = '/user/user/reset-pin'.addBaseURl();
   static String verifyEmail = '/user/user/forget'.addBaseURl();
   static String verifyCode= '/user/user/verify/otp'.addBaseURl();

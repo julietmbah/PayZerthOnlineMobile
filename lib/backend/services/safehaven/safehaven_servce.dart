@@ -90,6 +90,7 @@ class SafehavenServices{
         SafehavenApiEndpoint.createNgnVirtualAccountUrl,
         body,
         code: 200,
+        showResult: true
       );
       if (mapResponse != null) {
         VirtualAccountModel vcModel = VirtualAccountModel.fromJson(mapResponse);
@@ -457,7 +458,7 @@ class SafehavenServices{
   static Future<WithdrawFlutterWaveInsertModel?> withdrawSafeHavenApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.withdrawURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.withdrawURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         WithdrawFlutterWaveInsertModel sendMoneyManualInsertModel = WithdrawFlutterWaveInsertModel.fromJson(mapResponse);
         // // CustomSnackBar.success(

@@ -119,7 +119,7 @@ class User {
         lastname: json["lastname"] ?? "",
         username: json["username"] ?? "",
         email: json["email"] ?? "",
-        pin: json["pin"] ?? '',
+        pin: json["pin"],
         mobileCode: json["mobile_code"] ?? "",
         mobile: json["mobile"] ?? "",
         fullMobile: json["full_mobile"] ?? "",

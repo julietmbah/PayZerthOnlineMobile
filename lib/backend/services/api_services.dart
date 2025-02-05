@@ -633,7 +633,7 @@ class ApiServices {
   static Future<CommonSuccessModel?> pinCreateApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.createPin, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.createPin, body, code: 201);
       if (mapResponse != null) {
         CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
 

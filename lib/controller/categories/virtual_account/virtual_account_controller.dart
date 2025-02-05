@@ -17,6 +17,12 @@ class VirtualAccountController extends GetxController{
   InitVAModel?  initVAModel;
   final isLoading = false.obs;
 
+  bool corporate = false;
+
+  void setCop(bool v){
+    corporate = v;
+    update();
+  }
 
   Future<VirtualAccountModel?>  getVirtualAccountData() async {
     isLoading.value = true;
@@ -42,14 +48,14 @@ class VirtualAccountController extends GetxController{
   Future<VirtualAccountModel?>  createVirtualAccount() async {
     isLoading.value = true;
     update();
-    Map<String, dynamic> payload ={
+    Map<String, dynamic> payload = {
       "companyRegistrationNumber": regTextController.text ?? '',
      // "otp": otpController.text,
       //"account_type" : type,
     };
     try {
       final value = await SafehavenServices.createVirtualAccountApi(
-        payload
+        corporate == true ? payload : {}
       );
 
       if (value != null) {

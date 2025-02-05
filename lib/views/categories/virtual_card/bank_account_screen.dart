@@ -43,7 +43,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
   final UpdateProfileController profController = Get.put(UpdateProfileController());
   final DashBoardController dbController = Get.put(DashBoardController());
 
-  bool corporate = false;
+
 
 
   @override
@@ -163,7 +163,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                               profController.profileModel.data?.user.kycnfo == null ?
                               Get.toNamed(Routes.autoKycScreen) :
                              // controller.initiateVirtualAccount();
-                              Get.dialog(_accountTypeSheet(context));
+                              _accountTypeSheet(context);
                             },
                             style: ElevatedButton.styleFrom(
                               foregroundColor: CustomColor.whiteColor,
@@ -297,7 +297,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
               Get.toNamed(Routes.autoKycScreen) :
                   // chec if initiate has been called before and if true create account if false call initiate
               //controller.initiateVirtualAccount();
-             Get.dialog(_accountTypeSheet(context) );
+            _accountTypeSheet(context);
             },
           backgroundColor: CustomColor.primaryLightColor,
           // child: Icon(Icons.add, color: Colors.white), ),
@@ -306,94 +306,97 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
     );
   }
 
-  Widget _accountTypeSheet(BuildContext context) {
-    return SizedBox(
-      height: 100,
-      child: Material(
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: Dimensions.marginSizeHorizontal,
-              right: Dimensions.marginSizeVertical,
-            ),
-            child: Column(
-                mainAxisSize: mainMin,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: Dimensions.widthSize * 4.5,
-                      height: Dimensions.heightSize * 0.55,
-                      margin: EdgeInsets.only(
-                        top: Dimensions.heightSize,
-                        bottom: Dimensions.heightSize * 1.5,
+  _accountTypeSheet(BuildContext context) {
+    return showModalBottomSheet(
+        context: context,
+        builder: (BuildContext context) {
+          return GetBuilder<VirtualAccountController>(
+            builder: (controller) {
+              return SizedBox(
+                height: 400,
+                child: Material(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: Dimensions.marginSizeHorizontal,
+                        right: Dimensions.marginSizeVertical,
                       ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          Dimensions.radius,
-                        ),
-                        color: Colors.grey.shade400,
+                      child: Column(
+                          mainAxisSize: mainMin,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Center(
+                              child: Container(
+                                width: Dimensions.widthSize * 4.5,
+                                height: Dimensions.heightSize * 0.55,
+                                margin: EdgeInsets.only(
+                                  top: Dimensions.heightSize,
+                                  bottom: Dimensions.heightSize * 1.5,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(
+                                    Dimensions.radius,
+                                  ),
+                                  color: Colors.grey.shade400,
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(height: 16),
+                            const Text('Choose your preferred account type below:',
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500
+                              ),),
+                            const SizedBox(height: 16),
+
+                            InkWell(
+                              onTap: () {
+                                controller.setCop(true);
+                              },
+                              child:
+                              const Text('Corporate Account',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500
+                                ),),
+
+                            ),
+                            controller.corporate == true ? PrimaryInputWidget(
+                              controller: controller.regTextController,
+                              hint: 'Enter your company registration number'.tr,
+                              label: 'Company Registration Number'.tr,
+                              onFieldSubmitted: (v) {
+                                controller.createVirtualAccount();
+                                Get.back();
+                              },
+                            ) : SizedBox(),
+
+
+                            const SizedBox(height: 22),
+                            InkWell(
+                              onTap: () async {
+                                controller.createVirtualAccount();
+                                Get.back();
+                                controller.setCop(false);
+                              },
+                              child:
+                              const Text('Individual',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500
+                                ),),
+
+                            ),
+                            const SizedBox(height: 20),
+                          ]
+
                       ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-                  const Text('Choose your preferred account type below:',
-                    style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500
-                    ),),
-                  const SizedBox(height: 16),
-
-                  InkWell(
-                    onTap: (){
-
-                     setState(() {
-                       corporate = true;
-                     });
-                    },
-                    child:
-                    const Text('Corporate',
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500
-                      ),),
-
-                  ),
-                 corporate == true ? PrimaryInputWidget(
-                    controller: controller.regTextController,
-                    hint: 'Enter your company registration number'.tr,
-                    label: 'Company Registration Number'.tr,
-                    onFieldSubmitted: (v){
-                      controller.createVirtualAccount();
-                      Get.back();
-                    },
-                  ) : SizedBox(),
-
-                  const SizedBox(height: 12),
-                  InkWell(
-                    onTap: () async{
-                      controller.createVirtualAccount();
-                      Get.back();
-                      setState(() {
-                        corporate = false;
-                      });
-
-
-                    },
-                    child:
-                  const Text('Individual',
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500
-                      ),),
-
-                  ),
-                  const SizedBox(height: 20),
-                ]
-
-            ),
-          )
-      ),
+                    )
+                ),
+              );
+            }
+          );
+        }
     );
   }
 }

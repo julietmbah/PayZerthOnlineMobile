@@ -189,7 +189,7 @@ class _UpdateKycScreenState extends State<UpdateKycScreen> {
                 SizedBox(height: 12),
                 const Text(
                   'Kindly select the type of KYC verification you would like to do below.\n\n'
-                      'Manual KYC requires that you enter your id number, type and upload images of your id. Auto KYC is for virtual account creation and requires that you enter your id number, type and an otp that will be sent to you',
+                      'Manual KYC requires that you enter your id number, type and upload images of your id, and its needed to perform transactions on the app. Auto KYC is for virtual account creation and requires that you enter your id number, type and an otp that will be sent to you',
                   style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500

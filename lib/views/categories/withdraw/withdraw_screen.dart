@@ -1,25 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/controller/drawer/pin_controller.dart';
+import 'package:qrpay/controller/profile/update_kyc_controller.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
 
 import '../../../backend/utils/custom_loading_api.dart';
+import '../../../backend/utils/custom_snackbar.dart';
 import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
 import '../../../language/english.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/size.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/others/customInput_widget.dart/withdraw_keyboard_widget.dart';
+import '../../../widgets/text_labels/title_heading4_widget.dart';
 
 class WithdrawScreen extends StatelessWidget {
   WithdrawScreen({super.key});
 
   final controller = Get.put(WithdrawController());
   final pController = Get.put(PinController());
-  final UpdateProfileController profController = Get.put(UpdateProfileController());
+  final profController = Get.put(UpdateProfileController());
+  final ycController = Get.put(UpdateKycController());
 
 
   @override
@@ -54,9 +58,13 @@ class WithdrawScreen extends StatelessWidget {
                 }
                 else if (controller.selectedCurrencyAlias.value
                     .contains('zerth')) {
-                  profController.profileModel.data?.user.pin == null ?
-                  Get.dialog(_createPinSheet(context)) :
-                  controller.automaticPaymentSafeHavenInsertProcess();
+                  ycController.kycModelData.data.kycStatus == 0 ?
+                    CustomSnackBar.error("Please submit kyc information!") :
+                  ycController.kycModelData.data.kycStatus == 2 ?
+                    CustomSnackBar.error("Kyc information is not yet verified!") :
+                 profController.profileModel.data?.user.pin == null ?
+                    _createPinSheet(context) :
+                    controller.automaticPaymentSafeHavenInsertProcess();
                 }
               } else {
                 controller.manualPaymentGetGatewaysProcess();
@@ -67,18 +75,20 @@ class WithdrawScreen extends StatelessWidget {
       ],
     );
   }
-  Widget _createPinSheet(BuildContext context) {
-    return Material(
-
+   _createPinSheet(BuildContext context) {
+    return showModalBottomSheet(
+    context: context,
+    builder: (BuildContext context) {
+      return SingleChildScrollView(
         child: SizedBox(
-          height: 400,
+          height: 650,
           child: Padding(
             padding: EdgeInsets.only(
               left: Dimensions.marginSizeHorizontal,
               right: Dimensions.marginSizeVertical,
             ),
             child: Column(
-            mainAxisSize: mainMin,
+                mainAxisSize: mainMin,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Center(
@@ -113,15 +123,35 @@ class WithdrawScreen extends StatelessWidget {
                         fontWeight: FontWeight.w500
                     ),),
                   const SizedBox(height: 16),
-                  PinInputFieldWidget(controller: pController.otpController,),
-                //  const SizedBox(height: 40),
+            TitleHeading4Widget(
+              text: 'New Pin',
+              fontWeight: FontWeight.w600,
+            ),
+            verticalSpace(7),
+            PinInputFieldWidget(
+              controller: pController.newPinController,
+
+            ),
+            verticalSpace(Dimensions.heightSize),
+            TitleHeading4Widget(
+              text: 'Confirm Pin',
+              fontWeight: FontWeight.w600,
+            ),
+            verticalSpace(7),
+            PinInputFieldWidget(
+                controller: pController.confirmPinController,
+            ),
+                const SizedBox(height: 20),
 
                   _buttonWidget(context, pController)
                 ]
 
             ),
           ),
-        )
+        ),
+      );
+
+    }
     );
   }
   _buttonWidget(BuildContext context, PinController controller) {
@@ -133,7 +163,7 @@ class WithdrawScreen extends StatelessWidget {
             : PrimaryButton(
           onPressed: () {
 
-            if (controller.otpController.text != '') {
+            if (controller.newPinController.text != '') {
               controller.createPinProcess();
             }
           },

@@ -147,7 +147,7 @@ class SettingScreen extends StatelessWidget {
               Get.toNamed(Routes.verEmalPinScreen);
             },
             child: TitleHeading4Widget(
-              text: 'Forget Pin'.tr,
+              text: 'Forgot Pin'.tr,
               fontWeight: FontWeight.w500,
               fontSize: Dimensions.headingTextSize3,
               color: Get.isDarkMode

@@ -4,8 +4,12 @@ import 'package:get/get.dart';
 
 import '../../backend/model/common/common_success_model.dart';
 import '../../backend/services/api_services.dart';
+import '../profile/update_profile_controller.dart';
 
 class PinController extends GetxController {
+
+  final UpdateProfileController profController = Get.put(UpdateProfileController());
+
   final oldPinController = TextEditingController();
   final newPinController = TextEditingController();
   final confirmPinController = TextEditingController();
@@ -33,6 +37,8 @@ class PinController extends GetxController {
     Map<String, dynamic> inputBody = {
       'current_pin': oldPinController.text,
       'pin': newPinController.text,
+      'pin_confirmation': confirmPinController.text
+
     };
     // calling login api from api service
     await ApiServices.pinChangeApi(body: inputBody).then((value) {
@@ -53,6 +59,7 @@ class PinController extends GetxController {
     update();
     Map<String, dynamic> inputBody = {
       'pin': newPinController.text,
+      'pin_confirmation': confirmPinController.text
 
     };
     // calling login api from api service
@@ -73,7 +80,7 @@ class PinController extends GetxController {
     _isLoading.value = true;
     update();
     Map<String, dynamic> inputBody = {
-       "email": emailTextController.text,
+       "email":  profController.profileModel.data?.user.email,
     };
     // calling login api from api service
     await ApiServices.pinVerfyEmalApi(body: inputBody).then((value) {
