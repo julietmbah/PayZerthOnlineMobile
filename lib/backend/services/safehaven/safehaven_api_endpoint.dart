@@ -7,7 +7,7 @@ class SafehavenApiEndpoint {
 
   // vrtual account
   static String ngnVirtualAccountUrl = '/user/virtual-account'.addBaseURl();
-  static String createNgnVirtualAccountUrl = '/user/api/virtual-account/create'.addBaseURl();
+  static String createNgnVirtualAccountUrl = '/user/virtual-account/create'.addBaseURl();
   static String initiateNgnVirtualAccount = '/user/virtual-account/initiate-create'.addBaseURl();
 
 
