@@ -60,7 +60,7 @@ class User {
     required this.emailVerified,
     required this.smsVerified,
     required this.kycVerified,
-    this.kycnfo,
+    required this.kycnfo,
     this.verCode,
     this.verCodeSendAt,
     required this.twoFactorVerified,
@@ -95,7 +95,7 @@ class User {
   int emailVerified;
   int smsVerified;
   int kycVerified;
-  dynamic kycnfo;
+  KycModel kycnfo;
   dynamic verCode;
   dynamic verCodeSendAt;
   int twoFactorVerified;
@@ -130,7 +130,7 @@ class User {
         emailVerified: json["email_verified"],
         smsVerified: json["sms_verified"],
         kycVerified: json["kyc_verified"],
-        kycnfo: json["kycInfo"],
+        kycnfo: KycModel.fromJson(json["kycInfo"]),
         verCode: json["ver_code"] ??"",
         verCodeSendAt: json["ver_code_send_at"] ??"",
         twoFactorVerified: json["two_factor_verified"],
@@ -250,4 +250,49 @@ class Message {
   Map<String, dynamic> toJson() => {
         "success": List<dynamic>.from(success.map((x) => x)),
       };
+}
+
+class KycModel {
+  int? id;
+  int? userId;
+  String? type;
+  String? idNo;
+  String? validationId;
+  String? kycDetails;
+  String? createdAt;
+  String? updatedAt;
+
+  KycModel(
+      {this.id,
+        this.userId,
+        this.type,
+        this.idNo,
+        this.validationId,
+        this.kycDetails,
+        this.createdAt,
+        this.updatedAt});
+
+  KycModel.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['user_id'];
+    type = json['type'];
+    idNo = json['id_no'];
+    validationId = json['validation_id'];
+    kycDetails = json['kyc_details'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['user_id'] = this.userId;
+    data['type'] = this.type;
+    data['id_no'] = this.idNo;
+    data['validation_id'] = this.validationId;
+    data['kyc_details'] = this.kycDetails;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
+    return data;
+  }
 }

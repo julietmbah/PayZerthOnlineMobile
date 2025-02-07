@@ -60,6 +60,7 @@ class VirtualAccountController extends GetxController{
 
       if (value != null) {
         isLoading.value = false;
+        getVirtualAccountData();
         update();
 
 

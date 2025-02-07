@@ -160,7 +160,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                           ),
                           ElevatedButton(
                             onPressed: () {
-                              profController.profileModel.data?.user.kycnfo == null ?
+                              profController.profileModel.data?.user.kycnfo.validationId == null ?
                               Get.toNamed(Routes.autoKycScreen) :
                              // controller.initiateVirtualAccount();
                               _accountTypeSheet(context);
@@ -293,7 +293,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
         ),
         floatingActionButton: FloatingActionButton(
             onPressed: () {
-              profController.profileModel.data?.user.kycnfo == null ?
+              profController.profileModel.data?.user.kycnfo.validationId == null ?
               Get.toNamed(Routes.autoKycScreen) :
                   // chec if initiate has been called before and if true create account if false call initiate
               //controller.initiateVirtualAccount();
@@ -380,7 +380,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                 controller.setCop(false);
                               },
                               child:
-                              const Text('Individual',
+                              const Text('Individual Account',
                                 style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500
@@ -407,6 +407,17 @@ class BankCardWidget {
   child: Column(
   mainAxisAlignment: MainAxisAlignment.center,
   children: [
+
+  ListTile(
+  title: const Text("Account Type"),
+  subtitle: Text(
+  nairaBankAccount?.accountType ?? '',
+  style: const TextStyle(
+  fontWeight: FontWeight.bold,
+  ),
+  ),
+
+  ),
   ListTile(
   title: const Text("Account Holder"),
   subtitle: Text(

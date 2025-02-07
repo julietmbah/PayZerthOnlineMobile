@@ -100,11 +100,18 @@ class AutoKycScreen extends StatelessWidget {
                 fontSize: 14,
                 fontWeight: FontWeight.w500
             ),),
+          verticalSpace(Dimensions.heightSize * 0.9),
           PrimaryInputWidget(
             hint: Strings.enterIDNumber.tr,
             label: Strings.iDNumber.tr,
             controller: kycController.idNumberController,
           ),
+          verticalSpace(Dimensions.heightSize * 0.9),
+          TitleHeading4Widget(
+            text: 'ID Type',
+            fontWeight: FontWeight.w600,
+          ),
+
           verticalSpace(Dimensions.heightSize * 0.9),
           InputDropDown(
               itemsList: ["BVN", "NIN"],

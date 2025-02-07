@@ -28,7 +28,7 @@ class UpdateKycModel {
 class Data {
   String statusInfo;
   int kycStatus;
-  List<UserKyc> userKyc;
+ List<UserKyc> userKyc;
 
   Data({
     required this.statusInfo,
@@ -46,7 +46,7 @@ class Data {
   Map<String, dynamic> toJson() => {
         "status_info": statusInfo,
         "kyc_status": kycStatus,
-        "userKyc": List<dynamic>.from(userKyc.map((x) => x.toJson())),
+       "userKyc": List<dynamic>.from(userKyc.map((x) => x.toJson())),
       };
 }
 
@@ -83,34 +83,33 @@ class UserKyc {
 }
 
 class Validation {
-  String max;
-  List<String> mimes;
-  int min;
+ // int max;
+//  List<String> mimes;
   List<dynamic> options;
-  bool required;
+ // bool required;
 
   Validation({
-    required this.max,
-    required this.mimes,
-    required this.min,
+   // required this.max,
+  //  required this.mimes,
+    //required this.min,
     required this.options,
-    required this.required,
+   // required this.required,
   });
 
   factory Validation.fromJson(Map<String, dynamic> json) => Validation(
-        max: json["max"],
-        mimes: List<String>.from(json["mimes"].map((x) => x)),
-        min: json["min"],
+       // max: json["max"],
+      //  mimes: List<String>.from(json["mimes"].map((x) => x)),
+       // min: json["min"],
         options: List<dynamic>.from(json["options"].map((x) => x)),
-        required: json["required"],
+      //  required: json["required"],
       );
 
   Map<String, dynamic> toJson() => {
-        "max": max,
-        "mimes": List<dynamic>.from(mimes.map((x) => x)),
-        "min": min,
+       // "max": max,
+      //  "mimes": List<dynamic>.from(mimes.map((x) => x)),
+      //  "min": min,
         "options": List<dynamic>.from(options.map((x) => x)),
-        "required": required,
+      //  "required": required,
       };
 }
 
