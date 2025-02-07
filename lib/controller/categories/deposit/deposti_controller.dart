@@ -8,7 +8,7 @@ import 'package:qrpay/backend/utils/logger.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
 
 import '../../../backend/model/add_money/add_money_pagadito_insert_model.dart';
-import '../../../backend/model/add_money/add_money_payment_gateway_model.dart';
+import '../../../backend/model/add_money/add_money_payment_gateway_model.dart' as curr;
 import '../../../backend/model/add_money/add_money_paypal_insert_model.dart';
 import '../../../backend/model/add_money/add_money_paystack_insert_model.dart';
 import '../../../backend/model/add_money/add_money_ssl_insert_model.dart';
@@ -81,7 +81,7 @@ class DepositController extends GetxController {
 
   Rxn<MainUserWallet?> selectMainWallet = Rxn<MainUserWallet>();
   List<MainUserWallet> walletsList = [];
-  List<Currency> currencyList = [];
+  List<curr.Currency> currencyList = [];
   final depositMethod = TextEditingController();
 
   final cardNumberController = TextEditingController();
@@ -132,12 +132,12 @@ class DepositController extends GetxController {
     await SafehavenServices.depostInsertSafeHavenApi(body: inputBody)
         .then((value) {
       _addMoneyInsertSafeHavenModel = value!;
-     final data = _addMoneyInsertSafeHavenModel.data!.paymentInformation;
-     enteredAmount = data!.requestAmount!;
+     final data = _addMoneyInsertSafeHavenModel.amount;
+     enteredAmount = data!.requestedAmount!;
       transferFeeAmount = data.totalCharge!;
       totalCharge = data.totalCharge!;
       youWillGet = data.willGet!;
-      payableAmount = data.payableAmount!;
+      payableAmount = data.totalAmount!;
       gotoPreview();
       update();
     }).catchError((onError) {
@@ -154,14 +154,14 @@ class DepositController extends GetxController {
 
   bool get isLoading => _isLoading.value;
 
-  late AddMoneyPaymentGatewayModel _addMoneyPaymentGatewayModel;
+  late curr.AddMoneyPaymentGatewayModel _addMoneyPaymentGatewayModel;
 
-  AddMoneyPaymentGatewayModel get addMoneyPaymentGatewayModel =>
+  curr.AddMoneyPaymentGatewayModel get addMoneyPaymentGatewayModel =>
       _addMoneyPaymentGatewayModel;
 
   // --------------------------- Api function ----------------------------------
   // get addMoneyPaymentGateway data function
-  Future<AddMoneyPaymentGatewayModel> getAddMoneyPaymentGatewayData() async {
+  Future<curr.AddMoneyPaymentGatewayModel> getAddMoneyPaymentGatewayData() async {
     _isLoading.value = true;
     update();
 
@@ -177,7 +177,7 @@ class DepositController extends GetxController {
       for (var gateways in _addMoneyPaymentGatewayModel.data.gateways) {
         for (var currency in gateways.currencies) {
           currencyList.add(
-            Currency(
+           curr.Currency(
               id: currency.id,
               paymentGatewayId: currency.paymentGatewayId,
               name: currency.name,
@@ -199,9 +199,9 @@ class DepositController extends GetxController {
         }
       }
 
-      Currency currency =
+      curr.Currency currency =
           _addMoneyPaymentGatewayModel.data.gateways.first.currencies.first;
-      Gateway gateway = _addMoneyPaymentGatewayModel.data.gateways.first;
+     curr.Gateway gateway = _addMoneyPaymentGatewayModel.data.gateways.first;
 
       selectedCurrencyAlias.value = currency.alias;
       selectedCurrencyType.value = currency.type;

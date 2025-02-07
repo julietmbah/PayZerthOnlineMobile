@@ -41,8 +41,8 @@ class SafeHavenWebPaymentScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
-    final data = controller.addMoneyInsertSafeHavenModel.data;
-    var paymentUrl = data?.url;
+    final data = controller.addMoneyInsertSafeHavenModel;
+    var paymentUrl = data.url;
 
     return InAppWebView(
       // initialUrlRequest: URLRequest(url: Uri.parse(paymentUrl)),
