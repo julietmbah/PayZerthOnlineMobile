@@ -37,9 +37,9 @@ class ApiEndpoint {
   static String passwordUpdate = '/user/password/update'.addBaseURl();
   static String createPin = '/user/user/create-pin'.addBaseURl();
   static String changePin = '/user/user/reset-pin'.addBaseURl();
-  static String verifyEmail = '/user/user/forget'.addBaseURl();
-  static String verifyCode= '/user/user/verify/otp'.addBaseURl();
-  static String pinUpdate = '/user/user/reset-pin-form/{code}/{email}'.addBaseURl();
+  static String verifyEmail = '/user/forget/pin'.addBaseURl();
+  static String verifyCode= '/user/forget/verify/otp'.addBaseURl();
+  static String pinUpdate = '/user/forget/reset/pin'.addBaseURl();
   static String logout = '/user/logout'.addBaseURl();
 
   //! send money

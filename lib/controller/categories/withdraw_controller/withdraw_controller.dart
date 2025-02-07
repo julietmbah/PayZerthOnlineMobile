@@ -37,9 +37,11 @@ class WithdrawController extends GetxController {
   final amountTextController = TextEditingController();
   final amountPayableController = TextEditingController();
   final beneficiaryNameController = TextEditingController();
-  final otpController = TextEditingController();
   final walletsController = Get.find<WalletsController>();
   List<String> totalAmount = [];
+  String? otp;
+  String? newPin;
+  String? confirmPin;
 
   // RxString selectCurrency = 'USD'.obs;
   // RxString selectWallet = 'Paypal'.obs;
@@ -116,6 +118,7 @@ class WithdrawController extends GetxController {
   void dispose() {
     amountTextController.dispose();
 
+
     super.dispose();
   }
 
@@ -124,6 +127,22 @@ class WithdrawController extends GetxController {
     amountTextController.text = '0.0';
     getWithdrawInfoData();
     super.onInit();
+  }
+
+
+  void setNewPin(String v){
+    newPin = v;
+    update();
+  }
+
+  void setConfirmPin(String v){
+    confirmPin = v;
+    update();
+  }
+
+  void setOtp(String v){
+    otp = v;
+    update();
   }
 
   // ---------------------------- AddMoneyPaymentGatewayModel ------------------
@@ -521,7 +540,7 @@ class WithdrawController extends GetxController {
 
 
   Future<CommonSuccessModel> safeHavenWithdrawalProcess() async {
-    _isInsertLoading.value = true;
+    _isLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
@@ -530,17 +549,17 @@ class WithdrawController extends GetxController {
       'amount': amountTextController.text,
       'remark': remarTextController.text,
       'sessionID': sessionId.value,
-      'pin': otpController.text
+      'pin': otp
     };
 
     await SafehavenServices.sendMoneySafeHavenApi(body: inputBody)
         .then((value) {
       safehavenSuccessModel = value!;
-      _isInsertLoading.value = false;
+      _isLoading.value = false;
 
       update();
     }).catchError((onError) {
-      _isInsertLoading.value = false;
+      _isLoading.value = false;
       log.e(onError);
     });
 

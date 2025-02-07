@@ -13,6 +13,8 @@ import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
 
 import '../../../controller/drawer/change_password_controller.dart';
 import '../../../language/english.dart';
+import '../../../routes/routes.dart';
+import '../../../widgets/others/congratulation_widget.dart';
 import '../../../widgets/text_labels/title_heading4_widget.dart';
 
 class ChangePinScreen extends StatelessWidget {
@@ -57,7 +59,10 @@ class ChangePinScreen extends StatelessWidget {
           ),
           verticalSpace(7),
           PinInputFieldWidget(
-            controller: controller.oldPinController,
+            onChanged: (v){
+              controller.setOldPin(v);
+            },
+
           ),
           verticalSpace(Dimensions.heightSize),
           TitleHeading4Widget(
@@ -66,7 +71,10 @@ class ChangePinScreen extends StatelessWidget {
           ),
           verticalSpace(7),
           PinInputFieldWidget(
-            controller: controller.newPinController,
+            onChanged: (v){
+              controller.setNewPin(v);
+            },
+
 
           ),
           verticalSpace(Dimensions.heightSize),
@@ -76,7 +84,9 @@ class ChangePinScreen extends StatelessWidget {
           ),
           verticalSpace(7),
           PinInputFieldWidget(
-            controller: controller.confirmPinController,
+            onChanged: (v){
+              controller.setConfirmPin(v);
+            },
 
           ),
         ],
@@ -94,13 +104,26 @@ class ChangePinScreen extends StatelessWidget {
           onPressed: () {
             // controller.gotoNavigation();
             if (pinKey.currentState!.validate()) {
-              if (controller.newPinController.text != controller.confirmPinController.text){
+              if (controller.newPin != controller.confirmPin) {
                 CustomSnackBar.error('New pin and confirm pin does not match');
               }
               else {
-                      controller.changePinProcess();
-                    }
-                  }
+                controller.changePinProcess().then(
+                        (value) {
+                      if (context.mounted) {
+                        StatusScreen.show(
+                          context: context,
+                          subTitle: controller.pnSuccess
+                              .success!.first,
+                          onPressed: () {
+                            Get.offAllNamed(Routes.bottomNavBarScreen);
+                          },
+                          showrecept: false,
+                        );
+                      }
+                    });
+              }
+          }
           },
           title: "Change Pin",
         ),

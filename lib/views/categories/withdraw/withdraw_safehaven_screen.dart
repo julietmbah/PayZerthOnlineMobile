@@ -32,12 +32,12 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
         appBar: const AppBarWidget(text: "Account Transfer"),
-        body: Obx(
+        body: /*Obx(
               () =>
           controller.isLoading
               ? const CustomLoadingAPI()
-              : _bodyWidget(context),
-        ),
+              :*/ _bodyWidget(context),
+    //    ),
         // bottomNavigationBar: _buttonWidget(context),
       ),
     );
@@ -133,35 +133,7 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
             title: Strings.confirm,
             onPressed: () {
               if (formKey.currentState!.validate()) {
-                Get.dialog(_authorzeSheet(context, controller));
-                /*      controller.safeHavenWithdrawalProcess().then(
-                      (value) {
-                    if (context.mounted) {
-                      StatusScreen.show(
-                        context: context,
-                        subTitle: controller.safehavenSuccessModel
-                            .message.success.first,
-                        onPressed: () {
-                          controller.isButtonEnable.value = false;
-                          Get.offAllNamed(Routes.bottomNavBarScreen);
-                        },
-                        showrecept: true,
-                        download: () async {
-                          final receipt = await receiptService
-                              .downloadTransferReceipt(controller.safehavenSuccessModel,
-                              controller.accountNumberController.text,
-                              controller.amountTextController.text,
-                              controller.bankNameController.text,
-                              controller.remarTextController.text,
-                              controller.beneficiaryNameController.text );
-                          receiptService.saveReceipt(
-                              'ZerthPay_${(Random().nextDouble()/35).toStringAsFixed(7)}',
-                              receipt);
-                        },
-                      );
-                    }
-                  },
-                );*/
+               _authorzeSheet(context);
               }
             }),
       ),
@@ -217,62 +189,75 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
   }
 
 
-  Widget _authorzeSheet(BuildContext context, WithdrawController controller) {
-    return Material(
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: Dimensions.marginSizeHorizontal,
-            right: Dimensions.marginSizeVertical,
-          ),
-          child: Column(
-              mainAxisSize: mainMin,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: Dimensions.widthSize * 4.5,
-                    height: Dimensions.heightSize * 0.55,
-                    margin: EdgeInsets.only(
-                      top: Dimensions.heightSize,
-                      bottom: Dimensions.heightSize * 1.5,
+ _authorzeSheet(BuildContext context) {
+    return showModalBottomSheet(
+        context: context,
+        builder: (BuildContext context) {
+          return GetBuilder<WithdrawController>(
+              builder: (controller)  {
+              return SizedBox(
+                  height: 500,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: Dimensions.marginSizeHorizontal,
+                      right: Dimensions.marginSizeVertical,
                     ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        Dimensions.radius,
-                      ),
-                      color: Colors.grey.shade400,
+                    child: Column(
+                        mainAxisSize: mainMin,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Center(
+                            child: Container(
+                              width: Dimensions.widthSize * 4.5,
+                              height: Dimensions.heightSize * 0.55,
+                              margin: EdgeInsets.only(
+                                top: Dimensions.heightSize,
+                                bottom: Dimensions.heightSize * 1.5,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(
+                                  Dimensions.radius,
+                                ),
+                                color: Colors.grey.shade400,
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 16),
+                          const Text(
+                            'Enter your transaction Pin to authorize ths transaction',
+                            style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500
+                            ),),
+                          const SizedBox(height: 16),
+                          PinInputFieldWidget(
+                            onChanged: (v) {
+                              controller.setOtp(v);
+                            },),
+                          const SizedBox(height: 20),
+
+                          InkWell(
+                            onTap: () {
+                              Get.toNamed(Routes.verEmalPinScreen);
+                            },
+                            child: const Text("Forgot Pin?, Reset here",
+                              style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500
+                              ),),
+                          ),
+                          const SizedBox(height: 40),
+
+                          _buttonProceedWidget(context)
+                        ]
+
                     ),
-                  ),
-                ),
-
-                const SizedBox(height: 16),
-                const Text(
-                  'Enter your transaction Pin to authorize ths transaction',
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500
-                  ),),
-                const SizedBox(height: 16),
-                PinInputFieldWidget(controller: controller.otpController,),
-                const SizedBox(height: 20),
-
-                InkWell(
-                  onTap: () {
-                    Get.toNamed(Routes.verEmalPinScreen);
-                  },
-                  child: const Text("Forgot Pin?",
-                    style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500
-                    ),),
-                ),
-                const SizedBox(height: 40),
-
-                _buttonProceedWidget(context)
-              ]
-
-          ),
-        )
+                  )
+              );
+            }
+          );
+        }
     );
   }
 

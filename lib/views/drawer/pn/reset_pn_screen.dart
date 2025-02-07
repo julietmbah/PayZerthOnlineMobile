@@ -12,6 +12,9 @@ import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
 
 import '../../../controller/drawer/change_password_controller.dart';
 import '../../../language/english.dart';
+import '../../../routes/routes.dart';
+import '../../../widgets/others/congratulation_widget.dart';
+import '../../../widgets/text_labels/title_heading4_widget.dart';
 
 class ResetPinScreen extends StatelessWidget {
   ResetPinScreen({super.key});
@@ -45,17 +48,36 @@ class ResetPinScreen extends StatelessWidget {
     return Form(
       key: pinKey,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           verticalSpace(Dimensions.heightSize * 2),
-
+          TitleHeading4Widget(
+            text: 'Enter your new pin to continue',
+            fontWeight: FontWeight.w600,
+          ),
+          verticalSpace(17),
+          TitleHeading4Widget(
+            text: 'New Pin',
+            fontWeight: FontWeight.w600,
+          ),
+          verticalSpace(7),
           PinInputFieldWidget(
-            controller: controller.newPinController,
+            onChanged: (v){
+              controller.setNewPin(v);
+            },
+
 
           ),
           verticalSpace(Dimensions.heightSize),
+          TitleHeading4Widget(
+            text: 'Confirm Pin',
+            fontWeight: FontWeight.w600,
+          ),
+          verticalSpace(7),
           PinInputFieldWidget(
-            controller: controller.confirmPinController,
-
+            onChanged: (v){
+            controller.setConfirmPin(v);
+          },
           ),
         ],
       ),
@@ -71,10 +93,22 @@ class ResetPinScreen extends StatelessWidget {
             : PrimaryButton(
           onPressed: () {
             if (pinKey.currentState!.validate()) {
-              controller.updatePinProcess();
+              controller.updatePinProcess().then(
+                      (value) {
+                    if (context.mounted) {
+                      StatusScreen.show(
+                        context: context,
+                        subTitle: controller.commonSuccessModel.message.success.first,
+                        onPressed: () {
+                          Get.offAllNamed(Routes.bottomNavBarScreen);
+                        },
+                        showrecept: false,
+                      );
+                    }
+                  });
             }
           },
-          title: Strings.changePassword,
+          title: 'Reset Pin',
         ),
       ),
     );

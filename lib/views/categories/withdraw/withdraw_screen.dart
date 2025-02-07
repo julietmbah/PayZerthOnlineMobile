@@ -62,9 +62,9 @@ class WithdrawScreen extends StatelessWidget {
                     CustomSnackBar.error("Please submit kyc information!") :
                   ycController.kycModelData.data.kycStatus == 2 ?
                     CustomSnackBar.error("Kyc information is not yet verified!") :
-                 profController.profileModel.data?.user.pin == null ?
-                    _createPinSheet(context) :
-                    controller.automaticPaymentSafeHavenInsertProcess();
+                 profController.profileModel.data?.user.pin != null ?
+                 controller.automaticPaymentSafeHavenInsertProcess():
+                 _createPinSheet(context) ;
                 }
               } else {
                 controller.manualPaymentGetGatewaysProcess();
@@ -129,7 +129,9 @@ class WithdrawScreen extends StatelessWidget {
             ),
             verticalSpace(7),
             PinInputFieldWidget(
-              controller: pController.newPinController,
+              onChanged: (v){
+                controller.setNewPin(v);
+              },
 
             ),
             verticalSpace(Dimensions.heightSize),
@@ -139,7 +141,9 @@ class WithdrawScreen extends StatelessWidget {
             ),
             verticalSpace(7),
             PinInputFieldWidget(
-                controller: pController.confirmPinController,
+               onChanged: (v){
+                 controller.setConfirmPin(v);
+               },
             ),
                 const SizedBox(height: 20),
 
@@ -163,8 +167,17 @@ class WithdrawScreen extends StatelessWidget {
             : PrimaryButton(
           onPressed: () {
 
-            if (controller.newPinController.text != '') {
-              controller.createPinProcess();
+            if (controller.newPin != controller.confirmPin) {
+              CustomSnackBar.error('New pin and confirm pin does not match');
+            }
+            else {
+              controller.createPinProcess().then(
+                      (value) {
+                    if (context.mounted) {
+                      CustomSnackBar.success(controller.pnSuccess.success!.first);
+                    }
+                  });
+
             }
           },
           title: "Create Pin",

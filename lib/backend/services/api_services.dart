@@ -2,6 +2,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/model/add_money/add_money_ssl_insert_model.dart';
 import 'package:qrpay/backend/model/auth/login/reset_password.dart';
+import 'package:qrpay/backend/model/pn/pn_model.dart';
 
 import '../../../backend/model/categories/virtual_card/virtual_account/autoKyc_model.dart';
 import 'package:qrpay/backend/model/auth/registation/basic_data_model.dart';
@@ -579,12 +580,12 @@ class ApiServices {
     return null;
   }
 
-  static Future<CommonSuccessModel?> pinChangeApi({required Map<String, dynamic> body}) async {
+  static Future<PinModel?> pinChangeApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.changePin, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.changePin, body, code: 201);
       if (mapResponse != null) {
-        CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
+        PinModel updateProfileModel = PinModel.fromJson(mapResponse);
 
         return updateProfileModel;
       }
@@ -630,12 +631,12 @@ class ApiServices {
     return null;
   }
 
-  static Future<CommonSuccessModel?> pinCreateApi({required Map<String, dynamic> body}) async {
+  static Future<PinModel?> pinCreateApi({required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(ApiEndpoint.createPin, body, code: 201);
       if (mapResponse != null) {
-        CommonSuccessModel updateProfileModel = CommonSuccessModel.fromJson(mapResponse);
+        PinModel updateProfileModel = PinModel.fromJson(mapResponse);
 
         return updateProfileModel;
       }

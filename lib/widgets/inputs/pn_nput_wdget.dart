@@ -5,17 +5,18 @@ import '../../utils/custom_color.dart';
 import '../../utils/dimensions.dart';
 
 class PinInputFieldWidget extends StatelessWidget {
-  const PinInputFieldWidget({super.key, required this.controller});
+  PinInputFieldWidget({super.key, required this.onChanged, this.length});
 
-  final TextEditingController controller;
+  final void Function(String)? onChanged ;
+  int? length;
+
 
   @override
   Widget build(BuildContext context) {
     return PinCodeTextField(
-      controller: controller,
       appContext: context,
       cursorColor: CustomColor.primaryLightColor,
-      length: 4,
+      length: length ?? 4,
       obscureText: true,
       keyboardType: TextInputType.number,
       textStyle: TextStyle(color: CustomColor.primaryLightColor),
@@ -33,7 +34,7 @@ class PinInputFieldWidget extends StatelessWidget {
         activeFillColor: CustomColor.transparent,
         borderWidth: 2,
       ),
-      onChanged: (String value) {},
+      onChanged: onChanged,
     );
   }
 }
