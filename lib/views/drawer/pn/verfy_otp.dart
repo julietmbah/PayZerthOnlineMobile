@@ -11,6 +11,8 @@ import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
 
+import '../../../widgets/text_labels/title_heading4_widget.dart';
+
 
 class VerifyOTPPinScreen extends StatelessWidget {
   VerifyOTPPinScreen({super.key});
@@ -43,8 +45,16 @@ class VerifyOTPPinScreen extends StatelessWidget {
     return Column(
       children: [
         verticalSpace(Dimensions.heightSize * 2),
+        TitleHeading4Widget(
+          text: 'Enter the otp sent to your email below.',
+          fontWeight: FontWeight.w600,
+        ),
+        verticalSpace(7),
         PinInputFieldWidget(
-          controller: controller.otpController,
+          length: 6,
+          onChanged: (v) {
+            controller.setOtp(v);
+          },
         ),
         verticalSpace(Dimensions.heightSize),
 
@@ -60,7 +70,7 @@ class VerifyOTPPinScreen extends StatelessWidget {
             ? const CustomLoadingAPI()
             : PrimaryButton(
           onPressed: () {
-            if (controller.otpController.text != '') {
+            if (controller.otp != '') {
               controller.verOtpPinProcess();
             }
           },
