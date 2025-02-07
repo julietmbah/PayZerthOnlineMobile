@@ -28,7 +28,7 @@ class ChangePinScreen extends StatelessWidget {
 
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: const AppBarWidget(text: 'Change Pin'),
+        appBar: const AppBarWidget(text: 'Change PIN'),
         body: _bodyWidget(context),
       ),
     );
@@ -53,8 +53,8 @@ class ChangePinScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           verticalSpace(Dimensions.heightSize * 2),
-          TitleHeading4Widget(
-            text: 'Old Pin',
+          const TitleHeading4Widget(
+            text: 'Old PIN',
             fontWeight: FontWeight.w600,
           ),
           verticalSpace(7),
@@ -65,8 +65,8 @@ class ChangePinScreen extends StatelessWidget {
 
           ),
           verticalSpace(Dimensions.heightSize),
-          TitleHeading4Widget(
-            text: 'New Pin',
+          const TitleHeading4Widget(
+            text: 'New PIN',
             fontWeight: FontWeight.w600,
           ),
           verticalSpace(7),
@@ -78,8 +78,8 @@ class ChangePinScreen extends StatelessWidget {
 
           ),
           verticalSpace(Dimensions.heightSize),
-          TitleHeading4Widget(
-            text: 'Confirm Pin',
+          const TitleHeading4Widget(
+            text: 'Confirm PIN',
             fontWeight: FontWeight.w600,
           ),
           verticalSpace(7),
@@ -105,7 +105,7 @@ class ChangePinScreen extends StatelessWidget {
             // controller.gotoNavigation();
             if (pinKey.currentState!.validate()) {
               if (controller.newPin != controller.confirmPin) {
-                CustomSnackBar.error('New pin and confirm pin does not match');
+                CustomSnackBar.error('New PIN and confirm PIN does not match');
               }
               else {
                 controller.changePinProcess().then(
@@ -125,7 +125,7 @@ class ChangePinScreen extends StatelessWidget {
               }
           }
           },
-          title: "Change Pin",
+          title: "Change PIN",
         ),
       ),
     );

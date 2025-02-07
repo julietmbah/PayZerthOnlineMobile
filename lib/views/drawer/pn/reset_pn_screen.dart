@@ -51,13 +51,13 @@ class ResetPinScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           verticalSpace(Dimensions.heightSize * 2),
-          TitleHeading4Widget(
-            text: 'Enter your new pin to continue',
+          const TitleHeading4Widget(
+            text: 'Enter your new PIN to continue',
             fontWeight: FontWeight.w600,
           ),
           verticalSpace(17),
           TitleHeading4Widget(
-            text: 'New Pin',
+            text: 'New PIN',
             fontWeight: FontWeight.w600,
           ),
           verticalSpace(7),

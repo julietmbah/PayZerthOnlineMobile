@@ -241,7 +241,7 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
                             onTap: () {
                               Get.toNamed(Routes.verEmalPinScreen);
                             },
-                            child: const Text("Forgot Pin?, Reset here",
+                            child: const Text("Forgot PIN?, Reset here",
                               style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500

@@ -110,21 +110,21 @@ class WithdrawScreen extends StatelessWidget {
 
                   const SizedBox(height: 16),
                   const Text(
-                    'Create transaction Pin ',
+                    'Create transaction PIN',
                     style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700
                     ),),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 5),
                   const Text(
-                    'You need to create a transaction Pin to authorize your transactions, Enter your 4-digit pin to continue',
+                    'You need to create a transaction PIN to authorize your transactions, Enter your 4-digit PIN to continue. Please this PIN will be used for all future withdrawals. Keep it safe!',
                     style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 12,
                         fontWeight: FontWeight.w500
                     ),),
                   const SizedBox(height: 16),
-            TitleHeading4Widget(
-              text: 'New Pin',
+            const TitleHeading4Widget(
+              text: 'New PIN',
               fontWeight: FontWeight.w600,
             ),
             verticalSpace(7),
@@ -135,8 +135,8 @@ class WithdrawScreen extends StatelessWidget {
 
             ),
             verticalSpace(Dimensions.heightSize),
-            TitleHeading4Widget(
-              text: 'Confirm Pin',
+            const TitleHeading4Widget(
+              text: 'Confirm PIN',
               fontWeight: FontWeight.w600,
             ),
             verticalSpace(7),
@@ -168,7 +168,7 @@ class WithdrawScreen extends StatelessWidget {
           onPressed: () {
 
             if (controller.newPin != controller.confirmPin) {
-              CustomSnackBar.error('New pin and confirm pin does not match');
+              CustomSnackBar.error('New PIN and confirm PIN does not match');
             }
             else {
               controller.createPinProcess().then(
@@ -180,7 +180,7 @@ class WithdrawScreen extends StatelessWidget {
 
             }
           },
-          title: "Create Pin",
+          title: "Create PIN",
         ),
       ),
     );

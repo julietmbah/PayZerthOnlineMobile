@@ -30,7 +30,7 @@ class PinInputFieldWidget extends StatelessWidget {
         activeColor: CustomColor.primaryLightColor,
         inactiveColor: CustomColor.primaryTextColor,
         fieldHeight: 50,
-        fieldWidth: 48,
+        fieldWidth: 60,
         activeFillColor: CustomColor.transparent,
         borderWidth: 2,
       ),
