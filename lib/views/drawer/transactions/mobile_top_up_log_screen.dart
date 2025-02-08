@@ -109,8 +109,14 @@ class MobileTopUpLogScreen extends StatelessWidget {
                       PrimaryButton(
                         title: "Receipt",
                         onPressed: () async {
-                          final receipt = await receiptService
-                              .downloadTransReceipt(data[i].status, data[i].requestAmount, data[i].transactionType, data[i].trx, data[i].dateTime, data[i].dateTime );
+                          final receipt =
+                              await receiptService.downloadTransReceipt(
+                                  data[i].status,
+                                  data[i].requestAmount,
+                                  data[i].transactionType,
+                                  data[i].trx,
+                                  data[i].dateTime,
+                                  data[i].dateTime);
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

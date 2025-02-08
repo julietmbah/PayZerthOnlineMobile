@@ -6,7 +6,7 @@ class SelectTvModel {
 
   SelectTvModel.fromJson(Map<String, dynamic> json) {
     message =
-    json['message'] != null ? Message.fromJson(json['message']) : null;
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     if (json['data'] != null) {
       data = <Packages>[];
       json['data'].forEach((v) {

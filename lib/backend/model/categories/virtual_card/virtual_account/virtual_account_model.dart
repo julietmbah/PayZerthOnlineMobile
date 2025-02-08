@@ -5,7 +5,8 @@ class VirtualAccountModel {
   VirtualAccountModel({this.message, this.data});
 
   VirtualAccountModel.fromJson(Map<String, dynamic> json) {
-    message = json['message'] != null ? Message.fromJson(json['message']) : null;
+    message =
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
@@ -46,12 +47,16 @@ class Data {
 
   Data.fromJson(Map<String, dynamic> json) {
     if (json['transactions'] != null) {
-      transactions =  <Transactions>[];
-      json['transactions'].forEach((v) { transactions?.add(Transactions.fromJson(v)); });
+      transactions = <Transactions>[];
+      json['transactions'].forEach((v) {
+        transactions?.add(Transactions.fromJson(v));
+      });
     }
     if (json['myVirtualAccounts'] != null) {
       myVirtualAccounts = <MyVirtualAccounts>[];
-      json['myVirtualAccounts'].forEach((v) { myVirtualAccounts?.add(MyVirtualAccounts.fromJson(v)); });
+      json['myVirtualAccounts'].forEach((v) {
+        myVirtualAccounts?.add(MyVirtualAccounts.fromJson(v));
+      });
     }
     totalAccounts = json['total_accounts'];
   }
@@ -62,7 +67,8 @@ class Data {
       data['transactions'] = transactions?.map((v) => v.toJson()).toList();
     }
     if (myVirtualAccounts != null) {
-      data['myVirtualAccounts'] = myVirtualAccounts?.map((v) => v.toJson()).toList();
+      data['myVirtualAccounts'] =
+          myVirtualAccounts?.map((v) => v.toJson()).toList();
     }
     data['total_accounts'] = totalAccounts;
     return data;
@@ -94,7 +100,30 @@ class Transactions {
   String? updatedAt;
   dynamic callbackRef;
 
-  Transactions({this.id, this.adminId, this.userId, this.userWalletId, this.merchantId, this.merchantWalletId, this.agentId, this.agentWalletId, this.sandboxWalletId, this.paymentGatewayCurrencyId, this.paymentLinkId, this.type, this.trxId, this.requestAmount, this.payable, this.availableBalance, this.remark, this.rejectReason, this.status, this.attribute, this.createdAt, this.updatedAt, this.callbackRef});
+  Transactions(
+      {this.id,
+      this.adminId,
+      this.userId,
+      this.userWalletId,
+      this.merchantId,
+      this.merchantWalletId,
+      this.agentId,
+      this.agentWalletId,
+      this.sandboxWalletId,
+      this.paymentGatewayCurrencyId,
+      this.paymentLinkId,
+      this.type,
+      this.trxId,
+      this.requestAmount,
+      this.payable,
+      this.availableBalance,
+      this.remark,
+      this.rejectReason,
+      this.status,
+      this.attribute,
+      this.createdAt,
+      this.updatedAt,
+      this.callbackRef});
 
   Transactions.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -151,7 +180,6 @@ class Transactions {
   }
 }
 
-
 class MyVirtualAccounts {
   int? id;
   int? userId;
@@ -178,7 +206,31 @@ class MyVirtualAccounts {
   String? updatedAt;
   int? isDefault;
 
-  MyVirtualAccounts({this.id, this.userId, this.vaId, this.business, this.customerId, this.type, this.currency, this.accountName, this.accountType, this.accountNumber, this.bankCode, this.currentBalance, this.availableBalance, this.provider, this.providerReference, this.referenceCode, this.charges, this.isActive, this.funding, this.terminate, this.createdAt, this.updatedAt, this.bankName, this.isDefault});
+  MyVirtualAccounts(
+      {this.id,
+      this.userId,
+      this.vaId,
+      this.business,
+      this.customerId,
+      this.type,
+      this.currency,
+      this.accountName,
+      this.accountType,
+      this.accountNumber,
+      this.bankCode,
+      this.currentBalance,
+      this.availableBalance,
+      this.provider,
+      this.providerReference,
+      this.referenceCode,
+      this.charges,
+      this.isActive,
+      this.funding,
+      this.terminate,
+      this.createdAt,
+      this.updatedAt,
+      this.bankName,
+      this.isDefault});
 
   MyVirtualAccounts.fromJson(Map<String, dynamic> json) {
     id = json['id'];

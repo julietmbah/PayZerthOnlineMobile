@@ -1,8 +1,10 @@
 import 'dart:convert';
 
-PayScribeCardDetailsModel payScribeCardDetailsModelFromJson(String str) => PayScribeCardDetailsModel.fromJson(json.decode(str));
+PayScribeCardDetailsModel payScribeCardDetailsModelFromJson(String str) =>
+    PayScribeCardDetailsModel.fromJson(json.decode(str));
 
-String payScribeCardDetailsModelToJson(PayScribeCardDetailsModel data) => json.encode(data.toJson());
+String payScribeCardDetailsModelToJson(PayScribeCardDetailsModel data) =>
+    json.encode(data.toJson());
 
 class PayScribeCardDetailsModel {
   Message message;
@@ -13,7 +15,8 @@ class PayScribeCardDetailsModel {
     required this.data,
   });
 
-  factory PayScribeCardDetailsModel.fromJson(Map<String, dynamic> json) => PayScribeCardDetailsModel(
+  factory PayScribeCardDetailsModel.fromJson(Map<String, dynamic> json) =>
+      PayScribeCardDetailsModel(
         message: Message.fromJson(json["message"]),
         data: Data.fromJson(json["data"]),
       );

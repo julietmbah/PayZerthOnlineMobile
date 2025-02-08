@@ -15,15 +15,16 @@ class FingerprintController extends GetxController {
   @override
   void onInit() async {
     await auth.isDeviceSupported().then(
-          (bool isSupported) => supportState = isSupported ? SupportState.supported : SupportState.unsupported,
+          (bool isSupported) => supportState =
+              isSupported ? SupportState.supported : SupportState.unsupported,
         );
     if (LocalStorages.isLoggedIn()) {
       bool isAuthenticated = await Authentication.authenticateWithBiometrics();
 
       if (isAuthenticated) {
         ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-          Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
-      //  Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
+        Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
+        //  Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
         // Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
       } else {
         debugPrint('isAuthenticated : false');

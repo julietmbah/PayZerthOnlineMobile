@@ -1,7 +1,7 @@
 class ProfileModel {
   ProfileModel({
     this.message,
-   this.data,
+    this.data,
   });
 
   Message? message;
@@ -123,23 +123,23 @@ class User {
         mobileCode: json["mobile_code"] ?? "",
         mobile: json["mobile"] ?? "",
         fullMobile: json["full_mobile"] ?? "",
-        refferalUserId: json["refferal_user_id"]??"",
-        image: json["image"] ??"",
+        refferalUserId: json["refferal_user_id"] ?? "",
+        image: json["image"] ?? "",
         status: json["status"],
         address: Address.fromJson(json["address"]),
         emailVerified: json["email_verified"],
         smsVerified: json["sms_verified"],
         kycVerified: json["kyc_verified"],
         kycnfo: KycModel.fromJson(json["kycInfo"]),
-        verCode: json["ver_code"] ??"",
-        verCodeSendAt: json["ver_code_send_at"] ??"",
+        verCode: json["ver_code"] ?? "",
+        verCodeSendAt: json["ver_code_send_at"] ?? "",
         twoFactorVerified: json["two_factor_verified"],
         twoFactorStatus: json["two_factor_status"],
-        twoFactorSecret: json["two_factor_secret"] ??"",
-        deviceId: json["device_id"] ??"",
-        firebaseToken: json["firebase_token"] ??"",
-        emailVerifiedAt: json["email_verified_at"] ??"",
-        deletedAt: json["deleted_at"] ??"",
+        twoFactorSecret: json["two_factor_secret"] ?? "",
+        deviceId: json["device_id"] ?? "",
+        firebaseToken: json["firebase_token"] ?? "",
+        emailVerifiedAt: json["email_verified_at"] ?? "",
+        deletedAt: json["deleted_at"] ?? "",
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
         fullname: json["fullname"] ?? "",
@@ -264,13 +264,13 @@ class KycModel {
 
   KycModel(
       {this.id,
-        this.userId,
-        this.type,
-        this.idNo,
-        this.validationId,
-        this.kycDetails,
-        this.createdAt,
-        this.updatedAt});
+      this.userId,
+      this.type,
+      this.idNo,
+      this.validationId,
+      this.kycDetails,
+      this.createdAt,
+      this.updatedAt});
 
   KycModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];

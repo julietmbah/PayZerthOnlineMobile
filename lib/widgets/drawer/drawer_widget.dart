@@ -78,8 +78,8 @@ class CustomDrawer extends StatelessWidget {
             height: double.infinity,
             width: double.infinity,
             fit: BoxFit.cover,
-            image:
-                NetworkImage(data?.user.image.isNotEmpty ? image : defaultImage),
+            image: NetworkImage(
+                data?.user.image.isNotEmpty ? image : defaultImage),
             placeholder: AssetImage(
               Assets.clipart.user.path,
             ),

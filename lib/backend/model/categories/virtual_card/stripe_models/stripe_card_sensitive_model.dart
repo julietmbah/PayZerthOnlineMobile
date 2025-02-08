@@ -1,4 +1,3 @@
-
 class StripeSensitiveModel {
   Message message;
   Data data;

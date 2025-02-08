@@ -29,26 +29,24 @@ class UpdateKycScreen extends StatefulWidget {
 class _UpdateKycScreenState extends State<UpdateKycScreen> {
   final controller = Get.put(UpdateKycController());
 
-  final UpdateProfileController profController = Get.put(
-      UpdateProfileController());
+  final UpdateProfileController profController =
+      Get.put(UpdateProfileController());
 
   final formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
-    Future.delayed(Duration(seconds: 2), () => Get.bottomSheet( _KYCTypeSheet(context)));
+    Future.delayed(
+        Duration(seconds: 2), () => Get.bottomSheet(_KYCTypeSheet(context)));
     super.initState();
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: const AppBarWidget(text: Strings.updateKYC),
       body: Obx(
-            () =>
-        controller.isLoading
+        () => controller.isLoading
             ? const CustomLoadingAPI()
             : _bodyWidget(context),
       ),
@@ -67,7 +65,8 @@ class _UpdateKycScreenState extends State<UpdateKycScreen> {
                 text: "Verified",
                 icon: Icons.check_circle_outline,
               )
-            :*/ Container(
+            :*/
+        Container(
       margin: EdgeInsets.symmetric(
         horizontal: Dimensions.paddingSize * 0.8,
         vertical: Dimensions.paddingSize * 0.6,
@@ -100,16 +99,11 @@ class _UpdateKycScreenState extends State<UpdateKycScreen> {
           Visibility(
             visible: controller.inputFileFields.isNotEmpty,
             child: SizedBox(
-              height: MediaQuery
-                  .of(context)
-                  .size
-                  .height * 0.3,
+              height: MediaQuery.of(context).size.height * 0.3,
               child: GridView.builder(
                   physics: const BouncingScrollPhysics(),
-                  gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount:
-                    2, // Number of columns in the grid
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2, // Number of columns in the grid
                     crossAxisSpacing: 10.0, // Spacing between columns
                     mainAxisSpacing: 10.0, // Spacing between rows
                   ),
@@ -144,16 +138,15 @@ class _UpdateKycScreenState extends State<UpdateKycScreen> {
         top: Dimensions.marginSizeVertical * 2,
       ),
       child: Obx(
-            () =>
-        controller.isUpdateLoading
+        () => controller.isUpdateLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-            title: Strings.updateKYCForm.tr,
-            onPressed: (() {
-              if (formKey.currentState!.validate()) {
-                controller.kycSubmitProcess();
-              }
-            })),
+                title: Strings.updateKYCForm.tr,
+                onPressed: (() {
+                  if (formKey.currentState!.validate()) {
+                    controller.kycSubmitProcess();
+                  }
+                })),
       ),
     );
   }
@@ -161,79 +154,70 @@ class _UpdateKycScreenState extends State<UpdateKycScreen> {
   Widget _KYCTypeSheet(BuildContext context) {
     return Material(
         child: Padding(
-          padding: EdgeInsets.only(
-            left: Dimensions.marginSizeHorizontal,
-            right: Dimensions.marginSizeVertical,
-          ),
-          child: Column(
-              mainAxisSize: mainMin,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: Dimensions.widthSize * 4.5,
-                    height: Dimensions.heightSize * 0.55,
-                    margin: EdgeInsets.only(
-                      top: Dimensions.heightSize,
-                      bottom: Dimensions.heightSize * 1.5,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        Dimensions.radius,
-                      ),
-                      color: Colors.grey.shade400,
-                    ),
-                  ),
+      padding: EdgeInsets.only(
+        left: Dimensions.marginSizeHorizontal,
+        right: Dimensions.marginSizeVertical,
+      ),
+      child: Column(
+          mainAxisSize: mainMin,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: Dimensions.widthSize * 4.5,
+                height: Dimensions.heightSize * 0.55,
+                margin: EdgeInsets.only(
+                  top: Dimensions.heightSize,
+                  bottom: Dimensions.heightSize * 1.5,
                 ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(
+                    Dimensions.radius,
+                  ),
+                  color: Colors.grey.shade400,
+                ),
+              ),
+            ),
 
-                SizedBox(height: 12),
-                const Text(
-                  'Kindly select the type of KYC verification you would like to do below.\n\n'
-                      'Manual KYC requires that you enter your id number, type and upload images of your id, and its needed to perform transactions on the app. Auto KYC is for virtual account creation and requires that you enter your id number, type and an otp that will be sent to you',
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500
-                  ),),
+            SizedBox(height: 12),
+            const Text(
+              'Kindly select the type of KYC verification you would like to do below.\n\n'
+              'Manual KYC requires that you enter your id number, type and upload images of your id, and its needed to perform transactions on the app. Auto KYC is for virtual account creation and requires that you enter your id number, type and an otp that will be sent to you',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+            ),
 
-
-                SizedBox(height: 20),
-               // profController.profileModel.data?.user.kycnfo == null
-                 Row(
-                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                   children: [
-                     ElevatedButton(
-                      onPressed: () {
-                        profController.profileModel.data?.user.kycnfo == null
-                      ?  Get.toNamed(Routes.autoKycScreen)
+            SizedBox(height: 20),
+            // profController.profileModel.data?.user.kycnfo == null
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    profController.profileModel.data?.user.kycnfo == null
+                        ? Get.toNamed(Routes.autoKycScreen)
                         : CustomSnackBar.success('Auto Kyc completed already');
-                      },
-                      style: ElevatedButton.styleFrom(
-                        foregroundColor: CustomColor.whiteColor,
-                        backgroundColor: CustomColor.primaryLightColor,
-                      ),
-                      child: const Text("Auto KYC"),
-                                     ),
-                     ElevatedButton(
-                       onPressed: () {
-                         Get.back();
-                       },
-                       style: ElevatedButton.styleFrom(
-                         foregroundColor: CustomColor.whiteColor,
-                         backgroundColor: CustomColor.primaryLightColor,
-                       ),
-                       child: const Text("Manual KYC"),
-                     ),
-                   ],
-                 ),
+                  },
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: CustomColor.whiteColor,
+                    backgroundColor: CustomColor.primaryLightColor,
+                  ),
+                  child: const Text("Auto KYC"),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    Get.back();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: CustomColor.whiteColor,
+                    backgroundColor: CustomColor.primaryLightColor,
+                  ),
+                  child: const Text("Manual KYC"),
+                ),
+              ],
+            ),
 
-
-
-
-                SizedBox(height: 20),
-              ]
-
-          ),
-        )
-    );
+            SizedBox(height: 20),
+          ]),
+    ));
   }
 }

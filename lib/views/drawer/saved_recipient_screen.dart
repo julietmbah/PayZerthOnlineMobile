@@ -42,7 +42,8 @@ class SaveRecipientScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
-    return controller.allRecepientData.data?.recipients == null || controller.allRecepientData.data?.recipients == []
+    return controller.allRecepientData.data?.recipients == null ||
+            controller.allRecepientData.data?.recipients == []
         ? InkWell(
             onTap: () {
               Get.toNamed(Routes.addRecipientScreen);
@@ -58,7 +59,8 @@ class SaveRecipientScreen extends StatelessWidget {
                 EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 0.76),
             itemCount: controller.allRecepientData.data?.recipients?.length,
             itemBuilder: (context, index) {
-              var data = controller.allRecepientData.data?.recipients?[index].obs;
+              var data =
+                  controller.allRecepientData.data?.recipients?[index].obs;
               return SaveRecipientWidget(
                 title: "${data?.value.firstname} ${data?.value.lastname}",
                 subTitle: data?.value.mobile ?? '',
@@ -67,7 +69,8 @@ class SaveRecipientScreen extends StatelessWidget {
                   Get.back();
                   if (value == "Remove Recipient") {
                     controller
-                        .recipientDeleteApiProcess(id: data?.value.id.toString() ?? '')
+                        .recipientDeleteApiProcess(
+                            id: data?.value.id.toString() ?? '')
                         .then((value) =>
                             Get.offAllNamed(Routes.bottomNavBarScreen));
                   } else if (value == "Edit Recipient") {

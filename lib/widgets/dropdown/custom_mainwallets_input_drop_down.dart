@@ -41,7 +41,10 @@ class CustomMainWalletDropDown extends StatelessWidget {
                 padding: EdgeInsets.only(left: Dimensions.paddingSize * 0.7),
                 child: Text(
                   selectMethod.value,
-                  style: GoogleFonts.inter(fontSize: Dimensions.headingTextSize4, fontWeight: FontWeight.w600, color: CustomColor.primaryLightColor),
+                  style: GoogleFonts.inter(
+                      fontSize: Dimensions.headingTextSize4,
+                      fontWeight: FontWeight.w600,
+                      color: CustomColor.primaryLightColor),
                 ),
               ),
               icon: const Padding(

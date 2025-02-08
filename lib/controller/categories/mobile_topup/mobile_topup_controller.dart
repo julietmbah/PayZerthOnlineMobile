@@ -14,9 +14,7 @@ import '../../../backend/model/wallets/wallets_model.dart';
 import '../../../backend/services/api_services.dart';
 import '../../wallets/wallets_controller.dart';
 
-
 final log = logger(MobileTopupController);
-
 
 class MobileTopupController extends GetxController {
   final walletsController = Get.find<WalletsController>();
@@ -57,7 +55,6 @@ class MobileTopupController extends GetxController {
   RxDouble exchangeRate = 0.0.obs;
   RxString operatorSelected = "".obs;
 
-
   RxBool isGettingOperator = false.obs;
   Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
   List<MainUserWallet> walletsList = [];
@@ -92,8 +89,10 @@ class MobileTopupController extends GetxController {
       getBasicData();
 
       // Get wallet information
-      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -123,17 +122,21 @@ class MobileTopupController extends GetxController {
     return _topUpInfoData;
   }
 
-  Future<TopUpInfoModel> updateTopUpInfoData({required MainUserWallet mainUserWallet}) async {
+  Future<TopUpInfoModel> updateTopUpInfoData(
+      {required MainUserWallet mainUserWallet}) async {
     _isLoading.value = true;
     update();
 
-    await ApiServices.topupInfoApi(mainUserWallet: mainUserWallet).then((value) async {
+    await ApiServices.topupInfoApi(mainUserWallet: mainUserWallet)
+        .then((value) async {
       _topUpInfoData = value!;
       await getBasicData();
 
       // Get wallet information
-      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -172,8 +175,10 @@ class MobileTopupController extends GetxController {
       await getNgnBasicData();
 
       // Get wallet information
-      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -203,10 +208,6 @@ class MobileTopupController extends GetxController {
     return _topupNgnInfoModel;
   }
 
-
-
-
-
   late BasicDataModel _basicDataModel;
 
   BasicDataModel get basicDataModel => _basicDataModel;
@@ -222,7 +223,7 @@ class MobileTopupController extends GetxController {
       _isLoading.value = false;
       update();
     }).catchError(
-          (onError) {
+      (onError) {
         log.e(onError);
       },
     );
@@ -230,14 +231,14 @@ class MobileTopupController extends GetxController {
     return _basicDataModel;
   }
 
-
   Future<BasicDataModel> getBasicData() async {
     update();
 
     // calling  from api service
     await ApiServices.basicData().then((value) {
       _basicDataModel = value!;
-      countryCode.value = _basicDataModel.data.countries.first.mobileCode.toString();
+      countryCode.value =
+          _basicDataModel.data.countries.first.mobileCode.toString();
       isoCode.value = _basicDataModel.data.countries.first.iso2.toString();
       _isLoading.value = false;
       update();
@@ -257,7 +258,6 @@ class MobileTopupController extends GetxController {
   late CommonSuccessModel _successDatya;
 
   CommonSuccessModel get successDatya => _successDatya;
-
 
   Future<CommonSuccessModel> topUpApiProcess({
     required String type,
@@ -297,7 +297,7 @@ class MobileTopupController extends GetxController {
     Map<String, dynamic> inputBody = {
       'phone_number': mobileNumberController.text,
       'amount': amountController.text,
-      'serviceCategoryId' : serv.value,
+      'serviceCategoryId': serv.value,
     };
     // calling login api from api service
     await SafehavenServices.ngnTopupConfirmedApi(body: inputBody).then((value) {
@@ -359,7 +359,10 @@ class MobileTopupController extends GetxController {
 
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
-    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (percentCharge.value / 100));
+    value = value +
+        (double.parse(
+                amountController.text.isEmpty ? '0.0' : amountController.text) *
+            (percentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       totalFee.value = 0.0;
@@ -373,7 +376,10 @@ class MobileTopupController extends GetxController {
 
   RxDouble getAutomaticFee({required double rate}) {
     double value = fixedCharge.value * rate;
-    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (operatorPercentCharge.value / 100));
+    value = value +
+        (double.parse(
+                amountController.text.isEmpty ? '0.0' : amountController.text) *
+            (operatorPercentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       operatorTotalFee.value = 0.0;

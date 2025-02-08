@@ -1,4 +1,3 @@
-
 class StrowalletChargeModel {
   Message message;
   Data data;
@@ -53,20 +52,20 @@ class CardCharge {
     required this.id,
     required this.slug,
     required this.title,
-     this.fixedCharge,
-     this.percentCharge,
-     this.minLimit,
-     this.maxLimit,
+    this.fixedCharge,
+    this.percentCharge,
+    this.minLimit,
+    this.maxLimit,
   });
 
   factory CardCharge.fromJson(Map<String, dynamic> json) => CardCharge(
         id: json["id"],
         slug: json["slug"],
         title: json["title"],
-        fixedCharge: json["fixed_charge"]?.toDouble()??0.0,
-        percentCharge: json["percent_charge"]?.toDouble()??0.0,
-        minLimit: json["min_limit"]?.toDouble()??0.0,
-        maxLimit: json["max_limit"]?.toDouble()??0.0,
+        fixedCharge: json["fixed_charge"]?.toDouble() ?? 0.0,
+        percentCharge: json["percent_charge"]?.toDouble() ?? 0.0,
+        minLimit: json["min_limit"]?.toDouble() ?? 0.0,
+        maxLimit: json["max_limit"]?.toDouble() ?? 0.0,
       );
 
   Map<String, dynamic> toJson() => {

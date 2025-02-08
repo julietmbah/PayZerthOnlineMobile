@@ -14,7 +14,7 @@ class GiftCardController extends GetxController {
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
 
-  MyGiftCardModel _myGiftCardModel =  MyGiftCardModel();
+  MyGiftCardModel _myGiftCardModel = MyGiftCardModel();
   MyGiftCardModel get myGiftCardModel => _myGiftCardModel;
 
   Future<MyGiftCardModel> getMyCardInfoApi() async {

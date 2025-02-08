@@ -85,7 +85,8 @@ class SendMoneyController extends GetxController {
       receiverExchangeRate.value = walletsController.exchangeRate.value;
       senderExchangeRate.value = walletsController.exchangeRate.value;
 
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

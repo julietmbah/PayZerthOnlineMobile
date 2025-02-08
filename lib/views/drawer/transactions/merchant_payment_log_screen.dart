@@ -15,7 +15,7 @@ import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/expended_item_widget.dart';
 
 class MerchantPaymentLogScreen extends StatelessWidget {
-   MerchantPaymentLogScreen({super.key, required this.controller});
+  MerchantPaymentLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
   PdfReceiptService receiptService = PdfReceiptService();
@@ -105,8 +105,14 @@ class MerchantPaymentLogScreen extends StatelessWidget {
                       PrimaryButton(
                         title: "Receipt",
                         onPressed: () async {
-                          final receipt = await receiptService
-                              .downloadTransReceipt(data[i].status, data[i].requestAmount, data[i].transactionType, data[i].trx, data[i].dateTime, data[i].dateTime );
+                          final receipt =
+                              await receiptService.downloadTransReceipt(
+                                  data[i].status,
+                                  data[i].requestAmount,
+                                  data[i].transactionType,
+                                  data[i].trx,
+                                  data[i].dateTime,
+                                  data[i].dateTime);
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

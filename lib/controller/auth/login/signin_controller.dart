@@ -105,7 +105,6 @@ class SignInController extends GetxController {
       } else {
         _goToSavedUser(_loginModel);
 
-
         /// this is for 2fa check
         if (twoFaStatus.value == 1 && twoFaVerified.value == 0) {
           debugPrint("1 : 0");
@@ -117,13 +116,13 @@ class SignInController extends GetxController {
           LocalStorages.isLoginSuccess(isLoggedIn: true);
           LocalStorages.isLoggedIn();
 
-
           update();
+
           ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-        print('::::::::${loginModel.data.token.toString()}');
-         Get.offAllNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
-         //Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-     //    Get.offAllNamed(Routes.pcNavBarScreen); // To switch to paycom
+          print('::::::::${loginModel.data.token.toString()}');
+          Get.offAllNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
+          //Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
+          //    Get.offAllNamed(Routes.pcNavBarScreen); // To switch to paycom
         }
       }
 

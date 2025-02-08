@@ -1,9 +1,10 @@
-
 import 'dart:convert';
 
-CheckRecipientModel checkRecipientModelFromJson(String str) => CheckRecipientModel.fromJson(json.decode(str));
+CheckRecipientModel checkRecipientModelFromJson(String str) =>
+    CheckRecipientModel.fromJson(json.decode(str));
 
-String checkRecipientModelToJson(CheckRecipientModel data) => json.encode(data.toJson());
+String checkRecipientModelToJson(CheckRecipientModel data) =>
+    json.encode(data.toJson());
 
 class CheckRecipientModel {
   Message message;
@@ -14,15 +15,16 @@ class CheckRecipientModel {
     required this.data,
   });
 
-  factory CheckRecipientModel.fromJson(Map<String, dynamic> json) => CheckRecipientModel(
-    message: Message.fromJson(json["message"]),
-    data: Data.fromJson(json["data"]),
-  );
+  factory CheckRecipientModel.fromJson(Map<String, dynamic> json) =>
+      CheckRecipientModel(
+        message: Message.fromJson(json["message"]),
+        data: Data.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": message.toJson(),
-    "data": data.toJson(),
-  };
+        "message": message.toJson(),
+        "data": data.toJson(),
+      };
 }
 
 class Data {
@@ -33,12 +35,12 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    user: User.fromJson(json["user"]),
-  );
+        user: User.fromJson(json["user"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "user": user.toJson(),
-  };
+        "user": user.toJson(),
+      };
 }
 
 class User {
@@ -83,46 +85,46 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
-    id: json["id"],
-    firstname: json["firstname"],
-    lastname: json["lastname"],
-    username: json["username"],
-    email: json["email"],
-    mobileCode: json["mobile_code"],
-    mobile: json["mobile"],
-    fullMobile: json["full_mobile"],
-    status: json["status"],
-    address: Address.fromJson(json["address"]),
-    emailVerified: json["email_verified"],
-    smsVerified: json["sms_verified"],
-    kycVerified: json["kyc_verified"],
-    fullname: json["fullname"],
-    userImage: json["userImage"],
-    stringStatus: StringStatus.fromJson(json["stringStatus"]),
-    lastLogin: json["lastLogin"],
-    kycStringStatus: StringStatus.fromJson(json["kycStringStatus"]),
-  );
+        id: json["id"],
+        firstname: json["firstname"],
+        lastname: json["lastname"],
+        username: json["username"],
+        email: json["email"],
+        mobileCode: json["mobile_code"],
+        mobile: json["mobile"],
+        fullMobile: json["full_mobile"],
+        status: json["status"],
+        address: Address.fromJson(json["address"]),
+        emailVerified: json["email_verified"],
+        smsVerified: json["sms_verified"],
+        kycVerified: json["kyc_verified"],
+        fullname: json["fullname"],
+        userImage: json["userImage"],
+        stringStatus: StringStatus.fromJson(json["stringStatus"]),
+        lastLogin: json["lastLogin"],
+        kycStringStatus: StringStatus.fromJson(json["kycStringStatus"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "firstname": firstname,
-    "lastname": lastname,
-    "username": username,
-    "email": email,
-    "mobile_code": mobileCode,
-    "mobile": mobile,
-    "full_mobile": fullMobile,
-    "status": status,
-    "address": address.toJson(),
-    "email_verified": emailVerified,
-    "sms_verified": smsVerified,
-    "kyc_verified": kycVerified,
-    "fullname": fullname,
-    "userImage": userImage,
-    "stringStatus": stringStatus.toJson(),
-    "lastLogin": lastLogin,
-    "kycStringStatus": kycStringStatus.toJson(),
-  };
+        "id": id,
+        "firstname": firstname,
+        "lastname": lastname,
+        "username": username,
+        "email": email,
+        "mobile_code": mobileCode,
+        "mobile": mobile,
+        "full_mobile": fullMobile,
+        "status": status,
+        "address": address.toJson(),
+        "email_verified": emailVerified,
+        "sms_verified": smsVerified,
+        "kyc_verified": kycVerified,
+        "fullname": fullname,
+        "userImage": userImage,
+        "stringStatus": stringStatus.toJson(),
+        "lastLogin": lastLogin,
+        "kycStringStatus": kycStringStatus.toJson(),
+      };
 }
 
 class Address {
@@ -141,20 +143,20 @@ class Address {
   });
 
   factory Address.fromJson(Map<String, dynamic> json) => Address(
-    country: json["country"],
-    state: json["state"],
-    city: json["city"],
-    zip: json["zip"],
-    address: json["address"],
-  );
+        country: json["country"],
+        state: json["state"],
+        city: json["city"],
+        zip: json["zip"],
+        address: json["address"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "country": country,
-    "state": state,
-    "city": city,
-    "zip": zip,
-    "address": address,
-  };
+        "country": country,
+        "state": state,
+        "city": city,
+        "zip": zip,
+        "address": address,
+      };
 }
 
 class StringStatus {
@@ -167,14 +169,14 @@ class StringStatus {
   });
 
   factory StringStatus.fromJson(Map<String, dynamic> json) => StringStatus(
-    stringStatusClass: json["class"],
-    value: json["value"],
-  );
+        stringStatusClass: json["class"],
+        value: json["value"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "class": stringStatusClass,
-    "value": value,
-  };
+        "class": stringStatusClass,
+        "value": value,
+      };
 }
 
 class Message {
@@ -185,10 +187,10 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    success: List<String>.from(json["success"].map((x) => x)),
-  );
+        success: List<String>.from(json["success"].map((x) => x)),
+      );
 
   Map<String, dynamic> toJson() => {
-    "success": List<dynamic>.from(success.map((x) => x)),
-  };
+        "success": List<dynamic>.from(success.map((x) => x)),
+      };
 }

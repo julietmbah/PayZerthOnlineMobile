@@ -25,7 +25,8 @@ class _PayScribeAddFundScreenState extends State<PayScribeAddFundScreen> {
   @override
   void initState() {
     super.initState();
-    final virtualCardController = Get.find<PayScribeAddFundController>().virtualCardController;
+    final virtualCardController =
+        Get.find<PayScribeAddFundController>().virtualCardController;
     virtualCardController.fundAmountController.clear();
     virtualCardController.selectBrand = Rxn<BrandModel>();
   }
@@ -41,7 +42,8 @@ class _PayScribeAddFundScreenState extends State<PayScribeAddFundScreen> {
   }
 
   bool checkFormFields() {
-    final controller = Get.find<PayScribeAddFundController>().virtualCardController;
+    final controller =
+        Get.find<PayScribeAddFundController>().virtualCardController;
     final selectBrand = controller.selectBrand.value?.value;
     final fundAmount = controller.fundAmountController.text;
     final selectMainWallet = controller.selectMainWallet.value!.currency.code;

@@ -13,7 +13,6 @@ import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
 
 import '../../../widgets/text_labels/title_heading4_widget.dart';
 
-
 class VerifyOTPPinScreen extends StatelessWidget {
   VerifyOTPPinScreen({super.key});
 
@@ -57,7 +56,6 @@ class VerifyOTPPinScreen extends StatelessWidget {
           },
         ),
         verticalSpace(Dimensions.heightSize),
-
       ],
     );
   }
@@ -66,16 +64,16 @@ class VerifyOTPPinScreen extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 2),
       child: Obx(
-            () => controller.isLoading
+        () => controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-          onPressed: () {
-            if (controller.otp != '') {
-              controller.verOtpPinProcess();
-            }
-          },
-          title: Strings.verifyOTP,
-        ),
+                onPressed: () {
+                  if (controller.otp != '') {
+                    controller.verOtpPinProcess();
+                  }
+                },
+                title: Strings.verifyOTP,
+              ),
       ),
     );
   }

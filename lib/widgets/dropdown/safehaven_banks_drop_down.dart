@@ -8,8 +8,7 @@ class SafeHavenBanksDropDown extends StatefulWidget {
   const SafeHavenBanksDropDown({super.key});
 
   @override
-  State<SafeHavenBanksDropDown> createState() =>
-      _SafeHavenBanksDropDownState();
+  State<SafeHavenBanksDropDown> createState() => _SafeHavenBanksDropDownState();
 }
 
 class _SafeHavenBanksDropDownState extends State<SafeHavenBanksDropDown> {
@@ -133,7 +132,7 @@ class _SafeHavenBanksDropDownState extends State<SafeHavenBanksDropDown> {
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
               borderSide:
-              BorderSide(width: 2, color: CustomColor.primaryLightColor),
+                  BorderSide(width: 2, color: CustomColor.primaryLightColor),
             ),
             contentPadding: EdgeInsets.symmetric(
               horizontal: Dimensions.widthSize * 1.7,

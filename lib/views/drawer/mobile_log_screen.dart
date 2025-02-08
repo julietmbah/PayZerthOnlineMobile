@@ -48,7 +48,8 @@ class MobileLogScreen extends StatelessWidget {
                 payableAmount: data?.payable ?? "0",
                 dateText: data?.dateTime.day.toString() ?? "",
                 transaction: data?.trx ?? "",
-                monthText: "${data?.dateTime.month ?? ""}/${data?.dateTime.year ?? ""}",
+                monthText:
+                    "${data?.dateTime.month ?? ""}/${data?.dateTime.year ?? ""}",
               );
             })
         : const NoDataWidget();

@@ -15,7 +15,8 @@ import '../wallets/wallets_controller.dart';
 
 class DashBoardController extends GetxController {
   List<CategoriesModel> categoriesData = [];
-  final CarouselSliderController carouselController = CarouselSliderController();
+  final CarouselSliderController carouselController =
+      CarouselSliderController();
   final walletController = Get.put(WalletsController());
   RxInt current = 0.obs;
   RxInt switchCurrency = 0.obs;
@@ -27,12 +28,10 @@ class DashBoardController extends GetxController {
   RxDouble limitMax = 0.0.obs;
   bool obscure = true;
 
-
-  void setObscure(){
+  void setObscure() {
     obscure = !obscure;
     update();
   }
-
 
   RxBool isFirst = true.obs;
   RxBool isLoggedIn = true.obs;
@@ -80,19 +79,20 @@ class DashBoardController extends GetxController {
 
       if (data.sendMoney) {
         categoriesData.add(CategoriesModel(Assets.icon.send, Strings.send, () {
-         Get.toNamed(Routes.moneyTransferScreen);
-
+          Get.toNamed(Routes.moneyTransferScreen);
         }));
       }
 
       if (data.receiveMoney) {
-        categoriesData.add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
+        categoriesData
+            .add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
           Get.toNamed(Routes.moneyReceiveScreen);
         }));
       }
 
       if (data.remittanceMoney) {
-        categoriesData.add(CategoriesModel(Assets.icon.remittance, Strings.remittance, () {
+        categoriesData.add(
+            CategoriesModel(Assets.icon.remittance, Strings.remittance, () {
           Get.toNamed(Routes.remittanceScreen);
         }));
       }
@@ -134,7 +134,8 @@ class DashBoardController extends GetxController {
       }
 
       if (data.billPay) {
-        categoriesData.add(CategoriesModel(Assets.icon.billPay, Strings.billPay, () {
+        categoriesData
+            .add(CategoriesModel(Assets.icon.billPay, Strings.billPay, () {
           Get.toNamed(Routes.billPayScreen);
         }));
       }
@@ -200,7 +201,8 @@ class DashBoardController extends GetxController {
     _isPusherBeamsLoading.value = true;
 
     update();
-    await PusherApiServices.getPusherBeamsAuth(LocalStorages.getId()!).then((value) {
+    await PusherApiServices.getPusherBeamsAuth(LocalStorages.getId()!)
+        .then((value) {
       _pusherBeamsModel = value!;
       getSecure();
       LocalStorages.savePusherAuthenticationKey(pusherAuthenticationKey: true);

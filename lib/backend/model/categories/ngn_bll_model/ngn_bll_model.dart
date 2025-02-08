@@ -1,4 +1,3 @@
-
 class NgnBillPayInfoModel {
   Message? message;
   List<Bills>? data;
@@ -58,16 +57,16 @@ class Bills {
 
   Bills(
       {this.sId,
-        this.name,
-        this.identifier,
-        this.service,
-        this.vendor,
-        this.isFixedAmount,
-        this.description,
-        this.logoUrl,
-        this.createdAt,
-        this.updatedAt,
-        this.iV});
+      this.name,
+      this.identifier,
+      this.service,
+      this.vendor,
+      this.isFixedAmount,
+      this.description,
+      this.logoUrl,
+      this.createdAt,
+      this.updatedAt,
+      this.iV});
 
   Bills.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];

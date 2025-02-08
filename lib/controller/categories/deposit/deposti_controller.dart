@@ -8,7 +8,8 @@ import 'package:qrpay/backend/utils/logger.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
 
 import '../../../backend/model/add_money/add_money_pagadito_insert_model.dart';
-import '../../../backend/model/add_money/add_money_payment_gateway_model.dart' as curr;
+import '../../../backend/model/add_money/add_money_payment_gateway_model.dart'
+    as curr;
 import '../../../backend/model/add_money/add_money_paypal_insert_model.dart';
 import '../../../backend/model/add_money/add_money_paystack_insert_model.dart';
 import '../../../backend/model/add_money/add_money_ssl_insert_model.dart';
@@ -33,7 +34,6 @@ import '../../../widgets/others/congratulation_widget.dart';
 import '../../../widgets/payment_link/custom_drop_down.dart';
 import '../../../widgets/text_labels/custom_title_heading_widget.dart';
 import '../../wallets/wallets_controller.dart';
-
 
 final log = logger(DepositController);
 
@@ -105,7 +105,6 @@ class DepositController extends GetxController {
     super.onInit();
   }
 
-
   late SafeHavenDataModel _addMoneyInsertSafeHavenModel;
 
   SafeHavenDataModel get addMoneyInsertSafeHavenModel =>
@@ -113,8 +112,7 @@ class DepositController extends GetxController {
 
   // --------------------------- Api function ----------------------------------
   // add money safehaven
-  Future<SafeHavenDataModel>
-  addMoneySafeHavenInsertProcess() async {
+  Future<SafeHavenDataModel> addMoneySafeHavenInsertProcess() async {
     _isInsertLoading.value = true;
     update();
 
@@ -122,18 +120,17 @@ class DepositController extends GetxController {
       'amount': amountTextController.text,
       'currency': selectedCurrencyAlias.value,
       'wallet_currency': selectMainWallet.value!.currency.code,
-      'lastname' : profController.profileModel.data?.user.lastname,
-          'firstname': profController.profileModel.data?.user.firstname,
-    'email': profController.profileModel.data?.user.email,
-        'full_mobile' : profController.profileModel.data?.user.fullMobile ,
-
+      'lastname': profController.profileModel.data?.user.lastname,
+      'firstname': profController.profileModel.data?.user.firstname,
+      'email': profController.profileModel.data?.user.email,
+      'full_mobile': profController.profileModel.data?.user.fullMobile,
     };
 
     await SafehavenServices.depostInsertSafeHavenApi(body: inputBody)
         .then((value) {
       _addMoneyInsertSafeHavenModel = value!;
-     final data = _addMoneyInsertSafeHavenModel.amount;
-     enteredAmount = data!.requestedAmount!;
+      final data = _addMoneyInsertSafeHavenModel.amount;
+      enteredAmount = data!.requestedAmount!;
       transferFeeAmount = data.totalCharge!;
       totalCharge = data.totalCharge!;
       youWillGet = data.willGet!;
@@ -161,7 +158,8 @@ class DepositController extends GetxController {
 
   // --------------------------- Api function ----------------------------------
   // get addMoneyPaymentGateway data function
-  Future<curr.AddMoneyPaymentGatewayModel> getAddMoneyPaymentGatewayData() async {
+  Future<curr.AddMoneyPaymentGatewayModel>
+      getAddMoneyPaymentGatewayData() async {
     _isLoading.value = true;
     update();
 
@@ -177,7 +175,7 @@ class DepositController extends GetxController {
       for (var gateways in _addMoneyPaymentGatewayModel.data.gateways) {
         for (var currency in gateways.currencies) {
           currencyList.add(
-           curr.Currency(
+            curr.Currency(
               id: currency.id,
               paymentGatewayId: currency.paymentGatewayId,
               name: currency.name,
@@ -201,7 +199,7 @@ class DepositController extends GetxController {
 
       curr.Currency currency =
           _addMoneyPaymentGatewayModel.data.gateways.first.currencies.first;
-     curr.Gateway gateway = _addMoneyPaymentGatewayModel.data.gateways.first;
+      curr.Gateway gateway = _addMoneyPaymentGatewayModel.data.gateways.first;
 
       selectedCurrencyAlias.value = currency.alias;
       selectedCurrencyType.value = currency.type;
@@ -225,7 +223,8 @@ class DepositController extends GetxController {
 
       // Base Currency
       baseCurrency.value = _addMoneyPaymentGatewayModel.data.baseCurr;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

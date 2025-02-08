@@ -25,6 +25,7 @@ class AdmobService {
       return "";
     }
   }
+
   //interstitialAd
   static String get interstitialAdUnitId {
     if (Platform.isAndroid) {

@@ -32,7 +32,7 @@ class SafeHavenWebPaymentScreen extends StatelessWidget {
           },
         ),
         body: Obx(
-              () => controller.isLoading
+          () => controller.isLoading
               ? const CustomLoadingAPI()
               : _bodyWidget(context),
         ),

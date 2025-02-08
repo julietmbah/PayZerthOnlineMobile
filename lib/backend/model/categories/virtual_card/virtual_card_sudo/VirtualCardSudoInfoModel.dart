@@ -4,9 +4,11 @@ import 'dart:convert';
 
 import '../../../../../widgets/payment_link/custom_drop_down.dart';
 
-VirtualCardSudoInfoModel virtualCardSudoInfoModelFromJson(String str) => VirtualCardSudoInfoModel.fromJson(json.decode(str));
+VirtualCardSudoInfoModel virtualCardSudoInfoModelFromJson(String str) =>
+    VirtualCardSudoInfoModel.fromJson(json.decode(str));
 
-String virtualCardSudoInfoModelToJson(VirtualCardSudoInfoModel data) => json.encode(data.toJson());
+String virtualCardSudoInfoModelToJson(VirtualCardSudoInfoModel data) =>
+    json.encode(data.toJson());
 
 class VirtualCardSudoInfoModel {
   Message message;
@@ -17,7 +19,8 @@ class VirtualCardSudoInfoModel {
     required this.data,
   });
 
-  factory VirtualCardSudoInfoModel.fromJson(Map<String, dynamic> json) => VirtualCardSudoInfoModel(
+  factory VirtualCardSudoInfoModel.fromJson(Map<String, dynamic> json) =>
+      VirtualCardSudoInfoModel(
         message: Message.fromJson(json["message"]),
         data: Data.fromJson(json["data"]),
       );
@@ -52,18 +55,23 @@ class Data {
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         baseCurr: json["base_curr"],
         baseCurrRate: json["base_curr_rate"],
-        supportedCurrency: List<SupportedCurrency>.from(json["supported_currency"].map((x) => SupportedCurrency.fromJson(x))),
+        supportedCurrency: List<SupportedCurrency>.from(
+            json["supported_currency"]
+                .map((x) => SupportedCurrency.fromJson(x))),
         cardCreateAction: json["card_create_action"],
         cardBasicInfo: CardBasicInfo.fromJson(json["card_basic_info"]),
-        myCard: List<MyCard>.from(json["myCard"].map((x) => MyCard.fromJson(x))),
+        myCard:
+            List<MyCard>.from(json["myCard"].map((x) => MyCard.fromJson(x))),
         cardCharge: CardCharge.fromJson(json["cardCharge"]),
-        transactions: List<Transaction>.from(json["transactions"].map((x) => Transaction.fromJson(x))),
+        transactions: List<Transaction>.from(
+            json["transactions"].map((x) => Transaction.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "base_curr": baseCurr,
         "base_curr_rate": baseCurrRate,
-        "supported_currency": List<dynamic>.from(supportedCurrency.map((x) => x.toJson())),
+        "supported_currency":
+            List<dynamic>.from(supportedCurrency.map((x) => x.toJson())),
         "card_create_action": cardCreateAction,
         "card_basic_info": cardBasicInfo.toJson(),
         "myCard": List<dynamic>.from(myCard.map((x) => x.toJson())),
@@ -233,7 +241,8 @@ class MyCardStatusInfo {
     required this.unblock,
   });
 
-  factory MyCardStatusInfo.fromJson(Map<String, dynamic> json) => MyCardStatusInfo(
+  factory MyCardStatusInfo.fromJson(Map<String, dynamic> json) =>
+      MyCardStatusInfo(
         block: json["block"],
         unblock: json["unblock"],
       );
@@ -269,7 +278,8 @@ class SupportedCurrency implements DropdownModel {
     required this.currencyImage,
   });
 
-  factory SupportedCurrency.fromJson(Map<String, dynamic> json) => SupportedCurrency(
+  factory SupportedCurrency.fromJson(Map<String, dynamic> json) =>
+      SupportedCurrency(
         id: json["id"],
         country: json["country"],
         name: json["name"],
@@ -374,7 +384,8 @@ class TransactionStatusInfo {
     required this.rejected,
   });
 
-  factory TransactionStatusInfo.fromJson(Map<String, dynamic> json) => TransactionStatusInfo(
+  factory TransactionStatusInfo.fromJson(Map<String, dynamic> json) =>
+      TransactionStatusInfo(
         success: json["success"],
         pending: json["pending"],
         rejected: json["rejected"],

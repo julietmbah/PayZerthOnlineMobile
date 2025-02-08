@@ -23,10 +23,11 @@ class WebScreen extends StatelessWidget {
         text: title,
         onTapLeading: () {
           Get.back();
+
           ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
           Get.offAllNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
           //Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-         // Get.offAllNamed(Routes.pcNavBarScreen); // To switch to paycom
+          // Get.offAllNamed(Routes.pcNavBarScreen); // To switch to paycom
         },
       ),
       body: _bodyWidget(context),

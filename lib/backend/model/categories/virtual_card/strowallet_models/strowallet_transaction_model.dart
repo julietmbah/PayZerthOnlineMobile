@@ -1,4 +1,3 @@
-
 class StrowalletCardTransactionModel {
   Message message;
   Data data;

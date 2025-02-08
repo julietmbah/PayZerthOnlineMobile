@@ -31,31 +31,32 @@ class NotificationScreen extends StatelessWidget {
   _bodyWidget(BuildContext context) {
     return controller.notificationModelData.data.notifications.isNotEmpty
         ? Padding(
-      padding: const EdgeInsets.only(top: 34.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: EdgeInsets.only(left: Dimensions.marginSizeHorizontal),
-                child: TitleHeading4Widget(
-                  text: Strings.notification,
-                  textAlign: TextAlign.center,
-                  fontWeight: FontWeight.w500,
-                  fontSize: Dimensions.headingTextSize1 * 0.8,
-                  color: Get.isDarkMode
-                      ? CustomColor.whiteColor
-                      : CustomColor.primaryLightColor,
+            padding: const EdgeInsets.only(top: 34.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding:
+                      EdgeInsets.only(left: Dimensions.marginSizeHorizontal),
+                  child: TitleHeading4Widget(
+                    text: Strings.notification,
+                    textAlign: TextAlign.center,
+                    fontWeight: FontWeight.w500,
+                    fontSize: Dimensions.headingTextSize1 * 0.8,
+                    color: Get.isDarkMode
+                        ? CustomColor.whiteColor
+                        : CustomColor.primaryLightColor,
+                  ),
                 ),
-              ),
-              Expanded(
-                child: ListView.builder(
+                Expanded(
+                  child: ListView.builder(
                     physics: const BouncingScrollPhysics(),
-                    itemCount:
-                        controller.notificationModelData.data.notifications.length,
+                    itemCount: controller
+                        .notificationModelData.data.notifications.length,
                     itemBuilder: (context, index) {
-                      var data =
-                          controller.notificationModelData.data.notifications[index];
-                
+                      var data = controller
+                          .notificationModelData.data.notifications[index];
+
                       return NotificationWidget(
                         subtitle: data.message,
                         title: data.title,
@@ -64,10 +65,10 @@ class NotificationScreen extends StatelessWidget {
                       );
                     },
                   ),
-              ),
-            ],
-          ),
-        )
+                ),
+              ],
+            ),
+          )
         : const NoDataWidget();
   }
 }

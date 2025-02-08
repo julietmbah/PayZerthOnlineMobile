@@ -1,4 +1,3 @@
-
 class PaymentLinkUpdateModel {
   final Message message;
   final Data data;
@@ -8,15 +7,16 @@ class PaymentLinkUpdateModel {
     required this.data,
   });
 
-  factory PaymentLinkUpdateModel.fromJson(Map<String, dynamic> json) => PaymentLinkUpdateModel(
-    message: Message.fromJson(json["message"]),
-    data: Data.fromJson(json["data"]),
-  );
+  factory PaymentLinkUpdateModel.fromJson(Map<String, dynamic> json) =>
+      PaymentLinkUpdateModel(
+        message: Message.fromJson(json["message"]),
+        data: Data.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": message.toJson(),
-    "data": data.toJson(),
-  };
+        "message": message.toJson(),
+        "data": data.toJson(),
+      };
 }
 
 class Data {
@@ -27,12 +27,12 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    paymentLink: PaymentLink.fromJson(json["payment_link"]),
-  );
+        paymentLink: PaymentLink.fromJson(json["payment_link"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "payment_link": paymentLink.toJson(),
-  };
+        "payment_link": paymentLink.toJson(),
+      };
 }
 
 class PaymentLink {
@@ -45,14 +45,14 @@ class PaymentLink {
   });
 
   factory PaymentLink.fromJson(Map<String, dynamic> json) => PaymentLink(
-    linkType: json["linkType"],
-    shareLink: json["shareLink"],
-  );
+        linkType: json["linkType"],
+        shareLink: json["shareLink"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "linkType": linkType,
-    "shareLink": shareLink,
-  };
+        "linkType": linkType,
+        "shareLink": shareLink,
+      };
 }
 
 class Message {
@@ -63,10 +63,10 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    success: List<String>.from(json["success"].map((x) => x)),
-  );
+        success: List<String>.from(json["success"].map((x) => x)),
+      );
 
   Map<String, dynamic> toJson() => {
-    "success": List<dynamic>.from(success.map((x) => x)),
-  };
+        "success": List<dynamic>.from(success.map((x) => x)),
+      };
 }

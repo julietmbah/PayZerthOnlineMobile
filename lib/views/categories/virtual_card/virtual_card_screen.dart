@@ -53,7 +53,8 @@ class _VirtualCardScreenState extends State<VirtualCardScreen> {
       mobileScaffold: Scaffold(
           appBar: AppBarWidget(
             text: Strings.virtualCard,
-            homeButtonShow: LocalStorages.getCardType() == 'sudo' ? true : false,
+            homeButtonShow:
+                LocalStorages.getCardType() == 'sudo' ? true : false,
             onTapAction: () {
               if (LocalStorages.getCardType() == 'sudo') {
                 Get.toNamed(Routes.sudoCreateCardScreen);
@@ -67,9 +68,12 @@ class _VirtualCardScreenState extends State<VirtualCardScreen> {
           ),
           body: switch (LocalStorages.getCardType()) {
             'sudo' => SudoVirtualCardScreen(controller: sudoController),
-            'stripe' => StripeCreateCardScreen(controller: stripeCardController),
-            'flutterwave' => FlutterWaveVirtualCardScreen(controller: flutterWaveController),
-            'payscribe' => PayScribeVirtualCardScreen(controller: payscribeCardController),
+            'stripe' =>
+              StripeCreateCardScreen(controller: stripeCardController),
+            'flutterwave' =>
+              FlutterWaveVirtualCardScreen(controller: flutterWaveController),
+            'payscribe' =>
+              PayScribeVirtualCardScreen(controller: payscribeCardController),
             _ => StrowalletCardScreen(controller: strowalletCardController)
           }
 

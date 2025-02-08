@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
-
 import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../controller/categories/deposit/deposti_controller.dart';
 // import '../../../language/english.dart';

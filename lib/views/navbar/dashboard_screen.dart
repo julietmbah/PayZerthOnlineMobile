@@ -365,12 +365,12 @@ class DashboardScreen extends StatelessWidget {
                       status: data[index].status ?? '',
                       amount: data[index].requestAmount ?? '',
                       payableAmount: data[index].payable ?? '',
-                      title: data[index].transactionType?? '',
-                      dateText:
-                      DateFormat.d().format(data[index].dateTime ?? DateTime.timestamp()),
+                      title: data[index].transactionType ?? '',
+                      dateText: DateFormat.d()
+                          .format(data[index].dateTime ?? DateTime.timestamp()),
                       transaction: data[index].trx ?? '',
-                      monthText:
-                      DateFormat.MMM().format(data[index].dateTime ?? DateTime.timestamp()),
+                      monthText: DateFormat.MMM()
+                          .format(data[index].dateTime ?? DateTime.timestamp()),
                     );
                   },
                 ),

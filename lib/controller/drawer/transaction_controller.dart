@@ -17,7 +17,7 @@ class TransactionController extends GetxController {
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
 
- TransactionLogModel _transactioData = TransactionLogModel();
+  TransactionLogModel _transactioData = TransactionLogModel();
   TransactionLogModel get transactioData => _transactioData;
 
   @override

@@ -33,7 +33,7 @@ class Data {
   dynamic defaultImage;
   dynamic imagePath;
   List<Gateway> gateways;
- // List<Transactions> transactions;
+  // List<Transactions> transactions;
 
   Data({
     required this.baseCurr,
@@ -41,7 +41,7 @@ class Data {
     required this.defaultImage,
     required this.imagePath,
     required this.gateways,
-   // required this.transactions,
+    // required this.transactions,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -51,8 +51,8 @@ class Data {
         imagePath: json["image_path"] ?? "",
         gateways: List<Gateway>.from(
             json["gateways"].map((x) => Gateway.fromJson(x))),
-      //  transactions: List<Transactions>.from(
-       //     json["transactions"].((x) => Transactions.fromJson(x))),
+        //  transactions: List<Transactions>.from(
+        //     json["transactions"].((x) => Transactions.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -61,7 +61,7 @@ class Data {
         "default_image": defaultImage,
         "image_path": imagePath,
         "gateways": List<dynamic>.from(gateways.map((x) => x.toJson())),
-      //  "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
+        //  "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
       };
 }
 
@@ -94,9 +94,8 @@ class Gateway {
         slug: json["slug"] ?? "",
         code: json["code"],
         type: json["type"] ?? "",
-
         alias: json["alias"] ?? "",
-      supportedCurrencies:json['supported_currencies'].cast<String>(),
+        supportedCurrencies: json['supported_currencies'].cast<String>(),
         /*supportedCurrencies:
             List<String>.from(json["supported_currencies"].map((x) => x)),*/
         status: json["status"],

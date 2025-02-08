@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,10 +20,10 @@ class _PdfViewerView extends State<PdfViewerView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppBarWidget(
+      appBar: AppBarWidget(
         text: widget.name,
       ),
-     body: SingleChildScrollView(
+      body: SingleChildScrollView(
         child: SizedBox(
           height: 680.h,
           child: Column(
@@ -38,7 +37,6 @@ class _PdfViewerView extends State<PdfViewerView> {
                 height: 16.h,
               ),
               Row(
-
                 children: [
                   SizedBox(width: 16),
                   Expanded(
@@ -54,11 +52,8 @@ class _PdfViewerView extends State<PdfViewerView> {
                   Expanded(
                     child: PrimaryButton(
                       title: "Report",
-                      onPressed: () {
-                                  
-                      },
+                      onPressed: () {},
                     ),
-
                   ),
                   SizedBox(width: 16),
                 ],

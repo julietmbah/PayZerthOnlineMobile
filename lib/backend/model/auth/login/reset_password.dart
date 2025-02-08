@@ -3,7 +3,7 @@
 
 class ResetPasswordModel {
   ResetPasswordModel({
-  required  this.message,
+    required this.message,
   });
 
   Message message;
@@ -20,7 +20,7 @@ class ResetPasswordModel {
 
 class Message {
   Message({
-   required this.success,
+    required this.success,
   });
 
   List<String> success;

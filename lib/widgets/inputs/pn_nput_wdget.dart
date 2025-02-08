@@ -7,9 +7,8 @@ import '../../utils/dimensions.dart';
 class PinInputFieldWidget extends StatelessWidget {
   PinInputFieldWidget({super.key, required this.onChanged, this.length});
 
-  final void Function(String)? onChanged ;
+  final void Function(String)? onChanged;
   int? length;
-
 
   @override
   Widget build(BuildContext context) {

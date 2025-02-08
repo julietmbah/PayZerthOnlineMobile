@@ -8,12 +8,22 @@ class SafeHavenDataModel {
   dynamic response;
   String? url;
 
-  SafeHavenDataModel({this.type, this.gateway, this.currency, this.wallet, this.amount, this.distribute, this.response, this.url});
+  SafeHavenDataModel(
+      {this.type,
+      this.gateway,
+      this.currency,
+      this.wallet,
+      this.amount,
+      this.distribute,
+      this.response,
+      this.url});
 
   SafeHavenDataModel.fromJson(Map<String, dynamic> json) {
     type = json['type'];
-    gateway = json['gateway'] != null ? Gateway.fromJson(json['gateway']) : null;
-    currency = json['currency'] != null ? Currency.fromJson(json['currency']) : null;
+    gateway =
+        json['gateway'] != null ? Gateway.fromJson(json['gateway']) : null;
+    currency =
+        json['currency'] != null ? Currency.fromJson(json['currency']) : null;
     wallet = json['wallet'] != null ? Wallet.fromJson(json['wallet']) : null;
     amount = json['amount'] != null ? Amount.fromJson(json['amount']) : null;
     distribute = json['distribute'];
@@ -64,7 +74,26 @@ class Gateway {
   String? env;
   List<Currencies>? currencies;
 
-  Gateway({this.id, this.slug, this.code, this.type, this.name, this.title, this.alias, this.image, this.credentials, this.supportedCurrencies, this.crypto, this.desc, this.inputFields, this.status, this.lastEditBy, this.createdAt, this.updatedAt, this.env, this.currencies});
+  Gateway(
+      {this.id,
+      this.slug,
+      this.code,
+      this.type,
+      this.name,
+      this.title,
+      this.alias,
+      this.image,
+      this.credentials,
+      this.supportedCurrencies,
+      this.crypto,
+      this.desc,
+      this.inputFields,
+      this.status,
+      this.lastEditBy,
+      this.createdAt,
+      this.updatedAt,
+      this.env,
+      this.currencies});
 
   Gateway.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -77,7 +106,9 @@ class Gateway {
     image = json['image'];
     if (json['credentials'] != null) {
       credentials = <Credentials>[];
-      json['credentials'].forEach((v) { credentials?.add(Credentials.fromJson(v)); });
+      json['credentials'].forEach((v) {
+        credentials?.add(Credentials.fromJson(v));
+      });
     }
     supportedCurrencies = json['supported_currencies'].cast<String>();
     crypto = json['crypto'];
@@ -89,8 +120,10 @@ class Gateway {
     updatedAt = json['updated_at'];
     env = json['env'];
     if (json['currencies'] != null) {
-      currencies =<Currencies>[];
-      json['currencies'].forEach((v) { currencies?.add(Currencies.fromJson(v)); });
+      currencies = <Currencies>[];
+      json['currencies'].forEach((v) {
+        currencies?.add(Currencies.fromJson(v));
+      });
     }
   }
 
@@ -165,7 +198,22 @@ class Currencies {
   String? updatedAt;
   String? imageLink;
 
-  Currencies({this.id, this.paymentGatewayId, this.name, this.alias, this.currencyCode, this.currencySymbol, this.image, this.minLimit, this.maxLimit, this.percentCharge, this.fixedCharge, this.rate, this.createdAt, this.updatedAt, this.imageLink});
+  Currencies(
+      {this.id,
+      this.paymentGatewayId,
+      this.name,
+      this.alias,
+      this.currencyCode,
+      this.currencySymbol,
+      this.image,
+      this.minLimit,
+      this.maxLimit,
+      this.percentCharge,
+      this.fixedCharge,
+      this.rate,
+      this.createdAt,
+      this.updatedAt,
+      this.imageLink});
 
   Currencies.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -224,7 +272,23 @@ class Currency {
   String? imageLink;
   Gateway? gateway;
 
-  Currency({this.id, this.paymentGatewayId, this.name, this.alias, this.currencyCode, this.currencySymbol, this.image, this.minLimit, this.maxLimit, this.percentCharge, this.fixedCharge, this.rate, this.createdAt, this.updatedAt, this.imageLink, this.gateway});
+  Currency(
+      {this.id,
+      this.paymentGatewayId,
+      this.name,
+      this.alias,
+      this.currencyCode,
+      this.currencySymbol,
+      this.image,
+      this.minLimit,
+      this.maxLimit,
+      this.percentCharge,
+      this.fixedCharge,
+      this.rate,
+      this.createdAt,
+      this.updatedAt,
+      this.imageLink,
+      this.gateway});
 
   Currency.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -242,7 +306,8 @@ class Currency {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     imageLink = json['imageLink'];
-    gateway = json['gateway'] != null ? Gateway.fromJson(json['gateway']) : null;
+    gateway =
+        json['gateway'] != null ? Gateway.fromJson(json['gateway']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -279,7 +344,15 @@ class Wallet {
   String? updatedAt;
   WalletCurrency? currency;
 
-  Wallet({this.id, this.userId, this.currencyId, this.balance, this.status, this.createdAt, this.updatedAt, this.currency});
+  Wallet(
+      {this.id,
+      this.userId,
+      this.currencyId,
+      this.balance,
+      this.status,
+      this.createdAt,
+      this.updatedAt,
+      this.currency});
 
   Wallet.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -289,7 +362,9 @@ class Wallet {
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    currency = json['currency'] != null ? WalletCurrency.fromJson(json['currency']) : null;
+    currency = json['currency'] != null
+        ? WalletCurrency.fromJson(json['currency'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -329,106 +404,139 @@ class WalletCurrency {
   bool? receiverCurrency;
   String? currencyImage;
 
-  WalletCurrency({this.id, this.adminId, this.country, this.name, this.code, this.symbol, this.type, this.flag, this.rate, this.sender, this.receiver, this.defaults, this.status, this.createdAt, this.updatedAt, this.both, this.senderCurrency, this.receiverCurrency, this.currencyImage});
+  WalletCurrency(
+      {this.id,
+      this.adminId,
+      this.country,
+      this.name,
+      this.code,
+      this.symbol,
+      this.type,
+      this.flag,
+      this.rate,
+      this.sender,
+      this.receiver,
+      this.defaults,
+      this.status,
+      this.createdAt,
+      this.updatedAt,
+      this.both,
+      this.senderCurrency,
+      this.receiverCurrency,
+      this.currencyImage});
 
   WalletCurrency.fromJson(Map<String, dynamic> json) {
-id = json['id'];
-adminId = json['admin_id'];
-country = json['country'];
-name = json['name'];
-code = json['code'];
-symbol = json['symbol'];
-type = json['type'];
-flag = json['flag'];
-rate = json['rate'];
-sender = json['sender'];
-receiver = json['receiver'];
-defaults = json['default'];
-status = json['status'];
-createdAt = json['created_at'];
-updatedAt = json['updated_at'];
-both = json['both'];
-senderCurrency = json['senderCurrency'];
-receiverCurrency = json['receiverCurrency'];
-currencyImage = json['currencyImage'];
-}
+    id = json['id'];
+    adminId = json['admin_id'];
+    country = json['country'];
+    name = json['name'];
+    code = json['code'];
+    symbol = json['symbol'];
+    type = json['type'];
+    flag = json['flag'];
+    rate = json['rate'];
+    sender = json['sender'];
+    receiver = json['receiver'];
+    defaults = json['default'];
+    status = json['status'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+    both = json['both'];
+    senderCurrency = json['senderCurrency'];
+    receiverCurrency = json['receiverCurrency'];
+    currencyImage = json['currencyImage'];
+  }
 
-Map<String, dynamic> toJson() {
-final Map<String, dynamic> data = <String, dynamic>{};
-data['id'] = id;
-data['admin_id'] = this.adminId;
-data['country'] = this.country;
-data['name'] = name;
-data['code'] = this.code;
-data['symbol'] = this.symbol;
-data['type'] = this.type;
-data['flag'] = this.flag;
-data['rate'] = rate;
-data['sender'] = this.sender;
-data['receiver'] = this.receiver;
-data['default'] = this.defaults;
-data['status'] = this.status;
-data['created_at'] = createdAt;
-data['updated_at'] = updatedAt;
-data['both'] = this.both;
-data['senderCurrency'] = this.senderCurrency;
-data['receiverCurrency'] = this.receiverCurrency;
-data['currencyImage'] = this.currencyImage;
-return data;
-}
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['admin_id'] = this.adminId;
+    data['country'] = this.country;
+    data['name'] = name;
+    data['code'] = this.code;
+    data['symbol'] = this.symbol;
+    data['type'] = this.type;
+    data['flag'] = this.flag;
+    data['rate'] = rate;
+    data['sender'] = this.sender;
+    data['receiver'] = this.receiver;
+    data['default'] = this.defaults;
+    data['status'] = this.status;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['both'] = this.both;
+    data['senderCurrency'] = this.senderCurrency;
+    data['receiverCurrency'] = this.receiverCurrency;
+    data['currencyImage'] = this.currencyImage;
+    return data;
+  }
 }
 
 class Amount {
-String? exchangeRate;
-String? requestedAmount;
-String? senderCurCode;
-String? senderCurRate;
-String? receiverCurCode;
-String? receiverCurRate;
-String? percentCharge;
-String? fixedCharge;
-String? totalCharge;
-String? totalAmount;
-String? willGet;
-String? defaultCurrency;
-int? gatewayPrecision;
-int? walletPrecision;
+  String? exchangeRate;
+  String? requestedAmount;
+  String? senderCurCode;
+  String? senderCurRate;
+  String? receiverCurCode;
+  String? receiverCurRate;
+  String? percentCharge;
+  String? fixedCharge;
+  String? totalCharge;
+  String? totalAmount;
+  String? willGet;
+  String? defaultCurrency;
+  int? gatewayPrecision;
+  int? walletPrecision;
 
-Amount({this.exchangeRate, this.requestedAmount, this.senderCurCode, this.senderCurRate, this.receiverCurCode, this.receiverCurRate, this.percentCharge, this.fixedCharge, this.totalCharge, this.totalAmount, this.willGet, this.defaultCurrency, this.gatewayPrecision, this.walletPrecision});
+  Amount(
+      {this.exchangeRate,
+      this.requestedAmount,
+      this.senderCurCode,
+      this.senderCurRate,
+      this.receiverCurCode,
+      this.receiverCurRate,
+      this.percentCharge,
+      this.fixedCharge,
+      this.totalCharge,
+      this.totalAmount,
+      this.willGet,
+      this.defaultCurrency,
+      this.gatewayPrecision,
+      this.walletPrecision});
 
-Amount.fromJson(Map<String, dynamic> json) {
-exchangeRate = json['exchange_rate'];
-requestedAmount = json['requested_amount'];
-senderCurCode = json['sender_cur_code'];
-senderCurRate = json['sender_cur_rate'];
-receiverCurCode = json['receiver_cur_code'];
-receiverCurRate = json['receiver_cur_rate'];
-percentCharge = json['percent_charge'];
-fixedCharge = json['fixed_charge'];
-totalCharge = json['total_charge'];
-totalAmount = json['total_amount'];
-willGet = json['will_get'];
-defaultCurrency = json['default_currency'];
-gatewayPrecision = json['gateway_precision'];
-walletPrecision = json['wallet_precision'];
-}
+  Amount.fromJson(Map<String, dynamic> json) {
+    exchangeRate = json['exchange_rate'];
+    requestedAmount = json['requested_amount'];
+    senderCurCode = json['sender_cur_code'];
+    senderCurRate = json['sender_cur_rate'];
+    receiverCurCode = json['receiver_cur_code'];
+    receiverCurRate = json['receiver_cur_rate'];
+    percentCharge = json['percent_charge'];
+    fixedCharge = json['fixed_charge'];
+    totalCharge = json['total_charge'];
+    totalAmount = json['total_amount'];
+    willGet = json['will_get'];
+    defaultCurrency = json['default_currency'];
+    gatewayPrecision = json['gateway_precision'];
+    walletPrecision = json['wallet_precision'];
+  }
 
-Map<String, dynamic> toJson() {
-final Map<String, dynamic> data = <String, dynamic>{};
-data['exchange_rate'] = exchangeRate;
-data['requested_amount'] = requestedAmount;
-data['sender_cur_code'] = senderCurCode;
-data['sender_cur_rate'] = senderCurRate;
-data['receiver_cur_code'] = receiverCurCode;
-data['receiver_cur_rate'] = receiverCurRate;
-data['percent_charge'] = percentCharge;
-data['fixed_charge'] = fixedCharge;
-data['total_charge'] = totalCharge;
-data['total_amount'] = totalAmount;
-data['will_get'] = willGet;
-data['default_currency'] = defaultCurrency;
-data['gateway_precision'] = gatewayPrecision;
-data['wallet_precision'] = walletPrecision;
-return data;
-}
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['exchange_rate'] = exchangeRate;
+    data['requested_amount'] = requestedAmount;
+    data['sender_cur_code'] = senderCurCode;
+    data['sender_cur_rate'] = senderCurRate;
+    data['receiver_cur_code'] = receiverCurCode;
+    data['receiver_cur_rate'] = receiverCurRate;
+    data['percent_charge'] = percentCharge;
+    data['fixed_charge'] = fixedCharge;
+    data['total_charge'] = totalCharge;
+    data['total_amount'] = totalAmount;
+    data['will_get'] = willGet;
+    data['default_currency'] = defaultCurrency;
+    data['gateway_precision'] = gatewayPrecision;
+    data['wallet_precision'] = walletPrecision;
+    return data;
+  }
 }

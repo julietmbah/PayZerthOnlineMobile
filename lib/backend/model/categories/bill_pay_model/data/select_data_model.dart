@@ -6,7 +6,7 @@ class SelectDataModel {
 
   SelectDataModel.fromJson(Map<String, dynamic> json) {
     message =
-    json['message'] != null ? Message.fromJson(json['message']) : null;
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     if (json['data'] != null) {
       data = <Bundles>[];
       json['data'].forEach((v) {

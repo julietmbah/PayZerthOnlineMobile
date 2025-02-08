@@ -24,7 +24,7 @@ class CustomTopupDropDown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(
-          () => Container(
+      () => Container(
         height: Dimensions.inputBoxHeight * 0.72,
         decoration: BoxDecoration(
           border: Border.all(

@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
@@ -9,22 +7,21 @@ import 'package:qrpay/backend/services/safehaven/safehaven_servce.dart';
 
 import '../../../routes/routes.dart';
 
-class VirtualAccountController extends GetxController{
-
+class VirtualAccountController extends GetxController {
   final otpController = TextEditingController();
   final regTextController = TextEditingController();
   VirtualAccountModel? virtualAccountModel;
-  InitVAModel?  initVAModel;
+  InitVAModel? initVAModel;
   final isLoading = false.obs;
 
   bool corporate = false;
 
-  void setCop(bool v){
+  void setCop(bool v) {
     corporate = v;
     update();
   }
 
-  Future<VirtualAccountModel?>  getVirtualAccountData() async {
+  Future<VirtualAccountModel?> getVirtualAccountData() async {
     isLoading.value = true;
     update();
     try {
@@ -44,66 +41,54 @@ class VirtualAccountController extends GetxController{
     return null;
   }
 
-
-  Future<VirtualAccountModel?>  createVirtualAccount() async {
+  Future<VirtualAccountModel?> createVirtualAccount() async {
     isLoading.value = true;
     update();
     Map<String, dynamic> payload = {
       "companyRegistrationNumber": regTextController.text ?? '',
-     // "otp": otpController.text,
+      // "otp": otpController.text,
       //"account_type" : type,
     };
     try {
       final value = await SafehavenServices.createVirtualAccountApi(
-        corporate == true ? payload : {}
-      );
+          corporate == true ? payload : {});
 
       if (value != null) {
         isLoading.value = false;
         getVirtualAccountData();
         update();
 
-
         update();
         return virtualAccountModel;
-
       }
     } catch (onError) {
       log.e(onError);
       update();
-
     }
     isLoading.value = false;
     update();
     return null;
   }
 
-
   Future<InitVAModel?> initiateVirtualAccount() async {
     isLoading.value = true;
     update();
-    Map<String, dynamic> payload ={
-      "account_currency" : "NGN",
-
+    Map<String, dynamic> payload = {
+      "account_currency": "NGN",
     };
     try {
-      final value = await SafehavenServices.initiateVirtualAccountApi(
-          payload
-      );
+      final value = await SafehavenServices.initiateVirtualAccountApi(payload);
 
       if (value != null) {
         initVAModel = value;
         isLoading.value = false;
-        Get.toNamed(
-            Routes.vaKycScreen);
+        Get.toNamed(Routes.vaKycScreen);
         update();
         return initVAModel;
-
       }
     } catch (onError) {
       log.e(onError);
       update();
-
     }
     isLoading.value = false;
     update();

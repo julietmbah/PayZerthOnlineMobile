@@ -32,8 +32,7 @@ import '../../utils/custom_snackbar.dart';
 
 final log = logger(SafehavenServices);
 
-class SafehavenServices{
-
+class SafehavenServices {
   static var client = http.Client();
 
   //virtualAccount
@@ -42,15 +41,14 @@ class SafehavenServices{
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
-        SafehavenApiEndpoint.ngnVirtualAccountUrl,
-        code: 200,
-        showResult: true
-      );
+          SafehavenApiEndpoint.ngnVirtualAccountUrl,
+          code: 200,
+          showResult: true);
       if (mapResponse != null) {
         VirtualAccountModel vcModel = VirtualAccountModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
         print("::::::::::DSF::::${mapResponse}");
-      return vcModel;
+        return vcModel;
       }
     } catch (e) {
       log.e('🐞🐞🐞 err from VirtualAccount api service ==> $e 🐞🐞🐞');
@@ -60,15 +58,13 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<InitVAModel?> initiateVirtualAccountApi( Map<String, dynamic> body) async {
+  static Future<InitVAModel?> initiateVirtualAccountApi(
+      Map<String, dynamic> body) async {
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-        SafehavenApiEndpoint.initiateNgnVirtualAccount,
-        body,
-        code: 200,
-        showResult: true
-      );
+          SafehavenApiEndpoint.initiateNgnVirtualAccount, body,
+          code: 200, showResult: true);
       if (mapResponse != null) {
         InitVAModel vcModel = InitVAModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
@@ -83,15 +79,13 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<VirtualAccountModel?> createVirtualAccountApi( Map<String, dynamic> body) async {
+  static Future<VirtualAccountModel?> createVirtualAccountApi(
+      Map<String, dynamic> body) async {
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-        SafehavenApiEndpoint.createNgnVirtualAccountUrl,
-        body,
-        code: 200,
-        showResult: true
-      );
+          SafehavenApiEndpoint.createNgnVirtualAccountUrl, body,
+          code: 200, showResult: true);
       if (mapResponse != null) {
         VirtualAccountModel vcModel = VirtualAccountModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
@@ -131,12 +125,11 @@ class SafehavenServices{
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = SafehavenApiEndpoint.billPayBillerURL;
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
-        billPayInfoURL,
-        showResult: false
-      );
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .get(billPayInfoURL, showResult: false);
       if (mapResponse != null) {
-        NgnBillPayInfoModel modelData = NgnBillPayInfoModel.fromJson(mapResponse);
+        NgnBillPayInfoModel modelData =
+            NgnBillPayInfoModel.fromJson(mapResponse);
         print("::::::::::DSF::::${mapResponse}");
         return modelData;
       }
@@ -149,16 +142,13 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<SelectDataModel?> ngnSelectDataAPi( Map<String, dynamic> body ) async {
+  static Future<SelectDataModel?> ngnSelectDataAPi(
+      Map<String, dynamic> body) async {
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = SafehavenApiEndpoint.billPayDataSelectURL;
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-          billPayInfoURL,
-          body,
-          code: 200,
-          showResult: true
-      );
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .post(billPayInfoURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         SelectDataModel modelData = SelectDataModel.fromJson(mapResponse);
         print("::::::::::DSF::::${mapResponse}");
@@ -173,16 +163,13 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<CommonSuccessModel?> ngnTVPayAPi(Map<String, dynamic> body) async {
+  static Future<CommonSuccessModel?> ngnTVPayAPi(
+      Map<String, dynamic> body) async {
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = SafehavenApiEndpoint.billPayTVURL;
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-          billPayInfoURL,
-          body,
-          code: 200,
-          showResult: true
-      );
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .post(billPayInfoURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         print("::::::::::DSF::::${mapResponse}");
@@ -197,16 +184,13 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<VerifiedTvModel?> ngnVerifyTVAPi( Map<String, dynamic> body ) async {
+  static Future<VerifiedTvModel?> ngnVerifyTVAPi(
+      Map<String, dynamic> body) async {
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = SafehavenApiEndpoint.billPayTVVerifyURL;
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-          billPayInfoURL,
-          body,
-          code: 200,
-          showResult: false
-      );
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .post(billPayInfoURL, body, code: 200, showResult: false);
       if (mapResponse != null) {
         VerifiedTvModel modelData = VerifiedTvModel.fromJson(mapResponse);
         print("::::::::::DSF::::${mapResponse}");
@@ -221,16 +205,13 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<SelectTvModel?> ngnSelectTvAPi( Map<String, dynamic> body ) async {
+  static Future<SelectTvModel?> ngnSelectTvAPi(
+      Map<String, dynamic> body) async {
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = SafehavenApiEndpoint.billPayTvSelectURL;
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-          billPayInfoURL,
-          body,
-          code: 200,
-          showResult: true
-      );
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .post(billPayInfoURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         SelectTvModel modelData = SelectTvModel.fromJson(mapResponse);
         print("::::::::::DSF::::${mapResponse}");
@@ -245,18 +226,15 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<DataSuccessModel?> ngnDataPayAPi( Map<String, dynamic> body ) async {
+  static Future<DataSuccessModel?> ngnDataPayAPi(
+      Map<String, dynamic> body) async {
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = SafehavenApiEndpoint.billPayDataURL;
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-          billPayInfoURL,
-          body,
-          code: 200,
-          showResult: false
-      );
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .post(billPayInfoURL, body, code: 200, showResult: false);
       if (mapResponse != null) {
-        DataSuccessModel modelData =  DataSuccessModel.fromJson(mapResponse);
+        DataSuccessModel modelData = DataSuccessModel.fromJson(mapResponse);
         print("::::::::::DSF::::${mapResponse}");
         return modelData;
       }
@@ -273,10 +251,8 @@ class SafehavenServices{
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = SafehavenApiEndpoint.billAllDataInfoURL;
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
-          billPayInfoURL,
-          showResult: false
-      );
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .get(billPayInfoURL, showResult: false);
       if (mapResponse != null) {
         DataInfoModel modelData = DataInfoModel.fromJson(mapResponse);
         print("::::::::::DSF::::${mapResponse}");
@@ -295,10 +271,8 @@ class SafehavenServices{
     Map<String, dynamic>? mapResponse;
     try {
       final billPayInfoURL = SafehavenApiEndpoint.billPayTVInfoURL;
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
-          billPayInfoURL,
-          showResult: false
-      );
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .get(billPayInfoURL, showResult: false);
       if (mapResponse != null) {
         TVInfoModel modelData = TVInfoModel.fromJson(mapResponse);
         print("::::::::::DSF::::${mapResponse}");
@@ -313,12 +287,14 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<VerifyMeterModel?> ngnVerifyMeterApi({required Map<String, dynamic> body}) async {
+  static Future<VerifyMeterModel?> ngnVerifyMeterApi(
+      {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.billPayVerifyMeterURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .post(SafehavenApiEndpoint.billPayVerifyMeterURL, body, code: 200);
       if (mapResponse != null) {
-        VerifyMeterModel modelData =  VerifyMeterModel.fromJson(mapResponse);
+        VerifyMeterModel modelData = VerifyMeterModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
         return modelData;
       }
@@ -330,12 +306,13 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<BillResponseModel?> ngnBillPayApi({required Map<String, dynamic> body}) async {
+  static Future<BillResponseModel?> ngnBillPayApi(
+      {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-          SafehavenApiEndpoint.billPayElectricURL, body, code: 200, showResult: false
-      );
+          SafehavenApiEndpoint.billPayElectricURL, body,
+          code: 200, showResult: false);
       if (mapResponse != null) {
         BillResponseModel modelData = BillResponseModel.fromJson(mapResponse);
 
@@ -352,7 +329,8 @@ class SafehavenServices{
   static Future<TopupNgnInfoModel?> ngnTopupInfoApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(SafehavenApiEndpoint.topupInfoURL, code: 200, showResult: false);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .get(SafehavenApiEndpoint.topupInfoURL, code: 200, showResult: false);
       if (mapResponse != null) {
         TopupNgnInfoModel modelData = TopupNgnInfoModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -366,10 +344,12 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<CommonSuccessModel?> ngnTopupConfirmedApi({required Map<String, dynamic> body}) async {
+  static Future<CommonSuccessModel?> ngnTopupConfirmedApi(
+      {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.topupConfirmedURL, body, code: 200);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true)
+          .post(SafehavenApiEndpoint.topupConfirmedURL, body, code: 200);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(modelData.message.success.first.toString());
@@ -383,12 +363,16 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<SafeHavenDataModel?> depostInsertSafeHavenApi({required Map<String, dynamic> body}) async {
+  static Future<SafeHavenDataModel?> depostInsertSafeHavenApi(
+      {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(SafehavenApiEndpoint.addMoneyInsertURL, body, code: 200, showResult: true);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
+          SafehavenApiEndpoint.addMoneyInsertURL, body,
+          code: 200, showResult: true);
       if (mapResponse != null) {
-        SafeHavenDataModel sendMoneySafehavenInsertModel = SafeHavenDataModel.fromJson(mapResponse);
+        SafeHavenDataModel sendMoneySafehavenInsertModel =
+            SafeHavenDataModel.fromJson(mapResponse);
         // CustomSnackBar.success(
         //     sendMoneyFlutterWaveInsertModel.message.success.first.toString());
         return sendMoneySafehavenInsertModel;
@@ -404,7 +388,10 @@ class SafehavenServices{
   static Future<BankListModel?> getBansSafeHavenApi() async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(SafehavenApiEndpoint.sendMoneyBansURL, code: 200, showResult: true);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).get(
+          SafehavenApiEndpoint.sendMoneyBansURL,
+          code: 200,
+          showResult: true);
       if (mapResponse != null) {
         BankListModel bankListModel = BankListModel.fromJson(mapResponse);
         // CustomSnackBar.success(
@@ -419,12 +406,16 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<ValidatedBankUserModel?> confrmAccountSafeHavenApi({required Map<String, dynamic> body}) async {
+  static Future<ValidatedBankUserModel?> confrmAccountSafeHavenApi(
+      {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.sendMoneyeConfirmAccountURL, body, code: 200, showResult: true);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+          SafehavenApiEndpoint.sendMoneyeConfirmAccountURL, body,
+          code: 200, showResult: true);
       if (mapResponse != null) {
-        ValidatedBankUserModel validatedBankUserModel = ValidatedBankUserModel.fromJson(mapResponse);
+        ValidatedBankUserModel validatedBankUserModel =
+            ValidatedBankUserModel.fromJson(mapResponse);
         // CustomSnackBar.success(
         //     sendMoneyFlutterWaveInsertModel.message.success.first.toString());
         return validatedBankUserModel;
@@ -437,12 +428,16 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<CommonSuccessModel?> sendMoneySafeHavenApi({required Map<String, dynamic> body}) async {
+  static Future<CommonSuccessModel?> sendMoneySafeHavenApi(
+      {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.sendMoneyURL, body, code: 200, showResult: true);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+          SafehavenApiEndpoint.sendMoneyURL, body,
+          code: 200, showResult: true);
       if (mapResponse != null) {
-        CommonSuccessModel sendMoneyCommonSuccessModel = CommonSuccessModel.fromJson(mapResponse);
+        CommonSuccessModel sendMoneyCommonSuccessModel =
+            CommonSuccessModel.fromJson(mapResponse);
         // CustomSnackBar.success(
         //     sendMoneyFlutterWaveInsertModel.message.success.first.toString());
         return sendMoneyCommonSuccessModel;
@@ -455,12 +450,16 @@ class SafehavenServices{
     return null;
   }
 
-  static Future<WithdrawFlutterWaveInsertModel?> withdrawSafeHavenApi({required Map<String, dynamic> body}) async {
+  static Future<WithdrawFlutterWaveInsertModel?> withdrawSafeHavenApi(
+      {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(SafehavenApiEndpoint.withdrawURL, body, code: 200, showResult: true);
+      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+          SafehavenApiEndpoint.withdrawURL, body,
+          code: 200, showResult: true);
       if (mapResponse != null) {
-        WithdrawFlutterWaveInsertModel sendMoneyManualInsertModel = WithdrawFlutterWaveInsertModel.fromJson(mapResponse);
+        WithdrawFlutterWaveInsertModel sendMoneyManualInsertModel =
+            WithdrawFlutterWaveInsertModel.fromJson(mapResponse);
         // // CustomSnackBar.success(
         //     sendMoneyManualInsertModel.message.success.first.toString());
         return sendMoneyManualInsertModel;
@@ -472,5 +471,4 @@ class SafehavenServices{
     }
     return null;
   }
-
 }

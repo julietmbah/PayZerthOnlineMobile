@@ -19,9 +19,8 @@ class PdfReceiptService {
   Future<Uint8List> downloadEleReceipt(BillResponseModel details) async {
     final pdf = pw.Document();
 
-    final logo = (await rootBundle.load('assets/logo/logo.png'))
-        .buffer
-        .asUint8List();
+    final logo =
+        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -36,9 +35,7 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(logo: logo,
-                  date: '',
-                  time: ''),
+              headerItem(logo: logo, date: '', time: ''),
               pw.SizedBox(height: 24),
               pw.Padding(
                 padding: const pw.EdgeInsets.symmetric(
@@ -52,12 +49,10 @@ class PdfReceiptService {
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           color: PdfColors.black,
-                          fontSize: 20
-                      ),
+                          fontSize: 20),
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
-
                     pw.SizedBox(height: 24),
                     detailItem(
                       title: 'Bill Payment',
@@ -87,9 +82,7 @@ class PdfReceiptService {
                       title: 'Transaction ID',
                       text: "${details.data.billData?.metaData?.orderId}",
                     ),
-
                     pw.SizedBox(height: 40.h),
-
                   ],
                 ),
               ),
@@ -104,9 +97,8 @@ class PdfReceiptService {
   Future<Uint8List> downloadTvReceipt(BillResponseModel details) async {
     final pdf = pw.Document();
 
-    final logo = (await rootBundle.load('assets/logo/logo.png'))
-        .buffer
-        .asUint8List();
+    final logo =
+        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -121,9 +113,7 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(logo: logo,
-                  date: '',
-                  time: ''),
+              headerItem(logo: logo, date: '', time: ''),
               pw.SizedBox(height: 24),
               pw.Padding(
                 padding: const pw.EdgeInsets.symmetric(
@@ -137,12 +127,10 @@ class PdfReceiptService {
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           color: PdfColors.black,
-                          fontSize: 20
-                      ),
+                          fontSize: 20),
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
-
                     pw.SizedBox(height: 24),
                     detailItem(
                       title: 'Bill Payment',
@@ -172,9 +160,7 @@ class PdfReceiptService {
                       title: 'Transaction ID',
                       text: "${details.data.billData?.metaData?.orderId}",
                     ),
-
                     pw.SizedBox(height: 40.h),
-
                   ],
                 ),
               ),
@@ -189,9 +175,8 @@ class PdfReceiptService {
   Future<Uint8List> downloadDataReceipt(DataSuccessModel details) async {
     final pdf = pw.Document();
 
-    final logo = (await rootBundle.load('assets/logo/logo.png'))
-        .buffer
-        .asUint8List();
+    final logo =
+        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -206,9 +191,7 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(logo: logo,
-                  date: '',
-                  time: ''),
+              headerItem(logo: logo, date: '', time: ''),
               pw.SizedBox(height: 24),
               pw.Padding(
                 padding: const pw.EdgeInsets.symmetric(
@@ -222,12 +205,10 @@ class PdfReceiptService {
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           color: PdfColors.black,
-                          fontSize: 20
-                      ),
+                          fontSize: 20),
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
-
                     pw.SizedBox(height: 24),
                     detailItem(
                       title: 'Bill Payment',
@@ -239,7 +220,6 @@ class PdfReceiptService {
                       text: "${details.data?.data?.id}",
                     ),
                     pw.SizedBox(height: 16.h),
-
                     detailItem(
                       title: 'Phone Number',
                       text: "${details.data?.data?.receiver}",
@@ -253,9 +233,7 @@ class PdfReceiptService {
                       title: 'Transaction ID',
                       text: "${details.data?.data?.reference}",
                     ),
-
                     pw.SizedBox(height: 40.h),
-
                   ],
                 ),
               ),
@@ -267,12 +245,12 @@ class PdfReceiptService {
     return pdf.save();
   }
 
-  Future<Uint8List> downloadTopupReceipt(CommonSuccessModel details, String amount,String number) async {
+  Future<Uint8List> downloadTopupReceipt(
+      CommonSuccessModel details, String amount, String number) async {
     final pdf = pw.Document();
 
-    final logo = (await rootBundle.load('assets/logo/logo.png'))
-        .buffer
-        .asUint8List();
+    final logo =
+        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -287,9 +265,7 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(logo: logo,
-                  date: '',
-                  time: ''),
+              headerItem(logo: logo, date: '', time: ''),
               pw.SizedBox(height: 24),
               pw.Padding(
                 padding: const pw.EdgeInsets.symmetric(
@@ -303,13 +279,10 @@ class PdfReceiptService {
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           color: PdfColors.black,
-                          fontSize: 20
-                      ),
+                          fontSize: 20),
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
-
-
                     detailItem(
                       title: 'Bill Payment:',
                       text: "Airtime",
@@ -320,13 +293,10 @@ class PdfReceiptService {
                       text: number,
                     ),
                     pw.SizedBox(height: 16.h),
-
                     statusItem(
                       text: details.message.success.first,
                     ),
-
                     pw.SizedBox(height: 40.h),
-
                   ],
                 ),
               ),
@@ -338,12 +308,18 @@ class PdfReceiptService {
     return pdf.save();
   }
 
-  Future<Uint8List> downloadTransferReceipt(CommonSuccessModel details, String number, String amount, String ban, String remar, String recever,  ) async {
+  Future<Uint8List> downloadTransferReceipt(
+    CommonSuccessModel details,
+    String number,
+    String amount,
+    String ban,
+    String remar,
+    String recever,
+  ) async {
     final pdf = pw.Document();
 
-    final logo = (await rootBundle.load('assets/logo/logo.png'))
-        .buffer
-        .asUint8List();
+    final logo =
+        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -358,9 +334,7 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(logo: logo,
-                  date: '',
-                  time: ''),
+              headerItem(logo: logo, date: '', time: ''),
               pw.SizedBox(height: 24),
               pw.Padding(
                 padding: const pw.EdgeInsets.symmetric(
@@ -374,12 +348,10 @@ class PdfReceiptService {
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           color: PdfColors.black,
-                          fontSize: 20
-                      ),
+                          fontSize: 20),
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
-
                     pw.SizedBox(height: 24),
                     /*  detailItem(
                       title: 'Receipt Number:',
@@ -395,7 +367,6 @@ class PdfReceiptService {
                       title: 'Beneficiary:',
                       text: recever,
                     ),
-
                     pw.SizedBox(height: 16.h),
                     detailItem(
                       title: 'Account Number:',
@@ -416,7 +387,6 @@ class PdfReceiptService {
                       text: remar,
                     ),
                     pw.SizedBox(height: 40.h),
-
                   ],
                 ),
               ),
@@ -428,12 +398,16 @@ class PdfReceiptService {
     return pdf.save();
   }
 
-  Future<Uint8List> downloadSendReceipt(CommonSuccessModel details, String amount, String remar, String recever,  ) async {
+  Future<Uint8List> downloadSendReceipt(
+    CommonSuccessModel details,
+    String amount,
+    String remar,
+    String recever,
+  ) async {
     final pdf = pw.Document();
 
-    final logo = (await rootBundle.load('assets/logo/logo.png'))
-        .buffer
-        .asUint8List();
+    final logo =
+        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -448,9 +422,7 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(logo: logo,
-                  date: '',
-                  time: ''),
+              headerItem(logo: logo, date: '', time: ''),
               pw.SizedBox(height: 24),
               pw.Padding(
                 padding: const pw.EdgeInsets.symmetric(
@@ -464,18 +436,15 @@ class PdfReceiptService {
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           color: PdfColors.black,
-                          fontSize: 20
-                      ),
+                          fontSize: 20),
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
-
                     pw.SizedBox(height: 16.h),
                     detailItem(
                       title: 'Beneficiary:',
                       text: recever,
                     ),
-
                     pw.SizedBox(height: 16.h),
                     statusItem(
                       text: details.message.success.first,
@@ -486,7 +455,6 @@ class PdfReceiptService {
                       text: remar,
                     ),
                     pw.SizedBox(height: 40.h),
-
                   ],
                 ),
               ),
@@ -501,9 +469,8 @@ class PdfReceiptService {
   Future<Uint8List> downloadDepostReceipt(BillResponseModel details) async {
     final pdf = pw.Document();
 
-    final logo = (await rootBundle.load('assets/logo/logo.png'))
-        .buffer
-        .asUint8List();
+    final logo =
+        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -518,9 +485,7 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(logo: logo,
-                  date: '2025-01-15',
-                  time: '18:20 pm'),
+              headerItem(logo: logo, date: '2025-01-15', time: '18:20 pm'),
               pw.SizedBox(height: 24),
               pw.Padding(
                 padding: const pw.EdgeInsets.symmetric(
@@ -538,7 +503,6 @@ class PdfReceiptService {
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
-
                     pw.SizedBox(height: 24),
                     detailItem(
                       title: 'Bill Payment',
@@ -567,9 +531,7 @@ class PdfReceiptService {
                       title: 'Transaction ID',
                       text: "${details.data.billData?.metaData?.orderId}",
                     ),
-
                     pw.SizedBox(height: 40.h),
-
                   ],
                 ),
               ),
@@ -581,12 +543,18 @@ class PdfReceiptService {
     return pdf.save();
   }
 
-  Future<Uint8List> downloadTransReceipt(String status, String amount, String title, String transac, DateTime date, DateTime tme,  ) async {
+  Future<Uint8List> downloadTransReceipt(
+    String status,
+    String amount,
+    String title,
+    String transac,
+    DateTime date,
+    DateTime tme,
+  ) async {
     final pdf = pw.Document();
 
-    final logo = (await rootBundle.load('assets/logo/logo.png'))
-        .buffer
-        .asUint8List();
+    final logo =
+        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -601,7 +569,8 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(logo: logo,
+              headerItem(
+                  logo: logo,
                   date: DateFormat('yyyy-MM-dd').format(date),
                   time: DateFormat('hh:mm a').format(tme)),
               pw.SizedBox(height: 24),
@@ -617,12 +586,10 @@ class PdfReceiptService {
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           color: PdfColors.black,
-                          fontSize: 20
-                      ),
+                          fontSize: 20),
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
-
                     pw.SizedBox(height: 24),
                     detailItem(
                       title: 'Receipt Number',
@@ -637,9 +604,7 @@ class PdfReceiptService {
                     statusItem(
                       text: status,
                     ),
-
                     pw.SizedBox(height: 40.h),
-
                   ],
                 ),
               ),
@@ -661,7 +626,6 @@ class PdfReceiptService {
   }
 
   pw.Padding headerItem({
-
     required Uint8List logo,
     required String date,
     required String time,
@@ -693,12 +657,12 @@ class PdfReceiptService {
               ),
               pw.Text(
                 "$date"
-                    " $time",
+                " $time",
                 style: pw.TextStyle(
                   //font: font,
                   fontWeight: pw.FontWeight.normal,
                   fontSize: 14,
-                  color:PdfColors.black,
+                  color: PdfColors.black,
                 ),
               ),
             ],
@@ -717,8 +681,8 @@ class PdfReceiptService {
       decoration: const pw.BoxDecoration(
         border: pw.Border(
             bottom: pw.BorderSide(
-              color: PdfColor.fromInt(0xffEBEBF0),
-            )),
+          color: PdfColor.fromInt(0xffEBEBF0),
+        )),
       ),
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -732,7 +696,7 @@ class PdfReceiptService {
                   font: pw.Font.courier(),
                   fontSize: 14,
                   fontWeight: pw.FontWeight.normal,
-                  color:  PdfColors.black,
+                  color: PdfColors.black,
                 ),
                 textAlign: pw.TextAlign.left,
               ),
@@ -766,8 +730,8 @@ class PdfReceiptService {
         decoration: const pw.BoxDecoration(
           border: pw.Border(
               bottom: pw.BorderSide(
-                color: PdfColor.fromInt(0xffEBEBF0),
-              )),
+            color: PdfColor.fromInt(0xffEBEBF0),
+          )),
         ),
         child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -794,19 +758,16 @@ class PdfReceiptService {
                         fontSize: 14,
                         fontWeight: FontWeight.normal,
                         font: pw.Font.courier(),
-                        color: text.contains('fail') ? PdfColors.red200 : PdfColors.green200,
+                        color: text.contains('fail')
+                            ? PdfColors.red200
+                            : PdfColors.green200,
                       ),
                       textAlign: TextAlign.left,
                     ),
                   )
                 ],
               ),
-              pw.SizedBox(
-                  height: 10
-              )
-            ]
-        )
-
-    );
+              pw.SizedBox(height: 10)
+            ]));
   }
 }

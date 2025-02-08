@@ -59,7 +59,8 @@ class RequestMoneyController extends GetxController
       // Get wallet information
       selectMainWallet.value =
           walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

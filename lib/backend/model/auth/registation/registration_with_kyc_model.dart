@@ -4,9 +4,11 @@
 
 import 'dart:convert';
 
-RegistrationWithKycModel registrationWithKycModelFromJson(String str) => RegistrationWithKycModel.fromJson(json.decode(str));
+RegistrationWithKycModel registrationWithKycModelFromJson(String str) =>
+    RegistrationWithKycModel.fromJson(json.decode(str));
 
-String registrationWithKycModelToJson(RegistrationWithKycModel data) => json.encode(data.toJson());
+String registrationWithKycModelToJson(RegistrationWithKycModel data) =>
+    json.encode(data.toJson());
 
 class RegistrationWithKycModel {
   Message message;
@@ -17,15 +19,16 @@ class RegistrationWithKycModel {
     required this.data,
   });
 
-  factory RegistrationWithKycModel.fromJson(Map<String, dynamic> json) => RegistrationWithKycModel(
-    message: Message.fromJson(json["message"]),
-    data: Data.fromJson(json["data"]),
-  );
+  factory RegistrationWithKycModel.fromJson(Map<String, dynamic> json) =>
+      RegistrationWithKycModel(
+        message: Message.fromJson(json["message"]),
+        data: Data.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": message.toJson(),
-    "data": data.toJson(),
-  };
+        "message": message.toJson(),
+        "data": data.toJson(),
+      };
 }
 
 class Data {
@@ -38,14 +41,14 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    token: json["token"],
-    // user: User.fromJson(json["user"]),
-  );
+        token: json["token"],
+        // user: User.fromJson(json["user"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "token": token,
-    // "user": user.toJson(),
-  };
+        "token": token,
+        // "user": user.toJson(),
+      };
 }
 
 // class User {
@@ -200,10 +203,10 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    success: List<String>.from(json["success"].map((x) => x)),
-  );
+        success: List<String>.from(json["success"].map((x) => x)),
+      );
 
   Map<String, dynamic> toJson() => {
-    "success": List<dynamic>.from(success.map((x) => x)),
-  };
+        "success": List<dynamic>.from(success.map((x) => x)),
+      };
 }

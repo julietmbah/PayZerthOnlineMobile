@@ -11,8 +11,8 @@ class MyGiftCardModel {
   final Data? data;
 
   MyGiftCardModel({
-   this.message,
-  this.data,
+    this.message,
+    this.data,
   });
 
   factory MyGiftCardModel.fromJson(Map<String, dynamic> json) =>

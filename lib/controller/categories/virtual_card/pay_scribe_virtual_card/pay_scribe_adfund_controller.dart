@@ -23,7 +23,20 @@ class PayScribeAddFundController extends GetxController {
   }
 
   RxString selectItem = ''.obs;
-  List<String> keyboardItemList = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '<'];
+  List<String> keyboardItemList = [
+    '1',
+    '2',
+    '3',
+    '4',
+    '5',
+    '6',
+    '7',
+    '8',
+    '9',
+    '.',
+    '0',
+    '<'
+  ];
   List currencyList = ['USD', 'BDT'];
   List gatewayList = ['Paypal', 'Stripe'];
 
@@ -98,7 +111,8 @@ class PayScribeAddFundController extends GetxController {
       'brand': virtualCardController.selectBrand.value?.value,
       'card_amount': virtualCardController.fundAmountController.text,
       'currency': virtualCardController.selectedSupportedCurrency.value!.code,
-      'from_currency': virtualCardController.selectMainWallet.value!.currency.code
+      'from_currency':
+          virtualCardController.selectMainWallet.value!.currency.code
     };
 
     update();

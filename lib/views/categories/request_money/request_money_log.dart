@@ -31,8 +31,9 @@ class RequestMoneyLogScreen extends StatelessWidget {
                         height: Dimensions.heightSize * 1.5,
                       ),
                       Flexible(
-                        child: controller.requestMoneyInfoModel.data
-                                ?.transactions == []
+                        child: controller
+                                    .requestMoneyInfoModel.data?.transactions ==
+                                []
                             ? RefreshIndicator(
                                 color: CustomColor.primaryLightColor,
                                 onRefresh: () async {
@@ -46,12 +47,13 @@ class RequestMoneyLogScreen extends StatelessWidget {
                                   separatorBuilder: (_, index) =>
                                       verticalSpace(4),
                                   itemCount: controller.requestMoneyInfoModel
-                                      .data?.transactions.length ?? 0,
+                                          .data?.transactions.length ??
+                                      0,
                                   itemBuilder: (_, i) {
                                     return _mainListWidget(
                                       i,
-                                      controller.requestMoneyInfoModel.data
-                                          !.transactions,
+                                      controller.requestMoneyInfoModel.data!
+                                          .transactions,
                                       context,
                                     );
                                   },

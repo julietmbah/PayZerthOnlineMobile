@@ -7,7 +7,11 @@ import '../text_labels/title_heading3_widget.dart';
 
 class TileWidget extends StatelessWidget {
   const TileWidget(
-      {super.key, required this.icon, required this.text, required this.iconColor, required this.textColor});
+      {super.key,
+      required this.icon,
+      required this.text,
+      required this.iconColor,
+      required this.textColor});
 
   final String icon, text;
   final Color iconColor, textColor;

@@ -51,7 +51,7 @@ class SendMoneyPreviewScreen extends StatelessWidget {
         : LocalStorages.getCryptoPrecision();
     return previewAmount(
         amount:
-        '${double.parse(controller.senderAmountController.text).toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}');
+            '${double.parse(controller.senderAmountController.text).toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}');
   }
 
   _amountInformationWidget(BuildContext context) {
@@ -74,23 +74,23 @@ class SendMoneyPreviewScreen extends StatelessWidget {
           _rowWidget(
             title: Strings.exchangeRate,
             subTitle:
-            "1 ${senderCurrency.code} = ${(receiverCurrency.rate / senderCurrency.rate).toStringAsFixed(precision)} ${receiverCurrency.code}",
+                "1 ${senderCurrency.code} = ${(receiverCurrency.rate / senderCurrency.rate).toStringAsFixed(precision)} ${receiverCurrency.code}",
           ),
         ],
       ),
       information: Strings.amountInformation,
       enterAmount: Strings.enterAmount,
       enterAmountRow:
-      '${double.parse(controller.senderAmountController.text).toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
+          '${double.parse(controller.senderAmountController.text).toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
       fee: Strings.transferFee,
       feeRow:
-      '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
+          '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
       received: Strings.recipientReceived,
       receivedRow:
-      '${double.parse(controller.receiverAmountController.text).toStringAsFixed(precision)} ${controller.selectReceiverWallet.value!.currency.code}',
+          '${double.parse(controller.receiverAmountController.text).toStringAsFixed(precision)} ${controller.selectReceiverWallet.value!.currency.code}',
       total: Strings.totalPayable,
       totalRow:
-      '${(double.parse(controller.senderAmountController.text.isNotEmpty ? controller.senderAmountController.text : '0.0') + controller.totalFee.value).toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
+          '${(double.parse(controller.senderAmountController.text.isNotEmpty ? controller.senderAmountController.text : '0.0') + controller.totalFee.value).toStringAsFixed(precision)} ${controller.selectSenderWallet.value!.currency.code}',
     );
   }
 
@@ -100,34 +100,35 @@ class SendMoneyPreviewScreen extends StatelessWidget {
         top: Dimensions.marginSizeVertical * 2,
       ),
       child: Obx(
-            () => controller.isSendMoneyLoading
+        () => controller.isSendMoneyLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-          title: Strings.confirm,
-          onPressed: () {
-            controller.sendMoneyProcess(context).then(
-                  (value) => StatusScreen.show(
-                context: context,
-                subTitle: Strings.yourmoneySenSuccess,
+                title: Strings.confirm,
                 onPressed: () {
-                  Get.offAllNamed(Routes.bottomNavBarScreen);
-                },
-                    showrecept: true,
-                    download: () async {
-                      final receipt = await receiptService
-                          .downloadSendReceipt(
-                        controller.sendMoneyModel,
-                        controller.senderAmountController.text,
-                        controller.remarkController.text,
-                        controller.copyInputController.text,
+                  controller.sendMoneyProcess(context).then(
+                        (value) => StatusScreen.show(
+                          context: context,
+                          subTitle: Strings.yourmoneySenSuccess,
+                          onPressed: () {
+                            Get.offAllNamed(Routes.bottomNavBarScreen);
+                          },
+                          showrecept: true,
+                          download: () async {
+                            final receipt =
+                                await receiptService.downloadSendReceipt(
+                              controller.sendMoneyModel,
+                              controller.senderAmountController.text,
+                              controller.remarkController.text,
+                              controller.copyInputController.text,
+                            );
+                            receiptService.saveReceipt(
+                                'ZerthPay_${(Random().nextDouble() / 35).toStringAsFixed(7)}',
+                                receipt);
+                          },
+                        ),
                       );
-                      receiptService.saveReceipt(
-                          'ZerthPay_${(Random().nextDouble()/35).toStringAsFixed(7)}', receipt);
-                    },
+                },
               ),
-            );
-          },
-        ),
       ),
     );
   }
@@ -143,16 +144,16 @@ class SendMoneyPreviewScreen extends StatelessWidget {
               color: Get.isDarkMode
                   ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
                   : CustomColor.primaryLightColor.withOpacity(
-                0.4,
-              ),
+                      0.4,
+                    ),
             ),
             TitleHeading5Widget(
               text: subTitle,
               color: Get.isDarkMode
                   ? CustomColor.primaryDarkTextColor.withOpacity(0.6)
                   : CustomColor.primaryLightColor.withOpacity(
-                0.6,
-              ),
+                      0.6,
+                    ),
               fontWeight: FontWeight.w600,
             ),
           ],

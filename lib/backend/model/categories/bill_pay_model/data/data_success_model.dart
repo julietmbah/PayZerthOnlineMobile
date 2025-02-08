@@ -6,7 +6,7 @@ class DataSuccessModel {
 
   DataSuccessModel.fromJson(Map<String, dynamic> json) {
     message =
-    json['message'] != null ? Message.fromJson(json['message']) : null;
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
@@ -62,7 +62,7 @@ class Data {
   }
 }
 
-class Detals{
+class Detals {
   String? clientId;
   String? serviceCategoryId;
   String? reference;
@@ -73,12 +73,12 @@ class Detals{
 
   Detals(
       {this.clientId,
-        this.serviceCategoryId,
-        this.reference,
-        this.status,
-        this.amount,
-        this.id,
-        this.receiver});
+      this.serviceCategoryId,
+      this.reference,
+      this.status,
+      this.amount,
+      this.id,
+      this.receiver});
 
   Detals.fromJson(Map<String, dynamic> json) {
     clientId = json['clientId'];
@@ -87,9 +87,8 @@ class Detals{
     status = json['status'];
     amount = json['amount'];
     id = json['id'];
-    receiver = json['receiver'] != null
-        ? Receiver.fromJson(json['receiver'])
-        : null;
+    receiver =
+        json['receiver'] != null ? Receiver.fromJson(json['receiver']) : null;
   }
 
   Map<String, dynamic> toJson() {

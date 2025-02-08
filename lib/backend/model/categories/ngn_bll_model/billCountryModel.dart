@@ -35,12 +35,12 @@ class Country {
 
   Country(
       {this.id,
-        this.name,
-        this.mobileCode,
-        this.currencyName,
-        this.currencyCode,
-        this.currencySymbol,
-        this.iso2});
+      this.name,
+      this.mobileCode,
+      this.currencyName,
+      this.currencyCode,
+      this.currencySymbol,
+      this.iso2});
 
   Country.fromJson(Map<String, dynamic> json) {
     id = json['id'];

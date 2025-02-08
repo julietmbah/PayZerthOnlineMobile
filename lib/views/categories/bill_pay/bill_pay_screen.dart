@@ -152,7 +152,8 @@ class _BillPayScreenState extends State<BillPayScreen> {
                 )
               : SizedBox(),
           selectedCountry == 'Nigeria' && selectedWallet == null
-              ? NgnBillPayListWidget(selectedCountry: selectedCountry, context: context)
+              ? NgnBillPayListWidget(
+                  selectedCountry: selectedCountry, context: context)
               : SizedBox(),
           verticalSpace(Dimensions.heightSize * 0.5),
           selectedCountry != 'Nigeria'
@@ -170,7 +171,8 @@ class _BillPayScreenState extends State<BillPayScreen> {
           selectedCountry != 'Nigeria'
               ? CustomMainWalletDropDown(
                   itemsList:
-                      walletsController.walletsInfoModel.data?.userWallets ?? <MainUserWallet>[],
+                      walletsController.walletsInfoModel.data?.userWallets ??
+                          <MainUserWallet>[],
                   selectMethod: RxString(selectedWallet?.value?.title ?? " "),
                   onChanged: ((value) async {
                     if (value != null) {
@@ -192,11 +194,9 @@ class _BillPayScreenState extends State<BillPayScreen> {
     );
   }
 
-Visibility NgnBillPayListWidget({
- String? selectedCountry, required BuildContext context
-  }){
-
-  final BillPayController controller = Get.put(BillPayController());
+  Visibility NgnBillPayListWidget(
+      {String? selectedCountry, required BuildContext context}) {
+    final BillPayController controller = Get.put(BillPayController());
 
     return Visibility(
       visible: selectedCountry != null,
@@ -230,8 +230,7 @@ Visibility NgnBillPayListWidget({
               ),
             ),
             //   verticalSpace(Dimensions.heightSize * 0.5),
-            if (controller.billTypeSelected.value == 'TV Subscription') ...
-            [
+            if (controller.billTypeSelected.value == 'TV Subscription') ...[
               CustomTvDropDown(
                 itemsList: controller.tvInfoModel.data!,
                 selectMethod: controller.billMethodselected,
@@ -245,29 +244,34 @@ Visibility NgnBillPayListWidget({
                 }),
               ),
               verticalSpace(Dimensions.heightSize),
-              controller.selectTvData == null ? SizedBox() :   CustomTitleHeadingWidget(
-                text: 'Package',
-                style: CustomStyle.darkHeading4TextStyle.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: Get.isDarkMode
-                      ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
-                      : CustomColor.primaryTextColor,
-                ),
-              ),
+              controller.selectTvData == null
+                  ? SizedBox()
+                  : CustomTitleHeadingWidget(
+                      text: 'Package',
+                      style: CustomStyle.darkHeading4TextStyle.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: Get.isDarkMode
+                            ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
+                            : CustomColor.primaryTextColor,
+                      ),
+                    ),
               verticalSpace(Dimensions.heightSize * 0.5),
-              controller.selectTvData == null ? SizedBox() :  CustomPackageDropDown(
-                itemsList: controller.selectTvData!.data!,
-                selectMethod: controller.billBundleselected,
-                onChanged: ((vd) {
-                  final package = vd;
-                  if (package != null) {
-                    controller.billBundleselected.value = package.bundleCode!;
-                    controller.code.value = package.bundleCode!;
-                    controller.amountController.text = package.amount.toString();
-
-                  }
-                }),
-              ),
+              controller.selectTvData == null
+                  ? SizedBox()
+                  : CustomPackageDropDown(
+                      itemsList: controller.selectTvData!.data!,
+                      selectMethod: controller.billBundleselected,
+                      onChanged: ((vd) {
+                        final package = vd;
+                        if (package != null) {
+                          controller.billBundleselected.value =
+                              package.bundleCode!;
+                          controller.code.value = package.bundleCode!;
+                          controller.amountController.text =
+                              package.amount.toString();
+                        }
+                      }),
+                    ),
               verticalSpace(Dimensions.heightSize),
               PrimaryInputWidget(
                   controller: controller.cardNumberController,
@@ -275,31 +279,29 @@ Visibility NgnBillPayListWidget({
                   label: Strings.cardNumber,
                   keyboardType: TextInputType.number,
                   onFieldSubmitted: (v) {
-                    controller.verfyNgnTVInfo().then((value)
-                    {
+                    controller.verfyNgnTVInfo().then((value) {
                       setState(() {
-                        controller.cardName.value = value?.data?.data?.name ?? '';
-                        controller.cardSucess.value = value?.data?.message ?? 'An error occurred';
+                        controller.cardName.value =
+                            value?.data?.data?.name ?? '';
+                        controller.cardSucess.value =
+                            value?.data?.message ?? 'An error occurred';
                       });
-
-
                     });
-
                   }),
-              Text("${controller.cardName.value}  ${controller.cardSucess.value}"),
-            //  verticalSpace(Dimensions.heightSize),
-              controller.isVerifyLoading  ?
-              Padding(
-                padding: EdgeInsets.only(
-                  top: Dimensions.paddingVerticalSize * 0.35,
-                ),
-                child: CustomSwitchLoading(
-                  color: CustomColor.primaryDarkColor,
-                ),
-              )
-              :
-              SizedBox(),
-            //  verticalSpace(Dimensions.heightSize),
+              Text(
+                  "${controller.cardName.value}  ${controller.cardSucess.value}"),
+              //  verticalSpace(Dimensions.heightSize),
+              controller.isVerifyLoading
+                  ? Padding(
+                      padding: EdgeInsets.only(
+                        top: Dimensions.paddingVerticalSize * 0.35,
+                      ),
+                      child: CustomSwitchLoading(
+                        color: CustomColor.primaryDarkColor,
+                      ),
+                    )
+                  : SizedBox(),
+              //  verticalSpace(Dimensions.heightSize),
               PrimaryTextInputWidget(
                 controller: controller.amountController,
                 hint: Strings.zero00,
@@ -347,8 +349,7 @@ Visibility NgnBillPayListWidget({
                         );
                 },
               ),
-            ]
-            else if (controller.billTypeSelected.value == 'Data') ...[
+            ] else if (controller.billTypeSelected.value == 'Data') ...[
               CustomDataDropDown(
                 itemsList: controller.dataInfoModel.data!.data!,
                 selectMethod: controller.billMethodselected,
@@ -362,29 +363,33 @@ Visibility NgnBillPayListWidget({
                 }),
               ),
               verticalSpace(Dimensions.heightSize),
-              controller.selectDataModel == null ? SizedBox() :  CustomTitleHeadingWidget(
-                text: 'Bundle Plan',
-                style: CustomStyle.darkHeading4TextStyle.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: Get.isDarkMode
-                      ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
-                      : CustomColor.primaryTextColor,
-                ),
-              ),
+              controller.selectDataModel == null
+                  ? SizedBox()
+                  : CustomTitleHeadingWidget(
+                      text: 'Bundle Plan',
+                      style: CustomStyle.darkHeading4TextStyle.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: Get.isDarkMode
+                            ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
+                            : CustomColor.primaryTextColor,
+                      ),
+                    ),
               verticalSpace(Dimensions.heightSize * 0.5),
-              controller.selectDataModel == null ? SizedBox() : CustomBundleDropDown(
-                itemsList: controller.selectDataModel!.data!,
-                selectMethod: controller.billBundleselected,
-                onChanged: ((vd) {
-                  final bundle = vd;
-                  if (bundle != null) {
-                    controller.billBundleselected.value = bundle.bundleCode!;
-                    controller.code.value = bundle.bundleCode!;
-                    controller.amountController.text = bundle.amount!;
-
-                  }
-                }),
-              ),
+              controller.selectDataModel == null
+                  ? SizedBox()
+                  : CustomBundleDropDown(
+                      itemsList: controller.selectDataModel!.data!,
+                      selectMethod: controller.billBundleselected,
+                      onChanged: ((vd) {
+                        final bundle = vd;
+                        if (bundle != null) {
+                          controller.billBundleselected.value =
+                              bundle.bundleCode!;
+                          controller.code.value = bundle.bundleCode!;
+                          controller.amountController.text = bundle.amount!;
+                        }
+                      }),
+                    ),
               verticalSpace(Dimensions.heightSize),
               PrimaryInputWidget(
                 controller: controller.phoneNumberController,
@@ -439,8 +444,7 @@ Visibility NgnBillPayListWidget({
                         );
                 },
               ),
-            ]
-            else if (controller.billTypeSelected.value == 'Electricity') ...[
+            ] else if (controller.billTypeSelected.value == 'Electricity') ...[
               CustomNgnBillDropDown(
                 itemsList: controller.ngnBillPayInfoData!.data!,
                 selectMethod: controller.billMethodselected,
@@ -460,25 +464,25 @@ Visibility NgnBillPayListWidget({
                   label: Strings.meterNumber,
                   onFieldSubmitted: (v) {
                     controller.billNumberController.text = v;
-                    controller.verifyMeterApiProcess(context).then((value)
-    {
-    setState(() {
-      controller.cardName.value = value?.data?.data?.name ?? '';
-      controller.cardSucess.value = value?.data?.message ?? 'An error occurred';
-    });
-
-
-    });
+                    controller.verifyMeterApiProcess(context).then((value) {
+                      setState(() {
+                        controller.cardName.value =
+                            value?.data?.data?.name ?? '';
+                        controller.cardSucess.value =
+                            value?.data?.message ?? 'An error occurred';
+                      });
+                    });
                   }),
-             controller.isVerifyLoading ?
-                Padding(
-                  padding: EdgeInsets.only(
-                    top: Dimensions.paddingVerticalSize * 0.35,
-                  ),
-                  child: CustomSwitchLoading(
-                    color: CustomColor.primaryDarkColor,
-                  ),
-                ): SizedBox(),
+              controller.isVerifyLoading
+                  ? Padding(
+                      padding: EdgeInsets.only(
+                        top: Dimensions.paddingVerticalSize * 0.35,
+                      ),
+                      child: CustomSwitchLoading(
+                        color: CustomColor.primaryDarkColor,
+                      ),
+                    )
+                  : SizedBox(),
               verticalSpace(Dimensions.heightSize),
               PrimaryInputWidget(
                 controller: controller.billNumberController,
@@ -486,7 +490,8 @@ Visibility NgnBillPayListWidget({
                 label: 'Confirmed Meter Number',
                 readOnly: true,
               ),
-    Text("${controller.cardName.value}  ${controller.cardSucess.value}"),
+              Text(
+                  "${controller.cardName.value}  ${controller.cardSucess.value}"),
               verticalSpace(Dimensions.heightSize),
               PrimaryTextInputWidget(
                 controller: controller.amountController,
@@ -563,8 +568,9 @@ Visibility NgnBillPayListWidget({
                                 },
                                 showrecept: true,
                                 download: () async {
-                                  final receipt = await receiptService
-                                      .downloadTvReceipt(controller.billResponseModel);
+                                  final receipt =
+                                      await receiptService.downloadTvReceipt(
+                                          controller.billResponseModel);
                                   receiptService.saveReceipt(
                                       'ZerthPay_${controller.billResponseModel.data.billData?.metaData?.receiptNo}',
                                       receipt);
@@ -583,25 +589,27 @@ Visibility NgnBillPayListWidget({
                                     showrecept: true,
                                     download: () async {
                                       final receipt = await receiptService
-                                          .downloadTvReceipt(controller.billResponseModel);
+                                          .downloadTvReceipt(
+                                              controller.billResponseModel);
                                       receiptService.saveReceipt(
                                           'ZerthPay_${controller.billResponseModel.data.billData?.metaData?.receiptNo}',
                                           receipt);
                                     },
                                   ),
                                 )
-                            :
-                             controller.ngnBillPayApiProcess(
-                               context: context,
-                              amount: controller.amountController.text,
-                                 billNumber: controller.billNumberController.text,
-                               ).then(
-                                  (value) =>
-                            Get.dialog(_bllSuccessDalog(context))
-                    // onPressed: () {
-                    //
-                    //  },
-                    );
+                            : controller
+                                .ngnBillPayApiProcess(
+                                  context: context,
+                                  amount: controller.amountController.text,
+                                  billNumber:
+                                      controller.billNumberController.text,
+                                )
+                                .then((value) =>
+                                        Get.dialog(_bllSuccessDalog(context))
+                                    // onPressed: () {
+                                    //
+                                    //  },
+                                    );
                   },
                 ),
         ));
@@ -776,7 +784,6 @@ Visibility NgnBillPayListWidget({
   }
 }
 
-
 class BillPayListWidget extends StatelessWidget {
   BillPayListWidget({
     super.key,
@@ -829,16 +836,16 @@ class BillPayListWidget extends StatelessWidget {
                 if (billType != null) {
                   controller.billMethodselected.value = billType.name!;
                   controller.automaticCharge.value =
-                  billType.localTransactionFee!;
+                      billType.localTransactionFee!;
                   controller.automaticMin.value =
-                  billType.minLocalTransactionAmount!;
+                      billType.minLocalTransactionAmount!;
                   controller.automaticMax.value =
-                  billType.maxLocalTransactionAmount!;
+                      billType.maxLocalTransactionAmount!;
                   // Rate & currency get
                   controller.automaticRate.value =
-                  billType.receiverCurrencyRate!;
+                      billType.receiverCurrencyRate!;
                   controller.automaticSelectedCurrency.value =
-                  billType.receiverCurrencyCode!;
+                      billType.receiverCurrencyCode!;
                   controller.getExchangeRate(r: billType.receiverCurrencyRate);
                   if (billType.itemType == "AUTOMATIC") {
                     controller.isAutomatic.value = true;
@@ -885,7 +892,7 @@ class BillPayListWidget extends StatelessWidget {
                   ),
                 ),
                 child: Obx(
-                      () => DropdownButton<MainUserWallet>(
+                  () => DropdownButton<MainUserWallet>(
                     hint: Text(
                       controller.selectMainWallet.value?.currency.code ?? 'NGN',
                       style: GoogleFonts.inter(
@@ -900,7 +907,7 @@ class BillPayListWidget extends StatelessWidget {
                     underline: Container(),
                     items: controller.walletsList
                         .map<DropdownMenuItem<MainUserWallet>>(
-                          (value) {
+                      (value) {
                         return DropdownMenuItem<MainUserWallet>(
                           value: value,
                           child: Text(
@@ -927,19 +934,19 @@ class BillPayListWidget extends StatelessWidget {
             ),
 
             Obx(
-                  () {
+              () {
                 return controller.isAutomatic.value
                     ? LimitWidget(
-                    fee:
-                    '${controller.automaticTotalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
-                    limit:
-                    '${controller.automaticLimitMin.value.toStringAsFixed(precision)} - ${controller.automaticLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}')
+                        fee:
+                            '${controller.automaticTotalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
+                        limit:
+                            '${controller.automaticLimitMin.value.toStringAsFixed(precision)} - ${controller.automaticLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}')
                     : LimitWidget(
-                  fee:
-                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
-                  limit:
-                  '${controller.manualLimitMin.value.toStringAsFixed(precision)} - ${controller.manualLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
-                );
+                        fee:
+                            '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
+                        limit:
+                            '${controller.manualLimitMin.value.toStringAsFixed(precision)} - ${controller.manualLimitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}',
+                      );
               },
             ),
           ]
@@ -954,30 +961,30 @@ class BillPayListWidget extends StatelessWidget {
           vertical: Dimensions.marginSizeVertical * 2,
         ),
         child: Obx(
-              () => controller.isInsertLoading.value
+          () => controller.isInsertLoading.value
               ? const CustomLoadingAPI()
               : PrimaryButton(
-            title: Strings.payBill.tr,
-            onPressed: () async {
-              controller.type.value = controller
-                  .getType(controller.billMethodselected.value) ??
-                  '';
-              controller
-                  .billPayApiProcess(
-                  amount: controller.amountController.text,
-                  billNumber: controller.billNumberController.text,
-                  type: controller.type.value)
-                  .then(
-                    (value) => StatusScreen.show(
-                  context: context,
-                  subTitle: Strings.yourBillPaySuccess.tr,
-                  onPressed: () {
-                    Get.offAllNamed(Routes.bottomNavBarScreen);
+                  title: Strings.payBill.tr,
+                  onPressed: () async {
+                    controller.type.value = controller
+                            .getType(controller.billMethodselected.value) ??
+                        '';
+                    controller
+                        .billPayApiProcess(
+                            amount: controller.amountController.text,
+                            billNumber: controller.billNumberController.text,
+                            type: controller.type.value)
+                        .then(
+                          (value) => StatusScreen.show(
+                            context: context,
+                            subTitle: Strings.yourBillPaySuccess.tr,
+                            onPressed: () {
+                              Get.offAllNamed(Routes.bottomNavBarScreen);
+                            },
+                          ),
+                        );
                   },
                 ),
-              );
-            },
-          ),
         ));
   }
 
@@ -1005,4 +1012,3 @@ class BillPayListWidget extends StatelessWidget {
     );
   }
 }
-

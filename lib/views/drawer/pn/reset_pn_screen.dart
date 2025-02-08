@@ -62,11 +62,9 @@ class ResetPinScreen extends StatelessWidget {
           ),
           verticalSpace(7),
           PinInputFieldWidget(
-            onChanged: (v){
+            onChanged: (v) {
               controller.setNewPin(v);
             },
-
-
           ),
           verticalSpace(Dimensions.heightSize),
           TitleHeading4Widget(
@@ -75,9 +73,9 @@ class ResetPinScreen extends StatelessWidget {
           ),
           verticalSpace(7),
           PinInputFieldWidget(
-            onChanged: (v){
-            controller.setConfirmPin(v);
-          },
+            onChanged: (v) {
+              controller.setConfirmPin(v);
+            },
           ),
         ],
       ),
@@ -88,28 +86,28 @@ class ResetPinScreen extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 2),
       child: Obx(
-            () => controller.isLoading
+        () => controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-          onPressed: () {
-            if (pinKey.currentState!.validate()) {
-              controller.updatePinProcess().then(
-                      (value) {
-                    if (context.mounted) {
-                      StatusScreen.show(
-                        context: context,
-                        subTitle: controller.commonSuccessModel.message.success.first,
-                        onPressed: () {
-                          Get.offAllNamed(Routes.bottomNavBarScreen);
-                        },
-                        showrecept: false,
-                      );
-                    }
-                  });
-            }
-          },
-          title: 'Reset Pin',
-        ),
+                onPressed: () {
+                  if (pinKey.currentState!.validate()) {
+                    controller.updatePinProcess().then((value) {
+                      if (context.mounted) {
+                        StatusScreen.show(
+                          context: context,
+                          subTitle: controller
+                              .commonSuccessModel.message.success.first,
+                          onPressed: () {
+                            Get.offAllNamed(Routes.bottomNavBarScreen);
+                          },
+                          showrecept: false,
+                        );
+                      }
+                    });
+                  }
+                },
+                title: 'Reset Pin',
+              ),
       ),
     );
   }

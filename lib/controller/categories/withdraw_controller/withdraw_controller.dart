@@ -96,8 +96,7 @@ class WithdrawController extends GetxController {
   List<BankInfos> bankInfoList = [];
   List<BankBranch> bankBranchInfoList = [];
   BankListModel _bankListModel = BankListModel();
-  BankListModel get bankListModel =>
-      _bankListModel;
+  BankListModel get bankListModel => _bankListModel;
   Rx<List<Banks>> banksModel = Rx<List<Banks>>([]);
   ValidatedBankUserModel validatedBankUserModel = ValidatedBankUserModel();
   late CommonSuccessModel safehavenSuccessModel;
@@ -108,7 +107,6 @@ class WithdrawController extends GetxController {
   final branchNameSearchController = TextEditingController();
   final remarTextController = TextEditingController();
 
-
   Rx<List<BankInfos>> foundChapter = Rx<List<BankInfos>>([]);
   Rx<List<BankBranch>> branch = Rx<List<BankBranch>>([]);
 
@@ -117,7 +115,6 @@ class WithdrawController extends GetxController {
   @override
   void dispose() {
     amountTextController.dispose();
-
 
     super.dispose();
   }
@@ -129,18 +126,17 @@ class WithdrawController extends GetxController {
     super.onInit();
   }
 
-
-  void setNewPin(String v){
+  void setNewPin(String v) {
     newPin = v;
     update();
   }
 
-  void setConfirmPin(String v){
+  void setConfirmPin(String v) {
     confirmPin = v;
     update();
   }
 
-  void setOtp(String v){
+  void setOtp(String v) {
     otp = v;
     update();
   }
@@ -221,7 +217,8 @@ class WithdrawController extends GetxController {
       //Base Currency
       selectMainWallet.value =
           walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -387,11 +384,11 @@ class WithdrawController extends GetxController {
                       horizontal: Dimensions.paddingHorizontalSize * 0.25,
                     ),
                     titleTextColor:
-                    CustomColor.primaryLightTextColor.withOpacity(.2),
+                        CustomColor.primaryLightTextColor.withOpacity(.2),
                     borderEnable: true,
                     dropDownFieldColor: Colors.transparent,
                     dropDownIconColor:
-                    CustomColor.primaryLightTextColor.withOpacity(.2))),
+                        CustomColor.primaryLightTextColor.withOpacity(.2))),
                 verticalSpace(Dimensions.marginBetweenInputBox * .8),
               ],
             ),
@@ -419,7 +416,7 @@ class WithdrawController extends GetxController {
 
   // Automatic Payment Get Gateway process function
   Future<WithdrawFlutterWaveInsertModel>
-  automaticPaymentFlutterwaveInsertProcess() async {
+      automaticPaymentFlutterwaveInsertProcess() async {
     _isInsertLoading.value = true;
     update();
 
@@ -455,9 +452,10 @@ class WithdrawController extends GetxController {
     update();
     return _withdrawFlutterwaveInsertModel;
   }
+
   // ---------------------------- safehavenPaymentProcess -------------------------
   Future<WithdrawFlutterWaveInsertModel>
-  automaticPaymentSafeHavenInsertProcess() async {
+      automaticPaymentSafeHavenInsertProcess() async {
     _isInsertLoading.value = true;
     update();
 
@@ -467,8 +465,7 @@ class WithdrawController extends GetxController {
       'currency': selectMainWallet.value!.currency.code,
     };
 
-    await SafehavenServices.withdrawSafeHavenApi(body: inputBody)
-        .then((value) {
+    await SafehavenServices.withdrawSafeHavenApi(body: inputBody).then((value) {
       _withdrawFlutterwaveInsertModel = value!;
 
       final previewData =
@@ -481,8 +478,7 @@ class WithdrawController extends GetxController {
       amountPayableController.text = previewData.payable;
       isBranch.value = _withdrawFlutterwaveInsertModel.data.branchAvailable;
 
-      getSafeHavenBanks()
-          .then((v) {
+      getSafeHavenBanks().then((v) {
         goToAddMoneyPreviewScreen();
         _isInsertLoading.value = false;
       });
@@ -537,7 +533,6 @@ class WithdrawController extends GetxController {
     update();
     return validatedBankUserModel;
   }
-
 
   Future<CommonSuccessModel> safeHavenWithdrawalProcess() async {
     _isLoading.value = true;
@@ -595,7 +590,7 @@ class WithdrawController extends GetxController {
     }
 
     await ApiServices.manualPaymentConfirmApiForWithdraw(
-        body: inputBody, fieldList: listFieldName, pathList: listImagePath)
+            body: inputBody, fieldList: listFieldName, pathList: listImagePath)
         .then((value) {
       _manualPaymentConfirmModel = value!;
       _isConfirmManualLoading.value = false;
@@ -691,12 +686,12 @@ class WithdrawController extends GetxController {
           text: keyboardItemList[index],
           style: Get.isDarkMode
               ? CustomStyle.darkHeading2TextStyle.copyWith(
-            fontSize: Dimensions.headingTextSize3 * 2,
-          )
+                  fontSize: Dimensions.headingTextSize3 * 2,
+                )
               : CustomStyle.darkHeading2TextStyle.copyWith(
-            color: CustomColor.primaryLightColor,
-            fontSize: Dimensions.headingTextSize3 * 2,
-          ),
+                  color: CustomColor.primaryLightColor,
+                  fontSize: Dimensions.headingTextSize3 * 2,
+                ),
         ),
       ),
     );
@@ -714,9 +709,9 @@ class WithdrawController extends GetxController {
     } else {
       results = _flutterWaveBanksModel.data.bankInfo
           .where((element) => element.name
-          .toString()
-          .toLowerCase()
-          .contains(value.toLowerCase()))
+              .toString()
+              .toLowerCase()
+              .contains(value.toLowerCase()))
           .toList();
     }
 
@@ -729,30 +724,27 @@ class WithdrawController extends GetxController {
     }
   }
 
-
   void filterBan(String? value) {
     List<Banks> results = [];
     if (value!.isEmpty) {
       results = _bankListModel.data!.banks!;
-
     } else {
       results = _bankListModel.data!.banks!
           .where((element) => element.name
-          .toString()
-          .toLowerCase()
-          .contains(value.toLowerCase()))
+              .toString()
+              .toLowerCase()
+              .contains(value.toLowerCase()))
           .toList();
-
     }
 
     if (results.isEmpty) {
       banksModel.value = [
-        Banks(name: Strings.noBankFound,),
+        Banks(
+          name: Strings.noBankFound,
+        ),
       ];
-
     } else {
       banksModel.value = results;
-
     }
   }
 
@@ -808,7 +800,7 @@ class WithdrawController extends GetxController {
     return RequestProcess().request<BankBranchesModel>(
       fromJson: BankBranchesModel.fromJson,
       apiEndpoint:
-      "${ApiEndpoint.flutterWaveBanksBranchURL}trx=${withdrawFlutterwaveInsertModel.data.paymentInformations.trx}&bank_id=${selectFlutterWaveBankId.value}",
+          "${ApiEndpoint.flutterWaveBanksBranchURL}trx=${withdrawFlutterwaveInsertModel.data.paymentInformations.trx}&bank_id=${selectFlutterWaveBankId.value}",
       isLoading: _isBranchLoading,
       onSuccess: (value) {
         _bankBranchesModel = value!;
@@ -827,9 +819,9 @@ class WithdrawController extends GetxController {
     } else {
       results = _bankBranchesModel.data.bankBranches
           .where((element) => element.branchName
-          .toString()
-          .toLowerCase()
-          .contains(value.toLowerCase()))
+              .toString()
+              .toLowerCase()
+              .contains(value.toLowerCase()))
           .toList();
     }
 

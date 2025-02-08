@@ -75,16 +75,16 @@ class CustomAmountWidget extends StatelessWidget {
                     child: TextFormField(
                       style: Get.isDarkMode
                           ? CustomStyle.darkHeading2TextStyle.copyWith(
-                        fontSize: Dimensions.headingTextSize3 * 2,
-                      )
+                              fontSize: Dimensions.headingTextSize3 * 2,
+                            )
                           : CustomStyle.darkHeading2TextStyle.copyWith(
-                        color: CustomColor.primaryLightColor,
-                        fontSize: Dimensions.headingTextSize3 * 2,
-                      ),
+                              color: CustomColor.primaryLightColor,
+                              fontSize: Dimensions.headingTextSize3 * 2,
+                            ),
                       readOnly: true,
                       controller: controller.amountTextController,
                       keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                          const TextInputType.numberWithOptions(decimal: true),
                       inputFormatters: <TextInputFormatter>[
                         FilteringTextInputFormatter.allow(
                             RegExp(r'(^-?\d*\.?\d*)')),
@@ -129,7 +129,7 @@ class CustomAmountWidget extends StatelessWidget {
       shrinkWrap: true,
       children: List.generate(
         controller.keyboardItemList.length,
-            (index) {
+        (index) {
           return controller.inputItem(index);
         },
       ),
@@ -149,11 +149,11 @@ class CustomAmountWidget extends StatelessWidget {
             child: isLoading.value
                 ? const CustomLoadingAPI()
                 : PrimaryButton(
-              title: buttonText,
-              onPressed: onTap,
-              borderColor: CustomColor.primaryLightColor,
-              buttonColor: CustomColor.primaryLightColor,
-            ),
+                    title: buttonText,
+                    onPressed: onTap,
+                    borderColor: CustomColor.primaryLightColor,
+                    buttonColor: CustomColor.primaryLightColor,
+                  ),
           ),
         ],
       ),
@@ -228,9 +228,9 @@ class CustomAmountWidget extends StatelessWidget {
                       value.name,
                       style: TextStyle(
                         color:
-                        controller.selectedCurrencyName.value == value.name
-                            ? CustomColor.primaryLightColor
-                            : CustomColor.primaryLightColor,
+                            controller.selectedCurrencyName.value == value.name
+                                ? CustomColor.primaryLightColor
+                                : CustomColor.primaryLightColor,
                         fontSize: Dimensions.headingTextSize4,
                         fontWeight: FontWeight.w500,
                       ),
@@ -322,14 +322,14 @@ class CustomAmountWidget extends StatelessWidget {
         : LocalStorages.getCryptoPrecision();
 
     return Obx(
-          () => Center(
+      () => Center(
         child: LimitWithExchangeRateWidget(
           exchangeRate:
-          "1 ${controller.selectMainWallet.value?.currency.code} = ${controller.exchangeRate.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
+              "1 ${controller.selectMainWallet.value?.currency.code} = ${controller.exchangeRate.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
           fee:
-          "${controller.totalFee.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
+              "${controller.totalFee.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
           limit:
-          "${controller.limitMin.value.toStringAsFixed(precision)} ~ ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}",
+              "${controller.limitMin.value.toStringAsFixed(precision)} ~ ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code}",
         ),
       ),
     );

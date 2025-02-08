@@ -61,20 +61,21 @@ class StatusScreen {
                     crossAxisAlignment: crossCenter,
                   ),
                   verticalSpace(32),
-                  showrecept == true ? PrimaryButton(
-                    title: 'Download Receipt'.tr,
-                    onPressed:
-                    download!,
-                    borderColor: CustomColor.secondaryLightColor,
-                    buttonColor: CustomColor.secondaryLightColor,
-                  ) : SizedBox(),
+                  showrecept == true
+                      ? PrimaryButton(
+                          title: 'Download Receipt'.tr,
+                          onPressed: download!,
+                          borderColor: CustomColor.secondaryLightColor,
+                          buttonColor: CustomColor.secondaryLightColor,
+                        )
+                      : SizedBox(),
                   verticalSpace(22),
                   PrimaryButton(
                     title: Strings.okay.tr,
-                    onPressed: (){
+                    onPressed: () {
                       ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
                       Get.offAllNamed(Routes.bottomNavBarScreen);
-                     // Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
+                      // Get.offAllNamed(Routes.hpNavBarScreen); // To swtch to holypay
                       //Get.offAllNamed(Routes.pcNavBarScreen); // To swtch to paycom
                     },
                     borderColor: CustomColor.primaryLightColor,

@@ -76,7 +76,8 @@ class StripeCardController extends GetxController {
       limitMax.value = _stripeCardModel.data.cardCharge.maxLimit;
       selectMainWallet.value =
           walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,

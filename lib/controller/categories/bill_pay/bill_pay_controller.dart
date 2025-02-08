@@ -72,9 +72,12 @@ class BillPayController extends GetxController {
   List<MainUserWallet> walletsList = [];
 
   BillPayController({MainUserWallet? mainUserWallet})
-      : selectMainWallet = mainUserWallet != null ? Rxn<MainUserWallet>(mainUserWallet) : Rxn<MainUserWallet>();
+      : selectMainWallet = mainUserWallet != null
+            ? Rxn<MainUserWallet>(mainUserWallet)
+            : Rxn<MainUserWallet>();
 
-  factory BillPayController.setWithWallet({required MainUserWallet mainUserWallet}) {
+  factory BillPayController.setWithWallet(
+      {required MainUserWallet mainUserWallet}) {
     return BillPayController(mainUserWallet: mainUserWallet);
   }
 
@@ -149,17 +152,22 @@ class BillPayController extends GetxController {
         limitMax.value = data.billPayCharge.maxLimit;
         automaticMin.value = data.billTypes.first.minLocalTransactionAmount;
         automaticMax.value = data.billTypes.first.maxLocalTransactionAmount;
-        automaticLimitMin.value = data.billTypes.first.minLocalTransactionAmount;
-        automaticLimitMax.value = data.billTypes.first.maxLocalTransactionAmount;
+        automaticLimitMin.value =
+            data.billTypes.first.minLocalTransactionAmount;
+        automaticLimitMax.value =
+            data.billTypes.first.maxLocalTransactionAmount;
         percentCharge.value = data.billPayCharge.percentCharge;
         fixedCharge.value = data.billPayCharge.fixedCharge;
         rate.value = data.baseCurrRate;
         automaticRate.value = data.billTypes.first.receiverCurrencyRate;
-        automaticSelectedCurrency.value = data.billTypes.first.receiverCurrencyCode;
+        automaticSelectedCurrency.value =
+            data.billTypes.first.receiverCurrencyCode;
 
         // Get wallet information
-        selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
-        for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+        selectMainWallet.value =
+            walletsController.walletsInfoModel.data?.userWallets.first;
+        for (var element
+            in walletsController.walletsInfoModel.data!.userWallets) {
           walletsList.add(
             MainUserWallet(
               balance: element.balance,
@@ -188,8 +196,10 @@ class BillPayController extends GetxController {
               minLocalTransactionAmount: element.minLocalTransactionAmount,
               maxLocalTransactionAmount: element.maxLocalTransactionAmount,
               localTransactionFee: element.localTransactionFee,
-              localTransactionFeeCurrencyCode: element.localTransactionFeeCurrencyCode,
-              localTransactionFeePercentage: element.localTransactionFeePercentage,
+              localTransactionFeeCurrencyCode:
+                  element.localTransactionFeeCurrencyCode,
+              localTransactionFeePercentage:
+                  element.localTransactionFeePercentage,
               denominationType: element.denominationType,
               itemType: element.itemType,
               slug: element.slug,
@@ -198,7 +208,8 @@ class BillPayController extends GetxController {
             ),
           );
         }
-        selectedBillMonths.value = _billPayInfoData.data.billMonths.first.fieldName;
+        selectedBillMonths.value =
+            _billPayInfoData.data.billMonths.first.fieldName;
         for (var element in _billPayInfoData.data.billMonths) {
           billMonthsList.add(element.fieldName);
         }
@@ -240,17 +251,22 @@ class BillPayController extends GetxController {
         limitMax.value = data.billPayCharge.maxLimit;
         automaticMin.value = data.billTypes.first.minLocalTransactionAmount;
         automaticMax.value = data.billTypes.first.maxLocalTransactionAmount;
-        automaticLimitMin.value = data.billTypes.first.minLocalTransactionAmount;
-        automaticLimitMax.value = data.billTypes.first.maxLocalTransactionAmount;
+        automaticLimitMin.value =
+            data.billTypes.first.minLocalTransactionAmount;
+        automaticLimitMax.value =
+            data.billTypes.first.maxLocalTransactionAmount;
         percentCharge.value = data.billPayCharge.percentCharge;
         fixedCharge.value = data.billPayCharge.fixedCharge;
         rate.value = data.baseCurrRate;
         automaticRate.value = data.billTypes.first.receiverCurrencyRate;
-        automaticSelectedCurrency.value = data.billTypes.first.receiverCurrencyCode;
+        automaticSelectedCurrency.value =
+            data.billTypes.first.receiverCurrencyCode;
 
         // Get wallet information
-        selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
-        for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+        selectMainWallet.value =
+            walletsController.walletsInfoModel.data?.userWallets.first;
+        for (var element
+            in walletsController.walletsInfoModel.data!.userWallets) {
           walletsList.add(
             MainUserWallet(
               balance: element.balance,
@@ -279,8 +295,10 @@ class BillPayController extends GetxController {
               minLocalTransactionAmount: element.minLocalTransactionAmount,
               maxLocalTransactionAmount: element.maxLocalTransactionAmount,
               localTransactionFee: element.localTransactionFee,
-              localTransactionFeeCurrencyCode: element.localTransactionFeeCurrencyCode,
-              localTransactionFeePercentage: element.localTransactionFeePercentage,
+              localTransactionFeeCurrencyCode:
+                  element.localTransactionFeeCurrencyCode,
+              localTransactionFeePercentage:
+                  element.localTransactionFeePercentage,
               denominationType: element.denominationType,
               itemType: element.itemType,
               slug: element.slug,
@@ -289,7 +307,8 @@ class BillPayController extends GetxController {
             ),
           );
         }
-        selectedBillMonths.value = _billPayInfoData.data.billMonths.first.fieldName;
+        selectedBillMonths.value =
+            _billPayInfoData.data.billMonths.first.fieldName;
         for (var element in _billPayInfoData.data.billMonths) {
           billMonthsList.add(element.fieldName);
         }
@@ -341,13 +360,10 @@ class BillPayController extends GetxController {
     update();
     Map<String, dynamic> inputBody = {
       'serviceCategoryId': serv.value,
-
     };
 
     try {
-      final value = await SafehavenServices.ngnSelectDataAPi(
-        inputBody
-      );
+      final value = await SafehavenServices.ngnSelectDataAPi(inputBody);
 
       if (value != null) {
         selectDataModel = value;
@@ -371,13 +387,10 @@ class BillPayController extends GetxController {
       'amount': amountController.text,
       'phoneNumber': phoneNumberController.text,
       'serviceCategoryId': serv.value,
-
     };
 
     try {
-      final value = await SafehavenServices.ngnDataPayAPi(
-        inputBody
-      );
+      final value = await SafehavenServices.ngnDataPayAPi(inputBody);
 
       if (value != null) {
         _dataSuccessModel = value;
@@ -417,13 +430,10 @@ class BillPayController extends GetxController {
     update();
     Map<String, dynamic> inputBody = {
       'serviceCategoryId': serv.value,
-
     };
 
     try {
-      final value = await SafehavenServices.ngnSelectTvAPi(
-          inputBody
-      );
+      final value = await SafehavenServices.ngnSelectTvAPi(inputBody);
 
       if (value != null) {
         selectTvData = value;
@@ -443,13 +453,11 @@ class BillPayController extends GetxController {
     update();
     Map<String, dynamic> inputBody = {
       'serviceCategoryId': serv.value,
-      'cardNumber':cardNumberController.text,
+      'cardNumber': cardNumberController.text,
     };
 
     try {
-      final value = await SafehavenServices.ngnVerifyTVAPi(
-        inputBody
-      );
+      final value = await SafehavenServices.ngnVerifyTVAPi(inputBody);
 
       if (value != null) {
         verifiedTvModel = value;
@@ -474,13 +482,10 @@ class BillPayController extends GetxController {
       'amount': amountController.text,
       'cardNumber': cardNumberController.text,
       'serviceCategoryId': serv.value,
-
     };
 
     try {
-      final value = await SafehavenServices.ngnTVPayAPi(
-        inputBody
-      );
+      final value = await SafehavenServices.ngnTVPayAPi(inputBody);
 
       if (value != null) {
         _successDatya = value;
@@ -535,20 +540,21 @@ class BillPayController extends GetxController {
     return billCountryModelData;
   }
 
-  Future<VerifyMeterModel?> verifyMeterApiProcess(BuildContext context,) async {
+  Future<VerifyMeterModel?> verifyMeterApiProcess(
+    BuildContext context,
+  ) async {
     _isVerifyLoading.value = true;
     update();
 
     Map<String, dynamic> inputBody = {
       'serviceCategoryId': serv.value,
-      'meterNumber':meterNumberController.text,
+      'meterNumber': meterNumberController.text,
     };
     // calling login api from api service
     await SafehavenServices.ngnVerifyMeterApi(body: inputBody).then((value) {
-        verifyMeterModel = value!;
-        _isVerifyLoading.value = false;
+      verifyMeterModel = value!;
+      _isVerifyLoading.value = false;
       update();
-
     }).catchError((onError) {
       log.e(onError);
     });
@@ -572,7 +578,6 @@ class BillPayController extends GetxController {
       'bill_month': selectedBillMonths.value,
       'meterNumber': meterNumberController.text,
       'serviceCategoryId': serv.value,
-
     };
     // calling login api from api service
     await SafehavenServices.ngnBillPayApi(body: inputBody).then((value) {
@@ -587,9 +592,6 @@ class BillPayController extends GetxController {
     update();
     return _billResponseModel;
   }
-
-
-
 
   // Login process function
   Future<CommonSuccessModel> billPayApiProcess({
@@ -639,7 +641,10 @@ class BillPayController extends GetxController {
     double value = fixedCharge.value * rate;
 
     _updateLimit(value);
-    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (percentCharge.value / 100));
+    value = value +
+        (double.parse(
+                amountController.text.isEmpty ? '0.0' : amountController.text) *
+            (percentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       totalFee.value = 0.0;
@@ -655,7 +660,10 @@ class BillPayController extends GetxController {
     double value = fixedCharge.value * selectMainWallet.value!.currency.rate;
 
     _updateLimit(value);
-    value = value + (double.parse(amountController.text.isEmpty ? '0.0' : amountController.text) * (percentCharge.value / 100));
+    value = value +
+        (double.parse(
+                amountController.text.isEmpty ? '0.0' : amountController.text) *
+            (percentCharge.value / 100));
 
     if (amountController.text.isEmpty) {
       automaticTotalFee.value = 0.0;
@@ -685,9 +693,9 @@ class BillPayController extends GetxController {
   }
 
   exchangeRateUpdate() {
-    exchangeRate.value = automaticRate.value / selectMainWallet.value!.currency.rate;
+    exchangeRate.value =
+        automaticRate.value / selectMainWallet.value!.currency.rate;
     automaticLimitMin.value = automaticMin.value / exchangeRate.value;
     automaticLimitMax.value = automaticMax.value / exchangeRate.value;
   }
 }
-

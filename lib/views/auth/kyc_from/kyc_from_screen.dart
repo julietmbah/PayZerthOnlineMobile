@@ -34,10 +34,8 @@ class KycFromScreen extends StatelessWidget {
   final _forkKey = GlobalKey<FormState>();
   bool? auto;
 
-
   @override
   Widget build(BuildContext context) {
-
     return ResponsiveLayout(
       mobileScaffold: PopScope(
         canPop: true,
@@ -167,8 +165,7 @@ class KycFromScreen extends StatelessWidget {
             ],
           ),
 
-
-       Visibility(
+          Visibility(
             visible: kycController.inputFileFields.isNotEmpty,
             child: Container(
               margin: EdgeInsets.only(

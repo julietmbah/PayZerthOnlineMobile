@@ -18,9 +18,9 @@ class AddFundPreviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
         mobileScaffold: Scaffold(
-          appBar: const AppBarWidget(text: Strings.preview),
-          body: _bodyWidget(context),
-        ));
+      appBar: const AppBarWidget(text: Strings.preview),
+      body: _bodyWidget(context),
+    ));
   }
 
   _bodyWidget(BuildContext context) {
@@ -56,7 +56,8 @@ class AddFundPreviewScreen extends StatelessWidget {
   _buttonWidget(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 2,),
+        top: Dimensions.marginSizeVertical * 2,
+      ),
       child: PrimaryButton(
           title: Strings.confirm,
           onPressed: () {

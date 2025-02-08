@@ -25,7 +25,6 @@ class ChangePinScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
         appBar: const AppBarWidget(text: 'Change PIN'),
@@ -59,10 +58,9 @@ class ChangePinScreen extends StatelessWidget {
           ),
           verticalSpace(7),
           PinInputFieldWidget(
-            onChanged: (v){
+            onChanged: (v) {
               controller.setOldPin(v);
             },
-
           ),
           verticalSpace(Dimensions.heightSize),
           const TitleHeading4Widget(
@@ -71,11 +69,9 @@ class ChangePinScreen extends StatelessWidget {
           ),
           verticalSpace(7),
           PinInputFieldWidget(
-            onChanged: (v){
+            onChanged: (v) {
               controller.setNewPin(v);
             },
-
-
           ),
           verticalSpace(Dimensions.heightSize),
           const TitleHeading4Widget(
@@ -84,10 +80,9 @@ class ChangePinScreen extends StatelessWidget {
           ),
           verticalSpace(7),
           PinInputFieldWidget(
-            onChanged: (v){
+            onChanged: (v) {
               controller.setConfirmPin(v);
             },
-
           ),
         ],
       ),
@@ -98,35 +93,33 @@ class ChangePinScreen extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 2),
       child: Obx(
-            () => controller.isLoading
+        () => controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-          onPressed: () {
-            // controller.gotoNavigation();
-            if (pinKey.currentState!.validate()) {
-              if (controller.newPin != controller.confirmPin) {
-                CustomSnackBar.error('New PIN and confirm PIN does not match');
-              }
-              else {
-                controller.changePinProcess().then(
-                        (value) {
-                      if (context.mounted) {
-                        StatusScreen.show(
-                          context: context,
-                          subTitle: controller.pnSuccess
-                              .success!.first,
-                          onPressed: () {
-                            Get.offAllNamed(Routes.bottomNavBarScreen);
-                          },
-                          showrecept: false,
-                        );
-                      }
-                    });
-              }
-          }
-          },
-          title: "Change PIN",
-        ),
+                onPressed: () {
+                  // controller.gotoNavigation();
+                  if (pinKey.currentState!.validate()) {
+                    if (controller.newPin != controller.confirmPin) {
+                      CustomSnackBar.error(
+                          'New PIN and confirm PIN does not match');
+                    } else {
+                      controller.changePinProcess().then((value) {
+                        if (context.mounted) {
+                          StatusScreen.show(
+                            context: context,
+                            subTitle: controller.pnSuccess.success!.first,
+                            onPressed: () {
+                              Get.offAllNamed(Routes.bottomNavBarScreen);
+                            },
+                            showrecept: false,
+                          );
+                        }
+                      });
+                    }
+                  }
+                },
+                title: "Change PIN",
+              ),
       ),
     );
   }

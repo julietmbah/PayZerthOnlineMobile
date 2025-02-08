@@ -25,31 +25,33 @@ class BottomNavBarScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () {
-        if (bottomNavBarController.selectedIndex.value == 0) { return
-        Scaffold(
-        drawer: CustomDrawer(),
-        key: scaffoldKey,
-        appBar: appBarWidget(context),
-        extendBody: true,
-        backgroundColor: CustomColor.primaryLightColor,
-        bottomNavigationBar:
-        buildBottomNavigationMenu(context, bottomNavBarController),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        body: bottomNavBarController
-            .page[bottomNavBarController.selectedIndex.value],
-        );
-      } else {
+        if (bottomNavBarController.selectedIndex.value == 0) {
           return Scaffold(
-          drawer: CustomDrawer(),
-          key: scaffoldKey,
-          extendBody: true,
-          backgroundColor: CustomColor.primaryLightColor,
-          bottomNavigationBar:
-          buildBottomNavigationMenu(context, bottomNavBarController),
-          floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-          body: bottomNavBarController
-              .page[bottomNavBarController.selectedIndex.value],
-        );
+            drawer: CustomDrawer(),
+            key: scaffoldKey,
+            appBar: appBarWidget(context),
+            extendBody: true,
+            backgroundColor: CustomColor.primaryLightColor,
+            bottomNavigationBar:
+                buildBottomNavigationMenu(context, bottomNavBarController),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerDocked,
+            body: bottomNavBarController
+                .page[bottomNavBarController.selectedIndex.value],
+          );
+        } else {
+          return Scaffold(
+            drawer: CustomDrawer(),
+            key: scaffoldKey,
+            extendBody: true,
+            backgroundColor: CustomColor.primaryLightColor,
+            bottomNavigationBar:
+                buildBottomNavigationMenu(context, bottomNavBarController),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerDocked,
+            body: bottomNavBarController
+                .page[bottomNavBarController.selectedIndex.value],
+          );
         }
       },
     );
@@ -65,47 +67,45 @@ class BottomNavBarScreen extends StatelessWidget {
       elevation: bottomNavBarController.selectedIndex.value == 0 ? 0 : 0,
       centerTitle: true,
       leading: GestureDetector(
-              onTap: () {
-                scaffoldKey.currentState!.openDrawer();
-              },
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: isTablet()
-                      ? Dimensions.marginSizeHorizontal * 0.2
-                      : Dimensions.marginSizeHorizontal,
-                  right: isTablet() ? 0 : Dimensions.marginSizeHorizontal * 0.2,
-                ),
-                child: CustomImageWidget(
-                  path: Assets.icon.drawerMenu,
-                  height: Dimensions.heightSize * 2,
-                  width: Dimensions.widthSize * 2.8,
-                  color: Get.isDarkMode
-                      ? CustomColor.whiteColor
-                      : CustomColor.blackColor,
-                ),
-              ),
-            ),
+        onTap: () {
+          scaffoldKey.currentState!.openDrawer();
+        },
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: isTablet()
+                ? Dimensions.marginSizeHorizontal * 0.2
+                : Dimensions.marginSizeHorizontal,
+            right: isTablet() ? 0 : Dimensions.marginSizeHorizontal * 0.2,
+          ),
+          child: CustomImageWidget(
+            path: Assets.icon.drawerMenu,
+            height: Dimensions.heightSize * 2,
+            width: Dimensions.widthSize * 2.8,
+            color: Get.isDarkMode
+                ? CustomColor.whiteColor
+                : CustomColor.blackColor,
+          ),
+        ),
+      ),
       title: BasicLogoWidget(isDashBoard: true),
-
       actions: [
         Padding(
-                padding: EdgeInsets.only(
-                    right: Dimensions.marginSizeHorizontal * 0.6),
-                child: GestureDetector(
-                  onTap: () {
-                 Get.toNamed(Routes.profileScreen);
-                  },
-                  child: CustomImageWidget(
-                    path: Assets.icon.profile,
-                    height: Dimensions.heightSize * 2,
-                    width: Dimensions.widthSize * 2.8,
-                    color: Get.isDarkMode
-                        ? CustomColor.whiteColor
-                        : CustomColor.blackColor,
-                  ),
-                ),
-              )
-
+          padding:
+              EdgeInsets.only(right: Dimensions.marginSizeHorizontal * 0.6),
+          child: GestureDetector(
+            onTap: () {
+              Get.toNamed(Routes.profileScreen);
+            },
+            child: CustomImageWidget(
+              path: Assets.icon.profile,
+              height: Dimensions.heightSize * 2,
+              width: Dimensions.widthSize * 2.8,
+              color: Get.isDarkMode
+                  ? CustomColor.whiteColor
+                  : CustomColor.blackColor,
+            ),
+          ),
+        )
       ],
     );
   }

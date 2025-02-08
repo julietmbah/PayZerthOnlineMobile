@@ -1,4 +1,3 @@
-
 class NotificationModel {
   Message message;
   Data data;
@@ -8,15 +7,16 @@ class NotificationModel {
     required this.data,
   });
 
-  factory NotificationModel.fromJson(Map<String, dynamic> json) => NotificationModel(
-    message: Message.fromJson(json["message"]),
-    data: Data.fromJson(json["data"]),
-  );
+  factory NotificationModel.fromJson(Map<String, dynamic> json) =>
+      NotificationModel(
+        message: Message.fromJson(json["message"]),
+        data: Data.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": message.toJson(),
-    "data": data.toJson(),
-  };
+        "message": message.toJson(),
+        "data": data.toJson(),
+      };
 }
 
 class Data {
@@ -27,12 +27,14 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    notifications: List<Notification>.from(json["notifications"].map((x) => Notification.fromJson(x))),
-  );
+        notifications: List<Notification>.from(
+            json["notifications"].map((x) => Notification.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "notifications": List<dynamic>.from(notifications.map((x) => x.toJson())),
-  };
+        "notifications":
+            List<dynamic>.from(notifications.map((x) => x.toJson())),
+      };
 }
 
 class Notification {
@@ -53,22 +55,22 @@ class Notification {
   });
 
   factory Notification.fromJson(Map<String, dynamic> json) => Notification(
-    id: json["id"],
-    type: json["type"],
-    title: json["title"],
-    message: json["message"],
-    createdAt: DateTime.parse(json["created_at"]),
-    updatedAt: DateTime.parse(json["updated_at"]),
-  );
+        id: json["id"],
+        type: json["type"],
+        title: json["title"],
+        message: json["message"],
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "type": type,
-    "title": title,
-    "message": message,
-    "created_at": createdAt.toIso8601String(),
-    "updated_at": updatedAt.toIso8601String(),
-  };
+        "id": id,
+        "type": type,
+        "title": title,
+        "message": message,
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
+      };
 }
 
 class Message {
@@ -79,10 +81,10 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    success: List<String>.from(json["success"].map((x) => x)),
-  );
+        success: List<String>.from(json["success"].map((x) => x)),
+      );
 
   Map<String, dynamic> toJson() => {
-    "success": List<dynamic>.from(success.map((x) => x)),
-  };
+        "success": List<dynamic>.from(success.map((x) => x)),
+      };
 }

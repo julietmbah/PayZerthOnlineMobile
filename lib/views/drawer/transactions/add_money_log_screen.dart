@@ -18,7 +18,7 @@ import '../../../widgets/expended_item_widget.dart';
 import '../../../widgets/inputs/primary_input_filed.dart';
 
 class AddMoneyLogScreen extends StatelessWidget {
-   AddMoneyLogScreen({super.key, required this.controller});
+  AddMoneyLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
   PdfReceiptService receiptService = PdfReceiptService();
@@ -138,14 +138,19 @@ class AddMoneyLogScreen extends StatelessWidget {
                       value: DateFormat('yyyy-MM-dd').format(data.dateTime),
                     ),
                     PrimaryButton(
-                      title: "Receipt",
-                      onPressed: () async {
-                        final receipt = await receiptService
-                            .downloadTransReceipt(data.status, data.requestAmount, data.transactionType, data.trx, data.dateTime, data.dateTime );
-                        receiptService.saveReceipt(
-                            'ZerthPay_${data.trx}', receipt);
-                      }
-                    ),
+                        title: "Receipt",
+                        onPressed: () async {
+                          final receipt =
+                              await receiptService.downloadTransReceipt(
+                                  data.status,
+                                  data.requestAmount,
+                                  data.transactionType,
+                                  data.trx,
+                                  data.dateTime,
+                                  data.dateTime);
+                          receiptService.saveReceipt(
+                              'ZerthPay_${data.trx}', receipt);
+                        }),
                     _tatumInputField(data, context),
                   ],
                 ),

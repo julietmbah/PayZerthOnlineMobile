@@ -67,8 +67,7 @@ class WithdrawPreviewScreen extends StatelessWidget {
               if (controller.selectedCurrencyAlias.value
                   .contains('flutterwave')) {
                 Get.toNamed(Routes.withdrawFlutterwaveScreen);
-              }
-              else if (controller.selectedCurrencyAlias.value
+              } else if (controller.selectedCurrencyAlias.value
                   .contains('zerth')) {
                 Get.toNamed(Routes.withdrawSafehavenScreen);
               }

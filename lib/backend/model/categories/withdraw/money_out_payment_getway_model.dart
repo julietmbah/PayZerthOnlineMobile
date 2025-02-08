@@ -10,7 +10,7 @@ class WithdrawInfoModel {
   final Data? data;
 
   WithdrawInfoModel({
-     this.message,
+    this.message,
     this.data,
   });
 

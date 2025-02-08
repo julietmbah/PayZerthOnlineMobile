@@ -4,7 +4,8 @@
 
 import 'dart:convert';
 
-TwoFaInfoModel twoFaInfoModelFromJson(String str) => TwoFaInfoModel.fromJson(json.decode(str));
+TwoFaInfoModel twoFaInfoModelFromJson(String str) =>
+    TwoFaInfoModel.fromJson(json.decode(str));
 
 String twoFaInfoModelToJson(TwoFaInfoModel data) => json.encode(data.toJson());
 
@@ -20,16 +21,16 @@ class TwoFaInfoModel {
   });
 
   factory TwoFaInfoModel.fromJson(Map<String, dynamic> json) => TwoFaInfoModel(
-    message: Message.fromJson(json["message"]),
-    data: Data.fromJson(json["data"]),
-    type: json["type"],
-  );
+        message: Message.fromJson(json["message"]),
+        data: Data.fromJson(json["data"]),
+        type: json["type"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": message.toJson(),
-    "data": data.toJson(),
-    "type": type,
-  };
+        "message": message.toJson(),
+        "data": data.toJson(),
+        "type": type,
+      };
 }
 
 class Data {
@@ -42,14 +43,14 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    status: json["status"],
-    message: json["message"],
-  );
+        status: json["status"],
+        message: json["message"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-  };
+        "status": status,
+        "message": message,
+      };
 }
 
 class Message {
@@ -60,10 +61,10 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    success: List<String>.from(json["success"].map((x) => x)),
-  );
+        success: List<String>.from(json["success"].map((x) => x)),
+      );
 
   Map<String, dynamic> toJson() => {
-    "success": List<dynamic>.from(success.map((x) => x)),
-  };
+        "success": List<dynamic>.from(success.map((x) => x)),
+      };
 }

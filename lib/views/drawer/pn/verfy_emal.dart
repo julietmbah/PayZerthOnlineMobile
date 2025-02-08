@@ -14,14 +14,13 @@ import '../../../controller/profile/update_profile_controller.dart';
 import '../../../widgets/inputs/primary_input_filed.dart';
 import '../../../widgets/text_labels/title_heading4_widget.dart';
 
-
 class VerifyEmailPinScreen extends StatelessWidget {
   VerifyEmailPinScreen({super.key});
 
   final controller = Get.put(PinController());
 
-  final UpdateProfileController profController = Get.put(UpdateProfileController());
-
+  final UpdateProfileController profController =
+      Get.put(UpdateProfileController());
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +49,8 @@ class VerifyEmailPinScreen extends StatelessWidget {
       children: [
         verticalSpace(Dimensions.heightSize * 2),
         TitleHeading4Widget(
-          text: 'Confirm and verify your email in order to reset your pin, an otp will be sent to your email address below. ',
+          text:
+              'Confirm and verify your email in order to reset your pin, an otp will be sent to your email address below. ',
           fontWeight: FontWeight.w600,
         ),
         verticalSpace(17),
@@ -59,10 +59,8 @@ class VerifyEmailPinScreen extends StatelessWidget {
           hint: profController.profileModel.data?.user.email,
           label: Strings.emailAddress.tr,
           readOnly: true,
-
         ),
         verticalSpace(Dimensions.heightSize),
-
       ],
     );
   }
@@ -71,15 +69,14 @@ class VerifyEmailPinScreen extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 2),
       child: Obx(
-            () => controller.isLoading
+        () => controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-          onPressed: () {
-              controller.verEmailPinProcess();
-
-          },
-          title: "Verify Email",
-        ),
+                onPressed: () {
+                  controller.verEmailPinProcess();
+                },
+                title: "Verify Email",
+              ),
       ),
     );
   }

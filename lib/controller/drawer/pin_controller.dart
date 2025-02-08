@@ -10,8 +10,8 @@ import '../../backend/services/api_services.dart';
 import '../profile/update_profile_controller.dart';
 
 class PinController extends GetxController {
-
-  final UpdateProfileController profController = Get.put(UpdateProfileController());
+  final UpdateProfileController profController =
+      Get.put(UpdateProfileController());
 
   final emailTextController = TextEditingController();
   String? oldPin;
@@ -19,24 +19,22 @@ class PinController extends GetxController {
   String? confirmPin;
   String? otp;
 
-
-
-  void setOldPin(String v){
+  void setOldPin(String v) {
     oldPin = v;
     update();
   }
 
-  void setNewPin(String v){
+  void setNewPin(String v) {
     newPin = v;
     update();
   }
 
-  void setConfirmPin(String v){
-   confirmPin = v;
+  void setConfirmPin(String v) {
+    confirmPin = v;
     update();
   }
 
-  void setOtp(String v){
+  void setOtp(String v) {
     otp = v;
     update();
   }
@@ -55,7 +53,6 @@ class PinController extends GetxController {
   CommonSuccessModel get commonSuccessModel => _commonSuccessModel;
   PinModel pnSuccess = PinModel();
 
-
   Future<PinModel> changePinProcess() async {
     _isLoading.value = true;
     update();
@@ -63,7 +60,6 @@ class PinController extends GetxController {
       'current_pin': oldPin,
       'pin': newPin,
       'pin_confirmation': confirmPin
-
     };
     // calling login api from api service
     await ApiServices.pinChangeApi(body: inputBody).then((value) {
@@ -84,7 +80,6 @@ class PinController extends GetxController {
     Map<String, dynamic> inputBody = {
       'pin': newPin,
       'pin_confirmation': confirmPin
-
     };
     // calling login api from api service
     await ApiServices.pinCreateApi(body: inputBody).then((value) {
@@ -104,11 +99,11 @@ class PinController extends GetxController {
     _isLoading.value = true;
     update();
     Map<String, dynamic> inputBody = {
-       "email":  profController.profileModel.data?.user.email,
+      "email": profController.profileModel.data?.user.email,
     };
     // calling login api from api service
     await ApiServices.pinVerfyEmalApi(body: inputBody).then((value) {
-     _commonSuccessModel = value!;
+      _commonSuccessModel = value!;
       Get.toNamed(Routes.verOtpPinScreen);
       update();
     }).catchError((onError) {
@@ -124,12 +119,12 @@ class PinController extends GetxController {
     _isLoading.value = true;
     update();
     Map<String, dynamic> inputBody = {
-      "email":  profController.profileModel.data?.user.email,
+      "email": profController.profileModel.data?.user.email,
       "code": otp,
     };
     // calling login api from api service
     await ApiServices.pinVerfyOtpApi(body: inputBody).then((value) {
-     _commonSuccessModel = value!;
+      _commonSuccessModel = value!;
       Get.toNamed(Routes.resetPinScreen);
       update();
     }).catchError((onError) {
@@ -145,7 +140,7 @@ class PinController extends GetxController {
     _isLoading.value = true;
     update();
     Map<String, dynamic> inputBody = {
-      "email":  profController.profileModel.data?.user.email,
+      "email": profController.profileModel.data?.user.email,
       "code": otp,
       'pin': newPin,
       "pin_confirmation": confirmPin
@@ -163,6 +158,4 @@ class PinController extends GetxController {
     update();
     return _commonSuccessModel;
   }
-
-
 }

@@ -1,4 +1,3 @@
-
 class CheckAgentWithQrCodeModel {
   Message message;
   Data data;

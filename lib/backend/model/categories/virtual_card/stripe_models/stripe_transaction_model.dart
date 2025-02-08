@@ -1,4 +1,3 @@
-
 class StripeCardTransactionModel {
   Message message;
   Data data;

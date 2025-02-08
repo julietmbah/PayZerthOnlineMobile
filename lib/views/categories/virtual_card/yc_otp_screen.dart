@@ -121,7 +121,7 @@ class KycOtpScreen extends StatelessWidget {
 
   _timerWidget(BuildContext context) {
     return Obx(
-          () => Column(
+      () => Column(
         children: [
           Visibility(
               visible: controller.enableResend.value,
@@ -132,7 +132,7 @@ class KycOtpScreen extends StatelessWidget {
             visible: !controller.enableResend.value,
             child: Container(
               margin:
-              EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical),
+                  EdgeInsets.symmetric(vertical: Dimensions.marginSizeVertical),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -143,7 +143,7 @@ class KycOtpScreen extends StatelessWidget {
                   SizedBox(width: Dimensions.widthSize * 0.4),
                   CustomTitleHeadingWidget(
                     text: controller.secondsRemaining.value >= 0 &&
-                        controller.secondsRemaining.value <= 9
+                            controller.secondsRemaining.value <= 9
                         ? '00:0${controller.secondsRemaining.value}'
                         : '00:${controller.secondsRemaining.value}',
                     style: CustomStyle.darkHeading4TextStyle.copyWith(
@@ -163,31 +163,27 @@ class KycOtpScreen extends StatelessWidget {
     return Column(
       children: [
         Obx(
-              () => kycController.isLoading
+          () => kycController.isLoading
               ? const CustomLoadingAPI()
               : PrimaryButton(
-            title: Strings.verifyOTP,
-            onPressed: () {
-              if (emailOtpFormKey.currentState!.validate()) {
-                kycController.kycAutoSubmitProcess().then((value)
-                =>
-                    Get.toNamed(
-                        Routes.bankAccount)
-                );
-              } else {
-                CustomSnackBar.error(Strings.pleaseFillOutTheField.tr);
-              }
-            },
-          ),
+                  title: Strings.verifyOTP,
+                  onPressed: () {
+                    if (emailOtpFormKey.currentState!.validate()) {
+                      kycController
+                          .kycAutoSubmitProcess()
+                          .then((value) => Get.toNamed(Routes.bankAccount));
+                    } else {
+                      CustomSnackBar.error(Strings.pleaseFillOutTheField.tr);
+                    }
+                  },
+                ),
         ),
         verticalSpace(Dimensions.heightSize * 2),
         Obx(
-              () => Visibility(
+          () => Visibility(
             visible: controller.enableResend.value,
             child: InkWell(
-              onTap: () {
-
-              },
+              onTap: () {},
               child: CustomTitleHeadingWidget(
                 text: Strings.resendCode,
                 style: CustomStyle.darkHeading4TextStyle.copyWith(

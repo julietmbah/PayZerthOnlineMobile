@@ -6,7 +6,7 @@ class BankListModel {
 
   BankListModel.fromJson(Map<String, dynamic> json) {
     message =
-    json['message'] != null ? Message.fromJson(json['message']) : null;
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
@@ -72,12 +72,12 @@ class Banks {
 
   Banks(
       {this.name,
-        this.alias,
-        this.routingKey,
-        this.logoImage,
-        this.bankCode,
-        this.categoryId,
-        this.nubanCode});
+      this.alias,
+      this.routingKey,
+      this.logoImage,
+      this.bankCode,
+      this.categoryId,
+      this.nubanCode});
 
   Banks.fromJson(Map<String, dynamic> json) {
     name = json['name'];

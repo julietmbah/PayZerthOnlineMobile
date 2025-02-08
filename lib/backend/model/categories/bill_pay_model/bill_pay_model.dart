@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 BillPayInfoModel billPayInfoModelFromJson(String str) =>
@@ -342,4 +341,3 @@ class BillMonth {
         "value": value,
       };
 }
-

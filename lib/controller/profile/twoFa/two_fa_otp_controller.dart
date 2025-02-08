@@ -12,14 +12,11 @@ class TwoFaOtpController extends GetxController {
   bool hasError = false;
   RxString currentText = "".obs;
 
-
   @override
   void dispose() {
     emailOtpInputController.dispose();
     super.dispose();
   }
-
-
 
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
@@ -37,14 +34,11 @@ class TwoFaOtpController extends GetxController {
       'code': emailOtpInputController.text,
     };
 
-    await ApiServices.twoFAVerifyAPi(body: inputBody)
-        .then((value) {
+    await ApiServices.twoFAVerifyAPi(body: inputBody).then((value) {
       _updateTwoFAModelData = value!;
 
       _isLoading.value = false;
       update();
-
-
     }).catchError((onError) {
       log.e(onError);
       _isLoading.value = false;
@@ -53,5 +47,4 @@ class TwoFaOtpController extends GetxController {
 
     return _updateTwoFAModelData;
   }
-
 }

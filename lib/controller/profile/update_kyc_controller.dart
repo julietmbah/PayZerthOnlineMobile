@@ -82,8 +82,7 @@ class UpdateKycController extends GetxController {
               ],
             ),
           );
-        }
-        else if (data[item].type.contains('text') ||
+        } else if (data[item].type.contains('text') ||
             data[item].type.contains('textarea')) {
           inputFields.add(
             Column(
@@ -131,11 +130,11 @@ class UpdateKycController extends GetxController {
                       horizontal: Dimensions.paddingHorizontalSize * 0.25,
                     ),
                     titleTextColor:
-                    CustomColor.primaryLightTextColor.withOpacity(.2),
+                        CustomColor.primaryLightTextColor.withOpacity(.2),
                     borderEnable: true,
                     dropDownFieldColor: Colors.transparent,
                     dropDownIconColor:
-                    CustomColor.primaryLightTextColor.withOpacity(.2))),
+                        CustomColor.primaryLightTextColor.withOpacity(.2))),
                 verticalSpace(Dimensions.marginBetweenInputBox * .8),
               ],
             ),
@@ -168,8 +167,8 @@ class UpdateKycController extends GetxController {
     update();
 
     Map<String, String> inputBody = {
-      "identityType" : selectedIDType.value,
-      "idNumber" : idNumberController.text
+      "identityType": selectedIDType.value,
+      "idNumber": idNumberController.text
     };
     final data = kycModelData.data.userKyc;
 

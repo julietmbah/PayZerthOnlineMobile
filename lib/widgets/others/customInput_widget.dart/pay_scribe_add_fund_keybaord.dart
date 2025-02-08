@@ -38,7 +38,11 @@ class PayScribeAddFundCustomAmountWidget extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: [_inputFields(context), _chargeAndFee(context), _buttonWidget(context)],
+        children: [
+          _inputFields(context),
+          _chargeAndFee(context),
+          _buttonWidget(context)
+        ],
       ),
     );
   }
@@ -52,11 +56,13 @@ class PayScribeAddFundCustomAmountWidget extends StatelessWidget {
             controller: controller.virtualCardController.fundAmountController,
             hint: Strings.zero00,
             label: Strings.amount,
-            selectedItem: controller.virtualCardController.selectedSupportedCurrency,
+            selectedItem:
+                controller.virtualCardController.selectedSupportedCurrency,
             itemList: controller.virtualCardController.supportedCurrencyList,
             displayItem: (item) => item.code,
             onDropChanged: (value) {
-              controller.virtualCardController.selectedSupportedCurrency.value = value;
+              controller.virtualCardController.selectedSupportedCurrency.value =
+                  value;
               controller.virtualCardController.updateLimit();
               controller.virtualCardController.calculation();
             },
@@ -137,7 +143,8 @@ class PayScribeAddFundCustomAmountWidget extends StatelessWidget {
 class SelectBrandPayScribe extends StatelessWidget {
   SelectBrandPayScribe({super.key});
 
-  final PayScribeAddFundController controller = Get.find<PayScribeAddFundController>();
+  final PayScribeAddFundController controller =
+      Get.find<PayScribeAddFundController>();
 
   @override
   Widget build(BuildContext context) {

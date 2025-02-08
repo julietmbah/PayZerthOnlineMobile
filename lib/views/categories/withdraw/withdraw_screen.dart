@@ -25,7 +25,6 @@ class WithdrawScreen extends StatelessWidget {
   final profController = Get.put(UpdateProfileController());
   final ycController = Get.put(UpdateKycController());
 
-
   @override
   Widget build(BuildContext context) {
     return ResponsiveLayout(
@@ -48,23 +47,23 @@ class WithdrawScreen extends StatelessWidget {
           isLoading: controller.isInsertLoading.obs,
           buttonText: Strings.withdraw,
           onTap: () {
-
             debugPrint(controller.selectedCurrencyAlias.value);
-             if (controller.amountTextController.text.isNotEmpty) {
+            if (controller.amountTextController.text.isNotEmpty) {
               if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
                 if (controller.selectedCurrencyAlias.value
                     .contains('flutterwave')) {
                   controller.automaticPaymentFlutterwaveInsertProcess();
-                }
-                else if (controller.selectedCurrencyAlias.value
+                } else if (controller.selectedCurrencyAlias.value
                     .contains('zerth')) {
-                  ycController.kycModelData.data.kycStatus == 0 ?
-                    CustomSnackBar.error("Please submit kyc information!") :
-                  ycController.kycModelData.data.kycStatus == 2 ?
-                    CustomSnackBar.error("Kyc information is not yet verified!") :
-                 profController.profileModel.data?.user.pin != null ?
-                 controller.automaticPaymentSafeHavenInsertProcess():
-                 _createPinSheet(context) ;
+                  ycController.kycModelData.data.kycStatus == 0
+                      ? CustomSnackBar.error("Please submit kyc information!")
+                      : ycController.kycModelData.data.kycStatus == 2
+                          ? CustomSnackBar.error(
+                              "Kyc information is not yet verified!")
+                          : profController.profileModel.data?.user.pin != null
+                              ? controller
+                                  .automaticPaymentSafeHavenInsertProcess()
+                              : _createPinSheet(context);
                 }
               } else {
                 controller.manualPaymentGetGatewaysProcess();
@@ -75,113 +74,104 @@ class WithdrawScreen extends StatelessWidget {
       ],
     );
   }
-   _createPinSheet(BuildContext context) {
+
+  _createPinSheet(BuildContext context) {
     return showModalBottomSheet(
-    context: context,
-    builder: (BuildContext context) {
-      return SingleChildScrollView(
-        child: SizedBox(
-          height: 650,
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: Dimensions.marginSizeHorizontal,
-              right: Dimensions.marginSizeVertical,
-            ),
-            child: Column(
-                mainAxisSize: mainMin,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: Dimensions.widthSize * 4.5,
-                      height: Dimensions.heightSize * 0.55,
-                      margin: EdgeInsets.only(
-                        top: Dimensions.heightSize,
-                        bottom: Dimensions.heightSize * 1.5,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          Dimensions.radius,
+        context: context,
+        builder: (BuildContext context) {
+          return SingleChildScrollView(
+            child: SizedBox(
+              height: 650,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: Dimensions.marginSizeHorizontal,
+                  right: Dimensions.marginSizeVertical,
+                ),
+                child: Column(
+                    mainAxisSize: mainMin,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: Dimensions.widthSize * 4.5,
+                          height: Dimensions.heightSize * 0.55,
+                          margin: EdgeInsets.only(
+                            top: Dimensions.heightSize,
+                            bottom: Dimensions.heightSize * 1.5,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(
+                              Dimensions.radius,
+                            ),
+                            color: Colors.grey.shade400,
+                          ),
                         ),
-                        color: Colors.grey.shade400,
                       ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-                  const Text(
-                    'Create transaction PIN',
-                    style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700
-                    ),),
-                  const SizedBox(height: 5),
-                  const Text(
-                    'You need to create a transaction PIN to authorize your transactions, Enter your 4-digit PIN to continue. Please this PIN will be used for all future withdrawals. Keep it safe!',
-                    style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500
-                    ),),
-                  const SizedBox(height: 16),
-            const TitleHeading4Widget(
-              text: 'New PIN',
-              fontWeight: FontWeight.w600,
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Create transaction PIN',
+                        style: TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 5),
+                      const Text(
+                        'You need to create a transaction PIN to authorize your transactions, Enter your 4-digit PIN to continue. Please this PIN will be used for all future withdrawals. Keep it safe!',
+                        style: TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w500),
+                      ),
+                      const SizedBox(height: 16),
+                      const TitleHeading4Widget(
+                        text: 'New PIN',
+                        fontWeight: FontWeight.w600,
+                      ),
+                      verticalSpace(7),
+                      PinInputFieldWidget(
+                        onChanged: (v) {
+                          controller.setNewPin(v);
+                        },
+                      ),
+                      verticalSpace(Dimensions.heightSize),
+                      const TitleHeading4Widget(
+                        text: 'Confirm PIN',
+                        fontWeight: FontWeight.w600,
+                      ),
+                      verticalSpace(7),
+                      PinInputFieldWidget(
+                        onChanged: (v) {
+                          controller.setConfirmPin(v);
+                        },
+                      ),
+                      const SizedBox(height: 20),
+                      _buttonWidget(context, pController)
+                    ]),
+              ),
             ),
-            verticalSpace(7),
-            PinInputFieldWidget(
-              onChanged: (v){
-                controller.setNewPin(v);
-              },
-
-            ),
-            verticalSpace(Dimensions.heightSize),
-            const TitleHeading4Widget(
-              text: 'Confirm PIN',
-              fontWeight: FontWeight.w600,
-            ),
-            verticalSpace(7),
-            PinInputFieldWidget(
-               onChanged: (v){
-                 controller.setConfirmPin(v);
-               },
-            ),
-                const SizedBox(height: 20),
-
-                  _buttonWidget(context, pController)
-                ]
-
-            ),
-          ),
-        ),
-      );
-
-    }
-    );
+          );
+        });
   }
+
   _buttonWidget(BuildContext context, PinController controller) {
     return Container(
       margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 2),
       child: Obx(
-            () => controller.isLoading
+        () => controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
-          onPressed: () {
-
-            if (controller.newPin != controller.confirmPin) {
-              CustomSnackBar.error('New PIN and confirm PIN does not match');
-            }
-            else {
-              controller.createPinProcess().then(
-                      (value) {
-                    if (context.mounted) {
-                      CustomSnackBar.success(controller.pnSuccess.success!.first);
-                    }
-                  });
-
-            }
-          },
-          title: "Create PIN",
-        ),
+                onPressed: () {
+                  if (controller.newPin != controller.confirmPin) {
+                    CustomSnackBar.error(
+                        'New PIN and confirm PIN does not match');
+                  } else {
+                    controller.createPinProcess().then((value) {
+                      if (context.mounted) {
+                        CustomSnackBar.success(
+                            controller.pnSuccess.success!.first);
+                      }
+                    });
+                  }
+                },
+                title: "Create PIN",
+              ),
       ),
     );
   }

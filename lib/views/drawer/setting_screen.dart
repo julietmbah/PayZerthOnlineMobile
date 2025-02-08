@@ -108,6 +108,7 @@ class SettingScreen extends StatelessWidget {
       ],
     );
   }
+
   _changePinText(BuildContext context) {
     return Column(
       crossAxisAlignment: crossStart,
@@ -136,6 +137,7 @@ class SettingScreen extends StatelessWidget {
       ],
     );
   }
+
   _resetPinText(BuildContext context) {
     return Column(
       crossAxisAlignment: crossStart,

@@ -8,8 +8,8 @@ String allRecipientModelToJson(AllRecipientModel data) =>
 
 class AllRecipientModel {
   AllRecipientModel({
-     this.message,
-     this.data,
+    this.message,
+    this.data,
   });
 
   Message? message;
@@ -30,7 +30,7 @@ class AllRecipientModel {
 class Data {
   Data({
     this.recipients,
-   this.countryFlugPath,
+    this.countryFlugPath,
     this.receiverCountries,
   });
 

@@ -34,7 +34,9 @@ class SudoVirtualCardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => controller.isLoading ? const CustomLoadingAPI() : _bodyWidget(context),
+      () => controller.isLoading
+          ? const CustomLoadingAPI()
+          : _bodyWidget(context),
     );
   }
 
@@ -45,7 +47,9 @@ class SudoVirtualCardScreen extends StatelessWidget {
         Column(
           children: [
             data.isEmpty ? _emptyCardWidget(context) : _cardSlider(context),
-            data.isEmpty ? _createCardWidget(context) : _cardCategoriesWidget(context),
+            data.isEmpty
+                ? _createCardWidget(context)
+                : _cardCategoriesWidget(context),
             const SizedBox()
           ],
         ),
@@ -65,7 +69,8 @@ class SudoVirtualCardScreen extends StatelessWidget {
     );
   }
 
-  cardFontWidget(BuildContext context, List<MyCard> data, int index, CardBasicInfo cardData) {
+  cardFontWidget(BuildContext context, List<MyCard> data, int index,
+      CardBasicInfo cardData) {
     bool isTablet() {
       return MediaQuery.of(context).size.shortestSide >= 600;
     }
@@ -109,7 +114,9 @@ class SudoVirtualCardScreen extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              verticalSpace(isTablet() ? Dimensions.heightSize * 2 : Dimensions.heightSize * 5),
+              verticalSpace(isTablet()
+                  ? Dimensions.heightSize * 2
+                  : Dimensions.heightSize * 5),
               Center(
                 child: Text(
                   data[index].cardPan.formatCardNumber(),
@@ -130,13 +137,17 @@ class SudoVirtualCardScreen extends StatelessWidget {
                       crossAxisAlignment: crossStart,
                       children: [
                         CustomTitleHeadingWidget(
-                          text: '${data[index].expiryYear}/${data[index].expiryYear} ',
-                          style: CustomStyle.f20w600pri.copyWith(color: CustomColor.whiteColor),
+                          text:
+                              '${data[index].expiryYear}/${data[index].expiryYear} ',
+                          style: CustomStyle.f20w600pri
+                              .copyWith(color: CustomColor.whiteColor),
                         ),
                         CustomTitleHeadingWidget(
                           text: Strings.expiryDate,
                           style: CustomStyle.f20w600pri.copyWith(
-                              color: CustomColor.whiteColor.withOpacity(0.6), fontWeight: FontWeight.w500, fontSize: Dimensions.headingTextSize5),
+                              color: CustomColor.whiteColor.withOpacity(0.6),
+                              fontWeight: FontWeight.w500,
+                              fontSize: Dimensions.headingTextSize5),
                         ),
                       ],
                     ),
@@ -150,10 +161,14 @@ class SudoVirtualCardScreen extends StatelessWidget {
     );
   }
 
-  cardBackWidget(BuildContext context, List<MyCard> data, int index, CardBasicInfo cardData) {
+  cardBackWidget(BuildContext context, List<MyCard> data, int index,
+      CardBasicInfo cardData) {
     return Container(
       alignment: Alignment.topRight,
-      padding: EdgeInsets.only(left: Dimensions.paddingSize * 0.5, bottom: Dimensions.marginSizeVertical * 0.5, right: Dimensions.paddingSize * 0.5),
+      padding: EdgeInsets.only(
+          left: Dimensions.paddingSize * 0.5,
+          bottom: Dimensions.marginSizeVertical * 0.5,
+          right: Dimensions.paddingSize * 0.5),
       height: MediaQuery.of(context).size.height * 0.30,
       width: MediaQuery.of(context).size.width * 0.9,
       decoration: BoxDecoration(
@@ -177,12 +192,15 @@ class SudoVirtualCardScreen extends StatelessWidget {
                 children: [
                   CustomTitleHeadingWidget(
                     text: data[index].cvv,
-                    style: CustomStyle.f20w600pri.copyWith(color: CustomColor.whiteColor),
+                    style: CustomStyle.f20w600pri
+                        .copyWith(color: CustomColor.whiteColor),
                   ),
                   CustomTitleHeadingWidget(
                     text: Strings.cvc,
-                    style: CustomStyle.f20w600pri
-                        .copyWith(color: CustomColor.whiteColor.withOpacity(0.6), fontWeight: FontWeight.w500, fontSize: Dimensions.headingTextSize5),
+                    style: CustomStyle.f20w600pri.copyWith(
+                        color: CustomColor.whiteColor.withOpacity(0.6),
+                        fontWeight: FontWeight.w500,
+                        fontSize: Dimensions.headingTextSize5),
                   ),
                 ],
               ),
@@ -297,7 +315,10 @@ class SudoVirtualCardScreen extends StatelessWidget {
   emptyCardBackWidget(BuildContext context) {
     return Container(
       alignment: Alignment.topRight,
-      padding: EdgeInsets.only(bottom: Dimensions.marginSizeVertical * 1.5, left: Dimensions.paddingSize * 0.5, right: Dimensions.paddingSize * 0.5),
+      padding: EdgeInsets.only(
+          bottom: Dimensions.marginSizeVertical * 1.5,
+          left: Dimensions.paddingSize * 0.5,
+          right: Dimensions.paddingSize * 0.5),
       height: MediaQuery.of(context).size.height * 0.30,
       width: MediaQuery.of(context).size.width * 0.9,
       decoration: BoxDecoration(
@@ -317,12 +338,15 @@ class SudoVirtualCardScreen extends StatelessWidget {
             children: [
               CustomTitleHeadingWidget(
                 text: "000",
-                style: CustomStyle.f20w600pri.copyWith(color: CustomColor.whiteColor),
+                style: CustomStyle.f20w600pri
+                    .copyWith(color: CustomColor.whiteColor),
               ),
               CustomTitleHeadingWidget(
                 text: Strings.cvc,
-                style: CustomStyle.f20w600pri
-                    .copyWith(color: CustomColor.whiteColor.withOpacity(0.6), fontWeight: FontWeight.w500, fontSize: Dimensions.headingTextSize5),
+                style: CustomStyle.f20w600pri.copyWith(
+                    color: CustomColor.whiteColor.withOpacity(0.6),
+                    fontWeight: FontWeight.w500,
+                    fontSize: Dimensions.headingTextSize5),
               ),
             ],
           ),
@@ -334,7 +358,9 @@ class SudoVirtualCardScreen extends StatelessWidget {
   _cardCategoriesWidget(BuildContext context) {
     final data = controller.cardInfoModel.data.myCard;
     return Container(
-      margin: EdgeInsets.only(bottom: Dimensions.marginSizeVertical, top: Dimensions.marginSizeVertical * 0.2),
+      margin: EdgeInsets.only(
+          bottom: Dimensions.marginSizeVertical,
+          top: Dimensions.marginSizeVertical * 0.2),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
@@ -363,9 +389,12 @@ class SudoVirtualCardScreen extends StatelessWidget {
                 ? const CustomLoadingAPI()
                 : CategoriesWidget(
                     icon: Assets.icon.fund,
-                    text: data[controller.activeIndicatorIndex.value].isDefault ? Strings.removeDefault : Strings.makeDefault,
+                    text: data[controller.activeIndicatorIndex.value].isDefault
+                        ? Strings.removeDefault
+                        : Strings.makeDefault,
                     onTap: () {
-                      controller.makeCardDefaultProcess(data[controller.activeIndicatorIndex.value].cardId);
+                      controller.makeCardDefaultProcess(
+                          data[controller.activeIndicatorIndex.value].cardId);
                     }),
           ),
           CategoriesWidget(
@@ -412,9 +441,11 @@ class SudoVirtualCardScreen extends StatelessWidget {
                           payableAmount: data[index].payable,
                           amount: data[index].requestAmount,
                           title: data[index].transactionType,
-                          dateText: controller.getDay(data[index].dateTime.toString()),
+                          dateText: controller
+                              .getDay(data[index].dateTime.toString()),
                           transaction: data[index].trx,
-                          monthText: controller.getMonth(data[index].dateTime.toString()),
+                          monthText: controller
+                              .getMonth(data[index].dateTime.toString()),
                         );
                       }),
                 )
@@ -457,7 +488,11 @@ class SudoVirtualCardScreen extends StatelessWidget {
                     CarouselSlider.builder(
                       itemCount: data.length,
                       itemBuilder: (context, index, realIndex) {
-                        return FlipCard(front: cardFontWidget(context, data, index, cardData), back: cardBackWidget(context, data, index, cardData));
+                        return FlipCard(
+                            front:
+                                cardFontWidget(context, data, index, cardData),
+                            back:
+                                cardBackWidget(context, data, index, cardData));
                       },
                       options: CarouselOptions(
                         // enlargeCenterPage: true,

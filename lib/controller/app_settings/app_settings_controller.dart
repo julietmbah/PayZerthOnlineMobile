@@ -40,7 +40,8 @@ class AppSettingsController extends GetxController {
       _appSettingsModel = value!;
       splashImagePath.value =
           "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.screenImagePath}/${_appSettingsModel.data.appSettings.user.splashScreen.splashScreenImage}";
-      for (var element in _appSettingsModel.data.appSettings.user.onboardScreen) {
+      for (var element
+          in _appSettingsModel.data.appSettings.user.onboardScreen) {
         onboardScreen.add(
           OnboardScreen(
             id: element.id,
@@ -53,9 +54,12 @@ class AppSettingsController extends GetxController {
           ),
         );
       }
-      path.value = "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/";
-      if (_appSettingsModel.data.appSettings.user.basicSettings.siteLogo == '') {
-        appBasicLogoWhite.value = "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.defaultImage}";
+      path.value =
+          "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/";
+      if (_appSettingsModel.data.appSettings.user.basicSettings.siteLogo ==
+          '') {
+        appBasicLogoWhite.value =
+            "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.defaultImage}";
         appBasicLogoDark.value = appBasicLogoWhite.value;
       } else {
         appBasicLogoWhite.value =
@@ -63,7 +67,8 @@ class AppSettingsController extends GetxController {
         appBasicLogoDark.value =
             "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/${_appSettingsModel.data.appSettings.user.basicSettings.siteLogoDark}";
       }
-      BasicSettings basicSettings = _appSettingsModel.data.appSettings.user.basicSettings;
+      BasicSettings basicSettings =
+          _appSettingsModel.data.appSettings.user.basicSettings;
       Strings.appName = basicSettings.siteName;
       CustomColor.primaryDarkColor = HexColor(basicSettings.baseColor);
       CustomColor.primaryLightColor = HexColor(basicSettings.baseColor);

@@ -20,7 +20,8 @@ class BrandModel {
 class BrandDropdownModel implements DropdownModel {
   final BrandModel brand;
 
-  BrandDropdownModel({required String brandValue}) : brand = BrandModel(value: brandValue);
+  BrandDropdownModel({required String brandValue})
+      : brand = BrandModel(value: brandValue);
 
   @override
   String get title => brand.value;

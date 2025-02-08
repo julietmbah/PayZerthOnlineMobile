@@ -37,7 +37,8 @@ class BillPaymentLogScreen extends StatelessWidget {
             ),
             physics: const BouncingScrollPhysics(),
             itemCount:
-                controller.transactioData.data?.transactions.billPay.length ?? 0,
+                controller.transactioData.data?.transactions.billPay.length ??
+                    0,
             itemBuilder: (context, index) {
               var data =
                   controller.transactioData.data?.transactions.billPay[index];
@@ -48,7 +49,8 @@ class BillPaymentLogScreen extends StatelessWidget {
                 title: data?.transactionType ?? "",
                 dateText: data?.dateTime.day.toString() ?? "",
                 transaction: data?.trx ?? "",
-                monthText: "${data?.dateTime.month ?? ""}/${data?.dateTime.year ?? ""}",
+                monthText:
+                    "${data?.dateTime.month ?? ""}/${data?.dateTime.year ?? ""}",
               );
             })
         : const NoDataWidget();

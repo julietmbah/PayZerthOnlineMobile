@@ -55,9 +55,9 @@ class MoneyTransferScreen extends StatelessWidget {
         Obx(() {
           return LimitWidget(
               fee:
-                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value?.currency.code  ?? 'NGN'}',
+                  '${controller.totalFee.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value?.currency.code ?? 'NGN'}',
               limit:
-                  '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value?.currency.code  ?? 'NGN'}');
+                  '${controller.limitMin.value.toStringAsFixed(precision)} - ${controller.limitMax.value.toStringAsFixed(precision)} ${controller.selectSenderWallet.value?.currency.code ?? 'NGN'}');
         }),
         const BannerAdWidget(),
         _buttonWidget(context),

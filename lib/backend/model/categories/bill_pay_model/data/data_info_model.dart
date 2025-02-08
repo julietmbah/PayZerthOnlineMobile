@@ -6,7 +6,7 @@ class DataInfoModel {
 
   DataInfoModel.fromJson(Map<String, dynamic> json) {
     message =
-    json['message'] != null ? Message.fromJson(json['message']) : null;
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
@@ -82,16 +82,16 @@ class Provider {
 
   Provider(
       {this.sId,
-        this.name,
-        this.identifier,
-        this.service,
-        this.vendor,
-        this.isFixedAmount,
-        this.description,
-        this.logoUrl,
-        this.createdAt,
-        this.updatedAt,
-        this.iV});
+      this.name,
+      this.identifier,
+      this.service,
+      this.vendor,
+      this.isFixedAmount,
+      this.description,
+      this.logoUrl,
+      this.createdAt,
+      this.updatedAt,
+      this.iV});
 
   Provider.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];

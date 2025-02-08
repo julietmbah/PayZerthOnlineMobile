@@ -67,12 +67,15 @@ class AgentMoneyOutController extends GetxController {
     await ApiServices.agentMoneyOutInfoApi().then((value) {
       _agentMoneyOutInfoModel = value!;
       // Get wallet information
-      selectReceiverWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
-      selectSenderWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
+      selectReceiverWallet.value =
+          walletsController.walletsInfoModel.data?.userWallets.first;
+      selectSenderWallet.value =
+          walletsController.walletsInfoModel.data?.userWallets.first;
       receiverExchangeRate.value = walletsController.exchangeRate.value;
       senderExchangeRate.value = walletsController.exchangeRate.value;
 
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -88,8 +91,10 @@ class AgentMoneyOutController extends GetxController {
       min.value = _agentMoneyOutInfoModel.data.moneyOutCharge.minLimit;
       max.value = _agentMoneyOutInfoModel.data.moneyOutCharge.maxLimit;
 
-      percentCharge.value = _agentMoneyOutInfoModel.data.moneyOutCharge.percentCharge;
-      fixedCharge.value = _agentMoneyOutInfoModel.data.moneyOutCharge.fixedCharge;
+      percentCharge.value =
+          _agentMoneyOutInfoModel.data.moneyOutCharge.percentCharge;
+      fixedCharge.value =
+          _agentMoneyOutInfoModel.data.moneyOutCharge.fixedCharge;
       rate.value = _agentMoneyOutInfoModel.data.baseCurrRate;
 
       update();
@@ -136,8 +141,10 @@ class AgentMoneyOutController extends GetxController {
 
   late CheckAgentWithQrCodeModel _checkAgentWithQrCodeModel;
 
-  CheckAgentWithQrCodeModel get checkUserWithQrCodeModel => _checkAgentWithQrCodeModel;
-  Future<CheckAgentWithQrCodeModel> getCheckUserWithQrCodeData(String qrcode) async {
+  CheckAgentWithQrCodeModel get checkUserWithQrCodeModel =>
+      _checkAgentWithQrCodeModel;
+  Future<CheckAgentWithQrCodeModel> getCheckUserWithQrCodeData(
+      String qrcode) async {
     _isCheckAgentLoading.value = true;
 
     Map<String, dynamic> inputBody = {'qr_code': qrcode};
@@ -197,7 +204,11 @@ class AgentMoneyOutController extends GetxController {
 
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
-    value = value + (double.parse(senderAmountController.text.isEmpty ? '0.0' : senderAmountController.text) * (percentCharge.value / 100));
+    value = value +
+        (double.parse(senderAmountController.text.isEmpty
+                ? '0.0'
+                : senderAmountController.text) *
+            (percentCharge.value / 100));
 
     if (senderAmountController.text.isEmpty) {
       totalFee.value = 0.0;
@@ -210,21 +221,26 @@ class AgentMoneyOutController extends GetxController {
   }
 
   updateExchangeRate() {
-    receiverExchangeRate.value = selectReceiverWallet.value!.currency.rate / selectSenderWallet.value!.currency.rate;
-    senderExchangeRate.value = selectSenderWallet.value!.currency.rate / selectReceiverWallet.value!.currency.rate;
+    receiverExchangeRate.value = selectReceiverWallet.value!.currency.rate /
+        selectSenderWallet.value!.currency.rate;
+    senderExchangeRate.value = selectSenderWallet.value!.currency.rate /
+        selectReceiverWallet.value!.currency.rate;
 
     getFee(rate: selectSenderWallet.value!.currency.rate);
   }
 
   void getSenderAmount() {
-    double receiverAmount = double.tryParse(receiverAmountController.text) ?? 0.0;
-    senderAmountController.text = (receiverAmount * senderExchangeRate.value).toStringAsFixed(2);
+    double receiverAmount =
+        double.tryParse(receiverAmountController.text) ?? 0.0;
+    senderAmountController.text =
+        (receiverAmount * senderExchangeRate.value).toStringAsFixed(2);
     getFee(rate: selectSenderWallet.value!.currency.rate);
   }
 
   void getReceiverAmount() {
     double senderAmount = double.tryParse(senderAmountController.text) ?? 0.0;
-    receiverAmountController.text = (senderAmount * receiverExchangeRate.value).toStringAsFixed(2);
+    receiverAmountController.text =
+        (senderAmount * receiverExchangeRate.value).toStringAsFixed(2);
     getFee(rate: selectSenderWallet.value!.currency.rate);
   }
 

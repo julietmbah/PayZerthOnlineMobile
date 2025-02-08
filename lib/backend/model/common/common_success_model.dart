@@ -1,4 +1,3 @@
-
 class CommonSuccessModel {
   CommonSuccessModel({
     required this.message,

@@ -4,9 +4,12 @@
 
 import 'dart:convert';
 
-FlutterwaveAccountCheckModel flutterwaveAccountCheacjModelFromJson(String str) => FlutterwaveAccountCheckModel.fromJson(json.decode(str));
+FlutterwaveAccountCheckModel flutterwaveAccountCheacjModelFromJson(
+        String str) =>
+    FlutterwaveAccountCheckModel.fromJson(json.decode(str));
 
-String flutterwaveAccountCheacjModelToJson(FlutterwaveAccountCheckModel data) => json.encode(data.toJson());
+String flutterwaveAccountCheacjModelToJson(FlutterwaveAccountCheckModel data) =>
+    json.encode(data.toJson());
 
 class FlutterwaveAccountCheckModel {
   Message message;
@@ -17,15 +20,16 @@ class FlutterwaveAccountCheckModel {
     required this.data,
   });
 
-  factory FlutterwaveAccountCheckModel.fromJson(Map<String, dynamic> json) => FlutterwaveAccountCheckModel(
-    message: Message.fromJson(json["message"]),
-    data: Data.fromJson(json["data"]),
-  );
+  factory FlutterwaveAccountCheckModel.fromJson(Map<String, dynamic> json) =>
+      FlutterwaveAccountCheckModel(
+        message: Message.fromJson(json["message"]),
+        data: Data.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": message.toJson(),
-    "data": data.toJson(),
-  };
+        "message": message.toJson(),
+        "data": data.toJson(),
+      };
 }
 
 class Data {
@@ -36,12 +40,12 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    bankInfo: BankInfo.fromJson(json["bank_info"]),
-  );
+        bankInfo: BankInfo.fromJson(json["bank_info"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "bank_info": bankInfo.toJson(),
-  };
+        "bank_info": bankInfo.toJson(),
+      };
 }
 
 class BankInfo {
@@ -54,14 +58,14 @@ class BankInfo {
   });
 
   factory BankInfo.fromJson(Map<String, dynamic> json) => BankInfo(
-    accountName: json["account_name"] ?? '',
-    accountNumber: json["account_number"] ?? '',
-  );
+        accountName: json["account_name"] ?? '',
+        accountNumber: json["account_number"] ?? '',
+      );
 
   Map<String, dynamic> toJson() => {
-    "account_name": accountName,
-    "account_number": accountNumber,
-  };
+        "account_name": accountName,
+        "account_number": accountNumber,
+      };
 }
 
 class Message {
@@ -72,10 +76,10 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    success: List<String>.from(json["success"].map((x) => x)),
-  );
+        success: List<String>.from(json["success"].map((x) => x)),
+      );
 
   Map<String, dynamic> toJson() => {
-    "success": List<dynamic>.from(success.map((x) => x)),
-  };
+        "success": List<dynamic>.from(success.map((x) => x)),
+      };
 }

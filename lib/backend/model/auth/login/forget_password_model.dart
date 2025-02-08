@@ -1,7 +1,6 @@
-
 class CheckUserModel {
   CheckUserModel({
-   required this.message,
+    required this.message,
   });
 
   Message message;
@@ -17,7 +16,7 @@ class CheckUserModel {
 
 class Message {
   Message({
-   required this.success,
+    required this.success,
   });
 
   List<String> success;

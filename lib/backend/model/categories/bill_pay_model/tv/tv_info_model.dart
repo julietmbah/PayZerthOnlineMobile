@@ -6,7 +6,7 @@ class TVInfoModel {
 
   TVInfoModel.fromJson(Map<String, dynamic> json) {
     message =
-    json['message'] != null ? Message.fromJson(json['message']) : null;
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     if (json['data'] != null) {
       data = <Tv>[];
       json['data'].forEach((v) {
@@ -87,16 +87,16 @@ class Tv {
 
   Tv(
       {this.sId,
-        this.name,
-        this.identifier,
-        this.service,
-        this.vendor,
-        this.isFixedAmount,
-        this.description,
-        this.logoUrl,
-        this.createdAt,
-        this.updatedAt,
-        this.iV});
+      this.name,
+      this.identifier,
+      this.service,
+      this.vendor,
+      this.isFixedAmount,
+      this.description,
+      this.logoUrl,
+      this.createdAt,
+      this.updatedAt,
+      this.iV});
 
   Tv.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];

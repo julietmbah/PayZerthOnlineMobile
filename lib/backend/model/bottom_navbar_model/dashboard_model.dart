@@ -15,14 +15,14 @@ class DashboardModel {
   });
 
   factory DashboardModel.fromJson(Map<String, dynamic> json) => DashboardModel(
-    message: Message.fromJson(json["message"]),
-    data: Data.fromJson(json["data"]),
-  );
+        message: Message.fromJson(json["message"]),
+        data: Data.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": message.toJson(),
-    "data": data.toJson(),
-  };
+        "message": message.toJson(),
+        "data": data.toJson(),
+      };
 }
 
 class Data {
@@ -65,55 +65,59 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    pusherCredentials: json["pusher_credentials"] == null ? PusherCredentials.fromJson({})   :
-    PusherCredentials.fromJson(json["pusher_credentials"]),
-    cardReloadCharge: json["card_reload_charge"] == null ?  CardCharge.fromJson({})   :
-    CardCharge.fromJson(json["card_reload_charge"]),
-    baseCurr: json["base_curr"] ?? "",
-    moduleAccess: json["module_access"] == null ?  ModuleAccess.fromJson({}) : ModuleAccess.fromJson(json["module_access"]),
-    activeVirtualSystem: json["active_virtual_system"],
-    userWallets: List<UserWallet>.from(
-        json["userWallets"].map((x) => UserWallet.fromJson(x))),
-    defaultImage: json["default_image"] ?? '',
-    imagePath: json["image_path"] ?? '',
-    user: json["user"] == null ?  User.fromJson({}) : User.fromJson(json["user"]),
-    totalAddMoney: json["totalAddMoney"] ?? '',
-    totalReceiveRemittance: json["totalReceiveRemittance"] ?? '',
-    totalSendRemittance: json["totalSendRemittance"] ?? '',
-    cardAmount: json["cardAmount"] ?? '',
-    billPay: json["billPay"] ?? '',
-    topUps: json["topUps"] ?? '',
-    totalTransactions: json["totalTransactions"] ?? '',
-    transactions: List<Transaction>.from(
-        json["transactions"].map((x) {
-          if (x == null ) {
+        pusherCredentials: json["pusher_credentials"] == null
+            ? PusherCredentials.fromJson({})
+            : PusherCredentials.fromJson(json["pusher_credentials"]),
+        cardReloadCharge: json["card_reload_charge"] == null
+            ? CardCharge.fromJson({})
+            : CardCharge.fromJson(json["card_reload_charge"]),
+        baseCurr: json["base_curr"] ?? "",
+        moduleAccess: json["module_access"] == null
+            ? ModuleAccess.fromJson({})
+            : ModuleAccess.fromJson(json["module_access"]),
+        activeVirtualSystem: json["active_virtual_system"],
+        userWallets: List<UserWallet>.from(
+            json["userWallets"].map((x) => UserWallet.fromJson(x))),
+        defaultImage: json["default_image"] ?? '',
+        imagePath: json["image_path"] ?? '',
+        user: json["user"] == null
+            ? User.fromJson({})
+            : User.fromJson(json["user"]),
+        totalAddMoney: json["totalAddMoney"] ?? '',
+        totalReceiveRemittance: json["totalReceiveRemittance"] ?? '',
+        totalSendRemittance: json["totalSendRemittance"] ?? '',
+        cardAmount: json["cardAmount"] ?? '',
+        billPay: json["billPay"] ?? '',
+        topUps: json["topUps"] ?? '',
+        totalTransactions: json["totalTransactions"] ?? '',
+        transactions: List<Transaction>.from(json["transactions"].map((x) {
+          if (x == null) {
             return Transaction.fromJson({});
-          }
-          else {
+          } else {
             return Transaction.fromJson(x);
           }
-        })) ,
-  );
+        })),
+      );
 
   Map<String, dynamic> toJson() => {
-    "pusher_credentials": pusherCredentials.toJson(),
-    "card_reload_charge": cardReloadCharge.toJson(),
-    "base_curr": baseCurr,
-    "module_access": moduleAccess.toJson(),
-    "active_virtual_system": activeVirtualSystem,
-    "userWallets": List<dynamic>.from(userWallets.map((x) => x.toJson())),
-    "default_image": defaultImage,
-    "image_path": imagePath,
-    "user": user.toJson(),
-    "totalAddMoney": totalAddMoney,
-    "totalReceiveRemittance": totalReceiveRemittance,
-    "totalSendRemittance": totalSendRemittance,
-    "cardAmount": cardAmount,
-    "billPay": billPay,
-    "topUps": topUps,
-    "totalTransactions": totalTransactions,
-    "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
-  };
+        "pusher_credentials": pusherCredentials.toJson(),
+        "card_reload_charge": cardReloadCharge.toJson(),
+        "base_curr": baseCurr,
+        "module_access": moduleAccess.toJson(),
+        "active_virtual_system": activeVirtualSystem,
+        "userWallets": List<dynamic>.from(userWallets.map((x) => x.toJson())),
+        "default_image": defaultImage,
+        "image_path": imagePath,
+        "user": user.toJson(),
+        "totalAddMoney": totalAddMoney,
+        "totalReceiveRemittance": totalReceiveRemittance,
+        "totalSendRemittance": totalSendRemittance,
+        "cardAmount": cardAmount,
+        "billPay": billPay,
+        "topUps": topUps,
+        "totalTransactions": totalTransactions,
+        "transactions": List<dynamic>.from(transactions.map((x) => x.toJson())),
+      };
 }
 
 class ModuleAccess {
@@ -144,32 +148,32 @@ class ModuleAccess {
   });
 
   factory ModuleAccess.fromJson(Map<String, dynamic> json) => ModuleAccess(
-    sendMoney: json["send_money"] ?? true,
-    receiveMoney: json["receive_money"] ?? true,
-    remittanceMoney: json["remittance_money"] ?? true,
-    addMoney: json["add_money"] ?? true,
-    withdrawMoney: json["withdraw_money"] ?? true,
-    makePayment: json["make_payment"] ?? true,
-    virtualCard: json["virtual_card"] ?? true,
-    billPay: json["bill_pay"] ?? true,
-    mobileTopUp: json["mobile_top_up"] ?? true,
-    requestMoney: json["request_money"] ?? true,
-    payLink: json["pay_link"] ?? true,
-  );
+        sendMoney: json["send_money"] ?? true,
+        receiveMoney: json["receive_money"] ?? true,
+        remittanceMoney: json["remittance_money"] ?? true,
+        addMoney: json["add_money"] ?? true,
+        withdrawMoney: json["withdraw_money"] ?? true,
+        makePayment: json["make_payment"] ?? true,
+        virtualCard: json["virtual_card"] ?? true,
+        billPay: json["bill_pay"] ?? true,
+        mobileTopUp: json["mobile_top_up"] ?? true,
+        requestMoney: json["request_money"] ?? true,
+        payLink: json["pay_link"] ?? true,
+      );
 
   Map<String, dynamic> toJson() => {
-    "send_money": sendMoney,
-    "receive_money": receiveMoney,
-    "remittance_money": remittanceMoney,
-    "add_money": addMoney,
-    "withdraw_money": withdrawMoney,
-    "make_payment": makePayment,
-    "virtual_card": virtualCard,
-    "bill_pay": billPay,
-    "mobile_top_up": mobileTopUp,
-    "request_money": requestMoney,
-    "pay_link": payLink,
-  };
+        "send_money": sendMoney,
+        "receive_money": receiveMoney,
+        "remittance_money": remittanceMoney,
+        "add_money": addMoney,
+        "withdraw_money": withdrawMoney,
+        "make_payment": makePayment,
+        "virtual_card": virtualCard,
+        "bill_pay": billPay,
+        "mobile_top_up": mobileTopUp,
+        "request_money": requestMoney,
+        "pay_link": payLink,
+      };
 }
 
 class Transaction {
@@ -201,30 +205,30 @@ class Transaction {
   String toRawJson() => json.encode(toJson());
 
   factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
-    id: json["id"],
-    type: json["type"],
-    trx: json["trx"],
-    transactionType: json["transaction_type"],
-    requestAmount: json["request_amount"],
-    payable: json["payable"],
-    status: json["status"],
-    remark: json["remark"],
-    dateTime: json["date_time"] == null
-        ? null
-        : DateTime.parse(json["date_time"]),
-  );
+        id: json["id"],
+        type: json["type"],
+        trx: json["trx"],
+        transactionType: json["transaction_type"],
+        requestAmount: json["request_amount"],
+        payable: json["payable"],
+        status: json["status"],
+        remark: json["remark"],
+        dateTime: json["date_time"] == null
+            ? null
+            : DateTime.parse(json["date_time"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "type": type,
-    "trx": trx,
-    "transaction_type": transactionType,
-    "request_amount": requestAmount,
-    "payable": payable,
-    "status": status,
-    "remark": remark,
-    "date_time": dateTime?.toIso8601String(),
-  };
+        "id": id,
+        "type": type,
+        "trx": trx,
+        "transaction_type": transactionType,
+        "request_amount": requestAmount,
+        "payable": payable,
+        "status": status,
+        "remark": remark,
+        "date_time": dateTime?.toIso8601String(),
+      };
 }
 
 class StatusInfo {
@@ -239,16 +243,16 @@ class StatusInfo {
   });
 
   factory StatusInfo.fromJson(Map<String, dynamic> json) => StatusInfo(
-    success: json["success"],
-    pending: json["pending"],
-    rejected: json["rejected"],
-  );
+        success: json["success"],
+        pending: json["pending"],
+        rejected: json["rejected"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "success": success,
-    "pending": pending,
-    "rejected": rejected,
-  };
+        "success": success,
+        "pending": pending,
+        "rejected": rejected,
+      };
 }
 
 class User {
@@ -283,7 +287,6 @@ class User {
   StringStatus stringStatus;
   dynamic lastLogin;
   StringStatus kycStringStatus;
-
 
   User({
     required this.id,
@@ -320,72 +323,72 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
-    id: json["id"] ?? '',
-    firstname: json["firstname"] ?? '',
-    lastname: json["lastname"] ?? '',
-    username: json["username"] ?? '',
-    email: json["email"] ?? '',
-    mobileCode: json["mobile_code"] ?? '',
-    mobile: json["mobile"] ?? '',
-    fullMobile: json["full_mobile"] ?? '',
-    refferalUserId: json["refferal_user_id"] ?? '',
-    image: json["image"] ?? '',
-    status: json["status"] ?? '',
-    address: Address.fromJson(json["address"]),
-    emailVerified: json["email_verified"] ?? '',
-    smsVerified: json["sms_verified"] ?? '',
-    kycVerified: json["kyc_verified"] ?? '',
-    verCode: json["ver_code"] ?? '',
-    verCodeSendAt: json["ver_code_send_at"] ?? '',
-    twoFactorVerified: json["two_factor_verified"] ?? '',
-    twoFactorStatus: json["two_factor_status"] ?? '',
-    twoFactorSecret: json["two_factor_secret"] ?? '',
-    deviceId: json["device_id"] ?? '',
-    firebaseToken: json["firebase_token"] ?? '',
-    emailVerifiedAt: json["email_verified_at"] ?? '',
-    deletedAt: json["deleted_at"] ?? '',
-    createdAt: DateTime.parse(json["created_at"]),
-    updatedAt: DateTime.parse(json["updated_at"]),
-    fullname: json["fullname"] ?? '',
-    userImage: json["userImage"] ?? '',
-    stringStatus: StringStatus.fromJson(json["stringStatus"]),
-    lastLogin: json["lastLogin"] ?? '',
-    kycStringStatus: StringStatus.fromJson(json["kycStringStatus"]),
-  );
+        id: json["id"] ?? '',
+        firstname: json["firstname"] ?? '',
+        lastname: json["lastname"] ?? '',
+        username: json["username"] ?? '',
+        email: json["email"] ?? '',
+        mobileCode: json["mobile_code"] ?? '',
+        mobile: json["mobile"] ?? '',
+        fullMobile: json["full_mobile"] ?? '',
+        refferalUserId: json["refferal_user_id"] ?? '',
+        image: json["image"] ?? '',
+        status: json["status"] ?? '',
+        address: Address.fromJson(json["address"]),
+        emailVerified: json["email_verified"] ?? '',
+        smsVerified: json["sms_verified"] ?? '',
+        kycVerified: json["kyc_verified"] ?? '',
+        verCode: json["ver_code"] ?? '',
+        verCodeSendAt: json["ver_code_send_at"] ?? '',
+        twoFactorVerified: json["two_factor_verified"] ?? '',
+        twoFactorStatus: json["two_factor_status"] ?? '',
+        twoFactorSecret: json["two_factor_secret"] ?? '',
+        deviceId: json["device_id"] ?? '',
+        firebaseToken: json["firebase_token"] ?? '',
+        emailVerifiedAt: json["email_verified_at"] ?? '',
+        deletedAt: json["deleted_at"] ?? '',
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
+        fullname: json["fullname"] ?? '',
+        userImage: json["userImage"] ?? '',
+        stringStatus: StringStatus.fromJson(json["stringStatus"]),
+        lastLogin: json["lastLogin"] ?? '',
+        kycStringStatus: StringStatus.fromJson(json["kycStringStatus"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "firstname": firstname,
-    "lastname": lastname,
-    "username": username,
-    "email": email,
-    "mobile_code": mobileCode,
-    "mobile": mobile,
-    "full_mobile": fullMobile,
-    "refferal_user_id": refferalUserId,
-    "image": image,
-    "status": status,
-    "address": address.toJson(),
-    "email_verified": emailVerified,
-    "sms_verified": smsVerified,
-    "kyc_verified": kycVerified,
-    "ver_code": verCode,
-    "ver_code_send_at": verCodeSendAt,
-    "two_factor_verified": twoFactorVerified,
-    "two_factor_status": twoFactorStatus,
-    "two_factor_secret": twoFactorSecret,
-    "device_id": deviceId,
-    "firebase_token": firebaseToken,
-    "email_verified_at": emailVerifiedAt,
-    "deleted_at": deletedAt,
-    "created_at": createdAt.toIso8601String(),
-    "updated_at": updatedAt.toIso8601String(),
-    "fullname": fullname,
-    "userImage": userImage,
-    "stringStatus": stringStatus.toJson(),
-    "lastLogin": lastLogin,
-    "kycStringStatus": kycStringStatus.toJson(),
-  };
+        "id": id,
+        "firstname": firstname,
+        "lastname": lastname,
+        "username": username,
+        "email": email,
+        "mobile_code": mobileCode,
+        "mobile": mobile,
+        "full_mobile": fullMobile,
+        "refferal_user_id": refferalUserId,
+        "image": image,
+        "status": status,
+        "address": address.toJson(),
+        "email_verified": emailVerified,
+        "sms_verified": smsVerified,
+        "kyc_verified": kycVerified,
+        "ver_code": verCode,
+        "ver_code_send_at": verCodeSendAt,
+        "two_factor_verified": twoFactorVerified,
+        "two_factor_status": twoFactorStatus,
+        "two_factor_secret": twoFactorSecret,
+        "device_id": deviceId,
+        "firebase_token": firebaseToken,
+        "email_verified_at": emailVerifiedAt,
+        "deleted_at": deletedAt,
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
+        "fullname": fullname,
+        "userImage": userImage,
+        "stringStatus": stringStatus.toJson(),
+        "lastLogin": lastLogin,
+        "kycStringStatus": kycStringStatus.toJson(),
+      };
 }
 
 class Address {
@@ -404,20 +407,20 @@ class Address {
   });
 
   factory Address.fromJson(Map<String, dynamic> json) => Address(
-    country: json["country"] ?? '',
-    state: json["state"] ?? '',
-    city: json["city"] ?? '',
-    zip: json["zip"] ?? '',
-    address: json["address"] ?? '',
-  );
+        country: json["country"] ?? '',
+        state: json["state"] ?? '',
+        city: json["city"] ?? '',
+        zip: json["zip"] ?? '',
+        address: json["address"] ?? '',
+      );
 
   Map<String, dynamic> toJson() => {
-    "country": country,
-    "state": state,
-    "city": city,
-    "zip": zip,
-    "address": address,
-  };
+        "country": country,
+        "state": state,
+        "city": city,
+        "zip": zip,
+        "address": address,
+      };
 }
 
 class StringStatus {
@@ -430,14 +433,14 @@ class StringStatus {
   });
 
   factory StringStatus.fromJson(Map<String, dynamic> json) => StringStatus(
-    stringStatusClass: json["class"] ?? '',
-    value: json["value"] ?? '',
-  );
+        stringStatusClass: json["class"] ?? '',
+        value: json["value"] ?? '',
+      );
 
   Map<String, dynamic> toJson() => {
-    "class": stringStatusClass,
-    "value": value,
-  };
+        "class": stringStatusClass,
+        "value": value,
+      };
 }
 
 class UserWallet {
@@ -450,14 +453,14 @@ class UserWallet {
   });
 
   factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-    status: json["status"],
-    currency: Currency.fromJson(json["currency"]),
-  );
+        status: json["status"],
+        currency: Currency.fromJson(json["currency"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "currency": currency.toJson(),
-  };
+        "status": status,
+        "currency": currency.toJson(),
+      };
 }
 
 class Currency {
@@ -492,36 +495,36 @@ class Currency {
   });
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
-    id: json["id"],
-    code: json["code"],
-    country: json["country"] ?? '',
-    rate: double.parse(json["rate"] ?? "0.0"),
-    flag: json["flag"] ?? "",
-    symbol: json["symbol"],
-    type: json["type"],
-    currencyDefault: json["default"],
-    both: json["both"],
-    senderCurrency: json["senderCurrency"],
-    receiverCurrency: json["receiverCurrency"],
-    editData: json["editData"],
-    currencyImage: json["currencyImage"],
-  );
+        id: json["id"],
+        code: json["code"],
+        country: json["country"] ?? '',
+        rate: double.parse(json["rate"] ?? "0.0"),
+        flag: json["flag"] ?? "",
+        symbol: json["symbol"],
+        type: json["type"],
+        currencyDefault: json["default"],
+        both: json["both"],
+        senderCurrency: json["senderCurrency"],
+        receiverCurrency: json["receiverCurrency"],
+        editData: json["editData"],
+        currencyImage: json["currencyImage"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "code": code,
-    "country": country,
-    "rate": rate,
-    "flag": flag,
-    "symbol": symbol,
-    "type": type,
-    "default": currencyDefault,
-    "both": both,
-    "senderCurrency": senderCurrency,
-    "receiverCurrency": receiverCurrency,
-    "editData": editData,
-    "currencyImage": currencyImage,
-  };
+        "id": id,
+        "code": code,
+        "country": country,
+        "rate": rate,
+        "flag": flag,
+        "symbol": symbol,
+        "type": type,
+        "default": currencyDefault,
+        "both": both,
+        "senderCurrency": senderCurrency,
+        "receiverCurrency": receiverCurrency,
+        "editData": editData,
+        "currencyImage": currencyImage,
+      };
 }
 
 class Message {
@@ -532,12 +535,12 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    success: List<String>.from(json["success"].map((x) => x)),
-  );
+        success: List<String>.from(json["success"].map((x) => x)),
+      );
 
   Map<String, dynamic> toJson() => {
-    "success": List<dynamic>.from(success.map((x) => x)),
-  };
+        "success": List<dynamic>.from(success.map((x) => x)),
+      };
 }
 
 class CardCharge {
@@ -560,24 +563,24 @@ class CardCharge {
   });
 
   factory CardCharge.fromJson(Map<String, dynamic> json) => CardCharge(
-    id: json["id"],
-    slug: json["slug"],
-    title: json["title"],
-    fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
-    percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
-    minLimit: double.parse(json["min_limit"] ?? "0.0"),
-    maxLimit: double.parse(json["max_limit"] ?? "0.0"),
-  );
+        id: json["id"],
+        slug: json["slug"],
+        title: json["title"],
+        fixedCharge: double.parse(json["fixed_charge"] ?? "0.0"),
+        percentCharge: double.parse(json["percent_charge"] ?? "0.0"),
+        minLimit: double.parse(json["min_limit"] ?? "0.0"),
+        maxLimit: double.parse(json["max_limit"] ?? "0.0"),
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "slug": slug,
-    "title": title,
-    "fixed_charge": fixedCharge,
-    "percent_charge": percentCharge,
-    "min_limit": minLimit,
-    "max_limit": maxLimit,
-  };
+        "id": id,
+        "slug": slug,
+        "title": title,
+        "fixed_charge": fixedCharge,
+        "percent_charge": percentCharge,
+        "min_limit": minLimit,
+        "max_limit": maxLimit,
+      };
 }
 
 class PusherCredentials {
@@ -596,7 +599,7 @@ class PusherCredentials {
       );
 
   Map<String, dynamic> toJson() => {
-    "instanceId": instanceId,
-    "secretKey": secretKey,
-  };
+        "instanceId": instanceId,
+        "secretKey": secretKey,
+      };
 }

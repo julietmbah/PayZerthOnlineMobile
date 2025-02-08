@@ -31,13 +31,13 @@ class Data {
 
   Data(
       {this.responseCode,
-        this.responseMessage,
-        this.sessionId,
-        this.bankCode,
-        this.accountNumber,
-        this.accountName,
-        this.kycLevel,
-        this.bvn});
+      this.responseMessage,
+      this.sessionId,
+      this.bankCode,
+      this.accountNumber,
+      this.accountName,
+      this.kycLevel,
+      this.bvn});
 
   Data.fromJson(Map<String, dynamic> json) {
     responseCode = json['responseCode'];

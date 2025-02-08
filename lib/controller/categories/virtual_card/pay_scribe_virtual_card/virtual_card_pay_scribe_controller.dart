@@ -113,7 +113,8 @@ class VirtualPayScribeCardController extends GetxController {
       cardBackDetails.value = _cardInfoModel.data.cardBasicInfo.cardBackDetails;
       siteTitle.value = _cardInfoModel.data.cardBasicInfo.siteTitle;
       siteLogo.value = _cardInfoModel.data.cardBasicInfo.siteLogo;
-      selectedSupportedCurrency.value = _cardInfoModel.data.supportedCurrency.first;
+      selectedSupportedCurrency.value =
+          _cardInfoModel.data.supportedCurrency.first;
 
       for (var v in _cardInfoModel.data.supportedCurrency) {
         supportedCurrencyList.add(
@@ -131,8 +132,10 @@ class VirtualPayScribeCardController extends GetxController {
           ),
         );
       }
-      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -204,7 +207,8 @@ class VirtualPayScribeCardController extends GetxController {
 
     update();
 
-    await ApiServices.payScribeCardBlockApi(body: inputBody).then((value) async {
+    await ApiServices.payScribeCardBlockApi(body: inputBody)
+        .then((value) async {
       _cardBlockModel = value!;
       await getCardDetailsData(cardId);
       update();
@@ -236,7 +240,8 @@ class VirtualPayScribeCardController extends GetxController {
 
     update();
 
-    await ApiServices.payScribeCardUnBlockApi(body: inputBody).then((value) async {
+    await ApiServices.payScribeCardUnBlockApi(body: inputBody)
+        .then((value) async {
       _cardUnBlockModel = value!;
       await getCardDetailsData(cardId);
       update();
@@ -266,7 +271,8 @@ class VirtualPayScribeCardController extends GetxController {
 
     update();
 
-    await ApiServices.payScribeCardMakeOrRemoveDefaultApi(body: inputBody).then((value) async {
+    await ApiServices.payScribeCardMakeOrRemoveDefaultApi(body: inputBody)
+        .then((value) async {
       _cardDefaultModel = value!;
       await getCardInfoData();
       update();
@@ -349,7 +355,9 @@ class VirtualPayScribeCardController extends GetxController {
     }
 
     percentCharge.value = ((amount / 100) * data.percentCharge);
-    totalCharge.value = (double.parse(data.fixedCharge.toString()) * selectMainWallet.value!.currency.rate) + percentCharge.value;
+    totalCharge.value = (double.parse(data.fixedCharge.toString()) *
+            selectMainWallet.value!.currency.rate) +
+        percentCharge.value;
 
     totalPay.value = amount + totalCharge.value;
   }

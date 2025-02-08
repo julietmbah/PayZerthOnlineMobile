@@ -102,7 +102,8 @@ class VirtualSudoCardController extends GetxController {
       cardBackDetails.value = _cardInfoModel.data.cardBasicInfo.cardBackDetails;
       siteTitle.value = _cardInfoModel.data.cardBasicInfo.siteTitle;
       siteLogo.value = _cardInfoModel.data.cardBasicInfo.siteLogo;
-      selectedSupportedCurrency.value = _cardInfoModel.data.supportedCurrency.first;
+      selectedSupportedCurrency.value =
+          _cardInfoModel.data.supportedCurrency.first;
 
       for (var v in _cardInfoModel.data.supportedCurrency) {
         supportedCurrencyList.add(
@@ -120,8 +121,10 @@ class VirtualSudoCardController extends GetxController {
           ),
         );
       }
-      selectMainWallet.value = walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element in walletsController.walletsInfoModel.data!.userWallets) {
+      selectMainWallet.value =
+          walletsController.walletsInfoModel.data?.userWallets.first;
+      for (var element
+          in walletsController.walletsInfoModel.data!.userWallets) {
         walletsList.add(
           MainUserWallet(
             balance: element.balance,
@@ -254,7 +257,8 @@ class VirtualSudoCardController extends GetxController {
 
     update();
 
-    await ApiServices.sudoCardMakeOrRemoveDefaultApi(body: inputBody).then((value) {
+    await ApiServices.sudoCardMakeOrRemoveDefaultApi(body: inputBody)
+        .then((value) {
       _cardDefaultModel = value!;
       getCardInfoData();
       update();
@@ -337,7 +341,9 @@ class VirtualSudoCardController extends GetxController {
     }
 
     percentCharge.value = ((amount / 100) * data.percentCharge);
-    totalCharge.value = (double.parse(data.fixedCharge.toString()) * selectMainWallet.value!.currency.rate) + percentCharge.value;
+    totalCharge.value = (double.parse(data.fixedCharge.toString()) *
+            selectMainWallet.value!.currency.rate) +
+        percentCharge.value;
 
     totalPay.value = amount + totalCharge.value;
   }

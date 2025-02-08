@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -23,7 +22,7 @@ class CustomCountryDropDown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(
-          () => Container(
+      () => Container(
         height: Dimensions.inputBoxHeight * 0.72,
         decoration: BoxDecoration(
           border: Border.all(
@@ -40,7 +39,10 @@ class CustomCountryDropDown extends StatelessWidget {
                 padding: EdgeInsets.only(left: Dimensions.paddingSize * 0.7),
                 child: Text(
                   selectMethod.value,
-                  style: GoogleFonts.inter(fontSize: Dimensions.headingTextSize4, fontWeight: FontWeight.w600, color: CustomColor.primaryLightColor),
+                  style: GoogleFonts.inter(
+                      fontSize: Dimensions.headingTextSize4,
+                      fontWeight: FontWeight.w600,
+                      color: CustomColor.primaryLightColor),
                 ),
               ),
               icon: const Padding(

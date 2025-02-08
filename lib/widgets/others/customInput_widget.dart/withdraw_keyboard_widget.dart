@@ -279,7 +279,7 @@ class WithdrawKeyboardWidget extends StatelessWidget {
         child: DropdownButton(
           underline: Container(),
           hint: TitleHeading4Widget(
-            text: controller.selectMainWallet.value?.currency.code  ?? 'NGN',
+            text: controller.selectMainWallet.value?.currency.code ?? 'NGN',
             fontSize: isTablet()
                 ? Dimensions.headingTextSize3
                 : Dimensions.headingTextSize2,
@@ -329,11 +329,11 @@ class WithdrawKeyboardWidget extends StatelessWidget {
     return Obx(
       () => LimitWithExchangeRateWidget(
         exchangeRate:
-            "1 ${controller.selectMainWallet.value?.currency.code  ?? 'NGN'} = ${controller.exchangeRate.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
+            "1 ${controller.selectMainWallet.value?.currency.code ?? 'NGN'} = ${controller.exchangeRate.value.toStringAsFixed(precision)} ${controller.currencyWalletCode.value}",
         fee:
-            "${controller.fee.value.toStringAsFixed(precision)} + ${controller.percentCharge.value}% ${controller.selectMainWallet.value?.currency.code  ?? 'NGN'}",
+            "${controller.fee.value.toStringAsFixed(precision)} + ${controller.percentCharge.value}% ${controller.selectMainWallet.value?.currency.code ?? 'NGN'}",
         limit:
-            "${controller.minLimit.value.toStringAsFixed(precision)} ~ ${controller.maxLimit.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code  ?? 'NGN'}",
+            "${controller.minLimit.value.toStringAsFixed(precision)} ~ ${controller.maxLimit.value.toStringAsFixed(precision)} ${controller.selectMainWallet.value?.currency.code ?? 'NGN'}",
       ),
     );
   }

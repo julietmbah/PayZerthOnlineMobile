@@ -6,7 +6,7 @@ class TopupNgnInfoModel {
 
   TopupNgnInfoModel.fromJson(Map<String, dynamic> json) {
     message =
-    json['message'] != null ? Message.fromJson(json['message']) : null;
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
@@ -86,16 +86,16 @@ class BillType {
 
   BillType(
       {this.sId,
-        this.name,
-        this.identifier,
-        this.service,
-        this.vendor,
-        this.isFixedAmount,
-        this.description,
-        this.logoUrl,
-        this.createdAt,
-        this.updatedAt,
-        this.iV});
+      this.name,
+      this.identifier,
+      this.service,
+      this.vendor,
+      this.isFixedAmount,
+      this.description,
+      this.logoUrl,
+      this.createdAt,
+      this.updatedAt,
+      this.iV});
 
   BillType.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -146,25 +146,24 @@ class BillPayCharge {
   String? agentPercentCommissions;
   bool? agentProfit;
 
-
-  BillPayCharge(
-      {this.id,
-        this.adminId,
-        this.slug,
-        this.title,
-        this.fixedCharge,
-        this.percentCharge,
-        this.minLimit,
-        this.maxLimit,
-        this.monthlyLimit,
-        this.dailyLimit,
-        this.status,
-        this.createdAt,
-        this.updatedAt,
-        this.agentFixedCommissions,
-        this.agentPercentCommissions,
-        this.agentProfit,
-        });
+  BillPayCharge({
+    this.id,
+    this.adminId,
+    this.slug,
+    this.title,
+    this.fixedCharge,
+    this.percentCharge,
+    this.minLimit,
+    this.maxLimit,
+    this.monthlyLimit,
+    this.dailyLimit,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.agentFixedCommissions,
+    this.agentPercentCommissions,
+    this.agentProfit,
+  });
 
   BillPayCharge.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -183,7 +182,6 @@ class BillPayCharge {
     agentFixedCommissions = json['agent_fixed_commissions'];
     agentPercentCommissions = json['agent_percent_commissions'];
     agentProfit = json['agent_profit'];
-
   }
 
   Map<String, dynamic> toJson() {
