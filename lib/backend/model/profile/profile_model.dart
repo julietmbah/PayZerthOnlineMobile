@@ -130,7 +130,7 @@ class User {
         emailVerified: json["email_verified"],
         smsVerified: json["sms_verified"],
         kycVerified: json["kyc_verified"],
-        kycnfo: KycModel.fromJson(json["kycInfo"]),
+        kycnfo: json["kycInfo"] != null ? KycModel.fromJson(json["kycInfo"]) : KycModel.fromJson({}),
         verCode: json["ver_code"] ?? "",
         verCodeSendAt: json["ver_code_send_at"] ?? "",
         twoFactorVerified: json["two_factor_verified"],

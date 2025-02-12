@@ -193,7 +193,7 @@ class _UpdateKycScreenState extends State<UpdateKycScreen> {
               children: [
                 ElevatedButton(
                   onPressed: () {
-                    profController.profileModel.data?.user.kycnfo == null
+                    profController.profileModel.data?.user.kycnfo.validationId == null
                         ? Get.toNamed(Routes.autoKycScreen)
                         : CustomSnackBar.success('Auto Kyc completed already');
                   },

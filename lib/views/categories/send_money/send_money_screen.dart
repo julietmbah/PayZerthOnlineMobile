@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
+import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/widgets/admob/admob_service.dart';
@@ -137,7 +138,7 @@ class MoneyTransferScreen extends StatelessWidget {
                 title: Strings.send,
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
-                    Get.toNamed(Routes.sendMoneyPreviewScreen);
+                   controller.selectSenderWallet.value?.balance > num.parse(controller.senderAmountController.text) ? Get.toNamed(Routes.sendMoneyPreviewScreen):  CustomSnackBar.error('Something went Wrong! insufficient fund');
                   }
                 },
               ),
