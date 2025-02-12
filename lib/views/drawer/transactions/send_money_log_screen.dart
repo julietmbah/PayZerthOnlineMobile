@@ -22,7 +22,7 @@ class SendMoneyLogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions.sendMoney;
+    var data = controller.transactioData.data?.transactions?.sendMoney;
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Column(
@@ -64,12 +64,12 @@ class SendMoneyLogScreen extends StatelessWidget {
         children: [
           TransactionWidget(
             status: data[i].status,
-            payableAmount: data[i].payable,
-            amount: data[i].recipientReceived,
-            title: data[i].transactionType,
-            dateText: DateFormat.d().format(data[i].dateTime),
-            transaction: data[i].trx,
-            monthText: DateFormat.MMM().format(data[i].dateTime),
+            payableAmount: data[i].payable ?? '',
+            amount: data[i].recipientReceived ?? '',
+            title: data[i].transactionType ?? '',
+            dateText: DateFormat.d().format(DateTime.parse(data[i].dateTime ?? '')),
+            transaction: data[i].trx ?? '',
+            monthText: DateFormat.MMM().format(DateTime.parse(data[i].dateTime ?? '') ),
           ),
           Obx(() => Visibility(
                 visible: isExpansion.value,
@@ -83,36 +83,36 @@ class SendMoneyLogScreen extends StatelessWidget {
                     children: [
                       ExpendedItemWidget(
                         title: Strings.transactionId.tr,
-                        value: data[i].trx,
+                        value: data[i].trx ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.feesAndCharges.tr,
-                        value: data[i].totalCharge,
+                        value: data[i].totalCharge ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.recipientReceived.tr,
-                        value: data[i].recipientReceived,
+                        value: data[i].recipientReceived ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.currentBalance.tr,
-                        value: data[i].currentBalance,
+                        value: data[i].currentBalance ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.timeAndDate.tr,
                         value:
-                            DateFormat('yyyy-MM-dd').format(data[i].dateTime),
+                            DateFormat('yyyy-MM-dd').format(DateTime.parse(data[i].dateTime ?? '')),
                       ),
                       PrimaryButton(
                         title: "Receipt",
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                  data[i].status,
-                                  data[i].requestAmount,
-                                  data[i].transactionType,
-                                  data[i].trx,
-                                  data[i].dateTime,
-                                  data[i].dateTime);
+                                  data[i].status ?? '',
+                                  data[i].requestAmount ?? '',
+                                  data[i].transactionType ?? '',
+                                  data[i].trx ?? '',
+                                  DateTime.parse(data[i].dateTime ?? ''),
+                                  DateTime.parse(data[i].dateTime ?? ''));
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

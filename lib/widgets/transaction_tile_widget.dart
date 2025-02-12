@@ -80,7 +80,7 @@ class TransactionItemTileWidget extends StatelessWidget {
                     child: textWrap
                         ? Expanded(
                             child: SizedBox(
-                              width: MediaQuery.sizeOf(context).width * 0.6,
+                              width: MediaQuery.sizeOf(context).width * 0.4,
                               child: CustomTitleHeadingWidget(
                                 text: value,
                                 textAlign: TextAlign.right,

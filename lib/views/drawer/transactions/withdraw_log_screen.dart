@@ -22,7 +22,7 @@ class WithdrawLogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions.moneyOut;
+    var data = controller.transactioData.data?.transactions?.moneyOut;
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Column(

@@ -30,26 +30,26 @@ class MobileLogScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
-    return controller.transactioData.data?.transactions.mobileTopUp != null
+    return controller.transactioData.data?.transactions?.mobileTopUp != null
         ? ListView.builder(
             padding: EdgeInsets.symmetric(
               horizontal: Dimensions.marginSizeHorizontal * 0.9,
             ),
             physics: const BouncingScrollPhysics(),
             itemCount:
-                controller.transactioData.data?.transactions.mobileTopUp.length,
+                controller.transactioData.data?.transactions?.mobileTopUp?.length,
             itemBuilder: (context, index) {
               var data = controller
-                  .transactioData.data?.transactions.mobileTopUp[index];
+                  .transactioData.data?.transactions?.mobileTopUp?[index];
 
               return TransactionWidget(
                 amount: data?.requestAmount ?? "0",
                 title: data?.transactionType ?? "",
                 payableAmount: data?.payable ?? "0",
-                dateText: data?.dateTime.day.toString() ?? "",
+                dateText: data?.dateTime ?? "",
                 transaction: data?.trx ?? "",
                 monthText:
-                    "${data?.dateTime.month ?? ""}/${data?.dateTime.year ?? ""}",
+                    "${data?.dateTime ?? ""}/${data?.dateTime ?? ""}",
               );
             })
         : const NoDataWidget();

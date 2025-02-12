@@ -22,7 +22,7 @@ class AddSubBalanceLogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions.addSubBalance;
+    var data = controller.transactioData.data?.transactions?.addSubBalance;
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Column(

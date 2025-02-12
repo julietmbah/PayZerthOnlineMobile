@@ -16,7 +16,7 @@ class PayLinkLogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions.payLink;
+    var data = controller.transactioData.data?.transactions?.payLink;
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Column(

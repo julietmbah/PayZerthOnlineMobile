@@ -30,27 +30,27 @@ class BillPaymentLogScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
-    return controller.transactioData.data?.transactions.billPay != null
+    return controller.transactioData.data?.transactions?.billPay != null
         ? ListView.builder(
             padding: EdgeInsets.symmetric(
               horizontal: Dimensions.marginSizeHorizontal * 0.9,
             ),
             physics: const BouncingScrollPhysics(),
             itemCount:
-                controller.transactioData.data?.transactions.billPay.length ??
+                controller.transactioData.data?.transactions?.billPay?.length ??
                     0,
             itemBuilder: (context, index) {
               var data =
-                  controller.transactioData.data?.transactions.billPay[index];
+                  controller.transactioData.data?.transactions?.billPay?[index];
 
               return TransactionWidget(
                 amount: data?.requestAmount ?? "0",
                 payableAmount: data?.payable ?? "0",
                 title: data?.transactionType ?? "",
-                dateText: data?.dateTime.day.toString() ?? "",
+                dateText: data?.dateTime ?? "",
                 transaction: data?.trx ?? "",
                 monthText:
-                    "${data?.dateTime.month ?? ""}/${data?.dateTime.year ?? ""}",
+                    "${data?.dateTime ?? ""}/${data?.dateTime ?? ""}",
               );
             })
         : const NoDataWidget();

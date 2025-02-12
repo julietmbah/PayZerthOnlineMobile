@@ -1,0 +1,134 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
+
+import '../../../backend/model/transaction_log/transaction_log_model.dart';
+import '../../../backend/utils/no_data_widget.dart';
+import '../../../controller/drawer/transaction_controller.dart';
+import '../../../language/english.dart';
+import '../../../utils/custom_color.dart';
+import '../../../utils/dimensions.dart';
+import '../../../utils/size.dart';
+import '../../../widgets/bottom_navbar/transaction_history_widget.dart';
+import '../../../widgets/buttons/primary_button.dart';
+import '../../../widgets/expended_item_widget.dart';
+
+class VirtualAccountLogScreen extends StatelessWidget {
+  VirtualAccountLogScreen({super.key, required this.controller});
+  final TransactionController controller;
+
+  PdfReceiptService receiptService = PdfReceiptService();
+
+  @override
+  Widget build(BuildContext context) {
+    var data = controller.transactioData.data?.transactions?.createVirtualAccount;
+    return SizedBox(
+      height: MediaQuery.of(context).size.height,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: Dimensions.heightSize * 1.5,
+          ),
+          SizedBox(
+            height: MediaQuery.of(context).size.height * 0.78,
+            child: data != null
+                ? ListView.separated(
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.symmetric(
+                horizontal: Dimensions.paddingSize * .3,
+              ),
+              separatorBuilder: (_, index) => verticalSpace(4),
+              itemCount: data?.length ?? 0,
+              itemBuilder: (_, i) {
+                return _mainListWidget(i, data!, context);
+              },
+            )
+                : NoDataWidget(
+              title: Strings.noTransaction.tr,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  _mainListWidget(int i, List<CreateVirtualAccount> data, BuildContext context) {
+    RxBool isExpansion = false.obs;
+
+    return GestureDetector(
+      onTap: () {
+        isExpansion.value = !isExpansion.value;
+      },
+      child: Column(
+        children: [
+          TransactionWidget(
+            status: data[i].status,
+            amount: data[i].requestAmount ?? '',
+            payableAmount: data[i].payable ?? '',
+            title: data[i].transactionType ?? '',
+            dateText: DateFormat.d().format(DateTime.parse(data[i].dateTime ?? '')),
+            transaction: data[i].trx ?? '',
+            monthText: DateFormat.MMM().format(DateTime.parse(data[i].dateTime ?? '')),
+          ),
+          Obx(() => Visibility(
+            visible: isExpansion.value,
+            child: Container(
+              padding: EdgeInsets.all(Dimensions.paddingSize * .6),
+              decoration: BoxDecoration(
+                color: CustomColor.primaryLightColor.withOpacity(0.9),
+                borderRadius: BorderRadius.circular(Dimensions.radius),
+              ),
+              child: Column(
+                children: [
+                  ExpendedItemWidget(
+                    title: Strings.transactionId.tr,
+                    value: data[i].trx ?? '',
+                  ),
+                  ExpendedItemWidget(
+                    title: 'Remark'.tr,
+                    value: data[i].transactionRemark ?? '',
+                    textWrap: true,
+                  ),
+                  ExpendedItemWidget(
+                    title: 'Verification Type'.tr,
+                    value: data[i].verificationType ?? '',
+                  ),
+                  ExpendedItemWidget(
+                    title: Strings.feesAndCharges.tr,
+                    value: data[i].totalCharge ?? '',
+                  ),
+                  ExpendedItemWidget(
+                    title: Strings.currentBalance.tr,
+                    value: data[i].currentBalance ?? '',
+                  ),
+                  ExpendedItemWidget(
+                    title: Strings.timeAndDate.tr,
+                    value:
+                    DateFormat('yyyy-MM-dd').format(DateTime.parse(data[i].dateTime ?? '')),
+                  ),
+                  PrimaryButton(
+                    title: "Receipt",
+                    onPressed: () async {
+                      final receipt =
+                      await receiptService.downloadTransReceipt(
+                          data[i].status ?? '',
+                          data[i].requestAmount ?? '',
+                          data[i].transactionType ?? '',
+                          data[i].trx ?? '',
+                          DateTime.parse(data[i].dateTime ?? ''),
+                          DateTime.parse(data[i].dateTime ?? ''));
+                      receiptService.saveReceipt(
+                          'ZerthPay_${data[i].trx}', receipt);
+                    },
+                  )
+                ],
+              ),
+            ),
+          ))
+        ],
+      ),
+    );
+  }
+}

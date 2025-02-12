@@ -4,431 +4,1397 @@ class TransactionLogModel {
   Message? message;
   Data? data;
 
-  TransactionLogModel({
-    this.message,
-    this.data,
-  });
+  TransactionLogModel({this.message, this.data});
 
-  factory TransactionLogModel.fromRawJson(String str) =>
-      TransactionLogModel.fromJson(json.decode(str));
+  TransactionLogModel.fromJson(Map<String, dynamic> json) {
+    message =
+    json['message'] != null ? Message.fromJson(json['message']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+  }
 
-  String toRawJson() => json.encode(toJson());
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    if (this.message != null) {
+      data['message'] = this.message!.toJson();
+    }
+    if (this.data != null) {
+      data['data'] = this.data!.toJson();
+    }
+    return data;
+  }
+}
 
-  factory TransactionLogModel.fromJson(Map<String, dynamic> json) =>
-      TransactionLogModel(
-        message: Message.fromJson(json["message"]),
-        data: Data.fromJson(json["data"]),
-      );
+class Message {
+  List<String>? success;
 
-  Map<String, dynamic> toJson() => {
-        "message": message?.toJson(),
-        "data": data?.toJson(),
-      };
+  Message({this.success});
+
+  Message.fromJson(Map<String, dynamic> json) {
+    success = json['success'].cast<String>();
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = this.success;
+    return data;
+  }
 }
 
 class Data {
-  TransactionTypes transactionTypes;
-  Transactions transactions;
+  TransactionTypes? transactionTypes;
+  Transactions? transactions;
 
-  Data({
-    required this.transactionTypes,
-    required this.transactions,
-  });
+  Data({this.transactionTypes, this.transactions});
 
-  factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
+  Data.fromJson(Map<String, dynamic> json) {
+    transactionTypes = json['transaction_types'] != null
+        ? TransactionTypes.fromJson(json['transaction_types'])
+        : null;
+    transactions = json['transactions'] != null
+        ? Transactions.fromJson(json['transactions'])
+        : null;
+  }
 
-  String toRawJson() => json.encode(toJson());
-
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
-        transactionTypes: TransactionTypes.fromJson(json["transaction_types"]),
-        transactions: Transactions.fromJson(json["transactions"]),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "transaction_types": transactionTypes.toJson(),
-        "transactions": transactions.toJson(),
-      };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    if (this.transactionTypes != null) {
+      data['transaction_types'] = this.transactionTypes!.toJson();
+    }
+    if (this.transactions != null) {
+      data['transactions'] = this.transactions!.toJson();
+    }
+    return data;
+  }
 }
 
 class TransactionTypes {
-  String addMoney;
-  String moneyOut;
-  String transferMoney;
-  String billPay;
-  String mobileTopUp;
-  String virtualCard;
-  String agentMoneyOut;
-  String remittance;
-  String merchantPayment;
-  String makePayment;
-  String addSubBalance;
-  String payLink;
-  String payUserPayLink;
-  String exchangeMoney;
-  TransactionTypes({
-    required this.addMoney,
-    required this.moneyOut,
-    required this.agentMoneyOut,
-    required this.transferMoney,
-    required this.billPay,
-    required this.mobileTopUp,
-    required this.virtualCard,
-    required this.remittance,
-    required this.merchantPayment,
-    required this.makePayment,
-    required this.addSubBalance,
-    required this.payLink,
-    required this.payUserPayLink,
-    required this.exchangeMoney,
-  });
+  String? addMoney;
+  String? moneyOut;
+  String? transferMoney;
+  String? exchangeMoney;
+  String? moneyIn;
+  String? agentMoneyOut;
+  String? requestMoney;
+  String? payLink;
+  String? payUserPayLink;
+  String? billPay;
+  String? mobileTopUp;
+  String? virtualCard;
+  String? remittance;
+  String? merchantPayment;
+  String? makePayment;
+  String? giftCards;
+  String? addSubBalance;
+  String? createVirtualAccount;
+  String? bankTransfer;
+  String? tvBundle;
+  String? mobileData;
+  String? checkout;
 
-  factory TransactionTypes.fromRawJson(String str) =>
-      TransactionTypes.fromJson(json.decode(str));
+  TransactionTypes(
+      {this.addMoney,
+        this.moneyOut,
+        this.transferMoney,
+        this.exchangeMoney,
+        this.moneyIn,
+        this.agentMoneyOut,
+        this.requestMoney,
+        this.payLink,
+        this.payUserPayLink,
+        this.billPay,
+        this.mobileTopUp,
+        this.virtualCard,
+        this.remittance,
+        this.merchantPayment,
+        this.makePayment,
+        this.giftCards,
+        this.addSubBalance,
+        this.createVirtualAccount,
+        this.bankTransfer,
+        this.tvBundle,
+        this.mobileData,
+        this.checkout});
 
-  String toRawJson() => json.encode(toJson());
+  TransactionTypes.fromJson(Map<String, dynamic> json) {
+    addMoney = json['add_money'];
+    moneyOut = json['money_out'];
+    transferMoney = json['transfer_money'];
+    exchangeMoney = json['exchange_money'];
+    moneyIn = json['money_in'];
+    agentMoneyOut = json['agent_money_out'];
+    requestMoney = json['request_money'];
+    payLink = json['pay_link'];
+    payUserPayLink = json['pay_user_pay_link'];
+    billPay = json['bill_pay'];
+    mobileTopUp = json['mobile_top_up'];
+    virtualCard = json['virtual_card'];
+    remittance = json['remittance'];
+    merchantPayment = json['merchant-payment'];
+    makePayment = json['make_payment'];
+    giftCards = json['gift_cards'];
+    addSubBalance = json['add_sub_balance'];
+    createVirtualAccount = json['create_virtual_account'];
+    bankTransfer = json['bank_transfer'];
+    tvBundle = json['tv_bundle'];
+    mobileData = json['mobile_data'];
+    checkout = json['checkout'];
+  }
 
-  factory TransactionTypes.fromJson(Map<String, dynamic> json) =>
-      TransactionTypes(
-        addMoney: json["add_money"] ?? '',
-        moneyOut: json["money_out"] ?? '',
-        transferMoney: json["transfer_money"] ?? '',
-        agentMoneyOut: json["agent_money_out"] ?? '',
-        billPay: json["bill_pay"] ?? '',
-        mobileTopUp: json["mobile_top_up"] ?? '',
-        virtualCard: json["virtual_card"] ?? '',
-        remittance: json["remittance"] ?? '',
-        merchantPayment: json["merchant-payment"] ?? '',
-        makePayment: json["make_payment"] ?? '',
-        addSubBalance: json["add_sub_balance"] ?? '',
-        payLink: json["pay_link"] ?? '',
-        payUserPayLink: json["pay_user_pay_link"] ?? '',
-        exchangeMoney: json["exchange_money"] ?? '',
-      );
-
-  Map<String, dynamic> toJson() => {
-        "add_money": addMoney,
-        "money_out": moneyOut,
-        "transfer_money": transferMoney,
-        "agent_money_out": agentMoneyOut,
-        "bill_pay": billPay,
-        "mobile_top_up": mobileTopUp,
-        "virtual_card": virtualCard,
-        "remittance": remittance,
-        "merchant-payment": merchantPayment,
-        "make_payment": makePayment,
-        "add_sub_balance": addSubBalance,
-        "pay_link": payLink,
-        "pay_user_pay_link": payUserPayLink,
-        "exchange_money": exchangeMoney,
-      };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['add_money'] = this.addMoney;
+    data['money_out'] = this.moneyOut;
+    data['transfer_money'] = this.transferMoney;
+    data['exchange_money'] = this.exchangeMoney;
+    data['money_in'] = this.moneyIn;
+    data['agent_money_out'] = this.agentMoneyOut;
+    data['request_money'] = this.requestMoney;
+    data['pay_link'] = this.payLink;
+    data['pay_user_pay_link'] = this.payUserPayLink;
+    data['bill_pay'] = this.billPay;
+    data['mobile_top_up'] = this.mobileTopUp;
+    data['virtual_card'] = this.virtualCard;
+    data['remittance'] = this.remittance;
+    data['merchant-payment'] = this.merchantPayment;
+    data['make_payment'] = this.makePayment;
+    data['gift_cards'] = this.giftCards;
+    data['add_sub_balance'] = this.addSubBalance;
+    data['create_virtual_account'] = this.createVirtualAccount;
+    data['bank_transfer'] = this.bankTransfer;
+    data['tv_bundle'] = this.tvBundle;
+    data['mobile_data'] = this.mobileData;
+    data['checkout'] = this.checkout;
+    return data;
+  }
 }
 
 class Transactions {
-  List<BillPay> billPay;
-  List<MobileTopUp> mobileTopUp;
-  List<AddMoney> addMoney;
-  List<MoneyOut> moneyOut;
-  List<AgentMoneyOut> agentMoneyOut;
-  List<SendMoney> sendMoney;
-  List<VirtualCard> virtualCard;
-  List<Remittance> remittance;
-  List<MerchantPayment> merchantPayment;
-  List<MakePayment> makePayment;
-  List<AddSubBalance> addSubBalance;
-  List<PayPayLink> payLink;
-  List<PayUserPayLink> payUserPayLink;
-  List<ExchangeMoney> exchangeMoney;
-  Transactions({
-    required this.billPay,
-    required this.mobileTopUp,
-    required this.addMoney,
-    required this.moneyOut,
-    required this.agentMoneyOut,
-    required this.sendMoney,
-    required this.virtualCard,
-    required this.remittance,
-    required this.merchantPayment,
-    required this.makePayment,
-    required this.addSubBalance,
-    required this.payLink,
-    required this.payUserPayLink,
-    required this.exchangeMoney,
-  });
+  List<MobileData>? mobileData;
+  List<BillPay>? billPay;
+  List<MobileTopUp>? mobileTopUp;
+  List<AddMoney>? addMoney;
+  List<MoneyOut>? moneyOut;
+  List<AgentMoneyOut>? agentMoneyOut;
+  List<SendMoney>? sendMoney;
+  List<VirtualCard>? virtualCard;
+  List<Remittance>? remittance;
+  List<MerchantPayment>? merchantPayment;
+  List<MakePayment>? makePayment;
+  List<AddSubBalance>? addSubBalance;
+  List<PayPayLink>? payLink;
+  List<PayUserPayLink>? payUserPayLink;
+  List<ExchangeMoney>? exchangeMoney;
+  List<CreateVirtualAccount>? createVirtualAccount;
+  List<BankTransfer>? bankTransfer;
+  List<TVBundle>? tvBundle;
+  List<MoneyIn>? moneyIn;
+  List<RequestMoney>? requestMoney;
+  List<GiftCards>? giftCards;
+  List<Checkout>? checkout;
 
-  factory Transactions.fromRawJson(String str) =>
-      Transactions.fromJson(json.decode(str));
+  Transactions(
+      {this.mobileData,
+        this.billPay,
+        this.mobileTopUp,
+        this.addMoney,
+        this.moneyOut,
+        this.sendMoney,
+        this.exchangeMoney,
+        this.moneyIn,
+        this.agentMoneyOut,
+        this.requestMoney,
+        this.virtualCard,
+        this.payLink,
+        this.payUserPayLink,
+        this.remittance,
+        this.merchantPayment,
+        this.makePayment,
+        this.giftCards,
+        this.addSubBalance,
+        this.createVirtualAccount,
+        this.bankTransfer,
+        this.tvBundle,
+        this.checkout});
 
-  String toRawJson() => json.encode(toJson());
+  Transactions.fromJson(Map<String, dynamic> json) {
+    if (json['mobile_data'] != null) {
+      mobileData = <MobileData>[];
+      json['mobile_data'].forEach((v) {
+        mobileData!.add(MobileData.fromJson(v));
+      });
+    }
+    if (json['bill_pay'] != null) {
+      billPay = <BillPay>[];
+      json['bill_pay'].forEach((v) {
+        billPay!.add(BillPay.fromJson(v));
+      });
+    }
+    if (json['mobile_top_up'] != null) {
+      mobileTopUp = <MobileTopUp>[];
+      json['mobile_top_up'].forEach((v) {
+        mobileTopUp!.add(MobileTopUp.fromJson(v));
+      });
+    }
+    if (json['add_money'] != null) {
+      addMoney = <AddMoney>[];
+      json['add_money'].forEach((v) {
+        addMoney!.add(AddMoney.fromJson(v));
+      });
+    }
+    if (json['money_out'] != null) {
+      moneyOut = <MoneyOut>[];
+      json['money_out'].forEach((v) {
+        moneyOut!.add(MoneyOut.fromJson(v));
+      });
+    }
+    if (json['send_money'] != null) {
+      sendMoney = <SendMoney>[];
+      json['send_money'].forEach((v) {
+        sendMoney!.add(SendMoney.fromJson(v));
+      });
+    }
+    if (json['exchange_money'] != null) {
+      exchangeMoney = <ExchangeMoney>[];
+      json['exchange_money'].forEach((v) {
+        exchangeMoney!.add(ExchangeMoney.fromJson(v));
+      });
+    }
+    if (json['money_in'] != null) {
+      moneyIn = <MoneyIn>[];
+      json['money_in'].forEach((v) {
+        moneyIn!.add(MoneyIn.fromJson(v));
+      });
+    }
+    if (json['agent_money_out'] != null) {
+      agentMoneyOut = <AgentMoneyOut>[];
+      json['agent_money_out'].forEach((v) {
+        agentMoneyOut!.add(AgentMoneyOut.fromJson(v));
+      });
+    }
+    if (json['request_money'] != null) {
+      requestMoney = <RequestMoney>[];
+      json['request_money'].forEach((v) {
+        requestMoney!.add(RequestMoney.fromJson(v));
+      });
+    }
+    if (json['virtual_card'] != null) {
+      virtualCard = <VirtualCard>[];
+      json['virtual_card'].forEach((v) {
+        virtualCard!.add(VirtualCard.fromJson(v));
+      });
+    }
+    if (json['pay_link'] != null) {
+      payLink = <PayPayLink>[];
+      json['pay_link'].forEach((v) {
+        payLink!.add(PayPayLink.fromJson(v));
+      });
+    }
+    if (json['pay_user_pay_link'] != null) {
+      payUserPayLink = <PayUserPayLink>[];
+      json['pay_user_pay_link'].forEach((v) {
+        payUserPayLink!.add(PayUserPayLink.fromJson(v));
+      });
+    }
+    if (json['remittance'] != null) {
+      remittance = <Remittance>[];
+      json['remittance'].forEach((v) {
+        remittance!.add(Remittance.fromJson(v));
+      });
+    }
+    if (json['merchant_payment'] != null) {
+      merchantPayment = <MerchantPayment>[];
+      json['merchant_payment'].forEach((v) {
+        merchantPayment!.add(MerchantPayment.fromJson(v));
+      });
+    }
+    if (json['make_payment'] != null) {
+      makePayment = <MakePayment>[];
+      json['make_payment'].forEach((v) {
+        makePayment!.add(MakePayment.fromJson(v));
+      });
+    }
+    if (json['gift_cards'] != null) {
+      giftCards = <GiftCards>[];
+      json['gift_cards'].forEach((v) {
+        giftCards!.add(GiftCards.fromJson(v));
+      });
+    }
+    if (json['add_sub_balance'] != null) {
+      addSubBalance = <AddSubBalance>[];
+      json['add_sub_balance'].forEach((v) {
+        addSubBalance!.add(AddSubBalance.fromJson(v));
+      });
+    }
+    if (json['create_virtual_account'] != null) {
+      createVirtualAccount = <CreateVirtualAccount>[];
+      json['create_virtual_account'].forEach((v) {
+        createVirtualAccount!.add(CreateVirtualAccount.fromJson(v));
+      });
+    }
+    if (json['bank_transfer'] != null) {
+      bankTransfer = <BankTransfer>[];
+      json['bank_transfer'].forEach((v) {
+        bankTransfer!.add(BankTransfer.fromJson(v));
+      });
+    }
+    if (json['tv_bundle'] != null) {
+      tvBundle = <TVBundle>[];
+      json['tv_bundle'].forEach((v) {
+        tvBundle!.add(TVBundle.fromJson(v));
+      });
+    }
+    if (json['checkout'] != null) {
+      checkout = <Checkout>[];
+      json['checkout'].forEach((v) {
+        checkout!.add(Checkout.fromJson(v));
+      });
+    }
+  }
 
-  factory Transactions.fromJson(Map<String, dynamic> json) => Transactions(
-        billPay: List<BillPay>.from(
-            json["bill_pay"].map((x) => BillPay.fromJson(x))),
-        mobileTopUp: List<MobileTopUp>.from(
-            json["mobile_top_up"].map((x) => MobileTopUp.fromJson(x))),
-        addMoney: List<AddMoney>.from(
-            json["add_money"].map((x) => AddMoney.fromJson(x))),
-        moneyOut: List<MoneyOut>.from(
-            json["money_out"].map((x) => MoneyOut.fromJson(x))),
-        agentMoneyOut: List<AgentMoneyOut>.from(
-            json["agent_money_out"].map((x) => AgentMoneyOut.fromJson(x))),
-        sendMoney: List<SendMoney>.from(
-            json["send_money"].map((x) => SendMoney.fromJson(x))),
-        virtualCard: List<VirtualCard>.from(
-            json["virtual_card"].map((x) => VirtualCard.fromJson(x))),
-        remittance: List<Remittance>.from(
-            json["remittance"].map((x) => Remittance.fromJson(x))),
-        merchantPayment: List<MerchantPayment>.from(
-            json["merchant_payment"].map((x) => MerchantPayment.fromJson(x))),
-        makePayment: List<MakePayment>.from(
-            json["make_payment"].map((x) => MakePayment.fromJson(x))),
-        addSubBalance: List<AddSubBalance>.from(
-            json["add_sub_balance"].map((x) => AddSubBalance.fromJson(x))),
-        payLink: List<PayPayLink>.from(
-            json["pay_link"].map((x) => PayPayLink.fromJson(x))),
-        payUserPayLink: List<PayUserPayLink>.from(
-            json["pay_user_pay_link"].map((x) => PayUserPayLink.fromJson(x))),
-        exchangeMoney: List<ExchangeMoney>.from(
-            json["exchange_money"].map((x) => ExchangeMoney.fromJson(x))),
-      );
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    if (this.mobileData != null) {
+      data['mobile_data'] = this.mobileData!.map((v) => v.toJson()).toList();
+    }
+    if (this.billPay != null) {
+      data['bill_pay'] = this.billPay!.map((v) => v.toJson()).toList();
+    }
+    if (this.mobileTopUp != null) {
+      data['mobile_top_up'] = this.mobileTopUp!.map((v) => v.toJson()).toList();
+    }
+    if (this.addMoney != null) {
+      data['add_money'] = this.addMoney!.map((v) => v.toJson()).toList();
+    }
+    if (this.moneyOut != null) {
+      data['money_out'] = this.moneyOut!.map((v) => v.toJson()).toList();
+    }
+    if (this.sendMoney != null) {
+      data['send_money'] = this.sendMoney!.map((v) => v.toJson()).toList();
+    }
+    if (this.exchangeMoney != null) {
+      data['exchange_money'] =
+          this.exchangeMoney!.map((v) => v.toJson()).toList();
+    }
+    if (this.moneyIn != null) {
+      data['money_in'] = this.moneyIn!.map((v) => v.toJson()).toList();
+    }
+    if (this.agentMoneyOut != null) {
+      data['agent_money_out'] =
+          this.agentMoneyOut!.map((v) => v.toJson()).toList();
+    }
+    if (this.requestMoney != null) {
+      data['request_money'] =
+          this.requestMoney!.map((v) => v.toJson()).toList();
+    }
+    if (this.virtualCard != null) {
+      data['virtual_card'] = this.virtualCard!.map((v) => v.toJson()).toList();
+    }
+    if (this.payLink != null) {
+      data['pay_link'] = this.payLink!.map((v) => v.toJson()).toList();
+    }
+    if (this.payUserPayLink != null) {
+      data['pay_user_pay_link'] =
+          this.payUserPayLink!.map((v) => v.toJson()).toList();
+    }
+    if (this.remittance != null) {
+      data['remittance'] = this.remittance!.map((v) => v.toJson()).toList();
+    }
+    if (this.merchantPayment != null) {
+      data['merchant_payment'] =
+          this.merchantPayment!.map((v) => v.toJson()).toList();
+    }
+    if (this.makePayment != null) {
+      data['make_payment'] = this.makePayment!.map((v) => v.toJson()).toList();
+    }
+    if (this.giftCards != null) {
+      data['gift_cards'] = this.giftCards!.map((v) => v.toJson()).toList();
+    }
+    if (this.addSubBalance != null) {
+      data['add_sub_balance'] =
+          this.addSubBalance!.map((v) => v.toJson()).toList();
+    }
+    if (this.createVirtualAccount != null) {
+      data['create_virtual_account'] =
+          this.createVirtualAccount!.map((v) => v.toJson()).toList();
+    }
+    if (this.bankTransfer != null) {
+      data['bank_transfer'] =
+          this.bankTransfer!.map((v) => v.toJson()).toList();
+    }
+    if (this.tvBundle != null) {
+      data['tv_bundle'] = this.tvBundle!.map((v) => v.toJson()).toList();
+    }
+    if (this.checkout != null) {
+      data['checkout'] = this.checkout!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
 
-  Map<String, dynamic> toJson() => {
-        "bill_pay": List<dynamic>.from(billPay.map((x) => x.toJson())),
-        "mobile_top_up": List<dynamic>.from(mobileTopUp.map((x) => x.toJson())),
-        "add_money": List<dynamic>.from(addMoney.map((x) => x.toJson())),
-        "money_out": List<dynamic>.from(moneyOut.map((x) => x.toJson())),
-        "send_money": List<dynamic>.from(sendMoney.map((x) => x.toJson())),
-        "virtual_card": List<dynamic>.from(virtualCard.map((x) => x.toJson())),
-        "remittance": List<dynamic>.from(remittance.map((x) => x.toJson())),
-        "merchant_payment":
-            List<dynamic>.from(merchantPayment.map((x) => x.toJson())),
-        "make_payment": List<dynamic>.from(makePayment.map((x) => x.toJson())),
-        "add_sub_balance":
-            List<dynamic>.from(addSubBalance.map((x) => x.toJson())),
-        "pay_link": List<dynamic>.from(payLink.map((x) => x.toJson())),
-        "pay_user_pay_link":
-            List<dynamic>.from(payUserPayLink.map((x) => x.toJson())),
-        "exchange_money":
-            List<dynamic>.from(exchangeMoney.map((x) => x.toJson())),
-      };
+class MoneyIn {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? transactionHeading;
+  String? requestAmount;
+  String? payable;
+  String? exchangeRate;
+  String? totalCharge;
+  String? recipientReceived;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
+
+  MoneyIn(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.transactionHeading,
+        this.requestAmount,
+        this.payable,
+        this.exchangeRate,
+        this.totalCharge,
+        this.recipientReceived,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo});
+
+  MoneyIn.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    transactionHeading = json['transaction_heading'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    exchangeRate = json['exchange_rate'];
+    totalCharge = json['total_charge'];
+    recipientReceived = json['recipient_received'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['transaction_heading'] = this.transactionHeading;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['exchange_rate'] = this.exchangeRate;
+    data['total_charge'] = this.totalCharge;
+    data['recipient_received'] = this.recipientReceived;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
+}
+
+class RequestMoney {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? transactionHeading;
+  String? requestAmount;
+  String? payable;
+  String? exchangeRate;
+  String? totalCharge;
+  String? recipientReceived;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
+
+  RequestMoney(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.transactionHeading,
+        this.requestAmount,
+        this.payable,
+        this.exchangeRate,
+        this.totalCharge,
+        this.recipientReceived,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo});
+
+  RequestMoney.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    transactionHeading = json['transaction_heading'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    exchangeRate = json['exchange_rate'];
+    totalCharge = json['total_charge'];
+    recipientReceived = json['recipient_received'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['transaction_heading'] = this.transactionHeading;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['exchange_rate'] = this.exchangeRate;
+    data['total_charge'] = this.totalCharge;
+    data['recipient_received'] = this.recipientReceived;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
+}
+
+class GiftCards {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? transactionHeading;
+  String? requestAmount;
+  String? payable;
+  String? exchangeRate;
+  String? totalCharge;
+  String? recipientReceived;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
+
+  GiftCards(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.transactionHeading,
+        this.requestAmount,
+        this.payable,
+        this.exchangeRate,
+        this.totalCharge,
+        this.recipientReceived,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo});
+
+  GiftCards.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    transactionHeading = json['transaction_heading'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    exchangeRate = json['exchange_rate'];
+    totalCharge = json['total_charge'];
+    recipientReceived = json['recipient_received'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['transaction_heading'] = this.transactionHeading;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['exchange_rate'] = this.exchangeRate;
+    data['total_charge'] = this.totalCharge;
+    data['recipient_received'] = this.recipientReceived;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
+}
+
+class MobileData {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? dataNetwork;
+  String? receiverPhone;
+  String? requestAmount;
+  String? payable;
+  String? totalCharge;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
+
+  MobileData(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.dataNetwork,
+        this.receiverPhone,
+        this.requestAmount,
+        this.payable,
+        this.totalCharge,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo});
+
+  MobileData.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    dataNetwork = json['data_network'];
+    receiverPhone = json['receiver_phone'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['data_network'] = this.dataNetwork;
+    data['receiver_phone'] = this.receiverPhone;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['total_charge'] = this.totalCharge;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
+}
+
+class TVBundle {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? dataNetwork;
+  String? receiverPhone;
+  String? requestAmount;
+  String? payable;
+  String? totalCharge;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
+
+  TVBundle(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.dataNetwork,
+        this.receiverPhone,
+        this.requestAmount,
+        this.payable,
+        this.totalCharge,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo});
+
+  TVBundle.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    dataNetwork = json['data_network'];
+    receiverPhone = json['receiver_phone'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['data_network'] = this.dataNetwork;
+    data['receiver_phone'] = this.receiverPhone;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['total_charge'] = this.totalCharge;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
+}
+
+class StatusInfo {
+  int? success;
+  int? pending;
+  int? rejected;
+
+  StatusInfo({this.success, this.pending, this.rejected});
+
+  StatusInfo.fromJson(Map<String, dynamic> json) {
+    success = json['success'];
+    pending = json['pending'];
+    rejected = json['rejected'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = this.success;
+    data['pending'] = this.pending;
+    data['rejected'] = this.rejected;
+    return data;
+  }
 }
 
 class BillPay {
-  int id;
-  String trx;
-  String transactionType;
-  String requestAmount;
-  String payable;
-  String billType;
-  String billNumber;
-  String totalCharge;
-  String currentBalance;
-  String status;
-  DateTime dateTime;
-  StatusInfo statusInfo;
-  String rejectionReason;
+  int? id;
+  String? trx;
+  String? transactionType;
+  String? requestAmount;
+  String? payable;
+  String? exchangeRate;
+  String? billProvider;
+  String? meterNumber;
+  String? buyerName;
+  String? buyerAddress;
+  String? electricityToken;
+  String? billAmount;
+  String? totalCharge;
+  String? currentBalance;
+  String? status;
+  String? dateTime;
+  StatusInfo? statusInfo;
+  int? statusValue;
+  String? rejectionReason;
 
-  BillPay({
-    required this.id,
-    required this.trx,
-    required this.transactionType,
-    required this.requestAmount,
-    required this.payable,
-    required this.billType,
-    required this.billNumber,
-    required this.totalCharge,
-    required this.currentBalance,
-    required this.status,
-    required this.dateTime,
-    required this.statusInfo,
-    required this.rejectionReason,
-  });
+  BillPay(
+      {this.id,
+        this.trx,
+        this.transactionType,
+        this.requestAmount,
+        this.payable,
+        this.exchangeRate,
+        this.billProvider,
+        this.meterNumber,
+        this.buyerName,
+        this.buyerAddress,
+        this.electricityToken,
+        this.billAmount,
+        this.totalCharge,
+        this.currentBalance,
+        this.status,
+        this.dateTime,
+        this.statusInfo,
+        this.statusValue,
+        this.rejectionReason});
 
-  factory BillPay.fromRawJson(String str) => BillPay.fromJson(json.decode(str));
+  BillPay.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    exchangeRate = json['exchange_rate'];
+    billProvider = json['bill_provider'];
+    meterNumber = json['meter_number'];
+    buyerName = json['buyer_name'];
+    buyerAddress = json['buyer_address'];
+    electricityToken = json['electricity_token'];
+    billAmount = json['bill_amount'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+    statusValue = json['status_value'];
+    rejectionReason = json['rejection_reason'];
+  }
 
-  String toRawJson() => json.encode(toJson());
-
-  factory BillPay.fromJson(Map<String, dynamic> json) => BillPay(
-        id: json["id"] ?? '',
-        trx: json["trx"] ?? '',
-        transactionType: json["transaction_type"] ?? '',
-        requestAmount: json["request_amount"] ?? '',
-        payable: json["payable"] ?? '',
-        billType: json["bill_type"] ?? '',
-        billNumber: json["bill_number"] ?? '',
-        totalCharge: json["total_charge"] ?? '',
-        currentBalance: json["current_balance"] ?? '',
-        status: json["status"] ?? '',
-        dateTime: DateTime.parse(json["date_time"]),
-        statusInfo: StatusInfo.fromJson(json["status_info"]),
-        rejectionReason: json["rejection_reason"] ?? '',
-      );
-
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "trx": trx,
-        "transaction_type": transactionType,
-        "request_amount": requestAmount,
-        "payable": payable,
-        "bill_type": billType,
-        "bill_number": billNumber,
-        "total_charge": totalCharge,
-        "current_balance": currentBalance,
-        "status": status,
-        "date_time": dateTime.toIso8601String(),
-        "status_info": statusInfo.toJson(),
-        "rejection_reason": rejectionReason,
-      };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['exchange_rate'] = this.exchangeRate;
+    data['bill_provider'] = this.billProvider;
+    data['meter_number'] = this.meterNumber;
+    data['buyer_name'] = this.buyerName;
+    data['buyer_address'] = this.buyerAddress;
+    data['electricity_token'] = this.electricityToken;
+    data['bill_amount'] = this.billAmount;
+    data['total_charge'] = this.totalCharge;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    data['status_value'] = this.statusValue;
+    data['rejection_reason'] = this.rejectionReason;
+    return data;
+  }
 }
 
 class MobileTopUp {
-  int id;
-  String trx;
-  String transactionType;
-  String requestAmount;
-  String payable;
-  String topupType;
-  String mobileNumber;
-  String totalCharge;
-  String currentBalance;
-  String status;
-  DateTime dateTime;
-  StatusInfo statusInfo;
-  String rejectionReason;
+  int? id;
+  String? trx;
+  String? transactionType;
+  String? requestAmount;
+  String? exchangeRate;
+  String? payable;
+  String? willGet;
+  String? topupType;
+  String? mobileNumber;
+  String? totalCharge;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
+  String? rejectionReason;
 
-  MobileTopUp({
-    required this.id,
-    required this.trx,
-    required this.transactionType,
-    required this.requestAmount,
-    required this.payable,
-    required this.topupType,
-    required this.mobileNumber,
-    required this.totalCharge,
-    required this.currentBalance,
-    required this.status,
-    required this.dateTime,
-    required this.statusInfo,
-    required this.rejectionReason,
-  });
+  MobileTopUp(
+      {this.id,
+        this.trx,
+        this.transactionType,
+        this.requestAmount,
+        this.exchangeRate,
+        this.payable,
+        this.willGet,
+        this.topupType,
+        this.mobileNumber,
+        this.totalCharge,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo,
+        this.rejectionReason});
 
-  factory MobileTopUp.fromRawJson(String str) =>
-      MobileTopUp.fromJson(json.decode(str));
+  MobileTopUp.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    requestAmount = json['request_amount'];
+    exchangeRate = json['exchange_rate'];
+    payable = json['payable'];
+    willGet = json['will_get'];
+    topupType = json['topup_type'];
+    mobileNumber = json['mobile_number'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+    rejectionReason = json['rejection_reason'];
+  }
 
-  String toRawJson() => json.encode(toJson());
-
-  factory MobileTopUp.fromJson(Map<String, dynamic> json) => MobileTopUp(
-        id: json["id"] ?? '',
-        trx: json["trx"] ?? '',
-        transactionType: json["transaction_type"] ?? '',
-        requestAmount: json["request_amount"] ?? '',
-        payable: json["payable"] ?? '',
-        topupType: json["topup_type"] ?? '',
-        mobileNumber: json["mobile_number"] ?? '',
-        totalCharge: json["total_charge"] ?? '',
-        currentBalance: json["current_balance"] ?? '',
-        status: json["status"] ?? '',
-        dateTime: DateTime.parse(json["date_time"]),
-        statusInfo: StatusInfo.fromJson(json["status_info"]),
-        rejectionReason: json["rejection_reason"] ?? '',
-      );
-
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "trx": trx,
-        "transaction_type": transactionType,
-        "request_amount": requestAmount,
-        "payable": payable,
-        "topup_type": topupType,
-        "mobile_number": mobileNumber,
-        "total_charge": totalCharge,
-        "current_balance": currentBalance,
-        "status": status,
-        "date_time": dateTime.toIso8601String(),
-        "status_info": statusInfo.toJson(),
-        "rejection_reason": rejectionReason,
-      };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['request_amount'] = this.requestAmount;
+    data['exchange_rate'] = this.exchangeRate;
+    data['payable'] = this.payable;
+    data['will_get'] = this.willGet;
+    data['topup_type'] = this.topupType;
+    data['mobile_number'] = this.mobileNumber;
+    data['total_charge'] = this.totalCharge;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    data['rejection_reason'] = this.rejectionReason;
+    return data;
+  }
 }
 
 class AddMoney {
-  int id;
-  String trx;
-  String gatewayName;
-  String transactionType;
-  String requestAmount;
-  String payable;
-  String exchangeRate;
-  String totalCharge;
-  String currentBalance;
-  String status;
-  DateTime dateTime;
-  StatusInfo statusInfo;
-  String rejectionReason;
-  bool confirm;
-  dynamic confirmUrl;
-  List<DynamicInput> dynamicInputs;
+  int? id;
+  String? trx;
+  String? gatewayName;
+  String? transactionType;
+  String? requestAmount;
+  String? payable;
+  String? exchangeRate;
+  String? totalCharge;
+  String? currentBalance;
+  bool? confirm;
+  List<DynamicInput>? dynamicInputs;
+  bool? confirmUrl;
+  String? status;
+  String? dateTime;
+  StatusInfo? statusInfo;
+  String? rejectionReason;
 
-  AddMoney({
-    required this.id,
-    required this.trx,
-    required this.gatewayName,
-    required this.transactionType,
-    required this.requestAmount,
-    required this.payable,
-    required this.exchangeRate,
-    required this.totalCharge,
-    required this.currentBalance,
-    required this.status,
-    required this.dateTime,
-    required this.statusInfo,
-    required this.rejectionReason,
-    required this.confirm,
-    required this.dynamicInputs,
-    required this.confirmUrl,
-  });
+  AddMoney(
+      {this.id,
+        this.trx,
+        this.gatewayName,
+        this.transactionType,
+        this.requestAmount,
+        this.payable,
+        this.exchangeRate,
+        this.totalCharge,
+        this.currentBalance,
+        this.confirm,
+        this.dynamicInputs,
+        this.confirmUrl,
+        this.status,
+        this.dateTime,
+        this.statusInfo,
+        this.rejectionReason});
 
-  factory AddMoney.fromRawJson(String str) =>
-      AddMoney.fromJson(json.decode(str));
+  AddMoney.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    trx = json['trx'];
+    gatewayName = json['gateway_name'];
+    transactionType = json['transaction_type'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    exchangeRate = json['exchange_rate'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    confirm = json['confirm'];
+    if (json['dynamic_inputs'] != null) {
+      dynamicInputs = <DynamicInput>[];
+      json['dynamic_inputs'].forEach((v) {
+        dynamicInputs!.add(DynamicInput.fromJson(v));
+      });
+    }
+    confirmUrl = json['confirm_url'];
+    status = json['status'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+    rejectionReason = json['rejection_reason'];
+  }
 
-  String toRawJson() => json.encode(toJson());
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['trx'] = this.trx;
+    data['gateway_name'] = this.gatewayName;
+    data['transaction_type'] = this.transactionType;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['exchange_rate'] = this.exchangeRate;
+    data['total_charge'] = this.totalCharge;
+    data['current_balance'] = this.currentBalance;
+    data['confirm'] = this.confirm;
+    if (this.dynamicInputs != null) {
+      data['dynamic_inputs'] =
+          this.dynamicInputs!.map((v) => v.toJson()).toList();
+    }
+    data['confirm_url'] = this.confirmUrl;
+    data['status'] = this.status;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    data['rejection_reason'] = this.rejectionReason;
+    return data;
+  }
+}
 
-  factory AddMoney.fromJson(Map<String, dynamic> json) => AddMoney(
-        id: json["id"] ?? '',
-        trx: json["trx"] ?? '',
-        gatewayName: json["gateway_name"] ?? '',
-        transactionType: json["transaction_type"] ?? '',
-        requestAmount: json["request_amount"] ?? '',
-        payable: json["payable"] ?? '',
-        exchangeRate: json["exchange_rate"] ?? '',
-        totalCharge: json["total_charge"] ?? '',
-        currentBalance: json["current_balance"] ?? '',
-        status: json["status"] ?? '',
-        dateTime: DateTime.parse(json["date_time"]),
-        statusInfo: StatusInfo.fromJson(json["status_info"]),
-        rejectionReason: json["rejection_reason"] ?? '',
-        confirm: json["confirm"] ?? false,
-        confirmUrl: json["confirm_url"] ?? '',
-        dynamicInputs: List<DynamicInput>.from(
-            json["dynamic_inputs"].map((x) => DynamicInput.fromJson(x))),
-      );
+class SendMoney {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? transactionHeading;
+  String? requestAmount;
+  String? payable;
+  String? exchangeRate;
+  String? totalCharge;
+  String? recipientReceived;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
 
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "trx": trx,
-        "gateway_name": gatewayName,
-        "transaction_type": transactionType,
-        "request_amount": requestAmount,
-        "payable": payable,
-        "exchange_rate": exchangeRate,
-        "total_charge": totalCharge,
-        "current_balance": currentBalance,
-        "status": status,
-        "date_time": dateTime.toIso8601String(),
-        "status_info": statusInfo.toJson(),
-        "rejection_reason": rejectionReason,
-        "confirm": confirm,
-        "dynamic_inputs":
-            List<dynamic>.from(dynamicInputs.map((x) => x.toJson())),
-      };
+  SendMoney(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.transactionHeading,
+        this.requestAmount,
+        this.payable,
+        this.exchangeRate,
+        this.totalCharge,
+        this.recipientReceived,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo});
+
+  SendMoney.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    transactionHeading = json['transaction_heading'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    exchangeRate = json['exchange_rate'];
+    totalCharge = json['total_charge'];
+    recipientReceived = json['recipient_received'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['transaction_heading'] = this.transactionHeading;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['exchange_rate'] = this.exchangeRate;
+    data['total_charge'] = this.totalCharge;
+    data['recipient_received'] = this.recipientReceived;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
+}
+
+class CreateVirtualAccount {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? transactionRemark;
+  String? verificationType;
+  bool? verified;
+  String? requestAmount;
+  String? payable;
+  String? totalCharge;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
+
+  CreateVirtualAccount(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.transactionRemark,
+        this.verificationType,
+        this.verified,
+        this.requestAmount,
+        this.payable,
+        this.totalCharge,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo});
+
+  CreateVirtualAccount.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    transactionRemark = json['transaction_remark'];
+    verificationType = json['verification_type'];
+    verified = json['verified'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['transaction_remark'] = this.transactionRemark;
+    data['verification_type'] = this.verificationType;
+    data['verified'] = this.verified;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['total_charge'] = this.totalCharge;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
+}
+
+class BankTransfer {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? transactionRemark;
+  String? receiver;
+  String? receivingAccount;
+  String? requestAmount;
+  String? payable;
+  String? totalCharge;
+  String? currentBalance;
+  String? status;
+  int? statusValue;
+  String? dateTime;
+  StatusInfo? statusInfo;
+
+  BankTransfer(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.transactionRemark,
+        this.receiver,
+        this.receivingAccount,
+        this.requestAmount,
+        this.payable,
+        this.totalCharge,
+        this.currentBalance,
+        this.status,
+        this.statusValue,
+        this.dateTime,
+        this.statusInfo});
+
+  BankTransfer.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    transactionRemark = json['transaction_remark'];
+    receiver = json['receiver'];
+    receivingAccount = json['receiving_account'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    status = json['status'];
+    statusValue = json['status_value'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['transaction_remark'] = this.transactionRemark;
+    data['receiver'] = this.receiver;
+    data['receiving_account'] = this.receivingAccount;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['total_charge'] = this.totalCharge;
+    data['current_balance'] = this.currentBalance;
+    data['status'] = this.status;
+    data['status_value'] = this.statusValue;
+    data['date_time'] = this.dateTime;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
+}
+
+class Checkout {
+  int? id;
+  String? type;
+  String? trx;
+  String? transactionType;
+  String? transactionRemark;
+  String? receivingAccount;
+  String? sendingAccount;
+  String? requestAmount;
+  String? payable;
+  String? remark;
+  String? status;
+  String? dateTime;
+  int? statusValue;
+  StatusInfo? statusInfo;
+
+  Checkout(
+      {this.id,
+        this.type,
+        this.trx,
+        this.transactionType,
+        this.transactionRemark,
+        this.receivingAccount,
+        this.sendingAccount,
+        this.requestAmount,
+        this.payable,
+        this.remark,
+        this.status,
+        this.dateTime,
+        this.statusValue,
+        this.statusInfo});
+
+  Checkout.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    type = json['type'];
+    trx = json['trx'];
+    transactionType = json['transaction_type'];
+    transactionRemark = json['transaction_remark'];
+    receivingAccount = json['receiving_account'];
+    sendingAccount = json['sending_account'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    remark = json['remark'];
+    status = json['status'];
+    dateTime = json['date_time'];
+    statusValue = json['status_value'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = this.id;
+    data['type'] = this.type;
+    data['trx'] = this.trx;
+    data['transaction_type'] = this.transactionType;
+    data['transaction_remark'] = this.transactionRemark;
+    data['receiving_account'] = this.receivingAccount;
+    data['sending_account'] = this.sendingAccount;
+    data['request_amount'] = this.requestAmount;
+    data['payable'] = this.payable;
+    data['remark'] = this.remark;
+    data['status'] = this.status;
+    data['date_time'] = this.dateTime;
+    data['status_value'] = this.statusValue;
+    if (this.statusInfo != null) {
+      data['status_info'] = this.statusInfo!.toJson();
+    }
+    return data;
+  }
 }
 
 class MoneyOut {
@@ -501,75 +1467,6 @@ class MoneyOut {
         "date_time": dateTime.toIso8601String(),
         "status_info": statusInfo.toJson(),
         "rejection_reason": rejectionReason,
-      };
-}
-
-class SendMoney {
-  int id;
-  String type;
-  String trx;
-  String transactionType;
-  String transactionHeading;
-  String requestAmount;
-  String totalCharge;
-  String payable;
-  String recipientReceived;
-  String currentBalance;
-  String status;
-  DateTime dateTime;
-  StatusInfo statusInfo;
-
-  SendMoney({
-    required this.id,
-    required this.type,
-    required this.trx,
-    required this.transactionType,
-    required this.transactionHeading,
-    required this.requestAmount,
-    required this.totalCharge,
-    required this.payable,
-    required this.recipientReceived,
-    required this.currentBalance,
-    required this.status,
-    required this.dateTime,
-    required this.statusInfo,
-  });
-
-  factory SendMoney.fromRawJson(String str) =>
-      SendMoney.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory SendMoney.fromJson(Map<String, dynamic> json) => SendMoney(
-        id: json["id"] ?? '',
-        type: json["type"] ?? '',
-        trx: json["trx"] ?? '',
-        transactionType: json["transaction_type"] ?? '',
-        transactionHeading: json["transaction_heading"] ?? '',
-        requestAmount: json["request_amount"] ?? '',
-        totalCharge: json["total_charge"] ?? '',
-        payable: json["payable"] ?? '',
-        recipientReceived: json["recipient_received"] ?? '',
-        currentBalance: json["current_balance"] ?? '',
-        status: json["status"] ?? '',
-        dateTime: DateTime.parse(json["date_time"]),
-        statusInfo: StatusInfo.fromJson(json["status_info"]),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "type": type,
-        "trx": trx,
-        "transaction_type": transactionType,
-        "transaction_heading": transactionHeading,
-        "request_amount": requestAmount,
-        "total_charge": totalCharge,
-        "payable": payable,
-        "recipient_received": recipientReceived,
-        "current_balance": currentBalance,
-        "status": status,
-        "date_time": dateTime.toIso8601String(),
-        "status_info": statusInfo.toJson(),
       };
 }
 
@@ -954,35 +1851,6 @@ class AddSubBalance {
       };
 }
 
-class StatusInfo {
-  int success;
-  int pending;
-  int rejected;
-
-  StatusInfo({
-    required this.success,
-    required this.pending,
-    required this.rejected,
-  });
-
-  factory StatusInfo.fromRawJson(String str) =>
-      StatusInfo.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory StatusInfo.fromJson(Map<String, dynamic> json) => StatusInfo(
-        success: json["success"] ?? '',
-        pending: json["pending"] ?? '',
-        rejected: json["rejected"] ?? '',
-      );
-
-  Map<String, dynamic> toJson() => {
-        "success": success,
-        "pending": pending,
-        "rejected": rejected,
-      };
-}
-
 class MerchantPayment {
   int id;
   String trx;
@@ -1054,26 +1922,6 @@ class MerchantPayment {
         "date_time": dateTime.toIso8601String(),
         "status_info": statusInfo.toJson(),
         "rejection_reason": rejectionReason,
-      };
-}
-
-class Message {
-  List<String> success;
-
-  Message({
-    required this.success,
-  });
-
-  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "success": List<dynamic>.from(success.map((x) => x)),
       };
 }
 

@@ -56,7 +56,7 @@ class TransactionController extends GetxController {
     update();
 
     Map<String, String> inputBody = {};
-    final data = _transactioData.data?.transactions.addMoney[1].dynamicInputs;
+    final data = _transactioData.data?.transactions?.addMoney?[1].dynamicInputs;
 
     for (int i = 0; i < data!.length; i += 1) {
       if (data[i].type != 'file') {

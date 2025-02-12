@@ -22,7 +22,7 @@ class MakePaymentLogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions.makePayment;
+    var data = controller.transactioData.data?.transactions?.makePayment;
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Column(

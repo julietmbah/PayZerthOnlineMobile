@@ -25,7 +25,7 @@ class AddMoneyLogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions.addMoney;
+    var data = controller.transactioData.data?.transactions?.addMoney;
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Column(
@@ -178,8 +178,8 @@ class AddMoneyLogScreen extends StatelessWidget {
                         title: Strings.proceed,
                         onPressed: () {
                           controller.tatumConfirmProcess(
-                            context,
-                            data.confirmUrl,
+                            context, ''
+                           // data?.confirmUrl,
                           );
                         },
                       ),

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/views/drawer/transactions/chec_out_log_screen.dart';
+import 'package:qrpay/views/drawer/transactions/moble_data_log_screen.dart';
+import 'package:qrpay/views/drawer/transactions/vrtual_account_log_screen.dart';
 
 import '../../backend/utils/custom_loading_api.dart';
 import '../../controller/drawer/transaction_controller.dart';
@@ -34,7 +37,7 @@ class TransactionLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: DefaultTabController(
-        length: 14,
+        length: 17,
         child: Scaffold(
           appBar: TransactionAppBarWidget(
               text: Strings.transactionLog,
@@ -84,6 +87,12 @@ class TransactionLogScreen extends StatelessWidget {
           ),
           Tab(
             child: _textWidget(
+              'Check Out Log',
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: _textWidget(
               Strings.withdrawLog,
               textAlign: TextAlign.center,
             ),
@@ -102,6 +111,12 @@ class TransactionLogScreen extends StatelessWidget {
           ),
           Tab(
             child: _textWidget(
+              'Virtual Account Log',
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: _textWidget(
               Strings.billPayLog,
               textAlign: TextAlign.center,
             ),
@@ -109,6 +124,12 @@ class TransactionLogScreen extends StatelessWidget {
           Tab(
             child: _textWidget(
               Strings.mobileTopUpLog,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: _textWidget(
+              'Mobile Data Log',
               textAlign: TextAlign.center,
             ),
           ),
@@ -182,11 +203,14 @@ class TransactionLogScreen extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         children: [
           AddMoneyLogScreen(controller: controller),
+          CheckOutLogScreen(controller: controller),
           WithdrawLogScreen(controller: controller),
           SendMoneyLogScreen(controller: controller),
           ExchangeMoneyLogScreen(controller: controller),
+          VirtualAccountLogScreen(controller: controller),
           BillPayLogScreen(controller: controller),
           MobileTopUpLogScreen(controller: controller),
+          MobileDataPayLogScreen(controller: controller),
           VirtualCardLogScreen(controller: controller),
           RemittanceLogScreen(controller: controller),
           MerchantPaymentLogScreen(controller: controller),
