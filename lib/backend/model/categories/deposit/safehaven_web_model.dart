@@ -12,7 +12,7 @@ class SafeHavenDataModel {
       {this.type,
       this.gateway,
       this.currency,
-      this.wallet,
+     this.wallet,
       this.amount,
       this.distribute,
       this.response,
@@ -338,7 +338,7 @@ class Wallet {
   int? id;
   int? userId;
   int? currencyId;
-  int? balance;
+  num? balance;
   int? status;
   String? createdAt;
   String? updatedAt;
