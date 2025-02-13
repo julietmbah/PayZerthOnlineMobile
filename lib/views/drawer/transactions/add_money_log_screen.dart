@@ -43,9 +43,9 @@ class AddMoneyLogScreen extends StatelessWidget {
                       horizontal: Dimensions.paddingSize * .3,
                     ),
                     separatorBuilder: (_, index) => verticalSpace(4),
-                    itemCount: data?.length ?? 0,
+                    itemCount: data.length ?? 0,
                     itemBuilder: (_, i) {
-                      return _mainListWidget(i, data?[i], context);
+                      return _mainListWidget(i, data[i], context);
                     },
                   )
                 : NoDataWidget(
@@ -101,9 +101,9 @@ class AddMoneyLogScreen extends StatelessWidget {
             amount: data.requestAmount,
             payableAmount: data.payable,
             title: data.transactionType,
-            dateText: DateFormat.d().format(data.dateTime),
+            dateText: DateFormat.d().format(DateTime.parse(data.dateTime ?? '')),
             transaction: data.trx,
-            monthText: DateFormat.MMM().format(data.dateTime),
+            monthText: DateFormat.MMM().format(DateTime.parse(data.dateTime ?? '')),
           ),
         ),
         Obx(() => Visibility(
@@ -124,6 +124,7 @@ class AddMoneyLogScreen extends StatelessWidget {
                     ExpendedItemWidget(
                       title: Strings.exchangeRate.tr,
                       value: data.exchangeRate,
+                      textWrap: true,
                     ),
                     ExpendedItemWidget(
                       title: Strings.feesAndCharges.tr,
@@ -135,7 +136,7 @@ class AddMoneyLogScreen extends StatelessWidget {
                     ),
                     ExpendedItemWidget(
                       title: Strings.timeAndDate.tr,
-                      value: DateFormat('yyyy-MM-dd').format(data.dateTime),
+                      value: DateFormat('yyyy-MM-dd').format(DateTime.parse(data.dateTime ?? '')),
                     ),
                     PrimaryButton(
                         title: "Receipt",
