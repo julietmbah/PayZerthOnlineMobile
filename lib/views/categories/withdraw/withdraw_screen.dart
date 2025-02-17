@@ -81,7 +81,7 @@ class WithdrawScreen extends StatelessWidget {
         builder: (BuildContext context) {
           return SingleChildScrollView(
             child: SizedBox(
-              height: 650,
+              height: 750,
               child: Padding(
                 padding: EdgeInsets.only(
                   left: Dimensions.marginSizeHorizontal,
@@ -127,7 +127,7 @@ class WithdrawScreen extends StatelessWidget {
                       verticalSpace(7),
                       PinInputFieldWidget(
                         onChanged: (v) {
-                          controller.setNewPin(v);
+                          pController.setNewPin(v);
                         },
                       ),
                       verticalSpace(Dimensions.heightSize),
@@ -138,7 +138,7 @@ class WithdrawScreen extends StatelessWidget {
                       verticalSpace(7),
                       PinInputFieldWidget(
                         onChanged: (v) {
-                          controller.setConfirmPin(v);
+                          pController.setConfirmPin(v);
                         },
                       ),
                       const SizedBox(height: 20),
@@ -167,8 +167,11 @@ class WithdrawScreen extends StatelessWidget {
                         CustomSnackBar.success(
                             controller.pnSuccess.success!.first);
                       }
+
+                      profController.getProfileData();
                     });
                   }
+                  Navigator.pop(context);
                 },
                 title: "Create PIN",
               ),

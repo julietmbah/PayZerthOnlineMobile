@@ -40,8 +40,7 @@ class WithdrawController extends GetxController {
   final walletsController = Get.find<WalletsController>();
   List<String> totalAmount = [];
   String? otp;
-  String? newPin;
-  String? confirmPin;
+
 
   // RxString selectCurrency = 'USD'.obs;
   // RxString selectWallet = 'Paypal'.obs;
@@ -124,16 +123,6 @@ class WithdrawController extends GetxController {
     amountTextController.text = '0.0';
     getWithdrawInfoData();
     super.onInit();
-  }
-
-  void setNewPin(String v) {
-    newPin = v;
-    update();
-  }
-
-  void setConfirmPin(String v) {
-    confirmPin = v;
-    update();
   }
 
   void setOtp(String v) {
