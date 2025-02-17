@@ -11,6 +11,7 @@ import '../../../backend/utils/custom_loading_api.dart';
 import '../../../backend/utils/custom_snackbar.dart';
 import '../../../controller/categories/withdraw_controller/withdraw_controller.dart';
 import '../../../language/english.dart';
+import '../../../routes/routes.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/size.dart';
 import '../../../widgets/buttons/primary_button.dart';
@@ -56,7 +57,9 @@ class WithdrawScreen extends StatelessWidget {
                 } else if (controller.selectedCurrencyAlias.value
                     .contains('zerth')) {
                   ycController.kycModelData.data.kycStatus == 0
-                      ? CustomSnackBar.error("Please submit kyc information!")
+                      ? { CustomSnackBar.error("Please submit kyc information!"),
+                    Get.toNamed(Routes.updateKycScreen)
+                  }
                       : ycController.kycModelData.data.kycStatus == 2
                           ? CustomSnackBar.error(
                               "Kyc information is not yet verified!")
