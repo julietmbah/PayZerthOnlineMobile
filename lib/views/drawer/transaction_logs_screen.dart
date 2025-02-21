@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/views/drawer/transactions/chec_out_log_screen.dart';
 import 'package:qrpay/views/drawer/transactions/moble_data_log_screen.dart';
+import 'package:qrpay/views/drawer/transactions/money_n_log_screen.dart';
 import 'package:qrpay/views/drawer/transactions/vrtual_account_log_screen.dart';
 
 import '../../backend/utils/custom_loading_api.dart';
@@ -117,6 +118,12 @@ class TransactionLogScreen extends StatelessWidget {
           ),
           Tab(
             child: _textWidget(
+              'Money In Log',
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: _textWidget(
               Strings.billPayLog,
               textAlign: TextAlign.center,
             ),
@@ -208,6 +215,7 @@ class TransactionLogScreen extends StatelessWidget {
           SendMoneyLogScreen(controller: controller),
           ExchangeMoneyLogScreen(controller: controller),
           VirtualAccountLogScreen(controller: controller),
+          MoneyInLogScreen(controller: controller),
           BillPayLogScreen(controller: controller),
           MobileTopUpLogScreen(controller: controller),
           MobileDataPayLogScreen(controller: controller),
