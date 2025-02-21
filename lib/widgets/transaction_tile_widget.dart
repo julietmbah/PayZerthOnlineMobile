@@ -64,59 +64,55 @@ class TransactionItemTileWidget extends StatelessWidget {
             )
           ],
         ),
-        Row(
-          crossAxisAlignment: crossCenter,
-          mainAxisAlignment: mainEnd,
-          mainAxisSize: mainMin,
-          children: [
-            CustomTitleHeadingWidget(
-                text: richText,
-                style: CustomStyle.yellowTextStyle.copyWith(
-                    fontSize: Dimensions.headingTextSize4,
-                    fontWeight: FontWeight.w500)),
-            value.isNotEmpty
-                ? GestureDetector(
-                    onTap: onTap,
-                    child: textWrap
-                        ? Expanded(
-                            child: SizedBox(
-                              width: MediaQuery.sizeOf(context).width * 0.4,
-                              child: CustomTitleHeadingWidget(
-                                text: value,
-                                textAlign: TextAlign.right,
-                                style: CustomStyle.whiteTextStyle.copyWith(
-                                    color: valueColor ??
-                                        CustomColor.whiteColor.withOpacity(.6),
-                                    fontSize: Dimensions.headingTextSize3,
-                                    fontWeight: FontWeight.w600),
-                                textOverflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          )
-                        : CustomTitleHeadingWidget(
+        SizedBox(
+          width: MediaQuery.sizeOf(context).width * 0.4,
+          child: Row(
+            crossAxisAlignment: crossCenter,
+            mainAxisAlignment: mainEnd,
+            mainAxisSize: mainMin,
+            children: [
+              CustomTitleHeadingWidget(
+                  text: richText,
+                  style: CustomStyle.yellowTextStyle.copyWith(
+                      fontSize: Dimensions.headingTextSize4,
+                      fontWeight: FontWeight.w500)),
+              value.isNotEmpty
+                  ? textWrap ? Expanded(
+                    child: CustomTitleHeadingWidget(
                             text: value,
                             textAlign: TextAlign.right,
                             style: CustomStyle.whiteTextStyle.copyWith(
                                 color: valueColor ??
                                     CustomColor.whiteColor.withOpacity(.6),
                                 fontSize: Dimensions.headingTextSize3,
-                                fontWeight: FontWeight.w600)),
+                                fontWeight: FontWeight.w600),
+                            textOverflow: TextOverflow.ellipsis,
+                          ),
                   )
-                : Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: Dimensions.widthSize * .5,
-                      vertical: Dimensions.heightSize * .2,
+                      : CustomTitleHeadingWidget(
+                          text: value,
+                          textAlign: TextAlign.right,
+                          style: CustomStyle.whiteTextStyle.copyWith(
+                              color: valueColor ??
+                                  CustomColor.whiteColor.withOpacity(.6),
+                              fontSize: Dimensions.headingTextSize3,
+                              fontWeight: FontWeight.w600))
+                   : Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Dimensions.widthSize * .5,
+                        vertical: Dimensions.heightSize * .2,
+                      ),
+                      decoration: BoxDecoration(
+                          color: color != null ? color!.withOpacity(.15) : null,
+                          borderRadius:
+                              BorderRadius.circular(Dimensions.radius * .4)),
+                      child: CustomTitleHeadingWidget(
+                          text: statusText,
+                          style:
+                              CustomStyle.statusTextStyle.copyWith(color: color)),
                     ),
-                    decoration: BoxDecoration(
-                        color: color != null ? color!.withOpacity(.15) : null,
-                        borderRadius:
-                            BorderRadius.circular(Dimensions.radius * .4)),
-                    child: CustomTitleHeadingWidget(
-                        text: statusText,
-                        style:
-                            CustomStyle.statusTextStyle.copyWith(color: color)),
-                  ),
-          ],
+            ],
+          ),
         ),
       ],
     );

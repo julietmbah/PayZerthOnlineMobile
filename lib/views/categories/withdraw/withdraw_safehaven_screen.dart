@@ -114,6 +114,7 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
                 onChanged: (value) {
                   controller.isButtonEnable.value = false;
                 },
+                  isValidator: false
               ),
               verticalSpace(Dimensions.heightSize * 5),
             ],

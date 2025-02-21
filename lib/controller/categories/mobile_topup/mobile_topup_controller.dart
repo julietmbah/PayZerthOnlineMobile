@@ -295,7 +295,7 @@ class MobileTopupController extends GetxController {
     update();
 
     Map<String, dynamic> inputBody = {
-      'phone_number': mobileNumberController.text,
+      'phone_number': '0${mobileNumberController.text}',
       'amount': amountController.text,
       'serviceCategoryId': serv.value,
     };

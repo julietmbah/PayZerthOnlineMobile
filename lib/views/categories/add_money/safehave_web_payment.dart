@@ -51,7 +51,7 @@ class SafeHavenWebPaymentScreen extends StatelessWidget {
       onProgressChanged: (InAppWebViewController controller, int progress) {},
       onLoadStop: (controller, url) {
         print(":::::::::::::$url");
-        if (url.toString().contains('/callback')) {
+        if (url.toString().contains('/login')) {
           StatusScreen.show(
             context: context,
             subTitle: Strings.yourMoneyAddedSucces.tr,

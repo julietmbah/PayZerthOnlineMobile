@@ -92,6 +92,7 @@ class SendMoneyLogScreen extends StatelessWidget {
                       ExpendedItemWidget(
                         title: Strings.recipientReceived.tr,
                         value: data[i].recipientReceived ?? '',
+                        textWrap: true,
                       ),
                       ExpendedItemWidget(
                         title: Strings.currentBalance.tr,

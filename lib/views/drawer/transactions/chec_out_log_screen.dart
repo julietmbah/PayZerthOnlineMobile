@@ -89,10 +89,12 @@ class CheckOutLogScreen extends StatelessWidget {
                   ExpendedItemWidget(
                     title: 'sender'.tr,
                     value: data[i].sendingAccount ?? '',
+                    textWrap: true,
                   ),
                   ExpendedItemWidget(
                     title: 'receiver'.tr,
                     value: data[i].receivingAccount ?? '',
+                    textWrap: true,
                   ),
                   ExpendedItemWidget(
                     title: 'Remark'.tr,
