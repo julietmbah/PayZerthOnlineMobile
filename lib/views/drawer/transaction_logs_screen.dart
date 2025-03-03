@@ -38,7 +38,7 @@ class TransactionLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: DefaultTabController(
-        length: 17,
+        length: 18,
         child: Scaffold(
           appBar: TransactionAppBarWidget(
               text: Strings.transactionLog,
