@@ -75,8 +75,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         theme: Themes.light,
         darkTheme: Themes.dark,
         themeMode: Themes().theme,
-        navigatorKey: Get.key,
-        initialRoute: Routes.splashScreen,
+        navigatorKey: Get.key,///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
+        initialRoute: Routes.tsaroSplash, // Routes.fynxSplash //Routes.splashScreen,
         getPages: Routes.list,
         initialBinding: BindingsBuilder(
           () {
