@@ -24,6 +24,7 @@ import '../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../merchantlib/utils/strings.dart';
 
 class PaycomDashboard extends StatelessWidget {
+
   final controller = Get.put(DashBoardController());
 
   @override
