@@ -13,6 +13,7 @@ dependencies:
     sdk: flutter
 
   get: 4.6.6
+  badges:
   flutter_screenutil: ^5.9.3
   google_fonts: 6.2.1
   country_code_picker: 3.0.0
@@ -146,4 +147,5 @@ flutter:
     - assets/qr/
     - assets/hpcon/
     - assets/pcicon/
+    - assets/images/
     - lib/ngn_bank_transfer/download.png

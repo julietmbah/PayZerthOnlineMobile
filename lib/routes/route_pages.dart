@@ -1,10 +1,24 @@
 import 'package:get/get.dart';
+import 'package:qrpay/Tsaro/auth/login/login_page.dart';
+import 'package:qrpay/Tsaro/auth/register/register_page.dart';
+import 'package:qrpay/Tsaro/dashboard_page.dart';
+import 'package:qrpay/Tsaro/navigation/navigation_page.dart';
+import 'package:qrpay/Tsaro/onboard/onbording_page.dart';
+import 'package:qrpay/Tsaro/splash/splash_page.dart';
+import 'package:qrpay/fynix/auth/login/login_page.dart';
+import 'package:qrpay/fynix/auth/register/register_page.dart';
+import 'package:qrpay/fynix/dashboard_page.dart';
+import 'package:qrpay/fynix/navigation/navigation_page.dart';
+import 'package:qrpay/fynix/onboard/onbording_page.dart';
+import 'package:qrpay/fynix/splash/splash_page.dart';
 import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/holypay/holypay_dashboard.dart';
 import 'package:qrpay/holypay/navbar.dart';
 import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/paycom/paycom_dashboard.dart';
 import 'package:qrpay/paycom/pcNavBarScreen.dart';
+import 'package:qrpay/paystreet/paystreet_dashboard.dart';
+import 'package:qrpay/paystreet/psNavBarScreen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/views/auth/kyc_from/wait_for_approval_screen.dart';
 import 'package:qrpay/views/auth/login/otp_verification_screen.dart';
@@ -594,6 +608,66 @@ class RoutePageList {
         name: Routes.pdfViewer,
         page: () => PdfViewerView(file: Get.arguments[0], name: Get.arguments[1], ),
         arguments: <String>[]
+    ),
+
+    GetPage(
+      name: Routes.tsaroNavBarScreen,
+      page: () =>  NavigationPage(),
+    ),
+    GetPage(
+      name: Routes.tsaroRegster,
+      page: () => RegisterPage(),
+    ),
+    GetPage(
+      name: Routes.tsaroDashboard,
+      page: () => TsaroDashboard(),
+    ),
+    GetPage(
+      name: Routes.tsaroSgn,
+      page: () => LoginPage(),
+    ),
+    GetPage(
+      name: Routes.tsaroOnboard,
+      page: () => OnboardingPage(),
+    ),
+    GetPage(
+      name: Routes.tsaroSplash,
+      page: () => SplashPage(),
+    ),
+
+
+    GetPage(
+      name: Routes.fynxNavBarScreen,
+      page: () =>  FynxNavigationPage(),
+    ),
+    GetPage(
+      name: Routes.fynxRegster,
+      page: () => FynxRegisterPage(),
+    ),
+    GetPage(
+      name: Routes.fynxDashboard,
+      page: () => FynxDashboard(),
+    ),
+    GetPage(
+      name: Routes.fynxSgn,
+      page: () => FynxLoginPage(),
+    ),
+    GetPage(
+      name: Routes.fynxOnboard,
+      page: () => FynxOnboardingPage(),
+    ),
+    GetPage(
+      name: Routes.fynxSplash,
+      page: () => FynxSplashPage(),
+    ),
+
+    GetPage(
+      name: Routes.paystreetDashboard,
+      page: () => PaystreetDashboard(),
+    ),
+    GetPage(
+      name: Routes.psNavBarScreen,
+      page: () => PSBottomNavBarScreen(),
     ),
   ];
 }

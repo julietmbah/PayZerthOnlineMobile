@@ -156,4 +156,26 @@ class Routes {
   //paycom
   static const String paycomDashboard = '/paycomDashboard';
   static const String pcNavBarScreen = '/pcNavBarScreen';
+
+  //Paystreet
+  static const String paystreetDashboard = '/paystreetDashboard';
+  static const String psNavBarScreen = '/psNavBarScreen';
+
+
+  //Tsaro
+  static const String tsaroNavBarScreen = '/tsaroNavBarScreen';
+  static const String tsaroDashboard = '/tsaroDashboard';
+  static const String tsaroOnboard = '/tsaroOnboard';
+  static const String tsaroSgn = '/tsaroSgn';
+  static const String tsaroRegster = '/tsaroRegster';
+  static const String tsaroSplash = '/tsaroSplash';
+
+
+  //fynx
+  static const String fynxNavBarScreen = '/fynxNavBarScreen';
+  static const String fynxDashboard = '/fynxDashboard';
+  static const String fynxOnboard = '/fynxOnboard';
+  static const String fynxSgn = '/fynxSgn';
+  static const String fynxRegster = '/fynxRegster';
+  static const String fynxSplash = '/fynxSplash';
 }
