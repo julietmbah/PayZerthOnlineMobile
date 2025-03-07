@@ -76,7 +76,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         darkTheme: Themes.dark,
         themeMode: Themes().theme,
         navigatorKey: Get.key,///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-        initialRoute: Routes.tsaroSplash, // Routes.fynxSplash //Routes.splashScreen,
+        // Routes.fynxSplash, Routes.splashScreen, Routes.tsaroSplash,
+        initialRoute: Routes.tsaroSplash, // Routes.tsaroSplash, // FOr tsaro Start Screen
+        // initialRoute: Routes.fynxSplash, // Routes.fynxSplash, // For fynix Start Screen
+        // initialRoute: Routes.splashScreen, //Routes.splashScreen, // For PAYSTREET
         getPages: Routes.list,
         initialBinding: BindingsBuilder(
           () {
