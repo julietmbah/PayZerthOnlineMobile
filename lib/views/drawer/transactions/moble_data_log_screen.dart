@@ -117,7 +117,9 @@ class MobileDataPayLogScreen extends StatelessWidget {
                           data[i].transactionType ?? '',
                           data[i].trx ?? '',
                           DateTime.parse(data[i].dateTime ?? ''),
-                          DateTime.parse(data[i].dateTime ?? ''));
+                          DateTime.parse(data[i].dateTime ?? ''),
+                          data[i].receiverPhone ?? '',
+                          data[i].dataNetwork ?? '');
                       receiptService.saveReceipt(
                           'ZerthPay_${data[i].trx}', receipt);
                     },

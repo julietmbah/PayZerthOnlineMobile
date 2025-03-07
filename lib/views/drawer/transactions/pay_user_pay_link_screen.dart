@@ -112,7 +112,8 @@ class PayUserPayLinkScreen extends StatelessWidget {
                                   data[i].transactionType,
                                   data[i].trx,
                                   data[i].dateTime,
-                                  data[i].dateTime);
+                                  data[i].dateTime, '',
+                                  '');
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

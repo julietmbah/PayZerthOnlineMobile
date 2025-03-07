@@ -121,7 +121,8 @@ class BillPayLogScreen extends StatelessWidget {
                                   data[i].transactionType ?? '',
                                   data[i].trx ?? '',
                                   DateTime.parse(data[i].dateTime ?? ''),
-                                  DateTime.parse(data[i].dateTime ?? ''));
+                                  DateTime.parse(data[i].dateTime ?? ''),data[i].buyerName ?? '',
+                                  data[i].billProvider ?? '');
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

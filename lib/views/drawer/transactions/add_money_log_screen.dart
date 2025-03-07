@@ -148,7 +148,8 @@ class AddMoneyLogScreen extends StatelessWidget {
                                   data.transactionType,
                                   data.trx,
                                   data.dateTime,
-                                  data.dateTime);
+                                  data.dateTime,
+                                  '', '');
                           receiptService.saveReceipt(
                               'ZerthPay_${data.trx}', receipt);
                         }),

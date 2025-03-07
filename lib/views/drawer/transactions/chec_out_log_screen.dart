@@ -117,7 +117,9 @@ class CheckOutLogScreen extends StatelessWidget {
                           data[i].transactionType ?? '',
                           data[i].trx ?? '',
                           DateTime.parse(data[i].dateTime ?? ''),
-                          DateTime.parse(data[i].dateTime ?? ''));
+                          DateTime.parse(data[i].dateTime ?? ''),
+                          data[i].receivingAccount ?? '',
+                          data[i].sendingAccount ?? '');
                       receiptService.saveReceipt(
                           'ZerthPay_${data[i].trx}', receipt);
                     },

@@ -145,7 +145,9 @@ class PayLinkLogScreen extends StatelessWidget {
                                   data[i].transactionType,
                                   data[i].trx,
                                   data[i].dateTime,
-                                  data[i].dateTime);
+                                  data[i].dateTime,
+                                  data[i].paymentTypeCardData.cardHolderName ?? '',
+                                  data[i].paymentTypeWalletData.senderEmail ?? '' );
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

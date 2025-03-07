@@ -136,7 +136,9 @@ class RemittanceLogScreen extends StatelessWidget {
                                   data[i].transactionType,
                                   data[i].trx,
                                   data[i].dateTime,
-                                  data[i].dateTime);
+                                  data[i].dateTime,
+                                  data[i].receipientName ?? '',
+                                  '');
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

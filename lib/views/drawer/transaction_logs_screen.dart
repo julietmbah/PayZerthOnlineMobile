@@ -88,7 +88,7 @@ class TransactionLogScreen extends StatelessWidget {
           ),
           Tab(
             child: _textWidget(
-              'Check Out Log',
+              Strings.checkOutLog,
               textAlign: TextAlign.center,
             ),
           ),
@@ -106,19 +106,19 @@ class TransactionLogScreen extends StatelessWidget {
           ),
           Tab(
             child: _textWidget(
-              'Exchange Money Log',
+              Strings.exchangeMoney,
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: _textWidget(
-              'Virtual Account Log',
+              Strings.virtualAccountLog,
               textAlign: TextAlign.center,
             ),
           ),
           Tab(
             child: _textWidget(
-              'Money In Log',
+              Strings.moneyInLog,
               textAlign: TextAlign.center,
             ),
           ),
@@ -136,7 +136,7 @@ class TransactionLogScreen extends StatelessWidget {
           ),
           Tab(
             child: _textWidget(
-              'Mobile Data Log',
+              Strings.mobileData,
               textAlign: TextAlign.center,
             ),
           ),

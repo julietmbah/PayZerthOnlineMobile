@@ -550,6 +550,7 @@ class PdfReceiptService {
     String transac,
     DateTime date,
     DateTime tme,
+   String recever, String sender
   ) async {
     final pdf = pw.Document();
 
@@ -601,6 +602,20 @@ class PdfReceiptService {
                       text: title,
                     ),
                     pw.SizedBox(height: 16.h),
+                    pw.SizedBox(height: 16.h),
+                    sender == ''  ?  pw.SizedBox() : detailItem(
+                      title: 'Sender:',
+                      text: sender,
+                    ),
+
+                    sender == ''  ?  pw.SizedBox() :  pw.SizedBox(height: 16.h),
+
+                    recever == ''  ?  pw.SizedBox() :  detailItem(
+                      title: 'Beneficiary:',
+                      text: recever,
+                    ),
+
+                    recever == ''  ?  pw.SizedBox() :   pw.SizedBox(height: 16.h),
                     statusItem(
                       text: status,
                     ),

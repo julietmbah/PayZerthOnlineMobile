@@ -116,7 +116,9 @@ class MobileTopUpLogScreen extends StatelessWidget {
                                   data[i].transactionType ?? '',
                                   data[i].trx ?? '',
                                   DateTime.parse(data[i].dateTime ?? ''),
-                                  DateTime.parse(data[i].dateTime ?? ''));
+                                  DateTime.parse(data[i].dateTime ?? ''),
+                                  data[i].mobileNumber ?? '',
+                                  '');
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

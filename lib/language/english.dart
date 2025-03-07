@@ -486,6 +486,11 @@ class Strings {
   static const String transactionId = 'transactionId';
   static const String totalReceived = 'totalReceived';
   static const String remark = 'remark';
+  static const String mobileData = 'mobileData';
+  static const String moneyInLog = 'moneyInLog';
+  static const String virtualAccountLog = 'virtualAccountLog';
+  static const String exchangeMoney = 'exchangeMoney';
+  static const String checkOutLog = 'checkOutLog';
   static const String timeAndDate = 'timeAndDate';
   static const String senderAmount = 'senderAmount';
   static const String recipientAmount = 'recipientAmount';
