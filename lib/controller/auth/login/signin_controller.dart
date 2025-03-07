@@ -123,6 +123,8 @@ class SignInController extends GetxController {
           Get.offAllNamed(Routes.tsaroNavBarScreen); //tsaro
           Get.offAllNamed(Routes.fynxNavBarScreen); //fynx
           Get.offAllNamed(Routes.psNavBarScreen); //paystreet
+
+
         //  Get.offAllNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
           //Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
           //    Get.offAllNamed(Routes.pcNavBarScreen); // To switch to paycom

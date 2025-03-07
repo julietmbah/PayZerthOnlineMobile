@@ -122,19 +122,19 @@ class _FynxOnboardingPageState extends State<FynxOnboardingPage> {
 
   List<OnbordingContent> contents = [
     OnbordingContent(
-        title: 'Safe and easy',
+        title: 'Spend Less, Save More',
         image: 'assets/images/onboarding_1.png',
-        discription: "The safest and easiest way to save and save money"
+        discription: "Fynix gives you the best rates on all spend activities. Making your financial life a bliss."
     ),
     OnbordingContent(
-        title: 'Integrated process',
+        title: 'Integrated & Fast Process',
         image: 'assets/images/onboarding_2.png',
-        discription: "Say goodbye to slow and inconvenient processes"
+        discription: "Say goodbye to slow and inconvenient processes. Do every transaction in few clicks. No TIME!"
     ),
     OnbordingContent(
-        title: 'With just one app',
+        title: 'Make Purchase With Just 1 tap!',
         image: 'assets/images/onboarding_3.png',
-        discription: "All your needs are integrated with just one application"
+        discription: "All your needs are integrated with just one application. Start Tapping!"
     ),
   ];
 

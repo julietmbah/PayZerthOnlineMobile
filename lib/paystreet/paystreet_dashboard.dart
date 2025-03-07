@@ -40,7 +40,8 @@ class PaystreetDashboard extends StatelessWidget {
                 builder: (controller) {
                   return ResponsiveLayout(
                       mobileScaffold: Scaffold(
-                        backgroundColor: Color(0xff3629B7),
+                        // backgroundColor: Color(0xff3629B7),
+                        backgroundColor: Color(0xff000000),
                         body: Stack(
                             children: [
                               _appBarWidget(context),
@@ -169,7 +170,8 @@ class PaystreetDashboard extends StatelessWidget {
                         fontFamily: 'DM Sans',
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xff3629B7)),
+                        // color: Color(0xff3629B7)),
+                        color: Color(0xff000000)),
                   ),)
                 ],
               ),

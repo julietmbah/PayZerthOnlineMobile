@@ -77,7 +77,7 @@ class BalanceCard extends StatelessWidget {
                           controller.setObscure();
 
                         },
-                        child: Icon(Icons.remove_red_eye_outlined)),
+                        child: const Icon(Icons.remove_red_eye_outlined)),
                   ],
                 )
               ],

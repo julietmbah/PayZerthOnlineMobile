@@ -160,7 +160,7 @@ class FynxDashboard extends StatelessWidget {
                                         Get.toNamed(Routes.withdrawScreen);
                                       },
                                       icon: Assets.icon.transaction,
-                                      text: "Bank Transfer (₦)",
+                                      text: "Transfer to Other Banks (₦)",
                                     ),
                                   ],
                                 ),
@@ -185,13 +185,13 @@ class FynxDashboard extends StatelessWidget {
                       _card('assets/images/send_icon.svg', 'Airtime', () {
                         Get.toNamed(Routes.mobileToUpScreen);
                       }),
-                      _card('assets/images/bill_icon.svg', 'Bill', () {
+                      _card('assets/images/bill_icon.svg', 'Utilities', () {
                         Get.toNamed(Routes.billPayScreen);
                       }),
-                      _card('assets/images/internet_icon.svg', 'Data', () {
+                      _card('assets/images/internet_icon.svg', 'Internet', () {
                         Get.toNamed(Routes.billPayScreen);
                       }),
-                      _card('assets/images/chip_icon.svg', 'Accounts', () {
+                      _card('assets/images/chip_icon.svg', 'My Bank', () {
                         Get.toNamed(Routes.bankAccount);
                       })
                     ],
