@@ -222,6 +222,10 @@ class BasicDataController extends GetxController {
 
   AutoKYCModel get autoKYCModel => _autoKYCModel;
 
+  late CommonSuccessModel _commonSuccessModel;
+
+  CommonSuccessModel get commonSuccessModel => _commonSuccessModel;
+
   late RegistrationWithKycModel _registrationModel;
 
   RegistrationWithKycModel get registrationModel => _registrationModel;
@@ -271,28 +275,33 @@ class BasicDataController extends GetxController {
     return _registrationModel;
   }
 
-  Future<RegistrationWithKycModel?> kycAutoSubmitProcess() async {
+  Future<CommonSuccessModel?> kycAutoSubmitProcess() async {
     _isLoading.value = true;
     update();
 
     Map<String, String> inputBody = {
-      "verifiedType": _autoKYCModel.data!.verifiedType!,
-      "initiateId": _autoKYCModel.data!.initiateId!,
-      "otpNumber": otpController.text
+      "verifiedType" : _autoKYCModel.data!.verifiedType!,
+      "initiateId" : _autoKYCModel.data!.initiateId!,
+      "otpNumber" : otpController.text
     };
 
+
     await ApiServices.updateKYCAutoApi(
-      body: inputBody,
-    ).then((value) {
-      _registrationModel = value!;
+      body: inputBody, )
+        .then((value) {
+      _commonSuccessModel = value!;
       _isLoading.value = false;
       update();
-      return _registrationModel;
+      return _commonSuccessModel;
+
     }).catchError((onError) {
       log.e(onError);
       _isLoading.value = false;
       update();
+      return null;
+
     });
+
   }
 
   Future<AutoKYCModel?> kycStartProcess() async {

@@ -2406,7 +2406,7 @@ class ApiServices {
     return null;
   }
 
-  static Future<RegistrationWithKycModel?> updateKYCAutoApi({
+  static Future<CommonSuccessModel?> updateKYCAutoApi({
     required Map<String, String> body,
   }) async {
     Map<String, dynamic>? mapResponse;
@@ -2418,10 +2418,8 @@ class ApiServices {
         showResult: true,
       );
       if (mapResponse != null) {
-        RegistrationWithKycModel registrationModel =
-            RegistrationWithKycModel.fromJson(mapResponse);
-        CustomSnackBar.success(
-            registrationModel.message.success.first.toString());
+        CommonSuccessModel registrationModel = CommonSuccessModel.fromJson(mapResponse);
+        CustomSnackBar.success(registrationModel.message.success.first.toString());
         return registrationModel;
       }
     } catch (e) {

@@ -222,7 +222,7 @@ class PdfReceiptService {
                     pw.SizedBox(height: 16.h),
                     detailItem(
                       title: 'Phone Number',
-                      text: "${details.data?.data?.receiver}",
+                      text: "${details.data?.data?.receiver?.number}",
                     ),
                     pw.SizedBox(height: 16.h),
                     statusItem(
