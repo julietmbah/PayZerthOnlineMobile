@@ -62,7 +62,7 @@ class LoginPage extends StatelessWidget {
                   height: 8.h,
                 ),
                 Text(
-                  'Login or create an account and experience something amazing',
+                  'Login or create an account and experience amazing mobile payment and financial settlements',
                   style: xSmallTextStyle,
                   textAlign: TextAlign.center,
                 ),
@@ -149,7 +149,7 @@ class LoginPage extends StatelessWidget {
                       if (isAuthenticated) {
                         ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
                         Get.offAndToNamed(
-                            Routes.tsaroNavBarScreen); // To switch to ZERTH PAY
+                            Routes.tsaroNavBarScreen); // To switch to TSARO
                         // Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
                         //   Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
                       } else {

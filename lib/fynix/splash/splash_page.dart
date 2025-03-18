@@ -20,7 +20,7 @@ class _FynxSplashPageState extends State<FynxSplashPage> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(milliseconds: 2000), () {
-      Get.offAllNamed(Routes.tsaroOnboard);
+      Get.offAllNamed(Routes.fynxOnboard); // Lead to Fynix Onboarding
     });
   }
 

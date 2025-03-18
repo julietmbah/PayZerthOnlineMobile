@@ -58,7 +58,8 @@ color: Colors.white,
                 height: 36,
                 //padding: EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                    color: Color(0xff3629B7),
+                    // color: Color(0xff3629B7),
+                    color: Color(0xff000000),
                     borderRadius: BorderRadius.circular(20)
                 ),
                 child: Row(
