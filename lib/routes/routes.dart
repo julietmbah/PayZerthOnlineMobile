@@ -88,6 +88,8 @@ class Routes {
   //!profile
   static const String myWalletScreen = '/myWalletScreen';
   static const String profileScreen = '/profileScreen';
+  static const String referalScreen = '/referalScreen';
+  static const String referalHistory = '/referalHistory';
 
   static const String buyGiftCardDetailsScreen = '/buyGiftCardDetailsScreen';
   static const String enable2FaScreen = '/enable2FaScreen';

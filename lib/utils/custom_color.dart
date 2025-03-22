@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class CustomColor {
   static Color primaryDarkColor = const Color(0xFF008000);
   static const Color secondaryDarkColor = Color(0xFF06402b);
-  static const Color primaryBGDarkColor = Color.fromARGB(255, 6, 64, 43);
+  static const Color primaryBGDarkColor = Color(0xFF06402B);
   static const Color primaryDarkScaffoldBackgroundColor = Color(0xFF06402b);
   static const Color primaryDarkTextColor = Color(0xFFF4F6FC);
   static const Color secondaryDarkTextColor = Color(0xFF2B2A29);
