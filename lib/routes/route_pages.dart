@@ -64,6 +64,8 @@ import 'package:qrpay/views/profile/my_wallet_screen.dart';
 import 'package:qrpay/views/profile/profile_screen.dart';
 import 'package:qrpay/views/profile/update_kyc_screen.dart';
 import 'package:qrpay/views/profile/update_profile_screen.dart';
+import 'package:qrpay/views/referalScreen/referalScreen.dart';
+import 'package:qrpay/views/referalScreen/referallHistory.dart';
 
 import '../bindings/initial_binding.dart';
 import '../bindings/splash_screen_binding.dart';
@@ -299,8 +301,7 @@ class RoutePageList {
       page: () => const MobilePreviewScreen(),
     ),
     GetPage(
-      name: Routes.
-      billPayScreen,
+      name: Routes.billPayScreen,
       page: () => const BillPayScreen(),
     ),
     GetPage(
@@ -372,6 +373,14 @@ class RoutePageList {
     GetPage(
       name: Routes.profileScreen,
       page: () => ProfileScreen(),
+    ),
+    GetPage(
+      name: Routes.referalScreen,
+      page: () => Referalscreen(),
+    ),
+    GetPage(
+      name: Routes.referalHistory,
+      page: () => ReferallHistory(),
     ),
     GetPage(
       name: Routes.myWalletScreen,
@@ -590,7 +599,7 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.autoKycScreen,
-      page: () =>  AutoKycScreen(),
+      page: () => AutoKycScreen(),
     ),
     GetPage(
       name: Routes.otpKycScreen,
@@ -606,13 +615,15 @@ class RoutePageList {
     ),
     GetPage(
         name: Routes.pdfViewer,
-        page: () => PdfViewerView(file: Get.arguments[0], name: Get.arguments[1], ),
-        arguments: <String>[]
-    ),
+        page: () => PdfViewerView(
+              file: Get.arguments[0],
+              name: Get.arguments[1],
+            ),
+        arguments: <String>[]),
 
     GetPage(
       name: Routes.tsaroNavBarScreen,
-      page: () =>  NavigationPage(),
+      page: () => NavigationPage(),
     ),
     GetPage(
       name: Routes.tsaroRegster,
@@ -635,10 +646,9 @@ class RoutePageList {
       page: () => SplashPage(),
     ),
 
-
     GetPage(
       name: Routes.fynxNavBarScreen,
-      page: () =>  FynxNavigationPage(),
+      page: () => FynxNavigationPage(),
     ),
     GetPage(
       name: Routes.fynxRegster,
