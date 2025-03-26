@@ -143,13 +143,16 @@ class AddMoneyLogScreen extends StatelessWidget {
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                  data.status,
-                                  data.requestAmount,
-                                  data.transactionType,
-                                  data.trx,
-                                  data.dateTime,
-                                  data.dateTime,
-                                  '', '');
+                                status: data.status,
+                                amount: data.requestAmount,
+                                title:  data.transactionType,
+                                transac: data.trx,
+                                tme: data.dateTime,
+                                date: data.dateTime,
+                                remar:'',
+                                charges: data.totalCharge,
+                                recever: '', sender: '',
+                                toen: '', number: '',  );
                           receiptService.saveReceipt(
                               'ZerthPay_${data.trx}', receipt);
                         }),

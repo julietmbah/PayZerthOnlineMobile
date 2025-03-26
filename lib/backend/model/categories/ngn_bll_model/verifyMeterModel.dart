@@ -6,7 +6,7 @@ class VerifyMeterModel {
 
   VerifyMeterModel.fromJson(Map<String, dynamic> json) {
     message =
-        json['message'] != null ? Message.fromJson(json['message']) : null;
+    json['message'] != null ? Message.fromJson(json['message']) : null;
     data = json['data'] != null ? Meter.fromJson(json['data']) : null;
   }
 
@@ -69,30 +69,33 @@ class Data {
   String? reference;
   String? discoCode;
   String? vendType;
+  String? meterNo;
   int? minVendAmount;
   int? maxVendAmount;
-  double? outstanding;
-  int? debtRepayment;
+  dynamic outstanding;
+  dynamic debtRepayment;
   String? name;
   String? address;
   String? orderId;
 
   Data(
       {this.reference,
-      this.discoCode,
-      this.vendType,
-      this.minVendAmount,
-      this.maxVendAmount,
-      this.outstanding,
-      this.debtRepayment,
-      this.name,
-      this.address,
-      this.orderId});
+        this.discoCode,
+        this.vendType,
+        this.meterNo,
+        this.minVendAmount,
+        this.maxVendAmount,
+        this.outstanding,
+        this.debtRepayment,
+        this.name,
+        this.address,
+        this.orderId});
 
   Data.fromJson(Map<String, dynamic> json) {
     reference = json['reference'];
     discoCode = json['discoCode'];
     vendType = json['vendType'];
+    meterNo = json['meterNo'];
     minVendAmount = json['minVendAmount'];
     maxVendAmount = json['maxVendAmount'];
     outstanding = json['outstanding'];

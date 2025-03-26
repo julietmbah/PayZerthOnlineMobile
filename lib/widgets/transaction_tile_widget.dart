@@ -86,7 +86,7 @@ class TransactionItemTileWidget extends StatelessWidget {
                                     CustomColor.whiteColor.withOpacity(.6),
                                 fontSize: Dimensions.headingTextSize3,
                                 fontWeight: FontWeight.w600),
-                            textOverflow: TextOverflow.ellipsis,
+                            textOverflow: TextOverflow.clip,
                           ),
                   )
                       : CustomTitleHeadingWidget(

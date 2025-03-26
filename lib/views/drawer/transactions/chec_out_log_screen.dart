@@ -112,14 +112,16 @@ class CheckOutLogScreen extends StatelessWidget {
                     onPressed: () async {
                       final receipt =
                       await receiptService.downloadTransReceipt(
-                          data[i].status ?? '',
-                          data[i].requestAmount ?? '',
-                          data[i].transactionType ?? '',
-                          data[i].trx ?? '',
-                          DateTime.parse(data[i].dateTime ?? ''),
-                          DateTime.parse(data[i].dateTime ?? ''),
-                          data[i].receivingAccount ?? '',
-                          data[i].sendingAccount ?? '');
+                          status: data[i].status ?? '',
+                          amount: data[i].requestAmount?? '',
+                          title: data[i].transactionType ?? '',
+                          transac: data[i].trx ?? '',
+                          number:'', toen: '',
+                          remar: data[i].transactionRemark ?? '', charges: '', recever: data[i].receivingAccount ?? '',
+                          date: DateTime.parse(data[i].dateTime ?? ''),
+                          tme: DateTime.parse(data[i].dateTime ?? ''),
+                          sender: data[i].sendingAccount ?? ''
+                      );
                       receiptService.saveReceipt(
                           'ZerthPay_${data[i].trx}', receipt);
                     },

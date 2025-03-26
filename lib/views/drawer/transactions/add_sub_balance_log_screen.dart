@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
@@ -118,13 +118,12 @@ class AddSubBalanceLogScreen extends StatelessWidget {
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                  data[i].status,
-                                  data[i].requestAmount,
-                                  data[i].transactionType,
-                                  data[i].trx,
-                                  data[i].dateTime,
-                                  data[i].dateTime,
-                                  '', '');
+                                  status: data[i].status,
+                                  amount: data[i].receiveAmount, title: data[i].transactionType,
+                                  transac: data[i].trx, tme: data[i].dateTime,
+                                  date: data[i].dateTime, remar: data[i].remark,
+                                  charges: data[i].totalCharge, recever: '', sender: '', toen: '', number: '' );
+
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

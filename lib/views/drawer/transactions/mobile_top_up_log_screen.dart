@@ -7,7 +7,7 @@ import '../../../backend/model/transaction_log/transaction_log_model.dart';
 import '../../../backend/utils/no_data_widget.dart';
 import '../../../controller/drawer/transaction_controller.dart';
 import '../../../language/english.dart';
-import '../../../merchantlib/widgets/buttons/primary_button.dart';
+import '../../../widgets/buttons/primary_button.dart';
 import '../../../utils/custom_color.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/size.dart';
@@ -111,14 +111,15 @@ class MobileTopUpLogScreen extends StatelessWidget {
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                  data[i].status ?? '',
-                                  data[i].requestAmount ?? '',
-                                  data[i].transactionType ?? '',
-                                  data[i].trx ?? '',
-                                  DateTime.parse(data[i].dateTime ?? ''),
-                                  DateTime.parse(data[i].dateTime ?? ''),
-                                  data[i].mobileNumber ?? '',
-                                  '');
+                                  status: data[i].status ?? '',
+                                  amount: data[i].requestAmount?? '',
+                                  title: data[i].transactionType ?? '',
+                                  transac: data[i].trx ?? '',
+                                  number: data[i].mobileNumber ?? '', toen: '',
+                                  remar: '', charges:  data[i].totalCharge ?? '', recever: data[i].mobileNumber ?? '',
+                                  date: DateTime.parse(data[i].dateTime ?? ''),
+                                  tme: DateTime.parse(data[i].dateTime ?? ''),
+                                  sender: '');
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

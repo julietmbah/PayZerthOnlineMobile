@@ -111,14 +111,15 @@ class VirtualCardLogScreen extends StatelessWidget {
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                  data[i].status,
-                                  data[i].requestAmount,
-                                  data[i].transactionType,
-                                  data[i].trx,
-                                  data[i].dateTime,
-                                  data[i].dateTime,
-                                  '',
-                                  '');
+                                  status: data[i].status ?? '',
+                                  amount: data[i].requestAmount?? '',
+                                  title: data[i].transactionType ?? '',
+                                  transac: data[i].trx ?? '',
+                                  number:'', toen: '',
+                                  remar: '', charges:  data[i].totalCharge ?? '', recever: data[i].cardNumber?? '',
+                                  date: data[i].dateTime ,
+                                  tme: data[i].dateTime ,
+                                  sender: '');
                           receiptService.saveReceipt(
                               'ZerthPay_${data[i].trx}', receipt);
                         },

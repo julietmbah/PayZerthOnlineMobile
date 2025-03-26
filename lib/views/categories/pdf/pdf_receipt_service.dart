@@ -543,19 +543,12 @@ class PdfReceiptService {
     return pdf.save();
   }
 
-  Future<Uint8List> downloadTransReceipt(
-    String status,
-    String amount,
-    String title,
-    String transac,
-    DateTime date,
-    DateTime tme,
-   String recever, String sender
-  ) async {
+  Future<Uint8List> downloadTransReceipt({required String status, required String remar, required String charges, required String amount, required String title, required String transac, required  DateTime date, required DateTime tme, required String recever, required String sender , required String toen, required String number}) async {
     final pdf = pw.Document();
 
-    final logo =
-        (await rootBundle.load('assets/logo/logo.png')).buffer.asUint8List();
+    final logo = (await rootBundle.load('assets/logo/logo.png'))
+        .buffer
+        .asUint8List();
 
     pdf.addPage(
       pw.Page(
@@ -570,8 +563,7 @@ class PdfReceiptService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              headerItem(
-                  logo: logo,
+              headerItem(logo: logo,
                   date: DateFormat('yyyy-MM-dd').format(date),
                   time: DateFormat('hh:mm a').format(tme)),
               pw.SizedBox(height: 24),
@@ -587,10 +579,12 @@ class PdfReceiptService {
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           color: PdfColors.black,
-                          fontSize: 20),
+                          fontSize: 20
+                      ),
                       textAlign: pw.TextAlign.left,
                     ),
                     pw.SizedBox(height: 24.h),
+
                     pw.SizedBox(height: 24),
                     detailItem(
                       title: 'Receipt Number',
@@ -602,7 +596,12 @@ class PdfReceiptService {
                       text: title,
                     ),
                     pw.SizedBox(height: 16.h),
-                    pw.SizedBox(height: 16.h),
+                    charges == ''  ?  pw.SizedBox() :  detailItem(
+                      title: 'Charges:',
+                      text: recever,
+                    ),
+                    charges == ''  ?  pw.SizedBox() :  pw.SizedBox(height: 16.h),
+
                     sender == ''  ?  pw.SizedBox() : detailItem(
                       title: 'Sender:',
                       text: sender,
@@ -614,12 +613,32 @@ class PdfReceiptService {
                       title: 'Beneficiary:',
                       text: recever,
                     ),
+                    recever == ''  ?  pw.SizedBox() :  pw.SizedBox(height: 16.h),
 
-                    recever == ''  ?  pw.SizedBox() :   pw.SizedBox(height: 16.h),
+                    toen == ''  ?  pw.SizedBox() :  detailItem(
+                      title: 'token:',
+                      text: recever,
+                    ),
+                    toen == ''  ?  pw.SizedBox() :  pw.SizedBox(height: 16.h),
+
+                    number == ''  ?  pw.SizedBox() :  detailItem(
+                      title: 'number:',
+                      text: recever,
+                    ),
+                    number == ''  ?  pw.SizedBox() :  pw.SizedBox(height: 16.h),
+
+                    remar == ''  ?  pw.SizedBox() :  detailItem(
+                      title: 'remark:',
+                      text: recever,
+                    ),
+                    remar == ''  ?  pw.SizedBox() :  pw.SizedBox(height: 16.h),
+
                     statusItem(
                       text: status,
                     ),
-                    pw.SizedBox(height: 40.h),
+
+                    pw.SizedBox(height: 10.h),
+
                   ],
                 ),
               ),

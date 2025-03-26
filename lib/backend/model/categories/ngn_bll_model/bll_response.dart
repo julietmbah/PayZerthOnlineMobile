@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 
 class BillResponseModel {
   Message message;
@@ -23,9 +22,9 @@ class BillResponseModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "message": message.toJson(),
-        "data": data.toJson(),
-      };
+    "message": message.toJson(),
+    "data": data.toJson(),
+  };
 }
 
 class Data {
@@ -33,19 +32,27 @@ class Data {
   int? statusCode;
   String? message;
 
-  Data({this.billData, this.message, this.statusCode});
+
+  Data({
+    this.billData,
+    this.message,
+    this.statusCode
+
+  });
 
   factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        billData: BillData.fromJson(json["data"]),
-      );
+    billData: BillData.fromJson(json["data"]),
+
+  );
 
   Map<String, dynamic> toJson() => {
-        "data": billData?.toJson(),
-      };
+    "data": billData?.toJson(),
+
+  };
 }
 
 class BillData {
@@ -54,14 +61,22 @@ class BillData {
   String? reference;
   BillMetaData? metaData;
 
-  BillData({this.status, this.id, this.reference, this.metaData});
+
+  BillData ({
+    this.status,
+    this.id,
+    this.reference,
+    this.metaData
+
+  });
 
   factory BillData.fromRawJson(String str) =>
       BillData.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
-  factory BillData.fromJson(Map<String, dynamic> json) => BillData(
+  factory BillData.fromJson(Map<String, dynamic> json) =>
+      BillData(
         metaData: BillMetaData.fromJson(json["metaData"]),
         id: json["id"] ?? '',
         reference: json['reference'] ?? '',
@@ -69,25 +84,25 @@ class BillData {
       );
 
   Map<String, dynamic> toJson() => {
-        "metaData": metaData,
-        "status": status,
-        "reference": reference,
-        "id": id,
-      };
+    "metaData": metaData,
+    "status": status,
+    "reference": reference,
+    "id": id,
+  };
 }
 
 class BillMetaData {
   int id;
-  double amountGenerated;
-  double tax;
+  String amountGenerated;
+  String tax;
   String disco;
   String orderId;
   String receiptNo;
   String token;
-  int totalAmountPaid;
-  String units;
+  dynamic totalAmountPaid;
+  dynamic units;
 
-  BillMetaData({
+  BillMetaData ({
     required this.id,
     required this.tax,
     required this.amountGenerated,
@@ -99,34 +114,34 @@ class BillMetaData {
     required this.units,
   });
 
-  factory BillMetaData.fromRawJson(String str) =>
-      BillMetaData.fromJson(json.decode(str));
+  factory BillMetaData.fromRawJson(String str) => BillMetaData.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
   factory BillMetaData.fromJson(Map<String, dynamic> json) => BillMetaData(
-        id: json["id"] ?? '',
-        tax: json["tax"] ?? '',
-        totalAmountPaid: json["totalAmountPaid"] ?? '',
-        token: json["token"] ?? '',
-        amountGenerated: json["amountGenerated"] ?? '',
-        units: json["units"] ?? '',
-        receiptNo: json["receiptNo"] ?? '',
-        orderId: json["orderId"] ?? '',
-        disco: json["disco"] ?? '',
-      );
+    id: json["id"] ?? '',
+    tax: json["tax"] ?? '',
+    totalAmountPaid: json["totalAmountPaid"] ?? '',
+    token: json["token"] ?? '',
+    amountGenerated: json["amountGenerated"] ?? '',
+    units: json["units"] ?? '',
+    receiptNo: json["receiptNo"] ?? '',
+    orderId: json["orderId"] ?? '',
+    disco: json["disco"] ?? '',
+
+  );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "tax": tax,
-        "token": token,
-        "totalAmountPaid": totalAmountPaid,
-        "amountGenerated": amountGenerated,
-        "disco": disco,
-        "receiptNo": receiptNo,
-        "orderId": orderId,
-        "units": units
-      };
+    "id": id,
+    "tax": tax,
+    "token": token,
+    "totalAmountPaid": totalAmountPaid,
+    "amountGenerated": amountGenerated,
+    "disco": disco,
+    "receiptNo": receiptNo,
+    "orderId": orderId,
+    "units": units
+  };
 }
 
 class Message {
@@ -141,10 +156,11 @@ class Message {
   String toRawJson() => json.encode(toJson());
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
-      );
+    success: List<String>.from(json["success"].map((x) => x)),
+  );
 
   Map<String, dynamic> toJson() => {
-        "success": List<dynamic>.from(success.map((x) => x)),
-      };
+    "success": List<dynamic>.from(success.map((x) => x)),
+  };
 }
+

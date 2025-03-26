@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/views/drawer/transactions/bank_transfer_log_screen.dart';
 import 'package:qrpay/views/drawer/transactions/chec_out_log_screen.dart';
 import 'package:qrpay/views/drawer/transactions/moble_data_log_screen.dart';
 import 'package:qrpay/views/drawer/transactions/money_n_log_screen.dart';
@@ -38,7 +39,7 @@ class TransactionLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: DefaultTabController(
-        length: 18,
+        length: 19,
         child: Scaffold(
           appBar: TransactionAppBarWidget(
               text: Strings.transactionLog,
@@ -50,7 +51,7 @@ class TransactionLogScreen extends StatelessWidget {
                 ),
               )),
           body: Obx(
-            () => controller.isLoading
+                () => controller.isLoading
                 ? const CustomLoadingAPI()
                 : _bodyWidget(context),
           ),
@@ -61,140 +62,147 @@ class TransactionLogScreen extends StatelessWidget {
 
   // tab bar widget
   TabBar get _tabBarWidget => TabBar(
-        dividerColor: Colors.transparent,
-        isScrollable: true,
-        labelColor: Colors.white,
-        unselectedLabelColor: CustomColor.primaryLightTextColor,
-        indicatorSize: TabBarIndicatorSize.tab,
-        labelStyle: CustomStyle.lightHeading4TextStyle.copyWith(
-          color: CustomColor.primaryLightColor,
-          fontSize: Dimensions.headingTextSize4,
+    dividerColor: Colors.transparent,
+    isScrollable: true,
+    labelColor: Colors.white,
+    unselectedLabelColor: CustomColor.primaryLightTextColor,
+    indicatorSize: TabBarIndicatorSize.tab,
+    labelStyle: CustomStyle.lightHeading4TextStyle.copyWith(
+      color: CustomColor.primaryLightColor,
+      fontSize: Dimensions.headingTextSize4,
+    ),
+    unselectedLabelStyle: CustomStyle.lightHeading4TextStyle.copyWith(
+      color: CustomColor.primaryLightTextColor,
+      fontSize: Dimensions.headingTextSize4,
+    ),
+    indicator: BoxDecoration(
+      shape: BoxShape.rectangle,
+      borderRadius: BorderRadius.circular(50),
+      color: CustomColor.primaryLightColor,
+    ),
+    tabs: [
+      Tab(
+        child: _textWidget(
+          Strings.addMoneyLog,
+          textAlign: TextAlign.center,
         ),
-        unselectedLabelStyle: CustomStyle.lightHeading4TextStyle.copyWith(
-          color: CustomColor.primaryLightTextColor,
-          fontSize: Dimensions.headingTextSize4,
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.checkOutLog,
+          textAlign: TextAlign.center,
         ),
-        indicator: BoxDecoration(
-          shape: BoxShape.rectangle,
-          borderRadius: BorderRadius.circular(50),
-          color: CustomColor.primaryLightColor,
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.withdrawLog,
+          textAlign: TextAlign.center,
         ),
-        tabs: [
-          Tab(
-            child: _textWidget(
-              Strings.addMoneyLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.checkOutLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.withdrawLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.sendMoneyLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.exchangeMoney,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.virtualAccountLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.moneyInLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.billPayLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.mobileTopUpLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.mobileData,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.virtualCardLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.remittanceLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.merchantPaymentLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.makePaymentLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.agentMoneyOut,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.payLink,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.payUserPayLink,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: _textWidget(
-              Strings.addSubBalanceLog,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ],
-      );
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.sendMoneyLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.exchangeMoney,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.virtualAccountLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.moneyInLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+
+      Tab(
+        child: _textWidget(
+          Strings.bankDeposit,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.billPayLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.mobileTopUpLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.mobileData,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.virtualCardLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.remittanceLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.merchantPaymentLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.makePaymentLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.agentMoneyOut,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.payLink,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.payUserPayLink,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      Tab(
+        child: _textWidget(
+          Strings.addSubBalanceLog,
+          textAlign: TextAlign.center,
+        ),
+      ),
+    ],
+  );
 
   _textWidget(text, {required TextAlign textAlign}) {
     final languageController = Get.put(LanguageController());
     return Obx(
-      () => Text(
+          () => Text(
         languageController.getTranslation(text),
       ),
     );
@@ -216,6 +224,7 @@ class TransactionLogScreen extends StatelessWidget {
           ExchangeMoneyLogScreen(controller: controller),
           VirtualAccountLogScreen(controller: controller),
           MoneyInLogScreen(controller: controller),
+          BankTransferLogScreen(controller: controller),
           BillPayLogScreen(controller: controller),
           MobileTopUpLogScreen(controller: controller),
           MobileDataPayLogScreen(controller: controller),

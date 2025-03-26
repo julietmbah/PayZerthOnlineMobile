@@ -484,14 +484,44 @@ class _BillPayScreenState extends State<BillPayScreen> {
                     )
                   : SizedBox(),
               verticalSpace(Dimensions.heightSize),
-              PrimaryInputWidget(
-                controller: controller.billNumberController,
-                hint: controller.billNumberController.text,
-                label: 'Confirmed Meter Number',
-                readOnly: true,
-              ),
-              Text(
-                  "${controller.cardName.value}  ${controller.cardSucess.value}"),
+              controller.verifyMeterModel != null ? Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  //  color: Colors.white,
+                    border: Border.all(color:  CustomColor.primaryDarkColor, width: 1.9),
+                    borderRadius: BorderRadius.circular(5)
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomTitleHeadingWidget(
+                      text: "Confirm your meter details below".tr,
+                      style: CustomStyle.darkHeading4TextStyle.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: Get.isDarkMode
+                            ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
+                            : CustomColor.primaryTextColor,
+                      ),
+                    ),
+                    verticalSpace(Dimensions.heightSize),
+                    Text(controller.cardSucess.value),
+                    verticalSpace(Dimensions.heightSize),
+                    Text("Name: ${controller.verifyMeterModel?.data?.data?.name}"),
+                    verticalSpace(Dimensions.heightSize),
+                    Text("Token: ${controller.verifyMeterModel?.data?.data?.meterNo}"),
+                    verticalSpace(Dimensions.heightSize),
+                    Text("Min amount: ${controller.verifyMeterModel?.data?.data?.minVendAmount}"),
+                    verticalSpace(Dimensions.heightSize),
+                    Text("Max amount: ${controller.verifyMeterModel?.data?.data?.maxVendAmount}"),
+                    verticalSpace(Dimensions.heightSize),
+                    Text("Owner address: ${controller.verifyMeterModel?.data?.data?.address}"),
+
+
+                  ],
+                ),
+              ) : SizedBox(),
+
               verticalSpace(Dimensions.heightSize),
               PrimaryTextInputWidget(
                 controller: controller.amountController,
