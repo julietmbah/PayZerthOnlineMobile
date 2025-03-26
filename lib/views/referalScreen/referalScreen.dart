@@ -26,7 +26,7 @@ class _ReferalscreenState extends State<Referalscreen> {
           child: Column(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 35),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
                 height: 400.h,
                 decoration: const BoxDecoration(
                   color: CustomColor.primaryDarkColor,

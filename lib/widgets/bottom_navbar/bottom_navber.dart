@@ -25,7 +25,8 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
           borderRadius: BorderRadius.circular(Dimensions.radius * 3.22)),
       child: Row(
         mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           bottomItemWidget(Assets.icon.home, bottomNavBarController, 0),
           GestureDetector(
