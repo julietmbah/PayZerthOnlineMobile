@@ -28,7 +28,7 @@ class FingerprintController extends GetxController {
         // Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
 
         // Get.offAllNamed(Routes.psNavBarScreen); // To Switch to PAYSTREET
-        Get.offAllNamed(Routes.fynxNavBarScreen); // To Switch to Fynix
+        Get.offAllNamed(Routes.bottomNavBarScreen); // To Switch to Fynix
         // Get.offAllNamed(Routes.tsaroNavBarScreen); // To Switch to Tsaro
       } else {
         debugPrint('isAuthenticated : false');

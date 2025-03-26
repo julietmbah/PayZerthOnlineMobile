@@ -45,7 +45,8 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
             ),
           ),
           bottomItemWidget(Assets.icon.kycUpdate, bottomNavBarController, 1),
-          GestureDetector(
+          bottomItemWidget( Assets.icon.profile, bottomNavBarController, 2),
+          /*GestureDetector(
             onTap: () {
               Get.toNamed(Routes.referalScreen);
             },
@@ -54,7 +55,7 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
               width: Dimensions.heightSize * 2.2,
               height: Dimensions.heightSize * 2.2,
             ),
-          )
+          )*/
           // bottomItemWidget(Assets.icon.profile, bottomNavBarController, 2),
         ],
       ),
