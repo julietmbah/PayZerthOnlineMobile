@@ -52,8 +52,10 @@ dependencies:
   flutter_staggered_animations: ^1.1.1
   qr_flutter: ^4.1.0
   liquid_swipe: ^3.1.0
-  pusher_beams: ^1.1.1
-  firebase_core: ^3.3.0
+
+  pusher_beams: ^1.1.2
+  
+  firebase_core: ^3.4.0
   dart_code_metrics: ^4.19.2
   win32: ^5.5.4
 
