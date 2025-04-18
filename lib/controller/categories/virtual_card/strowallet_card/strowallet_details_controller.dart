@@ -1,9 +1,13 @@
+import 'package:qrpay/backend/services/strowallet_api_services.dart';
+
 import '../../../../backend/model/categories/virtual_card/strowallet_models/strowallet_details_controller.dart';
 import '../../../../backend/model/common/common_success_model.dart';
-import '../../../../backend/services/ strowallet_api_services.dart';
+
+
 import '../../../../backend/services/api_services.dart';
 import '../../../../utils/basic_screen_imports.dart';
 import 'strowallelt_info_controller.dart';
+
 
 class StrowalletCardDetailsController extends GetxController {
   RxBool isSelected = false.obs;
@@ -16,6 +20,7 @@ class StrowalletCardDetailsController extends GetxController {
     getCardDetailsData();
     super.onInit();
   }
+
 
   ///>>>>>>>>>> get details data
   final _isLoading = false.obs;

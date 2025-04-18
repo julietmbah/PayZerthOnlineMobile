@@ -1,5 +1,13 @@
 import 'package:qrpay/extentions/custom_extentions.dart';
 
+
+
+
+
+
+
+
+
 class ApiEndpoint {
   static const String mainDomain = "https://pay.zerth.online";
   static const String baseUrl = "$mainDomain/api";
@@ -261,6 +269,13 @@ class ApiEndpoint {
 
   // Money Exchange
   static String moneyExchangeInfoURL = '/user/money-exchange'.addBaseURl();
-  static String moneyExchangeSubmitURL =
-      '/user/money-exchange/submit'.addBaseURl();
+  static String moneyExchangeSubmitURL = '/user/money-exchange/submit'.addBaseURl();
+
+  // Referral Details
+  static String referrerDetailsURL = '/user/referral-data/'.addBaseURl();
+  // Transaction History
+  static String referrerTrxHistoryURL = '/user/referred-users-transactions/'.addBaseURl();
+
+
+  
 }

@@ -1,11 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-
 import '../utils/constants.dart';
+
+
 
 const String productId = "product_id";
 const String idKey = "idKey";
+const String idUserKey = "idUserKey";
+
 
 const String nameKey = "nameKey";
 
@@ -43,6 +46,9 @@ const String isKycVerificationKey = "isKycVerificationKey";
 
 const String isPusherAuthenticationKey = "isPusherAuthenticationKey";
 const String pusherInstanceIdKey = "pusherInstanceIdKey";
+
+
+
 
 class LocalStorages {
   static Future<void> saveEmailVerification(
@@ -86,6 +92,12 @@ class LocalStorages {
     final box = GetStorage();
 
     await box.write(idKey, id);
+  }
+
+  static Future<void> saveUserId({required int id}) async {
+    final box = GetStorage();
+
+    await box.write(idUserKey, id);
   }
 
   static Future<void> saveName({required String name}) async {
@@ -217,6 +229,11 @@ class LocalStorages {
   static String? getId() {
     return GetStorage().read(idKey);
   }
+
+  static int? getUserId() {
+    return GetStorage().read(idUserKey);
+  }
+
 
   static String? getName() {
     return GetStorage().read(nameKey);

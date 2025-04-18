@@ -7,12 +7,21 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:pusher_beams/pusher_beams.dart';
 import 'package:qrpay/routes/routes.dart';
-
+import 'package:qrpay/controller/referral/referral_controller.dart';
 import 'backend/services/notification_service.dart';
 import 'backend/utils/network_check/dependency_injection.dart';
 import 'controller/app_settings/app_settings_controller.dart';
 import 'language/language_controller.dart';
 import 'utils/theme.dart';
+
+
+
+
+
+
+
+
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -88,6 +97,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           () {
             Get.put(LanguageController(), permanent: true);
             Get.put(AppSettingsController(), permanent: true);
+            Get.lazyPut<ReferralController>(() => ReferralController());
           },
         ),
         builder: (context, widget) {

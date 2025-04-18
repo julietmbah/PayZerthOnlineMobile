@@ -1,10 +1,68 @@
+import 'dart:convert';
+
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:qrpay/backend/model/add_money/add_money_pagadito_insert_model.dart';
+import 'package:qrpay/backend/model/add_money/add_money_payment_gateway_model.dart';
+import 'package:qrpay/backend/model/add_money/add_money_paypal_insert_model.dart';
+import 'package:qrpay/backend/model/add_money/add_money_paystack_insert_model.dart';
+import 'package:qrpay/backend/model/add_money/add_money_razorpay_insert_model.dart';
 import 'package:qrpay/backend/model/add_money/add_money_ssl_insert_model.dart';
+import 'package:qrpay/backend/model/add_money/add_money_stripe_insert_model.dart';
+import 'package:qrpay/backend/model/add_money/coingate_insert_model.dart';
+import 'package:qrpay/backend/model/add_money/send_money_manual_insert_model.dart';
+import 'package:qrpay/backend/model/add_money/tatum_gateway_model.dart';
+import 'package:qrpay/backend/model/app_settings/app_settings_model.dart';
+import 'package:qrpay/backend/model/auth/login/forget_password_model.dart';
+import 'package:qrpay/backend/model/auth/login/login_model.dart';
 import 'package:qrpay/backend/model/auth/login/reset_password.dart';
+import 'package:qrpay/backend/model/auth/registation/check_register_user_model.dart';
+import 'package:qrpay/backend/model/auth/registation/registration_with_kyc_model.dart';
+import 'package:qrpay/backend/model/bottom_navbar_model/dashboard_model.dart';
+import 'package:qrpay/backend/model/bottom_navbar_model/notification_model.dart';
+import 'package:qrpay/backend/model/categories/agent-moneyout/agent_money_info_model.dart';
+import 'package:qrpay/backend/model/categories/agent-moneyout/check_user_with_qr_code.dart';
+import 'package:qrpay/backend/model/categories/bill_pay_model/bill_pay_model.dart';
+import 'package:qrpay/backend/model/categories/deposit/add_money_flutter_wave_model.dart';
+import 'package:qrpay/backend/model/categories/make_payment/check_merchant_scan_model.dart';
+import 'package:qrpay/backend/model/categories/make_payment/make_payment_info_model.dart';
+import 'package:qrpay/backend/model/categories/send_money/check_user_with_qr_code.dart';
+import 'package:qrpay/backend/model/categories/topup/detect_operator_model.dart';
+import 'package:qrpay/backend/model/categories/topup/topup_info_model.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/stripe_models/stripe_card_details_model.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/stripe_models/stripe_card_info_model.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/stripe_models/stripe_card_sensitive_model.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/stripe_models/stripe_transaction_model.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_flutter_wave/card_details_model.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_flutter_wave/card_transaction_model.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_sudo/VirtualCardSudoInfoModel.dart';
+import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_sudo/sudo_card_details_model.dart';
+import 'package:qrpay/backend/model/categories/withdraw/flutter_wave_banks_model.dart';
+import 'package:qrpay/backend/model/categories/withdraw/flutterwave_account_cheack_model.dart';
+import 'package:qrpay/backend/model/categories/withdraw/money_out_manual_insert_model.dart';
+import 'package:qrpay/backend/model/categories/withdraw/money_out_payment_getway_model.dart';
+import 'package:qrpay/backend/model/categories/withdraw/withdraw_flutterwave_insert_model.dart';
+import 'package:qrpay/backend/model/common/common_success_model.dart';
 import 'package:qrpay/backend/model/pn/pn_model.dart';
+import 'package:qrpay/backend/model/profile/profile_model.dart';
+import 'package:qrpay/backend/model/recipient_models/all_recipient_model.dart';
+import 'package:qrpay/backend/model/recipient_models/recipient_dynamic_field_model.dart';
+import 'package:qrpay/backend/model/recipient_models/recipient_edit_model.dart';
+import 'package:qrpay/backend/model/recipient_models/recipient_save_info_model.dart';
+import 'package:qrpay/backend/model/remittance/remittance_get_recipient_model.dart';
+import 'package:qrpay/backend/model/remittance/remittance_info_model.dart';
+import 'package:qrpay/backend/model/transaction_log/transaction_log_model.dart';
+import 'package:qrpay/backend/model/two_fa/two_fa_info_model.dart';
+import 'package:qrpay/backend/model/update_kyc/update_kyc_model.dart';
+import 'package:qrpay/backend/model/wallets/wallets_model.dart';
+import 'package:qrpay/backend/services/api_endpoint.dart';
+import 'package:qrpay/backend/utils/api_method.dart';
+import 'package:qrpay/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/backend/utils/logger.dart';
+import 'package:qrpay/model/referrer_details_model.dart';
+import 'package:qrpay/model/refferal_history_model.dart';
 
-import '../../../backend/model/categories/virtual_card/virtual_account/autoKyc_model.dart';
+import '../../../../backend/model/categories/virtual_card/virtual_account/autoKyc_model.dart';
 import 'package:qrpay/backend/model/auth/registation/basic_data_model.dart';
 import 'package:qrpay/backend/model/categories/receive_money/receive_money_model.dart';
 import 'package:qrpay/backend/model/categories/send_money/send_money_info_model.dart';
@@ -15,62 +73,67 @@ import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_pay_scr
 // import 'package:qrpay/backend/model/categories/virtual_card/virtual_card_pay_scribe/pay_scribe_card_details_model.dart';
 import 'package:qrpay/backend/model/recipient_models/check_recipient_model.dart';
 
-import '../model/add_money/add_money_pagadito_insert_model.dart';
-import '../model/add_money/add_money_payment_gateway_model.dart';
-import '../model/add_money/add_money_paypal_insert_model.dart';
-import '../model/add_money/add_money_paystack_insert_model.dart';
-import '../model/add_money/add_money_razorpay_insert_model.dart';
-import '../model/add_money/add_money_stripe_insert_model.dart';
-import '../model/add_money/coingate_insert_model.dart';
-import '../model/add_money/send_money_manual_insert_model.dart';
-import '../model/add_money/tatum_gateway_model.dart';
-import '../model/app_settings/app_settings_model.dart';
-import '../model/auth/login/forget_password_model.dart';
-import '../model/auth/login/login_model.dart';
-import '../model/auth/registation/check_register_user_model.dart';
-import '../model/auth/registation/registration_with_kyc_model.dart';
-import '../model/bottom_navbar_model/dashboard_model.dart';
-import '../model/bottom_navbar_model/notification_model.dart';
-import '../model/categories/agent-moneyout/agent_money_info_model.dart';
-import '../model/categories/agent-moneyout/check_user_with_qr_code.dart';
-import '../model/categories/bill_pay_model/bill_pay_model.dart';
-import '../model/categories/deposit/add_money_flutter_wave_model.dart';
-import '../model/categories/make_payment/check_merchant_scan_model.dart';
-import '../model/categories/make_payment/make_payment_info_model.dart';
-import '../model/categories/send_money/check_user_with_qr_code.dart';
-import '../model/categories/topup/detect_operator_model.dart';
-import '../model/categories/topup/topup_info_model.dart';
-import '../model/categories/virtual_card/stripe_models/stripe_card_details_model.dart';
-import '../model/categories/virtual_card/stripe_models/stripe_card_info_model.dart';
-import '../model/categories/virtual_card/stripe_models/stripe_card_sensitive_model.dart';
-import '../model/categories/virtual_card/stripe_models/stripe_transaction_model.dart';
-import '../model/categories/virtual_card/virtual_card_flutter_wave/card_details_model.dart';
-import '../model/categories/virtual_card/virtual_card_flutter_wave/card_transaction_model.dart';
-import '../model/categories/virtual_card/virtual_card_sudo/VirtualCardSudoInfoModel.dart';
-import '../model/categories/virtual_card/virtual_card_sudo/sudo_card_details_model.dart';
-import '../model/categories/withdraw/flutter_wave_banks_model.dart';
-import '../model/categories/withdraw/flutterwave_account_cheack_model.dart';
-import '../model/categories/withdraw/money_out_manual_insert_model.dart';
-import '../model/categories/withdraw/money_out_payment_getway_model.dart';
-import '../model/categories/withdraw/withdraw_flutterwave_insert_model.dart';
-import '../model/common/common_success_model.dart';
-import '../model/profile/profile_model.dart';
-import '../model/recipient_models/all_recipient_model.dart';
-import '../model/recipient_models/recipient_dynamic_field_model.dart';
-import '../model/recipient_models/recipient_edit_model.dart';
-import '../model/recipient_models/recipient_save_info_model.dart';
-import '../model/remittance/remittance_get_recipient_model.dart';
-import '../model/remittance/remittance_info_model.dart';
-import '../model/transaction_log/transaction_log_model.dart';
-import '../model/two_fa/two_fa_info_model.dart';
-import '../model/update_kyc/update_kyc_model.dart';
-import '../model/wallets/wallets_model.dart';
-import '../utils/api_method.dart';
-import '../utils/custom_snackbar.dart';
-import '../utils/logger.dart';
-import 'api_endpoint.dart';
+/*import '../../model/add_money/add_money_pagadito_insert_model.dart';
+import '../../model/add_money/add_money_payment_gateway_model.dart';
+import '../../model/add_money/add_money_paypal_insert_model.dart';
+import '../../model/add_money/add_money_paystack_insert_model.dart';
+import '../../model/add_money/add_money_razorpay_insert_model.dart';
+import '../../model/add_money/add_money_stripe_insert_model.dart';
+import '../../model/add_money/coingate_insert_model.dart';
+import '../../model/add_money/send_money_manual_insert_model.dart';
+import '../../model/add_money/tatum_gateway_model.dart';
+import '../../model/app_settings/app_settings_model.dart';
+import '../../model/auth/login/forget_password_model.dart';
+import '../../model/auth/login/login_model.dart';
+import '../../model/auth/registation/check_register_user_model.dart';
+import '../../model/auth/registation/registration_with_kyc_model.dart';
+import '../../model/bottom_navbar_model/dashboard_model.dart';
+import '../../model/bottom_navbar_model/notification_model.dart';
+import '../../model/categories/agent-moneyout/agent_money_info_model.dart';
+import '../../model/categories/agent-moneyout/check_user_with_qr_code.dart';
+import '../../model/categories/bill_pay_model/bill_pay_model.dart';
+import '../../model/categories/deposit/add_money_flutter_wave_model.dart';
+import '../../model/categories/make_payment/check_merchant_scan_model.dart';
+import '../../model/categories/make_payment/make_payment_info_model.dart';
+import '../../model/categories/send_money/check_user_with_qr_code.dart';
+import '../../model/categories/topup/detect_operator_model.dart';
+import '../../model/categories/topup/topup_info_model.dart';
+import '../../model/categories/virtual_card/stripe_models/stripe_card_details_model.dart';
+import '../../model/categories/virtual_card/stripe_models/stripe_card_info_model.dart';
+import '../../model/categories/virtual_card/stripe_models/stripe_card_sensitive_model.dart';
+import '../../model/categories/virtual_card/stripe_models/stripe_transaction_model.dart';
+import '../../model/categories/virtual_card/virtual_card_flutter_wave/card_details_model.dart';
+import '../../model/categories/virtual_card/virtual_card_flutter_wave/card_transaction_model.dart';
+import '../../model/categories/virtual_card/virtual_card_sudo/VirtualCardSudoInfoModel.dart';
+import '../../model/categories/virtual_card/virtual_card_sudo/sudo_card_details_model.dart';
+import '../../model/categories/withdraw/flutter_wave_banks_model.dart';
+import '../../model/categories/withdraw/flutterwave_account_cheack_model.dart';
+import '../../model/categories/withdraw/money_out_manual_insert_model.dart';
+import '../../model/categories/withdraw/money_out_payment_getway_model.dart';
+import '../../model/categories/withdraw/withdraw_flutterwave_insert_model.dart';
+import '../../model/common/common_success_model.dart';
+import '../../model/profile/profile_model.dart';
+import '../../model/recipient_models/all_recipient_model.dart';
+import '../../model/recipient_models/recipient_dynamic_field_model.dart';
+import '../../model/recipient_models/recipient_edit_model.dart';
+import '../../model/recipient_models/recipient_save_info_model.dart';
+import '../../model/remittance/remittance_get_recipient_model.dart';
+import '../../model/remittance/remittance_info_model.dart';
+import '../../model/transaction_log/transaction_log_model.dart';
+import '../../model/two_fa/two_fa_info_model.dart';
+import '../../model/update_kyc/update_kyc_model.dart';
+import '../../model/wallets/wallets_model.dart';
+import '../../utils/api_method.dart';
+import '../../utils/custom_snackbar.dart';
+import '../../utils/logger.dart';
+import '../../model/api_endpoint.dart';*/
+
+
 
 final log = logger(ApiServices);
+
+
+
 
 class ApiServices {
   static var client = http.Client();
@@ -2793,4 +2856,50 @@ class ApiServices {
     }
     return null;
   }
+
+  //GET Referrer Details
+  static Future<ReferrerDetailsModel?> getReferralDetailApi(int userId) async {
+    //log.i("full url: ${ApiEndpoint.referrerDetailsURL}$userId");
+    Map<String, dynamic>? mapResponse;
+    try {
+      mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
+        //"${ApiEndpoint.referrerDetailsURL}$userId",
+        "https://pay.zerth.online/api/user/referral-data/$userId",
+        code: 200,
+        showResult: false,
+      );
+      if (mapResponse != null) {
+        ReferrerDetailsModel result = ReferrerDetailsModel.fromJson(mapResponse);
+        return result;
+      }
+    } catch (e, stackTrace) {
+      log.e('🐞🐞🐞 err fetching referrer details==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! $e');
+      return null;
+    }
+    return null;
+  }
+
+  //GET Referrer Transaction History
+  static Future<List<ReferralHistoryModel>> getReferralTrxHistoryApi(int userId) async {
+    try {
+      
+      final mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
+        "${ApiEndpoint.referrerTrxHistoryURL}$userId",
+        code: 200,
+        showResult: false,
+      );
+
+      if (mapResponse == null) return [];
+
+      final result = TrxDataModel.fromJson(mapResponse);
+      return result.data ?? [];
+    } 
+    catch (e, stackTrace) {
+      log.e('Error fetching referral transaction history', error: e, stackTrace: stackTrace);
+      CustomSnackBar.error('Failed to load transaction history');
+      return [];
+    }
+  }
+
 }

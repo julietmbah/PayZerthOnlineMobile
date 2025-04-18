@@ -2,9 +2,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/backend/utils/custom_snackbar.dart';
-
+import 'package:qrpay/controller/referral/referral_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:share_plus/share_plus.dart';
+
+
+
+
+
 
 class Referalscreen extends StatefulWidget {
   const Referalscreen({super.key});
@@ -14,167 +19,233 @@ class Referalscreen extends StatefulWidget {
 }
 
 class _ReferalscreenState extends State<Referalscreen> {
+
+
+  void setStatusBarColor() {
+    SystemChrome.setSystemUIOverlayStyle(
+    SystemUiOverlayStyle(
+      systemNavigationBarColor: CustomColor.whiteColor,   //CustomColor.primaryDarkColor,
+      statusBarColor: CustomColor.primaryDarkColor,
+      statusBarBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarIconBrightness: Brightness.dark,
+    ),
+    );
+  }
+
+  void resetStatusBarColor() {
+    SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      systemNavigationBarColor: Colors.transparent, //AppColor.white,
+      statusBarColor: Colors.transparent, 
+      statusBarBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.dark,
+      systemNavigationBarIconBrightness: Brightness.dark,
+    ),
+    );
+  }
+
+
+  @override
+  void initState() {
+    super.initState();
+    setStatusBarColor();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    resetStatusBarColor();
+    super.dispose();
+  }
+
+
   bool _obscureText = true;
+
+  final service = Get.find<ReferralController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: CustomColor.whiteColor,
-      body: SingleChildScrollView(
-        child: SizedBox(
-          height: Get.height+ 250,
-          child: Column(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-                height: 400.h,
-                decoration: const BoxDecoration(
-                  color: CustomColor.primaryDarkColor,
-                  borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(40),
-                    bottomRight: Radius.circular(40),
+      body: SafeArea(
+        child: RefreshIndicator.adaptive(
+          color: CustomColor.whiteColor,
+          backgroundColor: CustomColor.primaryDarkColor,
+          onRefresh: () => service.fetchReferrerDetails(),
+          child: SingleChildScrollView(
+            physics: ClampingScrollPhysics(),  // BouncingScrollPhysics(),
+            scrollDirection: Axis.vertical,
+            child: Column(
+              children: [ 
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
+                  //height: 400.h,
+                  decoration: BoxDecoration(
+                    color: CustomColor.primaryDarkColor,
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(40.r),
+                      bottomRight: Radius.circular(40.r),
+                    ),
                   ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 30),
-                      child: Row(
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              Get.toNamed(Routes.bottomNavBarScreen);
-                            },
-                            child: Container(
-                              padding: EdgeInsets.all(4),
-                              decoration: BoxDecoration(
-                                  border: Border.all(
-                                      color: CustomColor.whiteColor, width: 2),
-                                  shape: BoxShape.circle),
-                              child: const Center(
-                                child: Padding(
-                                  padding: EdgeInsets.only(left: 2.5),
-                                  child: Icon(
-                                    Icons.arrow_back_ios,
-                                    color: CustomColor.whiteColor,
-                                    size: 12,
+                  child: Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(top: 10.h),
+                          child: Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  Get.toNamed(Routes.bottomNavBarScreen);
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(4),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: CustomColor.whiteColor, width: 2
+                                    ),
+                                    shape: BoxShape.circle
+                                  ),
+                                  child: Center(
+                                    child: Padding(
+                                      padding: EdgeInsets.only(left: 2.5.w),
+                                      child: Icon(
+                                        Icons.arrow_back_ios,
+                                        color: CustomColor.whiteColor,
+                                        size: 12,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
+                              SizedBox(width: 15.w),
+                              TitleHeading4Widget(
+                                text: "Referral",
+                                textAlign: TextAlign.center,
+                                fontWeight: FontWeight.w500,
+                                fontSize: Dimensions.headingTextSize1 * 0.8,
+                                color: CustomColor.whiteColor,
+                              ),
+                      
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 20.h),
+                        Row(
+                          children: [
+                            _obscureText == false
+                            ? Text("#600", style: CustomStyle.darkHeading3TextStyle)
+                            : Text("xxxx", style: CustomStyle.darkHeading3TextStyle),
+                            const SizedBox(width: 5),
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  _obscureText = !_obscureText;
+                                });
+                              },
+                              child: Icon(
+                                _obscureText ? Icons.visibility_off : Icons.visibility,
+                                color: CustomColor.whiteColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 5.h),
+                        Row(
+                          mainAxisAlignment: mainSpaceBet,
+                          children: [
+                            Text(
+                              "Total Rewards",
+                              style: CustomStyle.darkHeading4TextStyle,
+                            ),
+                            Container(
+                              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                              decoration: BoxDecoration(
+                                color: CustomColor.whiteColor,
+                                borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: CustomColor.yellowColor, width: 2
+                                  )
+                              ),
+                              child: const Center(
+                                child: Text("Claim Now"),
+                              ),
+                            )
+                          ],
+                        ),
+                        SizedBox(height: 20.h),
+                        ReferalContainer(
+                          text: 'Your Referral Link',
+                        ),
+                        SizedBox(height: 10.h),
+                        ReferalContainer(
+                          text: 'Your Referral Code',
+                        ),
+                        SizedBox(height: 20),
+                        Text(
+                          "Copy/Share your unique link or code to refer your friends to Zerth Pay. Earn a lifetime bonus every time they use the app",
+                          style: CustomStyle.darkHeading5TextStyle,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            
+            
+                Padding(
+                  padding: EdgeInsets.only(top: 15.h, left: 16.w, right: 16.h),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Referral Bonus History",
+                            style: CustomStyle.lightHeading3TextStyle
+                          ),
+                                
+                          GestureDetector(
+                            onTap: () {},
+                            child: GestureDetector(
+                              onTap: () {
+                                Get.toNamed(Routes.referalHistory);
+                              },
+                              child: Text(
+                                "See More",
+                                style: CustomStyle.lightHeading4TextStyle
+                              ),
                             ),
                           ),
-                          SizedBox(width: 15),
-                          TitleHeading4Widget(
-                            text: "Referral",
-                            textAlign: TextAlign.center,
-                            fontWeight: FontWeight.w500,
-                            fontSize: Dimensions.headingTextSize1 * 0.8,
-                            color: CustomColor.whiteColor,
-                          ),
-
                         ],
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        _obscureText == false
-                            ? Text("#600", style: CustomStyle.darkHeading3TextStyle)
-                            : Text("xxxx",
-                                style: CustomStyle.darkHeading3TextStyle),
-                        const SizedBox(width: 5),
-                        GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              _obscureText = !_obscureText;
-                            });
-                          },
-                          child: Icon(
-                            _obscureText ? Icons.visibility_off : Icons.visibility,
-                            color: CustomColor.whiteColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 5),
-                    Row(
-                      mainAxisAlignment: mainSpaceBet,
-                      children: [
-                        Text(
-                          "Total Rewards",
-                          style: CustomStyle.darkHeading4TextStyle,
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                              color: CustomColor.whiteColor,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                  color: CustomColor.yellowColor, width: 2)),
-                          child: const Center(
-                            child: Text("Claim Now"),
-                          ),
-                        )
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    const ReferalContainer(
-                      text: 'Your Referral Link',
-                    ),
-                    const SizedBox(height: 10),
-                    const ReferalContainer(
-                      text: 'Your Referral Code',
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      "Copy/Share your unique link or code to refer your friends to Zerth Pay. Earn a lifetime bonus every time they use the app",
-                      style: CustomStyle.darkHeading5TextStyle,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 15, left: 16, right: 16),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text("Referral Bonus History",
-                            style: CustomStyle.lightHeading3TextStyle),
-                        GestureDetector(
-                          onTap: () {},
-                          child: GestureDetector(
-                            onTap: () {
-                              Get.toNamed(Routes.referalHistory);
-                            },
-                            child: Text("See More",
-                                style: CustomStyle.lightHeading4TextStyle),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 500,
-                      child: ListView.separated(
+                      SizedBox(height: 20.h),
+                                    
+                                    
+                                    
+                      /////////HERE///////
+                                    
+                      ListView.separated(
+                        shrinkWrap: true,
                         scrollDirection: Axis.vertical,
+                        physics: NeverScrollableScrollPhysics(),
+                        separatorBuilder: (BuildContext context, int index) => SizedBox(height: 10.h),
+                        itemCount: 13,
                         itemBuilder: (BuildContext context, int index) {
                           return const HistoryContainer(
-                              text: "First Teansaction", subText: "Bam BAm");
+                            text: "First Teansaction", subText: "Bam BAm"
+                          );
                         },
-                        separatorBuilder: (BuildContext context, int index) =>
-                            const SizedBox(height: 10),
-                        itemCount: 3,
                       ),
-                    ),
-                    const SizedBox(height: 12)
-                  ],
+                      //const SizedBox(height: 12)
+                    ],
+                  ),
                 ),
-              ),
-            ],
+            
+              ]
+            ),
           ),
         ),
       ),
@@ -239,6 +310,7 @@ class ReferalContainer extends StatelessWidget {
           text,
           style: CustomStyle.darkHeading4TextStyle,
         ),
+        SizedBox(height: 10.h,),
         Row(
           children: [
             Container(

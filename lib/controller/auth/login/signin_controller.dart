@@ -100,7 +100,7 @@ class SignInController extends GetxController {
         isEmailVerification.value = false;
 
         LocalStorages.saveToken(token: loginModel.data.token.toString());
-
+        
         _goToEmailVerification(_loginModel);
       } else {
         _goToSavedUser(_loginModel);
@@ -115,6 +115,13 @@ class SignInController extends GetxController {
         } else {
           LocalStorages.isLoginSuccess(isLoggedIn: true);
           LocalStorages.isLoggedIn();
+
+          LocalStorages.saveUserId(id: loginModel.data.user.id);
+
+          log.i("user id: ${loginModel.data.user.id}");
+
+          log.i("jwt (Bearer): ${loginModel.data.token}");
+
 
           update();
 

@@ -5,6 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+
+
+
 class NetworkController extends GetxController {
   final Connectivity _connectivity = Connectivity();
   // late ConnectivityResult _connectivityResult;
@@ -14,8 +17,7 @@ class NetworkController extends GetxController {
   void onInit() async {
     super.onInit();
     _initConnectivity();
-    _streamSubscription =
-        _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
+    _streamSubscription = _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
   }
 
   Future<void> _initConnectivity() async {

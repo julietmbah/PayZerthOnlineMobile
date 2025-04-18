@@ -33,6 +33,9 @@ android {
     //ndkVersion = flutter.ndkVersion //23.1.7779620
 
     compileOptions {
+        // Enable core library desugaring for flutter local notifications plugin
+        // Use this syntax instead
+        coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
@@ -41,13 +44,14 @@ android {
         jvmTarget = '1.8'
     }
 
+
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
     }
 
     defaultConfig {
         applicationId "com.KPIE.KEKE"
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion 34
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
@@ -69,6 +73,9 @@ flutter {
 }
 
 dependencies {
+    // Add this line ( for flutter local notifications plugin)
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    
     //implementation 'com.android.support:multidex:1.0.3'
     implementation 'androidx.multidex:multidex:2.0.1'
 

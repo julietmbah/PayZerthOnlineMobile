@@ -51,6 +51,7 @@ class ApiMethod {
     int duration = 15,
     bool showResult = false,
     bool isNotStream = true,
+    //bool isBasic = false,
   }) async {
     log.i(
         '|📍📍📍|----------------- [[ GET ]] method details start -----------------|📍📍📍|');
