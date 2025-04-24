@@ -76,17 +76,25 @@ class SignInController extends GetxController {
   LoginModel get loginModel => _loginModel;
 
   // Login process function
-  Future<LoginModel> loginProcess() async {
+  Future<LoginModel?> loginProcess() async {
     _isLoading.value = true;
     update();
 
-    Map<String, dynamic> inputBody = {
-      'email': emailController.text,
-      'password': passwordController.text,
-    };
-    // calling login api from api service
-    await ApiServices.loginApi(body: inputBody).then((value) {
-      _loginModel = value!;
+    try {
+      Map<String, dynamic> inputBody = {
+        'email': emailController.text,
+        'password': passwordController.text,
+      };
+      // calling login api from api service
+      final value = await ApiServices.loginApi(body: inputBody);
+
+      if (value == null) {
+        _isLoading.value = false;
+        update();
+        return null;
+      }
+
+      _loginModel = value;
 
       // Show interstitial ad after successful login
       _interstitialAd.showAd();
@@ -98,9 +106,7 @@ class SignInController extends GetxController {
 
       if (_loginModel.data.user.emailVerified == 0) {
         isEmailVerification.value = false;
-
         LocalStorages.saveToken(token: loginModel.data.token.toString());
-        
         _goToEmailVerification(_loginModel);
       } else {
         _goToSavedUser(_loginModel);
@@ -108,44 +114,25 @@ class SignInController extends GetxController {
         /// this is for 2fa check
         if (twoFaStatus.value == 1 && twoFaVerified.value == 0) {
           debugPrint("1 : 0");
-          debugPrint("1 : 0");
-          debugPrint("1 : 0");
-          debugPrint("1 : 0");
           Get.toNamed(Routes.otp2FaScreen);
         } else {
           LocalStorages.isLoginSuccess(isLoggedIn: true);
           LocalStorages.isLoggedIn();
-
           LocalStorages.saveUserId(id: loginModel.data.user.id);
-
-          log.i("user id: ${loginModel.data.user.id}");
-
-          log.i("jwt (Bearer): ${loginModel.data.token}");
-
-
           update();
-
-          ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-          // print('::::::::${loginModel.data.token.toString()}');
-          // Get.offAllNamed(Routes.tsaroNavBarScreen); //tsaro
-          // Get.offAllNamed(Routes.fynxNavBarScreen); //fynx
-          // Get.offAllNamed(Routes.psNavBarScreen); //paystreet
-
-          Get.offAllNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
-          //Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-          //    Get.offAllNamed(Routes.pcNavBarScreen); // To switch to paycom
+          Get.offAllNamed(Routes.bottomNavBarScreen);
         }
       }
 
       _isLoading.value = false;
       update();
-    }).catchError((onError) {
-      log.e(onError);
-    });
-
-    _isLoading.value = false;
-    update();
-    return _loginModel;
+      return _loginModel;
+    } catch (error) {
+      _isLoading.value = false;
+      update();
+      log.e("Login Process Error: $error");
+      return null;
+    }
   }
 
   final _isLoading2 = false.obs;

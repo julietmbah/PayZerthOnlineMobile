@@ -1,4 +1,4 @@
-import 'dart:convert';
+// ignore_for_file: unused_catch_stack
 
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
@@ -128,12 +128,7 @@ import '../../utils/custom_snackbar.dart';
 import '../../utils/logger.dart';
 import '../../model/api_endpoint.dart';*/
 
-
-
 final log = logger(ApiServices);
-
-
-
 
 class ApiServices {
   static var client = http.Client();
@@ -2481,8 +2476,10 @@ class ApiServices {
         showResult: true,
       );
       if (mapResponse != null) {
-        CommonSuccessModel registrationModel = CommonSuccessModel.fromJson(mapResponse);
-        CustomSnackBar.success(registrationModel.message.success.first.toString());
+        CommonSuccessModel registrationModel =
+            CommonSuccessModel.fromJson(mapResponse);
+        CustomSnackBar.success(
+            registrationModel.message.success.first.toString());
         return registrationModel;
       }
     } catch (e) {
@@ -2869,7 +2866,8 @@ class ApiServices {
         showResult: false,
       );
       if (mapResponse != null) {
-        ReferrerDetailsModel result = ReferrerDetailsModel.fromJson(mapResponse);
+        ReferrerDetailsModel result =
+            ReferrerDetailsModel.fromJson(mapResponse);
         return result;
       }
     } catch (e, stackTrace) {
@@ -2881,11 +2879,11 @@ class ApiServices {
   }
 
   //GET Referrer Transaction History
-  static Future<List<ReferralHistoryModel>> getReferralTrxHistoryApi(int userId) async {
+  static Future<List<ReferralHistoryModel>> getReferralTrxHistoryApi(
+      int userId) async {
     try {
-      
       final mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
-        "${ApiEndpoint.referrerTrxHistoryURL}$userId",
+        "https://pay.zerth.online/api/user/referred-users-transactions/$userId",
         code: 200,
         showResult: false,
       );
@@ -2894,12 +2892,11 @@ class ApiServices {
 
       final result = TrxDataModel.fromJson(mapResponse);
       return result.data ?? [];
-    } 
-    catch (e, stackTrace) {
-      log.e('Error fetching referral transaction history', error: e, stackTrace: stackTrace);
+    } catch (e, stackTrace) {
+      log.e('Error fetching referral transaction history',
+          error: e, stackTrace: stackTrace);
       CustomSnackBar.error('Failed to load transaction history');
       return [];
     }
   }
-
 }
