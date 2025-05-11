@@ -18,7 +18,6 @@
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/google_mobile_ads-5.1.0" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/file_selector_macos-0.9.4+1" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/connectivity_plus-5.0.2" />
-      <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams-1.1.1" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams_web-1.1.1" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/share_plus-7.2.2" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/path_provider_android-2.2.10" />
@@ -44,6 +43,7 @@
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/local_auth_darwin-1.4.0" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/path_provider_windows-2.3.0" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/local_auth_android-1.0.44" />
+      <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams-1.1.2" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
