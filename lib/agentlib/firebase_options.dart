@@ -69,6 +69,6 @@ class DefaultFirebaseOptions {
     '842053453221-fiq0ltnnqflhn7pa5vnt78a7nsg136iv.apps.googleusercontent.com',
     iosClientId:
     '842053453221-9kcaeqc76ist4p47d3i00p3dh8fqrsdo.apps.googleusercontent.com',
-    iosBundleId: 'com.kpie.zerthonline',
+    iosBundleId: 'com.KEKE.zerthonline',
   );
 }

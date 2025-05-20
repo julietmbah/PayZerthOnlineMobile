@@ -26,7 +26,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "net.appdevs.qrpayuseruser"
+    namespace "com.KPIE.KEKE"
     compileSdk 34
 
     ndkVersion = "26.1.10909125"
