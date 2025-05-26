@@ -5,13 +5,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3c7dc0ec-6ba9-4220-8286-1b858bf14243" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../.flutter-plugins" beforeDir="false" afterPath="$PROJECT_DIR$/../.flutter-plugins" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/../.flutter-plugins-dependencies" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/caches/deviceStreaming.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/libraries/Dart_Packages.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../.idea/libraries/Flutter_Plugins.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/libraries/Flutter_Plugins.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/main.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/dev/devicelab/test/adb_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/dev/devicelab/test/adb_test.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/dev/tools/localization/language_subtag_registry.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/dev/tools/localization/language_subtag_registry.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/lib/src/widgets/shortcuts.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/lib/src/widgets/shortcuts.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/material/ink_sparkle_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/material/ink_sparkle_test.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/widgets/reparent_state_harder_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/widgets/reparent_state_harder_test.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/android/gradle_errors.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/android/gradle_errors.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/commands/create.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/commands/create.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/commands/update_packages.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/commands/update_packages.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/localizations/language_subtag_registry.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/localizations/language_subtag_registry.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/commands.shard/permeable/create_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/commands.shard/permeable/create_test.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/android/android_device_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/android/android_device_test.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/android/gradle_errors_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/android/gradle_errors_test.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/base/net_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/base/net_test.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/drive/web_driver_service_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/drive/web_driver_service_test.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/runner/runner_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/test/general.shard/runner/runner_test.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,10 +51,10 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="2mbSh6Cll2tgDeXp6sm6lUrz1mN" />
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
@@ -52,15 +67,16 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.readMode.enableVisualFormatting": "true",
     "android.gradle.sync.needed": "true",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "nneka",
+    "git-widget-placeholder": "alex",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Volumes/Seagate BUP 2TB/MacBookPro-Bamidele/WORKS/ZERTH.Online/PAY/MobileApp/PayZerthOnlineMobile/android",
-    "settings.editor.selected.configurable": "project.kotlinCompiler",
+    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
     "show.migrate.to.gradle.popup": "false"
   },
   "keyToStringList": {
@@ -71,7 +87,8 @@
 }]]></component>
   <component name="RunManager">
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App">
-      <module name="android.app.main" />
+      <module name="android.app" />
+      <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
       <option name="DEPLOY" value="true" />
       <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
       <option name="DEPLOY_AS_INSTANT" value="false" />
@@ -79,12 +96,14 @@
       <option name="PM_INSTALL_OPTIONS" value="" />
       <option name="ALL_USERS" value="false" />
       <option name="ALWAYS_INSTALL_WITH_PM" value="false" />
+      <option name="ALLOW_ASSUME_VERIFIED" value="false" />
       <option name="CLEAR_APP_STORAGE" value="false" />
       <option name="DYNAMIC_FEATURES_DISABLED_LIST" value="" />
       <option name="ACTIVITY_EXTRA_FLAGS" value="" />
       <option name="MODE" value="default_activity" />
       <option name="RESTORE_ENABLED" value="false" />
       <option name="RESTORE_FILE" value="" />
+      <option name="RESTORE_FRESH_INSTALL_ONLY" value="false" />
       <option name="CLEAR_LOGCAT" value="false" />
       <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
       <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
@@ -131,6 +150,7 @@
         <option name="NATIVE_MEMORY_SAMPLE_RATE_BYTES" value="2048" />
       </Profilers>
       <option name="DEEP_LINK" value="" />
+      <option name="ACTIVITY" value="" />
       <option name="ACTIVITY_CLASS" value="" />
       <option name="SEARCH_ACTIVITY_IN_GLOBAL_SCOPE" value="false" />
       <option name="SKIP_ACTIVITY_VALIDATION" value="false" />

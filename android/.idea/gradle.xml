@@ -7,9 +7,9 @@
         <compositeConfiguration>
           <compositeBuild compositeDefinitionSource="SCRIPT">
             <builds>
-              <build path="$PROJECT_DIR$/../../../../../flutter/flutter/packages/flutter_tools/gradle" name="gradle">
+              <build path="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/gradle" name="gradle">
                 <projects>
-                  <project path="$PROJECT_DIR$/../../../../../flutter/flutter/packages/flutter_tools/gradle" />
+                  <project path="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/gradle" />
                 </projects>
               </build>
             </builds>
@@ -33,6 +33,7 @@
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_inappwebview_web-1.0.8/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_local_notifications-17.2.3/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_local_notifications_linux-4.0.1/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_pdfview-1.4.0/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.22/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/google_mobile_ads-5.1.0/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/image_picker-1.1.2/android" />
@@ -51,8 +52,8 @@
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/path_provider_foundation-2.4.0/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/path_provider_linux-2.2.1/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/path_provider_windows-2.3.0/android" />
-            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams-1.1.1/android" />
-            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams_android-1.1.1/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams-1.1.2/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams_android-1.1.2/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams_ios-1.1.1/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/pusher_beams_web-1.1.1/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/qr_code_scanner-1.0.1/android" />
@@ -65,12 +66,11 @@
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/webview_flutter-4.9.0/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/webview_flutter_android-3.16.8/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/webview_flutter_wkwebview-3.15.0/android" />
-            <option value="$PROJECT_DIR$/../../../../../flutter/flutter/packages/flutter_tools/gradle" />
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
+            <option value="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/gradle" />
           </set>
         </option>
-        <option name="resolveExternalAnnotations" value="false" />
       </GradleProjectSettings>
     </option>
   </component>

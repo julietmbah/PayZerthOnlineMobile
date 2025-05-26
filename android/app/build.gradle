@@ -78,14 +78,14 @@ flutter {
 
 dependencies {
     // Add this line ( for flutter local notifications plugin)
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     
     //implementation 'com.android.support:multidex:1.0.3'
     implementation 'androidx.multidex:multidex:2.0.1'
 
-    implementation 'com.google.firebase:firebase-messaging:23.1.0'
-    implementation 'com.pusher:push-notifications-android:1.9.2'
+    implementation 'com.google.firebase:firebase-messaging:24.1.1'
+    implementation 'com.pusher:push-notifications-android:1.10.0'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    testImplementation 'junit:junit:4.12'
-    implementation 'com.google.android.gms:play-services-ads:22.0.0'
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'com.google.android.gms:play-services-ads:24.3.0'
 }
