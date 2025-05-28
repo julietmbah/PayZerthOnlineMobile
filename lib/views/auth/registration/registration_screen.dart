@@ -56,10 +56,10 @@ class RegistrationScreen extends StatelessWidget {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
-            _logoWidget(
-              context,
-              logoHeight: height * 0.27,
-            ),
+            // _logoWidget(
+            //   context,
+            //   logoHeight: height * 0.27,
+            // ),
             _bottomContainerWidget(
               context,
               height: height * 0.8,

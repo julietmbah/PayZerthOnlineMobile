@@ -68,7 +68,7 @@ class _SignInScreenState extends State<SignInScreen> {
     final width = MediaQuery.of(context).size.width;
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(
-        horizontal: Dimensions.paddingSize * 0.05,
+        horizontal: Dimensions.paddingSize * 0.02,
       ),
       physics: const BouncingScrollPhysics(),
       child: SizedBox(
@@ -78,7 +78,7 @@ class _SignInScreenState extends State<SignInScreen> {
           physics: const BouncingScrollPhysics(),
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 50),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -89,7 +89,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       side: const BorderSide(
                         color: CustomColor.primaryLightColor,
-                        width: 2,
+                        width: 5,
                       ),
                     ),
                     onPressed: () {
@@ -100,7 +100,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       });
                     },
                     child: const Text(
-                      'Agents',
+                      'FOR AGENTS',
                       style: TextStyle(
                         color: CustomColor.primaryLightTextColor,
                         fontWeight: FontWeight.w600,
@@ -114,7 +114,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       side: const BorderSide(
                         color: CustomColor.primaryLightColor,
-                        width: 2,
+                        width: 5,
                       ),
                     ),
                     onPressed: () {
@@ -125,7 +125,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       });
                     },
                     child: const Text(
-                      'Customer',
+                      'CUSTOMERS',
                       style: TextStyle(
                         color: CustomColor.primaryLightTextColor,
                         fontWeight: FontWeight.w600,

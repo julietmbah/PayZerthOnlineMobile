@@ -90,7 +90,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       side: BorderSide(
                         color: CustomColor.primaryLightColor,
-                        width: 2,
+                        width: 5,
                       ),
                     ),
                     onPressed: () {
@@ -101,7 +101,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       });
                     },
                     child: const Text(
-                      'Sales Agents',
+                      'For Sales Agents',
                       style: TextStyle(
                         color: CustomColor.primaryLightTextColor,
                         fontWeight: FontWeight.w600,
@@ -115,7 +115,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       side: BorderSide(
                         color: CustomColor.primaryLightColor,
-                        width: 2,
+                        width: 5,
                       ),
                     ),
                     onPressed: () {
@@ -138,7 +138,7 @@ class _SignInScreenState extends State<SignInScreen> {
             ),
             _logoWidget(
               context,
-              logoHeight: height * 0.05,
+              logoHeight: height * 0.01,
             ),
             _bottomContainerWidget(
               context,
@@ -161,11 +161,11 @@ class _SignInScreenState extends State<SignInScreen> {
 
   _logoWidget(BuildContext context, {required double logoHeight}) {
     return Container(
-      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 1.2),
+      margin: EdgeInsets.only(top: Dimensions.marginSizeVertical * 0.2),
       height: logoHeight,
       padding: EdgeInsets.only(
-        top: Dimensions.marginSizeVertical * 3,
-        bottom: Dimensions.marginSizeVertical * 1.5,
+        top: Dimensions.marginSizeVertical * 1,
+        bottom: Dimensions.marginSizeVertical * 0.5,
       ),
       child: BasicLogoWidget(),
     );
