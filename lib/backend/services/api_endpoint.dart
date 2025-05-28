@@ -56,10 +56,8 @@ class ApiEndpoint {
 
   //! send money
   static String sendMoneyInsertURL = '/user/add-money/submit-data'.addBaseURl();
-  static String sendMoneyStripeConfirmURL =
-      '/user/add-money/stripe/payment/confirm'.addBaseURl();
-  static String sendMoneyManualConfirmURL =
-      '/user/add-money/manual/payment/confirmed'.addBaseURl();
+  static String sendMoneyStripeConfirmURL = '/user/add-money/stripe/payment/confirm'.addBaseURl();
+  static String sendMoneyManualConfirmURL = '/user/add-money/manual/payment/confirmed'.addBaseURl();
 
   ///flutterwave virtual card
   static String cardInfoURL = '/user/my-card'.addBaseURl();
