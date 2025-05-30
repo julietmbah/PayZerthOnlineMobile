@@ -43,7 +43,7 @@ class ResetPasswordController extends GetxController {
       _isLoading.value = false;
       update();
     }).catchError((onError) {
-      log.e(onError);
+      // log.e(onError);
     });
 
     _isLoading.value = false;

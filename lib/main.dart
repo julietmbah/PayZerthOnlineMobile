@@ -13,6 +13,8 @@ import 'backend/utils/network_check/dependency_injection.dart';
 import 'controller/app_settings/app_settings_controller.dart';
 import 'language/language_controller.dart';
 import 'utils/theme.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 
 
@@ -20,12 +22,22 @@ import 'utils/theme.dart';
 
 
 
-
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  print('Handling a background message: ${message.messageId}');
+}
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MobileAds.instance.initialize();
+
+ await Firebase.initializeApp();
+  
+  // Set background message handler (optional)
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+
   await ScreenUtil.ensureScreenSize();
   // Locking Device Orientation
   SystemChrome.setPreferredOrientations([
