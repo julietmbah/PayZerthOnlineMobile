@@ -1,7 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
 import 'package:qrpay/controller/auth/registration/registration_controller.dart';
 
@@ -40,6 +43,11 @@ class BasicDataController extends GetxController {
   final confirmPasswordController = TextEditingController();
   final idNumberController = TextEditingController();
   final otpController = TextEditingController();
+
+    // FCM related variables
+  String? fcmToken;
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+
 
   @override
   void dispose() {
@@ -82,8 +90,62 @@ class BasicDataController extends GetxController {
   void onInit() {
     countryCodeController.text = LocalStorages.getCountry()!;
     countryController.text = LocalStorages.getCountry()!;
+        _initializeFCM();
+
     getBasicData();
     super.onInit();
+  }
+
+  // Initialize FCM and get token
+  Future<void> _initializeFCM() async {
+    try {
+      // Request permission for notifications
+      NotificationSettings settings =
+          await _firebaseMessaging.requestPermission(
+        alert: true,
+        announcement: false,
+        badge: true,
+        carPlay: false,
+        criticalAlert: false,
+        provisional: false,
+        sound: true,
+      );
+
+      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+        // Get FCM token
+        fcmToken = await _firebaseMessaging.getToken();
+        log.i('FCM Token: $fcmToken');
+
+        // Listen for token refresh
+        _firebaseMessaging.onTokenRefresh.listen((newToken) {
+          fcmToken = newToken;
+          log.i('FCM Token refreshed: $newToken');
+        });
+      } else {
+        log.w('FCM permission denied');
+      }
+    } catch (e) {
+      log.e('Error initializing FCM: $e');
+    }
+  }
+
+  // Get platform type
+  String _getPlatformType() {
+    if (kIsWeb) {
+      return 'web';
+    } else if (Platform.isAndroid) {
+      return 'android';
+    } else if (Platform.isIOS) {
+      return 'ios';
+    } else if (Platform.isWindows) {
+      return 'windows';
+    } else if (Platform.isMacOS) {
+      return 'macos';
+    } else if (Platform.isLinux) {
+      return 'linux';
+    } else {
+      return 'unknown';
+    }
   }
 
   final _isLoading = false.obs;
@@ -250,6 +312,9 @@ class BasicDataController extends GetxController {
       'password': passwordController.text,
       'password_confirmation': confirmPasswordController.text,
       'agree': isAgree.toString(),
+       // Add FCM token and platform type
+      'fcm_token': fcmToken ?? '',
+      'fcm_platform_type': _getPlatformType(),
     };
     final data = _basicDataModel.data.registerKycFields.fields;
 

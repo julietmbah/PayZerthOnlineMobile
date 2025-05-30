@@ -1,4 +1,12 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
+
 import 'package:flutter/material.dart';
+
+
+
 import 'package:get/get.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
 import 'package:qrpay/widgets/admob/interstitial_ad_widget.dart';
@@ -15,10 +23,14 @@ class SignInController extends GetxController {
   final passwordController = TextEditingController();
   // Add InterstitialAdWidget instance
   final _interstitialAd = InterstitialAdWidget();
-
+  // FCM related variables
+  String? fcmToken;
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   @override
   void onInit() {
     super.onInit();
+        _initializeFCM();
+
     _interstitialAd.loadAd(); // Load the ad when the controller is initialized
   }
 
@@ -30,6 +42,61 @@ class SignInController extends GetxController {
     super.dispose();
   }
 
+
+
+
+
+  // Initialize FCM and get token
+  Future<void> _initializeFCM() async {
+    try {
+      // Request permission for notifications
+      NotificationSettings settings =
+          await _firebaseMessaging.requestPermission(
+        alert: true,
+        announcement: false,
+        badge: true,
+        carPlay: false,
+        criticalAlert: false,
+        provisional: false,
+        sound: true,
+      );
+
+      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+        // Get FCM token
+        fcmToken = await _firebaseMessaging.getToken();
+        log.i('FCM Token: $fcmToken');
+
+        // Listen for token refresh
+        _firebaseMessaging.onTokenRefresh.listen((newToken) {
+          fcmToken = newToken;
+          log.i('FCM Token refreshed: $newToken');
+        });
+      } else {
+        log.w('FCM permission denied');
+      }
+    } catch (e) {
+      log.e('Error initializing FCM: $e');
+    }
+  }
+
+  // Get platform type
+  String _getPlatformType() {
+    if (kIsWeb) {
+      return 'web';
+    } else if (Platform.isAndroid) {
+      return 'android';
+    } else if (Platform.isIOS) {
+      return 'ios';
+    } else if (Platform.isWindows) {
+      return 'windows';
+    } else if (Platform.isMacOS) {
+      return 'macos';
+    } else if (Platform.isLinux) {
+      return 'linux';
+    } else {
+      return 'unknown';
+    }
+  }
   RxString countryCode = LocalStorages.getCountryCode()!.obs;
   RxString verify = ''.obs;
   RxInt resendAuthToken = 0.obs;
