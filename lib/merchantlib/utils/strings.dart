@@ -216,8 +216,7 @@ class Strings {
   static const String twoFaSecurity = 'twoFaSecurity';
   static const String twoFADetails = 'twoFADetails';
   static const String sendVerificationCode = 'sendVerificationCode';
-  static const String yourTwoSecurityHAsBeenActive =
-      'yourTwoSecurityHAsBeenActive';
+  static const String yourTwoSecurityHAsBeenActive = 'yourTwoSecurityHAsBeenActive';
 
   //drawer
   static const String transactionsLog = 'transactionsLog';
