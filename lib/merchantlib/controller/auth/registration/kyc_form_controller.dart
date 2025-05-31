@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -31,6 +35,8 @@ class BasicDataController extends GetxController {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   final businessNameController = TextEditingController();
+String? fcmToken;
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   @override
   void dispose() {
@@ -71,11 +77,65 @@ class BasicDataController extends GetxController {
   void onInit() {
     countryCodeController.text = LocalStorages.getCountry()!;
     countryController.text = LocalStorages.getCountry()!;
+            _initializeFCM();
+
     getBasicData();
     super.onInit();
   }
 
 //
+  // Initialize FCM and get token
+  Future<void> _initializeFCM() async {
+    try {
+      // Request permission for notifications
+      NotificationSettings settings =
+          await _firebaseMessaging.requestPermission(
+        alert: true,
+        announcement: false,
+        badge: true,
+        carPlay: false,
+        criticalAlert: false,
+        provisional: false,
+        sound: true,
+      );
+
+      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+        // Get FCM token
+        fcmToken = await _firebaseMessaging.getToken();
+        log.i('FCM Token: $fcmToken');
+
+        // Listen for token refresh
+        _firebaseMessaging.onTokenRefresh.listen((newToken) {
+          fcmToken = newToken;
+          log.i('FCM Token refreshed: $newToken');
+        });
+      } else {
+        log.w('FCM permission denied');
+      }
+    } catch (e) {
+      log.e('Error initializing FCM: $e');
+    }
+  }
+
+  // Get platform type
+  String _getPlatformType() {
+    if (kIsWeb) {
+      return 'web';
+    } else if (Platform.isAndroid) {
+      return 'android';
+    } else if (Platform.isIOS) {
+      return 'ios';
+    } else if (Platform.isWindows) {
+      return 'windows';
+    } else if (Platform.isMacOS) {
+      return 'macos';
+    } else if (Platform.isLinux) {
+      return 'linux';
+    } else {
+      return 'unknown';
+    }
+  }
+
   final _isLoading = false.obs;
 
   bool get isLoading => _isLoading.value;
@@ -185,8 +245,13 @@ class BasicDataController extends GetxController {
     } else {
       isAgree = '';
     }
+       print("this is the fcm token being passsed  ${fcmToken}");
+
+    print("this is the fcm platform type beinf gpassed ${_getPlatformType()}");
     Map<String, String> inputBody = {
       'firstname': firstNameController.text,
+      'fcm_token': fcmToken ?? '',
+      'fcm_platform_type': _getPlatformType(),
       'lastname': lastNameController.text,
       'business_name': businessNameController.text,
       'email': controller.emailController.text,

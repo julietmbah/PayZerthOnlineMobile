@@ -1,5 +1,6 @@
 # This is a generated file; do not edit or check into version control.
 connectivity_plus=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\connectivity_plus-5.0.2\\
+device_info_plus=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\device_info_plus-10.1.2\\
 file_selector_linux=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\file_selector_linux-0.9.2+1\\
 file_selector_macos=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\file_selector_macos-0.9.4+1\\
 file_selector_windows=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\file_selector_windows-0.9.3+2\\
@@ -16,6 +17,14 @@ flutter_local_notifications=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\h
 flutter_local_notifications_linux=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\flutter_local_notifications_linux-4.0.1\\
 flutter_pdfview=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\flutter_pdfview-1.4.0\\
 flutter_plugin_android_lifecycle=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\flutter_plugin_android_lifecycle-2.0.22\\
+geocoding=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\geocoding-3.0.0\\
+geocoding_android=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\geocoding_android-3.3.1\\
+geocoding_ios=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\geocoding_ios-3.0.2\\
+geolocator=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\geolocator-10.1.1\\
+geolocator_android=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\geolocator_android-4.3.1\\
+geolocator_apple=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\geolocator_apple-2.3.13\\
+geolocator_web=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\geolocator_web-2.2.1\\
+geolocator_windows=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\geolocator_windows-0.2.5\\
 google_mobile_ads=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\google_mobile_ads-5.1.0\\
 image_picker=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\image_picker-1.1.2\\
 image_picker_android=C:\\Users\\Aluta-Prof\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\image_picker_android-0.8.12+13\\

@@ -5,12 +5,13 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'package:flutter/material.dart';
 
-
-
 import 'package:get/get.dart';
 import 'package:qrpay/backend/model/common/common_success_model.dart';
 import 'package:qrpay/widgets/admob/interstitial_ad_widget.dart';
-
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:http/http.dart' as http;
 import '../../../backend/local_storage/local_storage.dart';
 import '../../../backend/model/auth/login/login_model.dart';
 import '../../../backend/services/api_services.dart';
@@ -26,11 +27,16 @@ class SignInController extends GetxController {
   // FCM related variables
   String? fcmToken;
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+    final DeviceInfoPlugin _deviceInfoPlugin = DeviceInfoPlugin();
+  Map<String, dynamic>? deviceInfo;
+  Map<String, dynamic>? locationInfo;
   @override
   void onInit() {
     super.onInit();
-        _initializeFCM();
 
+    _initializeFCM();
+    _initializeDeviceInfo();
+    _initializeLocation();
     _interstitialAd.loadAd(); // Load the ad when the controller is initialized
   }
 
@@ -41,10 +47,6 @@ class SignInController extends GetxController {
     _interstitialAd.dispose();
     super.dispose();
   }
-
-
-
-
 
   // Initialize FCM and get token
   Future<void> _initializeFCM() async {
@@ -97,6 +99,187 @@ class SignInController extends GetxController {
       return 'unknown';
     }
   }
+
+
+
+
+
+  // Initialize device information
+  Future<void> _initializeDeviceInfo() async {
+    try {
+      if (kIsWeb) {
+        final webBrowserInfo = await _deviceInfoPlugin.webBrowserInfo;
+        deviceInfo = {
+          'os': '${webBrowserInfo.platform} ${webBrowserInfo.appVersion}',
+          'browser': webBrowserInfo.browserName.name,
+          'user_agent': webBrowserInfo.userAgent ?? 'Unknown',
+        };
+      } else if (Platform.isAndroid) {
+        final androidInfo = await _deviceInfoPlugin.androidInfo;
+        deviceInfo = {
+          'os': 'Android ${androidInfo.version.release}',
+          'browser': 'In-App WebView',
+          'user_agent': 'MyApp/1.2.3 (Android ${androidInfo.version.release}; ${androidInfo.model})',
+        };
+      } else if (Platform.isIOS) {
+        final iosInfo = await _deviceInfoPlugin.iosInfo;
+        deviceInfo = {
+          'os': 'iOS ${iosInfo.systemVersion}',
+          'browser': 'In-App WebView',
+          'user_agent': 'MyApp/1.2.3 (iOS ${iosInfo.systemVersion}; ${iosInfo.model})',
+        };
+      } else if (Platform.isWindows) {
+        final windowsInfo = await _deviceInfoPlugin.windowsInfo;
+        deviceInfo = {
+          'os': 'Windows ${windowsInfo.majorVersion}.${windowsInfo.minorVersion}',
+          'browser': 'Desktop App',
+          'user_agent': 'MyApp/1.2.3 (Windows ${windowsInfo.majorVersion}.${windowsInfo.minorVersion})',
+        };
+      } else if (Platform.isMacOS) {
+        final macOsInfo = await _deviceInfoPlugin.macOsInfo;
+        deviceInfo = {
+          'os': 'macOS ${macOsInfo.osRelease}',
+          'browser': 'Desktop App',
+          'user_agent': 'MyApp/1.2.3 (macOS ${macOsInfo.osRelease}; ${macOsInfo.model})',
+        };
+      } else if (Platform.isLinux) {
+        final linuxInfo = await _deviceInfoPlugin.linuxInfo;
+        deviceInfo = {
+          'os': 'Linux ${linuxInfo.version}',
+          'browser': 'Desktop App',
+          'user_agent': 'MyApp/1.2.3 (Linux ${linuxInfo.version})',
+        };
+      }
+
+      log.i('Device Info initialized: $deviceInfo');
+    } catch (e) {
+      log.e('Error getting device info: $e');
+      // Fallback device info
+      deviceInfo = {
+        'os': 'Unknown',
+        'browser': 'Unknown',
+        'user_agent': 'MyApp/1.2.3',
+      };
+    }
+  }
+
+  // Initialize location information
+  Future<void> _initializeLocation() async {
+    try {
+      // Check if location services are enabled
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        log.w('Location services are disabled');
+        _setDefaultLocation();
+        return;
+      }
+
+      // Check location permissions
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          log.w('Location permissions are denied');
+          _setDefaultLocation();
+          return;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        log.w('Location permissions are permanently denied');
+        _setDefaultLocation();
+        return;
+      }
+
+      // Get current position
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+        timeLimit: const Duration(seconds: 10),
+      );
+
+      // Get address from coordinates
+      try {
+        List<Placemark> placemarks = await placemarkFromCoordinates(
+          position.latitude,
+          position.longitude,
+        );
+
+        if (placemarks.isNotEmpty) {
+          Placemark place = placemarks[0];
+          locationInfo = {
+            'lat': position.latitude.toString(),
+            'lon': position.longitude.toString(),
+            'city': place.locality ?? 'Unknown',
+            'country': place.country ?? 'Unknown',
+            'timezone': await _getTimezone(position.latitude, position.longitude),
+          };
+        } else {
+          locationInfo = {
+            'lat': position.latitude.toString(),
+            'lon': position.longitude.toString(),
+            'city': 'Unknown',
+            'country': 'Unknown',
+            'timezone': 'Unknown',
+          };
+        }
+      } catch (e) {
+        log.e('Error getting address from coordinates: $e');
+        locationInfo = {
+          'lat': position.latitude.toString(),
+          'lon': position.longitude.toString(),
+          'city': 'Unknown',
+          'country': 'Unknown',
+          'timezone': 'Unknown',
+        };
+      }
+
+      log.i('Location Info initialized: $locationInfo');
+    } catch (e) {
+      log.e('Error getting location: $e');
+      _setDefaultLocation();
+    }
+  }
+
+  // Set default location (Lagos, Nigeria as in your example)
+  void _setDefaultLocation() {
+    locationInfo = {
+      'lat': '6.5244',
+      'lon': '3.3792',
+      'city': 'Lagos',
+      'country': 'Nigeria',
+      'timezone': 'Africa/Lagos',
+    };
+    log.i('Using default location: $locationInfo');
+  }
+
+  // Get timezone from coordinates using a timezone API
+  Future<String> _getTimezone(double lat, double lon) async {
+    try {
+      // Using a free timezone API - you might want to use a different service
+      final response = await http.get(
+        Uri.parse('https://worldtimeapi.org/api/timezone'),
+        headers: {'Content-Type': 'application/json'},
+      ).timeout(const Duration(seconds: 5));
+
+      if (response.statusCode == 200) {
+        // This is a simplified approach - you'd need to implement proper timezone detection
+        // For now, return a default timezone based on common locations
+        if (lat >= 25.0 && lat <= 49.0 && lon >= -125.0 && lon <= -66.0) {
+          return 'America/New_York'; // US
+        } else if (lat >= 35.0 && lat <= 71.0 && lon >= -10.0 && lon <= 40.0) {
+          return 'Europe/London'; // Europe
+        } else if (lat >= -35.0 && lat <= 15.0 && lon >= 2.0 && lon <= 20.0) {
+          return 'Africa/Lagos'; // Africa
+        } else {
+          return 'UTC';
+        }
+      }
+    } catch (e) {
+      log.e('Error getting timezone: $e');
+    }
+    return 'UTC';
+  }
+
   RxString countryCode = LocalStorages.getCountryCode()!.obs;
   RxString verify = ''.obs;
   RxInt resendAuthToken = 0.obs;
@@ -146,12 +329,54 @@ class SignInController extends GetxController {
   Future<LoginModel?> loginProcess() async {
     _isLoading.value = true;
     update();
+    print("this is the fcm token being passsed  ${fcmToken}");
 
+    print("this is the fcm platform type beinf gpassed ${_getPlatformType()}");
     try {
-      Map<String, dynamic> inputBody = {
-        'email': emailController.text,
-        'password': passwordController.text,
-      };
+
+ if (fcmToken == null) {
+      try {
+        fcmToken = await _firebaseMessaging.getToken();
+        log.i('FCM Token retrieved during login: $fcmToken');
+      } catch (e) {
+        log.e('Failed to get FCM token during login: $e');
+      }
+    }
+
+    // Ensure device info and location are available
+    if (deviceInfo == null) {
+      await _initializeDeviceInfo();
+    }
+    if (locationInfo == null) {
+      await _initializeLocation();
+    }
+
+    print("FCM Token being passed: $fcmToken");
+    print("Platform type being passed: ${_getPlatformType()}");
+    print("Device info being passed: $deviceInfo");
+    print("Location info being passed: $locationInfo");
+
+    Map<String, dynamic> inputBody = {
+      'email': emailController.text,
+      'password': passwordController.text,
+      'fcm_token': fcmToken ?? '',
+      'fcm_platform_type': _getPlatformType(),
+      'device_info': {
+        'os': deviceInfo?['os'] ?? 'Unknown',
+        'browser': deviceInfo?['browser'] ?? 'Unknown',
+        'user_agent': deviceInfo?['user_agent'] ?? 'MyApp/1.2.3',
+        'location': {
+          'lat': locationInfo?['lat'] ?? '0.0',
+          'lon': locationInfo?['lon'] ?? '0.0',
+          'city': locationInfo?['city'] ?? 'Unknown',
+          'country': locationInfo?['country'] ?? 'Unknown',
+          'timezone': locationInfo?['timezone'] ?? 'UTC',
+        }
+      },
+    };
+
+
+   
       // calling login api from api service
       final value = await ApiServices.loginApi(body: inputBody);
 
