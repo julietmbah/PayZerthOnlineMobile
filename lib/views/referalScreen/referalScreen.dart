@@ -135,7 +135,7 @@ class _ReferalscreenState extends State<Referalscreen> {
                                           .toStringAsFixed(2) ??
                                       '0.00',
                                   style: CustomStyle.darkHeading3TextStyle)
-                              : Text("xxxx",
+                              : Text("xxxxxxx",
                                   style: CustomStyle.darkHeading3TextStyle),
                           const SizedBox(width: 5),
                           GestureDetector(

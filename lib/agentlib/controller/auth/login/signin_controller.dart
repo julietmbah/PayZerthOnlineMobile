@@ -105,7 +105,7 @@ class AgentSignInController extends GetxController {
         final androidInfo = await _deviceInfoPlugin.androidInfo;
         deviceInfo = {
           'os': 'Android ${androidInfo.version.release}',
-          'browser': 'In-App WebView',
+          'browser': 'In-App Mobile',
           'user_agent':
               'MyApp/1.2.3 (Android ${androidInfo.version.release}; ${androidInfo.model})',
         };
@@ -113,7 +113,7 @@ class AgentSignInController extends GetxController {
         final iosInfo = await _deviceInfoPlugin.iosInfo;
         deviceInfo = {
           'os': 'iOS ${iosInfo.systemVersion}',
-          'browser': 'In-App WebView',
+          'browser': 'In-App Mobile',
           'user_agent':
               'MyApp/1.2.3 (iOS ${iosInfo.systemVersion}; ${iosInfo.model})',
         };

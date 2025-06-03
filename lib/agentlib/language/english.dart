@@ -365,8 +365,7 @@ class Strings {
   static const String enable2FASecurity = 'enableFasecurity';
   static const String twoFADetails = 'twoFADetails';
   static const String sendVerificationCode = 'sendVerificationCode';
-  static const String yourTwoSecurityHAsBeenActive =
-      'yourTwoSecurityHAsBeenActive';
+  static const String yourTwoSecurityHAsBeenActive = 'yourTwoSecurityHAsBeenActive';
 
 // Drawer
   static const String transactionsLog = 'transactionsLog';
