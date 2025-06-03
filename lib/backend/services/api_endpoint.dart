@@ -1,13 +1,5 @@
 import 'package:qrpay/extentions/custom_extentions.dart';
 
-
-
-
-
-
-
-
-
 class ApiEndpoint {
   static const String mainDomain = "https://pay.zerth.online";
   static const String baseUrl = "$mainDomain/api";

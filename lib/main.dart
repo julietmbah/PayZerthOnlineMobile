@@ -8,6 +8,12 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:pusher_beams/pusher_beams.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/controller/referral/referral_controller.dart';
+import 'package:qrpay/userProviders/airtimeProvider.dart';
+import 'package:qrpay/userProviders/dataProvider.dart';
+import 'package:qrpay/userProviders/educationProvider.dart';
+import 'package:qrpay/userProviders/electricityProvider.dart';
+import 'package:qrpay/userProviders/insuranceProvider.dart';
+import 'package:qrpay/userProviders/tvProvider.dart';
 import 'backend/services/notification_service.dart';
 import 'backend/utils/network_check/dependency_injection.dart';
 import 'controller/app_settings/app_settings_controller.dart';
@@ -15,6 +21,7 @@ import 'language/language_controller.dart';
 import 'utils/theme.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:provider/provider.dart';
 
 
 
@@ -91,44 +98,58 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return ScreenUtilInit(
       designSize: const Size(414, 896),
-      builder: (_, child) => GetMaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: Themes.light,
-        darkTheme: Themes.dark,
-        themeMode: Themes().theme,
-        navigatorKey: Get.key,
+      builder: (_, child) => MultiProvider(providers: [
+            ChangeNotifierProvider(create: (_) => EducationProvider()),
+                        ChangeNotifierProvider(create: (_) => InsuranceProvider()),
+        ChangeNotifierProvider(create: (_) => ElectricityProvider()),
 
-        ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-        //// Routes.fynxSplash, Routes.splashScreen, Routes.tsaroSplash,
-        // initialRoute: Routes.tsaroSplash, // Routes.tsaroSplash, // FOr tsaro Start Screen
-        // initialRoute:
-        //     Routes.splashScreen, // Routes.fynxSplash, // For fynix Start Screen
-        initialRoute: Routes.splashScreen, //Routes.splashScreen, // For ZERTH Pay
-        getPages: Routes.list,
-        initialBinding: BindingsBuilder(
-          () {
-            Get.put(LanguageController(), permanent: true);
-            Get.put(AppSettingsController(), permanent: true);
-            Get.lazyPut<ReferralController>(() => ReferralController());
+
+        ChangeNotifierProvider(create: (_) => TvSubscriptionProvider()),
+            ChangeNotifierProvider(create: (_) => AirtimeProvider()),
+    
+             ChangeNotifierProvider(create: (_) => DataTopupProvider()),
+   
+        // Add other providers here as you create them
+      ],
+        child: GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: Themes.light,
+          darkTheme: Themes.dark,
+          themeMode: Themes().theme,
+          navigatorKey: Get.key,
+        
+          ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
+          //// Routes.fynxSplash, Routes.splashScreen, Routes.tsaroSplash,
+          // initialRoute: Routes.tsaroSplash, // Routes.tsaroSplash, // FOr tsaro Start Screen
+          // initialRoute:
+          //     Routes.splashScreen, // Routes.fynxSplash, // For fynix Start Screen
+          initialRoute: Routes.splashScreen, //Routes.splashScreen, // For ZERTH Pay
+          getPages: Routes.list,
+          initialBinding: BindingsBuilder(
+            () {
+              Get.put(LanguageController(), permanent: true);
+              Get.put(AppSettingsController(), permanent: true);
+              Get.lazyPut<ReferralController>(() => ReferralController());
+            },
+          ),
+          builder: (context, widget) {
+            ScreenUtil.init(context);
+            final languageController = Get.find<LanguageController>();
+        
+            return Obx(
+              () => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: const TextScaler.linear(1.0)),
+                child: Directionality(
+                  textDirection: languageController.isLoading
+                      ? TextDirection.ltr
+                      : languageController.languageDirection,
+                  child: widget!,
+                ),
+              ),
+            );
           },
         ),
-        builder: (context, widget) {
-          ScreenUtil.init(context);
-          final languageController = Get.find<LanguageController>();
-
-          return Obx(
-            () => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: const TextScaler.linear(1.0)),
-              child: Directionality(
-                textDirection: languageController.isLoading
-                    ? TextDirection.ltr
-                    : languageController.languageDirection,
-                child: widget!,
-              ),
-            ),
-          );
-        },
       ),
     );
   }
