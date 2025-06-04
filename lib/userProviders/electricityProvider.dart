@@ -66,60 +66,57 @@ class ElectricityProvider extends ChangeNotifier {
   }
 
   // Verify meter number
-  Future<bool> verifyMeterNumber({
-    required String meterNumber,
-    required String serviceCategoryId,
-    required String meterType,
-  }) async {
-    _isVerifying = true;
-    _meterVerificationData = {};
-    notifyListeners();
+  // Verify meter number
+Future<bool> verifyMeterNumber({
+  required String meterNumber,
+  required String serviceCategoryId,
+  required String meterType,
+}) async {
+  _isVerifying = true;
+  _meterVerificationData = {};
+  notifyListeners();
 
-    try {
+  try {
+    print("this is what i am passing ${meterNumber}, ${serviceCategoryId} , ${meterType}");
 
-      print(
-          "this is whta ia m passing ${meterNumber}, ${serviceCategoryId} , ${meterType}");
+    final response = await http.post(
+      Uri.parse('$baseUrl/bill-pay/electricity/verify-meter'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $_bearerToken',
+      },
+      body: json.encode({
+        'meterNumber': meterNumber,
+        'serviceCategoryId': serviceCategoryId,
+        'meter_type': meterType,
+      }),
+    );
 
-      final response = await http.post(
-        Uri.parse('$baseUrl/bill-pay/electricity/verify-meter-number'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $_bearerToken',
+    print("this is the response of verify electricity ${response.body}");
 
-          // Add your authorization header here if needed
-          // 'Authorization': 'Bearer $token',
-        },
-
-
-
-// print("")
-
-
-        body: json.encode({
-          'meterNumber': meterNumber,
-          'serviceCategoryId': serviceCategoryId,
-          'meter_type': meterType,
-        }),
-      );
-
-print("this is the response of verify electricity ${response.body}");
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        if (data['data'] != null && data['data']['content'] != null) {
-          _meterVerificationData = data['data']['content'];
-          return true;
-        }
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      
+      // Check if data exists and WrongBillersCode is false
+      if (data['data'] != null && 
+          data['data']['WrongBillersCode'] == false) {
+        _meterVerificationData = data['data'];
+        return true;
+      } else {
+        // Handle wrong meter number case
+        _meterVerificationData = {};
+        return false;
       }
-      return false;
-    } catch (e) {
-      debugPrint('Error verifying meter: $e');
-      return false;
-    } finally {
-      _isVerifying = false;
-      notifyListeners();
     }
+    return false;
+  } catch (e) {
+    debugPrint('Error verifying meter: $e');
+    return false;
+  } finally {
+    _isVerifying = false;
+    notifyListeners();
   }
+}
 
   // Pay electricity bill
   Future<bool> payElectricityBill({

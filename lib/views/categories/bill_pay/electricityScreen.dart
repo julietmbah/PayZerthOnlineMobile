@@ -509,67 +509,74 @@ class _NgnElectricityWidgetState extends State<NgnElectricityWidget> {
               verticalSpace(Dimensions.heightSize * 0.5),
 
               // FIXED: Verify Button
-              PrimaryButton(
-                title: provider.isVerifying ? "Verifying..." : "Verify",
-                onPressed: () async {
-                        if (widget.meterNumberController.text.isEmpty) {
-                          StatusScreen.show(ifSuccess: false,
-                            context: context,
-                            subTitle: "Please enter meter number",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-                          return;
-                        }
+            // FIXED: Verify Button
+PrimaryButton(
+  title: provider.isVerifying ? "Verifying..." : "Verify",
+  onPressed:  () async {
+    if (widget.meterNumberController.text.isEmpty) {
+      StatusScreen.show(
+        ifSuccess: false,
+        context: context,
+        subTitle: "Please enter meter number",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
+      return;
+    }
 
-                        if (selectedProvider.isEmpty) {
-                          StatusScreen.show(
-                            context: context,
-                            subTitle: "Please select electricity provider",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-                          return;
-                        }
+    if (selectedProvider.isEmpty) {
+      StatusScreen.show(
+        ifSuccess: false,
+        context: context,
+        subTitle: "Please select electricity provider",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
+      return;
+    }
 
-                        // Get provider key from selected provider name
-                        String providerKey = provider
-                            .electricityProviders.entries
-                            .firstWhere(
-                                (entry) => entry.value == selectedProvider)
-                            .key;
+    // Get provider key from selected provider name
+    String providerKey = provider
+        .electricityProviders.entries
+        .firstWhere(
+            (entry) => entry.value == selectedProvider)
+        .key;
 
-                        bool success = await provider.verifyMeterNumber(
-                          meterNumber: widget.meterNumberController.text,
-                          serviceCategoryId: providerKey,
-                          meterType: selectedMeterType,
-                        );
+    bool success = await provider.verifyMeterNumber(
+      meterNumber: widget.meterNumberController.text,
+      serviceCategoryId: providerKey,
+      meterType: selectedMeterType,
+    );
 
-                        if (success) {
-                          setState(() {
-                            meterVerified = true;
-                          });
-                          StatusScreen.show(
-                            context: context,
-                            subTitle: "Meter verified successfully",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-                        } else {
-                          StatusScreen.show(ifSuccess: false,
-                            context: context,
-                            subTitle: "Failed to verify meter",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-                        }
-                      },
-                fontWeight: FontWeight.w600,
-              ),
+    if (success) {
+      setState(() {
+        meterVerified = true;
+      });
+      StatusScreen.show(
+        context: context,
+        subTitle: "Meter verified successfully",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
+    } else {
+      setState(() {
+        meterVerified = false;
+      });
+      StatusScreen.show(
+        ifSuccess: false,
+        context: context,
+        subTitle: provider.meterVerificationData['error'] ?? "Failed to verify meter",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
+    }
+  },
+  fontWeight: FontWeight.w600,
+),
 
               // Customer Details (shown after verification)
               if (meterVerified &&
@@ -642,89 +649,88 @@ class _NgnElectricityWidgetState extends State<NgnElectricityWidget> {
 
               verticalSpace(Dimensions.heightSize * 1.5),
 
-              // FIXED: Pay Bill Button
-              PrimaryButton(
-                title: provider.isPaying ? "Processing..." : "Pay Bill",
-                onPressed:  () async {
-                        if (widget.meterNumberController.text.isEmpty) {
-                          StatusScreen.show(
+            
+PrimaryButton(
+  title: provider.isPaying ? "Processing..." : "Pay Bill",
+  onPressed: (!meterVerified || provider.isPaying) ? (){} : () async {
+    if (widget.meterNumberController.text.isEmpty) {
+      StatusScreen.show(
+        ifSuccess: false,
+        context: context,
+        subTitle: "Please enter meter number",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
+      return;
+    }
 
+    if (widget.amountController.text.isEmpty) {
+      StatusScreen.show(
+        ifSuccess: false,
+        context: context,
+        subTitle: "Please enter amount",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
+      return;
+    }
 
+    if (!meterVerified) {
+      StatusScreen.show(
+        ifSuccess: false,
+        context: context,
+        subTitle: "Please verify meter number first",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
+      return;
+    }
 
-                            ifSuccess: false,
-                            context: context,
-                            subTitle: "Please enter meter number",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-                          return;
-                        }
+    // Get provider key from selected provider name
+    String providerKey = provider
+        .electricityProviders.entries
+        .firstWhere(
+            (entry) => entry.value == selectedProvider)
+        .key;
 
-                        if (widget.amountController.text.isEmpty) {
-                          StatusScreen.show(ifSuccess: false,
-                            context: context,
-                            subTitle: "Please enter amount",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-                          return;
-                        }
+    bool success = await provider.payElectricityBill(
+      serviceCategoryId: providerKey,
+      amount: widget.amountController.text,
+      meterNumber: widget.meterNumberController.text,
+      vendType: selectedMeterType,
+    );
 
-                        if (!meterVerified) {
-                          StatusScreen.show(ifSuccess: false,
-                            context: context,
-                            subTitle: "Please verify meter number first",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-                          return;
-                        }
+    if (success) {
+      StatusScreen.show(
+        context: context,
+        subTitle: "Bill payment successful",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
 
-                        // Get provider key from selected provider name
-                        String providerKey = provider
-                            .electricityProviders.entries
-                            .firstWhere(
-                                (entry) => entry.value == selectedProvider)
-                            .key;
-
-                        bool success = await provider.payElectricityBill(
-                          serviceCategoryId: providerKey,
-                          amount: widget.amountController.text,
-                          meterNumber: widget.meterNumberController.text,
-                          vendType: selectedMeterType,
-                        );
-
-                        if (success) {
-                          StatusScreen.show(
-                            context: context,
-                            subTitle: "Bill payment successful",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-
-                          // Clear form after successful payment
-                          widget.meterNumberController.clear();
-                          widget.amountController.clear();
-                          setState(() {
-                            meterVerified = false;
-                            selectedProvider = '';
-                          });
-                        } else {
-                          StatusScreen.show(
-                            context: context,
-                            subTitle: "Payment failed",
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          );
-                        }
-                      },
-              ),
-
+      // Clear form after successful payment
+      widget.meterNumberController.clear();
+      widget.amountController.clear();
+      setState(() {
+        meterVerified = false;
+        selectedProvider = '';
+      });
+    } else {
+      StatusScreen.show(
+        ifSuccess: false,
+        context: context,
+        subTitle: "Payment failed, Check Your Balance",
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      );
+    }
+  },
+),
               verticalSpace(Dimensions.heightSize * 2),
             ],
           ),
