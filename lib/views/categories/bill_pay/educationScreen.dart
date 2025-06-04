@@ -12,6 +12,7 @@ import 'package:qrpay/agentlib/widgets/inputs/primary_text_input_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/userProviders/dataProvider.dart';
 import 'package:qrpay/userProviders/educationProvider.dart';
+
 class NgnEducationWidget extends StatefulWidget {
   final EducationProvider educationProvider;
   final TextEditingController phoneNumberController;
@@ -32,11 +33,12 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
   String selectedEducationType = '';
   String selectedPaymentType = '';
   EducationPayment? selectedPayment;
-bool _canPurchase() {
+  bool _canPurchase() {
     return selectedPayment != null &&
         widget.phoneNumberController.text.isNotEmpty &&
         widget.profileIdController.text.isNotEmpty;
   }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<EducationProvider>(
@@ -76,7 +78,8 @@ bool _canPurchase() {
                         // Find the selected provider key
                         final selectedProvider = provider.educationProviders
                             .firstWhere((provider) => provider.name == value);
-
+                        print(
+                            "this is the provider key ${selectedProvider.key}");
                         // Load payments for selected education type
                         provider.getEducationPayments(selectedProvider.key);
                       }
@@ -202,14 +205,10 @@ bool _canPurchase() {
                 ? const Center(child: CircularProgressIndicator())
                 : PrimaryButton(
                     title: "Purchase Education Pin",
-                    onPressed:()=> selectedPayment != null &&
-                            widget.phoneNumberController.text.isNotEmpty &&
-                            widget.profileIdController.text.isNotEmpty
-                        ? () async {
-                            await _purchaseEducation(context, provider);
-                          }
-                        : null,
-                  ),
+                    onPressed: ()  async {
+                              await _purchaseEducation(context, provider);
+                            
+                    }),
 
             // Error Message
             if (provider.errorMessage.isNotEmpty) ...[

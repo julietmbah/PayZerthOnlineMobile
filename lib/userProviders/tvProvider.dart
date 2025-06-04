@@ -1,11 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:qrpay/backend/services/api_endpoint.dart';
 
 import 'package:qrpay/backend/local_storage/local_storage.dart';
 
 class TvSubscriptionProvider extends ChangeNotifier {
-  static const String baseUrl = "https://pay.zerth.online/api/user";
+  static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
 
   // Loading states
   bool _isLoading = false;
@@ -45,13 +46,14 @@ class TvSubscriptionProvider extends ChangeNotifier {
   Map<String, String>? get tvProviders => _tvProviders;
   List<TvPackage>? get tvPackages => _tvPackages;
   TvCardVerification? get cardVerification => _cardVerification;
-void clearVerificationData() {
+  void clearVerificationData() {
     _cardVerification = null;
     _customerName = null;
     _currentBouquet = null;
     _errorMessage = null;
     notifyListeners();
   }
+
   String? get selectedProvider => _selectedProvider;
   String? get selectedPackage => _selectedPackage;
   String? get selectedPackageName => _selectedPackageName;
@@ -257,16 +259,17 @@ void clearVerificationData() {
       final streamedResponse = await request.send();
       final response = await http.Response.fromStream(streamedResponse);
 
+      print("this is th eresoponse  of tv ${json.decode(response.body)}"); 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         _successMessage =
-            data['message']['success']?.first ?? 'Subscription successful';
+            'Subscription successful';
         _errorMessage = null;
         return true;
       } else {
         final errorData = json.decode(response.body);
         _errorMessage =
-            errorData['message']['error']?.first ?? 'Subscription failed';
+           'Subscription failed';
         return false;
       }
     } catch (e) {
@@ -392,5 +395,4 @@ class CommissionDetails {
       cappedAt: json['capped_at'],
     );
   }
-  
 }

@@ -511,11 +511,9 @@ class _NgnElectricityWidgetState extends State<NgnElectricityWidget> {
               // FIXED: Verify Button
               PrimaryButton(
                 title: provider.isVerifying ? "Verifying..." : "Verify",
-                onPressed: provider.isVerifying
-                    ? () {}
-                    : () async {
+                onPressed: () async {
                         if (widget.meterNumberController.text.isEmpty) {
-                          StatusScreen.show(
+                          StatusScreen.show(ifSuccess: false,
                             context: context,
                             subTitle: "Please enter meter number",
                             onPressed: () {
@@ -561,7 +559,7 @@ class _NgnElectricityWidgetState extends State<NgnElectricityWidget> {
                             },
                           );
                         } else {
-                          StatusScreen.show(
+                          StatusScreen.show(ifSuccess: false,
                             context: context,
                             subTitle: "Failed to verify meter",
                             onPressed: () {
@@ -647,11 +645,13 @@ class _NgnElectricityWidgetState extends State<NgnElectricityWidget> {
               // FIXED: Pay Bill Button
               PrimaryButton(
                 title: provider.isPaying ? "Processing..." : "Pay Bill",
-                onPressed: provider.isPaying
-                    ? () {}
-                    : () async {
+                onPressed:  () async {
                         if (widget.meterNumberController.text.isEmpty) {
                           StatusScreen.show(
+
+
+
+                            ifSuccess: false,
                             context: context,
                             subTitle: "Please enter meter number",
                             onPressed: () {
@@ -662,7 +662,7 @@ class _NgnElectricityWidgetState extends State<NgnElectricityWidget> {
                         }
 
                         if (widget.amountController.text.isEmpty) {
-                          StatusScreen.show(
+                          StatusScreen.show(ifSuccess: false,
                             context: context,
                             subTitle: "Please enter amount",
                             onPressed: () {
@@ -673,7 +673,7 @@ class _NgnElectricityWidgetState extends State<NgnElectricityWidget> {
                         }
 
                         if (!meterVerified) {
-                          StatusScreen.show(
+                          StatusScreen.show(ifSuccess: false,
                             context: context,
                             subTitle: "Please verify meter number first",
                             onPressed: () {

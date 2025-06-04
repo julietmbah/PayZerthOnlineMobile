@@ -2,9 +2,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/backend/services/api_endpoint.dart';
 
 class ElectricityProvider extends ChangeNotifier {
-  static const String baseUrl = 'https://pay.zerth.online/api/user';
+  static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
 
   // Loading states
   bool _isProviderLoading = false;
@@ -75,6 +76,10 @@ class ElectricityProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
+
+      print(
+          "this is whta ia m passing ${meterNumber}, ${serviceCategoryId} , ${meterType}");
+
       final response = await http.post(
         Uri.parse('$baseUrl/bill-pay/electricity/verify-meter-number'),
         headers: {
@@ -87,14 +92,17 @@ class ElectricityProvider extends ChangeNotifier {
 
 
 
+// print("")
 
-        
+
         body: json.encode({
-          'meter_number': meterNumber,
+          'meterNumber': meterNumber,
           'serviceCategoryId': serviceCategoryId,
           'meter_type': meterType,
         }),
       );
+
+print("this is the response of verify electricity ${response.body}");
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -140,6 +148,7 @@ class ElectricityProvider extends ChangeNotifier {
           'vendType': vendType,
         }),
       );
+
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);

@@ -4,9 +4,10 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 
 import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/backend/services/api_endpoint.dart';
 
 class AirtimeProvider extends ChangeNotifier {
-  static const String baseUrl = 'https://pay.zerth.online/api/user';
+  static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
 
   // State variables
   bool _isNetworkLoading = false;
@@ -101,7 +102,7 @@ class AirtimeProvider extends ChangeNotifier {
       } else {
         final errorData = json.decode(response.body);
         _errorMessage =
-            errorData['message'] ?? 'Purchase failed: ${response.statusCode}';
+            errorData['message']["error"][0] ?? 'Purchase failed: ${response.statusCode}';
         return false;
       }
     } catch (e) {

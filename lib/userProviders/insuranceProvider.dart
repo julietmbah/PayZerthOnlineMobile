@@ -3,11 +3,12 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/backend/services/api_endpoint.dart';
 
 import 'package:qrpay/model/insuranceModl.dart';
 
 class InsuranceProvider extends ChangeNotifier {
-  static const String baseUrl = 'https://pay.zerth.online/api/user';
+  static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
 
   bool _isLoading = false;
   bool _isVehicleModelLoading = false;
@@ -52,7 +53,7 @@ class InsuranceProvider extends ChangeNotifier {
         Uri.parse('$baseUrl/insurance'),
         headers: {
           'Content-Type': 'application/json',
-                              'Authorization': 'Bearer $_bearerToken',
+          'Authorization': 'Bearer $_bearerToken',
 
           // Add your authorization headers here if needed
         },
@@ -87,7 +88,7 @@ class InsuranceProvider extends ChangeNotifier {
         Uri.parse('$baseUrl/insurance/vehicle-model'),
         headers: {
           'Content-Type': 'application/json',
-                                        'Authorization': 'Bearer $_bearerToken',
+          'Authorization': 'Bearer $_bearerToken',
 
           // Add your authorization headers here if needed
         },
@@ -127,7 +128,7 @@ class InsuranceProvider extends ChangeNotifier {
         Uri.parse('$baseUrl/insurance/lga'),
         headers: {
           'Content-Type': 'application/json',
-                                        'Authorization': 'Bearer $_bearerToken',
+          'Authorization': 'Bearer $_bearerToken',
 
           // Add your authorization headers here if needed
         },
@@ -167,7 +168,7 @@ class InsuranceProvider extends ChangeNotifier {
         Uri.parse('$baseUrl/insurance/get-insurance-packages'),
         headers: {
           'Content-Type': 'application/json',
-                                        'Authorization': 'Bearer $_bearerToken',
+          'Authorization': 'Bearer $_bearerToken',
 
           // Add your authorization headers here if needed
         },
@@ -222,7 +223,7 @@ class InsuranceProvider extends ChangeNotifier {
         Uri.parse('$baseUrl/insurance/purchase-insurance'),
         headers: {
           'Content-Type': 'application/json',
-                                        'Authorization': 'Bearer $_bearerToken',
+          'Authorization': 'Bearer $_bearerToken',
 
           // Add your authorization headers here if needed
         },
@@ -234,8 +235,9 @@ class InsuranceProvider extends ChangeNotifier {
           'chasis_number': chasisNumber,
           'plate_number': plateNumber,
           'vehicle_make': vehicleMake,
+          'engine_capacity': "1",
           'vehicle_model': vehicleModel,
-          'vehicleColor': vehicleColor,
+          'vehicle_color': vehicleColor,
           'yearOfMake': yearOfMake,
           'state': state,
           'lga': lga,
@@ -243,12 +245,12 @@ class InsuranceProvider extends ChangeNotifier {
           'amount': amount,
         }),
       );
-
+      print("this is the reposne of insurance  ${response.body}");
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         return jsonData;
       } else {
-        _errorMessage = 'Failed to purchase insurance';
+        _errorMessage = '${json.decode(response.body)["message"]["error"][0]}';
         return null;
       }
     } catch (e) {

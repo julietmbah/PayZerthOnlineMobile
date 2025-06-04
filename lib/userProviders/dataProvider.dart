@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:qrpay/backend/services/api_endpoint.dart';
 
 import 'package:qrpay/backend/local_storage/local_storage.dart';
 
 class DataTopupProvider extends ChangeNotifier {
-  static const String baseUrl = "https://pay.zerth.online/api/user";
+  static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
 
   // Loading states
   bool _isNetworksLoading = false;

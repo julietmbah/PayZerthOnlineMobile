@@ -448,11 +448,21 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
       amount: selectedAmount,
     );
 
+
+
     if (result != null) {
+
+
+
+
+      // if (result!["message"]["error"][0] != null) {
+
+        
+      // }
       // Show success message
       StatusScreen.show(
         context: context,
-        subTitle: "Insurance purchased successfully!",
+        subTitle: "$result",
         onPressed: () {
           Navigator.of(context).pop();
           Navigator.of(context).pop();
@@ -460,11 +470,11 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
       );
     } else {
       // Show error message
-      StatusScreen.show(
+      StatusScreen.show(ifSuccess:false,
         context: context,
         subTitle: provider.errorMessage.isNotEmpty
             ? provider.errorMessage
-            : "Failed to purchase insurance. Please try again.",
+            : "$result",
         onPressed: () {
           Navigator.of(context).pop();
         },
