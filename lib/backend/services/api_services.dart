@@ -1806,6 +1806,12 @@ class ApiServices {
         code: 200,
         showResult: false,
       );
+
+      print("this is the responseeeeeee ${mapResponse}");
+            // log("this is the response ${mapResponse}");
+
+
+
       if (mapResponse != null) {
         TransactionLogModel modelData =
             TransactionLogModel.fromJson(mapResponse);

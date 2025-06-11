@@ -46,7 +46,7 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
             ),
           ),
           bottomItemWidget(Assets.icon.kycUpdate, bottomNavBarController, 1),
-          bottomItemWidget( Assets.icon.profile, bottomNavBarController, 2),
+          bottomItemWidget( Assets.icon.receipient, bottomNavBarController, 2),
           // GestureDetector(
           //   onTap: () {
           //     Get.toNamed(Routes.referalScreen);
@@ -58,6 +58,23 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
           //   ),
           // )
           // bottomItemWidget(Assets.icon.profile, bottomNavBarController, 2),
+           Padding(
+            padding:
+                EdgeInsets.only(right: Dimensions.marginSizeHorizontal * 0.6),
+            child: GestureDetector(
+              onTap: () {
+                Get.toNamed(Routes.profileScreen);
+              },
+              child: CustomImageWidget(
+                path: Assets.icon.profile,
+                height: Dimensions.heightSize * 2,
+                width: Dimensions.widthSize * 2.8,
+                color: Get.isDarkMode
+                    ? CustomColor.whiteColor
+                    : CustomColor.blackColor,
+              ),
+            ),
+          )
         ],
       ),
     ),
