@@ -46,7 +46,7 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
             ),
           ),
           bottomItemWidget(Assets.icon.kycUpdate, bottomNavBarController, 1),
-          bottomItemWidget( Assets.icon.receipient, bottomNavBarController, 2),
+          bottomItemWidget( Assets.icon.referral, bottomNavBarController, 2),
           // GestureDetector(
           //   onTap: () {
           //     Get.toNamed(Routes.referalScreen);
@@ -71,7 +71,9 @@ buildBottomNavigationMenu(context, bottomNavBarController) {
                 width: Dimensions.widthSize * 2.8,
                 color: Get.isDarkMode
                     ? CustomColor.whiteColor
-                    : CustomColor.blackColor,
+                    : CustomColor.whiteColor.withOpacity(
+                0.1,
+              ),
               ),
             ),
           )

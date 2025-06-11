@@ -215,6 +215,8 @@ class $AssetsIconGen {
   /// File path: assets/icon/receipient.svg
   String get receipient => 'assets/icon/receipient.svg';
 
+  String get referral => 'assets/images/referralIconS.svg';
+
   /// File path: assets/icon/receipt.svg
   String get receipt => 'assets/icon/receipt.svg';
 
