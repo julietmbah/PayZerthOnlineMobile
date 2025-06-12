@@ -204,6 +204,8 @@ class ApiServices {
         showResult: true,
         code: 200,
       );
+
+      log.e("this is the response after logging in ${mapResponse}");
       if (mapResponse != null) {
         LoginModel loginModel = LoginModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
@@ -1262,10 +1264,21 @@ class ApiServices {
     return null;
   }
 
-  // check user api
-  static Future<CommonSuccessModel?> sendMoneyApi(
+
+static Future<CommonSuccessModel?> sendMoneyApi(
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
+
+    // Input validation
+    if (body.isEmpty) {
+      log.e('🐞🐞🐞 Request body is empty 🐞🐞🐞');
+      CustomSnackBar.error('Invalid request data');
+      return null;
+    }
+
+    log.i('🚀 Sending request to: ${ApiEndpoint.sendMoneyURL}');
+    log.i('🚀 Request body: $body');
+
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.sendMoneyURL,
@@ -1273,44 +1286,221 @@ class ApiServices {
         code: 200,
         showResult: false,
       );
-      if (mapResponse != null) {
+
+      log.i('🔥 Raw API Response: $mapResponse');
+
+      // Check if response is null
+      if (mapResponse == null) {
+        log.e('🐞🐞🐞 API returned null response 🐞🐞🐞');
+        CustomSnackBar.error('No response from server');
+        return null;
+      }
+
+      // Check if response is empty
+      if (mapResponse.isEmpty) {
+        log.e('🐞🐞🐞 API returned empty response 🐞🐞🐞');
+        CustomSnackBar.error('Empty response from server');
+        return null;
+      }
+
+      // Check if message key exists
+      if (!mapResponse.containsKey('message')) {
+        log.e(
+            '🐞🐞🐞 Response missing "message" key. Response: $mapResponse 🐞🐞🐞');
+        CustomSnackBar.error('Invalid response format from server');
+        return null;
+      }
+
+      // Check if message is null
+      if (mapResponse['message'] == null) {
+        log.e('🐞🐞🐞 Message is null in response 🐞🐞🐞');
+        CustomSnackBar.error('Invalid message in server response');
+        return null;
+      }
+
+      try {
         CommonSuccessModel sendMoneyModel =
             CommonSuccessModel.fromJson(mapResponse);
-        // CustomSnackBar.success(sendMoneyModel.message.success.first);
+
+        // Additional validation of the parsed model
+        if (sendMoneyModel.message.success.isEmpty) {
+          log.w('⚠️ Success message list is empty');
+        }
+
+        log.i('✅ Successfully parsed response');
         return sendMoneyModel;
+      } catch (parseError) {
+        log.e('🐞🐞🐞 Error parsing JSON response: $parseError 🐞🐞🐞');
+        log.e('🐞🐞🐞 Raw response that failed to parse: $mapResponse 🐞🐞🐞');
+        CustomSnackBar.error('Failed to parse server response ${mapResponse["message"]["error"][0]}');
+        return null;
       }
     } catch (e) {
-      log.e('🐞🐞🐞 err from send money api service ==> $e 🐞🐞🐞');
-      CustomSnackBar.error('Something went Wrong! in add money info Api');
+      log.e(
+          '🐞🐞🐞 Network/API error from send money api service ==> $e 🐞🐞🐞');
+
+      // More specific error messages based on error type
+      if (e.toString().contains('SocketException')) {
+        CustomSnackBar.error('Network connection error');
+      } else if (e.toString().contains('TimeoutException')) {
+        CustomSnackBar.error('Request timeout');
+      } else if (e.toString().contains('FormatException')) {
+        CustomSnackBar.error('Invalid response format');
+      } else {
+        CustomSnackBar.error('Something went wrong! Error: ${e.toString()}');
+      }
+
       return null;
     }
-    return null;
   }
 
+
+
+  // check user api
+  // static Future<CommonSuccessModel?> sendMoneyApi(
+  //     {required Map<String, dynamic> body}) async {
+  //   Map<String, dynamic>? mapResponse;
+  //   try {
+  //     mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
+  //       ApiEndpoint.sendMoneyURL,
+  //       body,
+  //       code: 200,
+  //       showResult: false,
+  //     );
+  //     if (mapResponse != null) {
+  //       CommonSuccessModel sendMoneyModel =
+  //           CommonSuccessModel.fromJson(mapResponse);
+  //       // CustomSnackBar.success(sendMoneyModel.message.success.first);
+  //       return sendMoneyModel;
+  //     }
+  //   } catch (e) {
+  //     log.e('🐞🐞🐞 err from send money api service ==> $e 🐞🐞🐞');
+  //     CustomSnackBar.error('Something went Wrong! in add money info Api');
+  //     return null;
+  //   }
+  //   return null;
+  // }
+
   /// money out all process
+  // static Future<WithdrawInfoModel?> withdrawInfoAPi() async {
+  //   Map<String, dynamic>? mapResponse;
+  //   try {
+  //     mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
+  //       ApiEndpoint.withdrawInfoURL,
+  //       code: 200,
+  //       showResult: false,
+  //     );
+  //     if (mapResponse != null) {
+  //       WithdrawInfoModel addMoneyPaymentGatewayModel =
+  //           WithdrawInfoModel.fromJson(mapResponse);
+
+  //       return addMoneyPaymentGatewayModel;
+  //     }
+  //   } catch (e) {
+  //     log.e(
+  //         '🐞🐞🐞 err from Money Out Payment Gateway api service ==> $e 🐞🐞🐞');
+  //     CustomSnackBar.error('Something went Wrong! in money out info Api');
+  //     return null;
+  //   }
+  //   return null;
+  // }
+
+
+// FIXED API SERVICE METHOD
   static Future<WithdrawInfoModel?> withdrawInfoAPi() async {
     Map<String, dynamic>? mapResponse;
+
     try {
+      print('🔄 Starting withdrawInfoAPi call...');
+      print('📡 Calling API: ${ApiEndpoint.withdrawInfoURL}');
+
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
         ApiEndpoint.withdrawInfoURL,
         code: 200,
         showResult: false,
       );
-      if (mapResponse != null) {
-        WithdrawInfoModel addMoneyPaymentGatewayModel =
-            WithdrawInfoModel.fromJson(mapResponse);
 
-        return addMoneyPaymentGatewayModel;
+      print(
+          '📡 API Response Status: ${mapResponse != null ? "Success" : "Failed"}');
+
+      if (mapResponse == null) {
+        print('❌ API returned null response');
+        CustomSnackBar.error('No response from server');
+        return null;
       }
-    } catch (e) {
-      log.e(
-          '🐞🐞🐞 err from Money Out Payment Gateway api service ==> $e 🐞🐞🐞');
-      CustomSnackBar.error('Something went Wrong! in money out info Api');
+
+      print('📦 Response data keys: ${mapResponse.keys.toList()}');
+
+      // Check if response has expected structure
+      if (!mapResponse.containsKey('data')) {
+        print('❌ Response missing data field');
+        print('📦 Full response: $mapResponse');
+        CustomSnackBar.error('Invalid response format');
+        return null;
+      }
+
+      // Additional null checks for critical fields
+      var data = mapResponse['data'];
+      if (data == null) {
+        print('❌ Response data field is null');
+        CustomSnackBar.error('No withdrawal data available');
+        return null;
+      }
+
+      print('✅ Response validation passed');
+      print('🏭 Creating WithdrawInfoModel from response...');
+
+      WithdrawInfoModel withdrawInfoModel =
+          WithdrawInfoModel.fromJson(mapResponse);
+
+      print('✅ WithdrawInfoModel created successfully');
+
+      // Additional validation of the created model
+      if (withdrawInfoModel.data == null) {
+        print('❌ Created model has null data');
+        CustomSnackBar.error('Invalid withdrawal information');
+        return null;
+      }
+
+      if (withdrawInfoModel.data!.gateways.isEmpty) {
+        print('❌ No gateways found in response');
+        CustomSnackBar.error('No payment gateways available');
+        return null;
+      }
+
+      print('✅ Model validation passed');
+      print('🏦 Found ${withdrawInfoModel.data!.gateways.length} gateways');
+
+      return withdrawInfoModel;
+    } catch (e, stackTrace) {
+      print('❌ Exception in withdrawInfoAPi: $e');
+      print('📍 Stack trace: $stackTrace');
+
+      // More specific error handling
+      if (e.toString().contains('Null check operator used on a null value')) {
+        print('🔍 Null safety error detected - checking response structure');
+        if (mapResponse != null) {
+          print('📦 Response that caused null error: $mapResponse');
+        }
+        CustomSnackBar.error(
+            'Data parsing error - some required fields are missing');
+      } else if (e
+          .toString()
+          .contains('type \'Null\' is not a subtype of type \'String\'')) {
+        print('🔍 Type conversion error - null value where string expected');
+        if (mapResponse != null) {
+          print('📦 Response with type error: $mapResponse');
+        }
+        CustomSnackBar.error('Invalid data format received from server');
+      } else {
+        log.e(
+            '🐞🐞🐞 err from Money Out Payment Gateway api service ==> $e 🐞🐞🐞');
+        CustomSnackBar.error('Something went Wrong! in money out info Api');
+      }
+
       return null;
     }
-    return null;
   }
-
   /// get flutter wave banks list
   static Future<FlutterWaveBanksModel?> getFlutterWaveBanksApi(
       String trx) async {
@@ -1963,30 +2153,83 @@ class ApiServices {
   }
 
   // check user api
-  static Future<CommonSuccessModel?> makePaymentApi(
+  // static Future<CommonSuccessModel?> makePaymentApi(
+  //     {required Map<String, dynamic> body}) async {
+  //   Map<String, dynamic>? mapResponse;
+  //   try {
+  //     mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
+  //       ApiEndpoint.makePaymentURL,
+  //       body,
+  //       code: 200,
+  //       showResult: false,
+  //     );
+  //     if (mapResponse != null) {
+  //       CommonSuccessModel sendMoneyModel =
+  //           CommonSuccessModel.fromJson(mapResponse);
+  //       // CustomSnackBar.success(sendMoneyModel.message.success.first);
+  //       return sendMoneyModel;
+  //     }
+  //   } catch (e) {
+  //     log.e('🐞🐞🐞 err from send money api service ==> $e 🐞🐞🐞');
+  //     CustomSnackBar.error('Something went Wrong! in add money info Api');
+  //     return null;
+  //   }
+  //   return null;
+  // }
+
+static Future<CommonSuccessModel?> makePaymentApi(
       {required Map<String, dynamic> body}) async {
+    print('🚀 makePaymentApi - Starting API call with body: $body');
+
     Map<String, dynamic>? mapResponse;
     try {
+      print('📡 makePaymentApi - Making API request...');
+
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).post(
         ApiEndpoint.makePaymentURL,
         body,
         code: 200,
         showResult: false,
       );
+
+      print('📨 makePaymentApi - Raw API response: $mapResponse');
+      print('📨 makePaymentApi - Response type: ${mapResponse.runtimeType}');
+
       if (mapResponse != null) {
-        CommonSuccessModel sendMoneyModel =
-            CommonSuccessModel.fromJson(mapResponse);
-        // CustomSnackBar.success(sendMoneyModel.message.success.first);
-        return sendMoneyModel;
+        print(
+            '✅ makePaymentApi - Response is not null, attempting to parse...');
+
+        try {
+          CommonSuccessModel sendMoneyModel =
+              CommonSuccessModel.fromJson(mapResponse);
+          print('✅ makePaymentApi - Successfully parsed CommonSuccessModel');
+          print(
+              '✅ makePaymentApi - Success messages: ${sendMoneyModel.message.success}');
+
+          // CustomSnackBar.success(sendMoneyModel.message.success.first);
+          return sendMoneyModel;
+        } catch (parseError) {
+          print(
+              '❌ makePaymentApi - Error parsing response to CommonSuccessModel: $parseError');
+          print('❌ makePaymentApi - Failed response structure: $mapResponse');
+          log.e('🐞 Parsing error in makePaymentApi ==> $parseError');
+          CustomSnackBar.error('Failed to parse server response ${mapResponse["message"]["error"][0]}');
+          return null;
+        }
+      } else {
+        print('❌ makePaymentApi - Response is null');
+        log.e('🐞 Null response from makePaymentApi');
+        CustomSnackBar.error('No response from server');
+        return null;
       }
     } catch (e) {
-      log.e('🐞🐞🐞 err from send money api service ==> $e 🐞🐞🐞');
-      CustomSnackBar.error('Something went Wrong! in add money info Api');
+      print('❌ makePaymentApi - General error: $e');
+      print('❌ makePaymentApi - Error type: ${e.runtimeType}');
+      log.e('🐞🐞🐞 err from make payment api service ==> $e 🐞🐞🐞');
+      CustomSnackBar.error('Something went Wrong! in make payment Api');
       return null;
     }
-    return null;
   }
-
   // check user sms verify submit
   static Future<CommonSuccessModel?> smsVerifyApi(
       {required Map<String, dynamic> body}) async {

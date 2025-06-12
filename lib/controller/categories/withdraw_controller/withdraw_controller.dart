@@ -143,88 +143,240 @@ class WithdrawController extends GetxController {
 
   // --------------------------- Api function ----------------------------------
   // get moneyOutPaymentGateway data function
-  Future<WithdrawInfoModel> getWithdrawInfoData() async {
+  // Future<WithdrawInfoModel> getWithdrawInfoData() async {
+  //   _isLoading.value = true;
+  //   update();
+
+  //   await ApiServices.withdrawInfoAPi().then((value) {
+  //     _moneyOutPaymentGatewayModel = value!;
+
+  //     currencyWalletCode.value = _moneyOutPaymentGatewayModel
+  //         .data!.gateways.first.currencies.first.currencyCode;
+
+  //     for (var gateways in _moneyOutPaymentGatewayModel.data!.gateways) {
+  //       for (var currency in gateways.currencies) {
+  //         currencyList.add(
+  //           Currency(
+  //             id: currency.id,
+  //             paymentGatewayId: currency.paymentGatewayId,
+  //             name: currency.name,
+  //             alias: currency.alias,
+  //             currencyCode: currency.currencyCode,
+  //             currencySymbol: currency.currencySymbol,
+  //             minLimit: currency.minLimit,
+  //             maxLimit: currency.maxLimit,
+  //             percentCharge: currency.percentCharge,
+  //             fixedCharge: currency.fixedCharge,
+  //             rate: currency.rate,
+  //             createdAt: currency.createdAt,
+  //             updatedAt: currency.updatedAt,
+  //             type: currency.type,
+  //             image: currency.image,
+  //             crypto: currency.crypto,
+  //           ),
+  //         );
+  //       }
+  //     }
+
+  //     Currency currency =
+  //         _moneyOutPaymentGatewayModel.data!.gateways.first.currencies.first;
+  //     Gateway gateway = _moneyOutPaymentGatewayModel.data!.gateways.first;
+
+  //     selectedCurrencyAlias.value = currency.alias;
+  //     selectedCurrencyType.value = currency.type;
+  //     selectedGatewaySlug.value = gateway.slug;
+  //     selectedCurrencyId.value = currency.id;
+  //     selectedCurrencyName.value = currency.name;
+  //     crypto.value = currency.crypto;
+  //     // currencyCode.value = currency.currencyCode;
+
+  //     gateWayCurrencyRate.value = currency.rate.toDouble();
+
+  //     /// wrong function
+  //     // fee.value = currency.fixedCharge.toDouble();
+  //     // min.value = currency.minLimit.toDouble() / gateWayCurrencyRate.value;
+  //     // max.value = currency.maxLimit.toDouble() / gateWayCurrencyRate.value;
+  //     // percentCharge.value = currency.percentCharge.toDouble();
+
+  //     min.value = currency.minLimit.toDouble();
+  //     max.value = currency.maxLimit.toDouble();
+  //     fixedCharge.value = currency.fixedCharge.toDouble();
+  //     percentCharge.value = currency.percentCharge.toDouble();
+
+  //     //Base Currency
+  //     selectMainWallet.value =
+  //         walletsController.walletsInfoModel.data?.userWallets.first;
+  //     for (var element
+  //         in walletsController.walletsInfoModel.data!.userWallets) {
+  //       walletsList.add(
+  //         MainUserWallet(
+  //           balance: element.balance,
+  //           currency: element.currency,
+  //           status: element.status,
+  //         ),
+  //       );
+  //     }
+  //     updateExchangeRate();
+
+  //     update();
+  //   }).catchError((onError) {
+  //     log.e(onError);
+  //   });
+
+  //   _isLoading.value = false;
+  //   update();
+  //   return _moneyOutPaymentGatewayModel;
+  // }
+
+
+// FIXED WITHDRAW CONTROLLER METHOD
+ // UPDATED CONTROLLER METHOD - Handle nullable currency fields
+  Future<WithdrawInfoModel?> getWithdrawInfoData() async {
     _isLoading.value = true;
     update();
 
-    await ApiServices.withdrawInfoAPi().then((value) {
-      _moneyOutPaymentGatewayModel = value!;
+    try {
+      print('🔄 Starting withdraw info API call...');
 
-      currencyWalletCode.value = _moneyOutPaymentGatewayModel
-          .data!.gateways.first.currencies.first.currencyCode;
+      await ApiServices.withdrawInfoAPi().then((value) {
+        print(
+            '📡 API Response received: ${value != null ? "Success" : "Null"}');
 
-      for (var gateways in _moneyOutPaymentGatewayModel.data!.gateways) {
-        for (var currency in gateways.currencies) {
-          currencyList.add(
-            Currency(
-              id: currency.id,
-              paymentGatewayId: currency.paymentGatewayId,
-              name: currency.name,
-              alias: currency.alias,
-              currencyCode: currency.currencyCode,
-              currencySymbol: currency.currencySymbol,
-              minLimit: currency.minLimit,
-              maxLimit: currency.maxLimit,
-              percentCharge: currency.percentCharge,
-              fixedCharge: currency.fixedCharge,
-              rate: currency.rate,
-              createdAt: currency.createdAt,
-              updatedAt: currency.updatedAt,
-              type: currency.type,
-              image: currency.image,
-              crypto: currency.crypto,
+        if (value == null) {
+          print('❌ API returned null value');
+          CustomSnackBar.error('No withdrawal information available');
+          return;
+        }
+
+        _moneyOutPaymentGatewayModel = value;
+        print('✅ Model assigned successfully');
+
+        if (_moneyOutPaymentGatewayModel.data == null) {
+          print('❌ Model data is null');
+          CustomSnackBar.error('Invalid withdrawal data received');
+          return;
+        }
+
+        if (_moneyOutPaymentGatewayModel.data!.gateways.isEmpty) {
+          print('❌ No gateways available');
+          CustomSnackBar.error('No payment gateways available');
+          return;
+        }
+
+        Gateway firstGateway =
+            _moneyOutPaymentGatewayModel.data!.gateways.first;
+        if (firstGateway.currencies.isEmpty) {
+          print('❌ No currencies available in first gateway');
+          CustomSnackBar.error('No currencies available');
+          return;
+        }
+
+        Currency firstCurrency = firstGateway.currencies.first;
+
+        // ✅ Safe assignment with null checks
+        currencyWalletCode.value = firstCurrency.currencyCode;
+        print('💰 Currency code set: ${currencyWalletCode.value}');
+
+        // Clear existing list before adding new items
+        currencyList.clear();
+
+        print(
+            '🔄 Processing ${_moneyOutPaymentGatewayModel.data!.gateways.length} gateways...');
+
+        for (var gateway in _moneyOutPaymentGatewayModel.data!.gateways) {
+          print('🏦 Processing gateway: ${gateway.name}');
+
+          for (var currency in gateway.currencies) {
+            print('💱 Processing currency: ${currency.name}');
+            print('💲 Currency symbol: ${currency.currencySymbol ?? "null"}');
+            print('🖼️ Currency image: ${currency.image ?? "null"}');
+
+            // ✅ No need for additional null checks since model handles them
+            currencyList.add(currency);
+          }
+        }
+
+        print('✅ Processed ${currencyList.length} currencies');
+
+        // ✅ Safe assignment of selected values
+        selectedCurrencyAlias.value = firstCurrency.alias;
+        selectedCurrencyType.value = firstCurrency.type;
+        selectedGatewaySlug.value = firstGateway.slug;
+        selectedCurrencyId.value = firstCurrency.id;
+        selectedCurrencyName.value = firstCurrency.name;
+        crypto.value = firstCurrency.crypto;
+
+        print('🔧 Selected currency: ${selectedCurrencyName.value}');
+        print('🔧 Selected gateway: ${selectedGatewaySlug.value}');
+        print(
+            '🔧 Currency symbol: ${firstCurrency.currencySymbol ?? "No symbol"}');
+
+        // ✅ Direct assignment since model handles conversion
+        gateWayCurrencyRate.value = firstCurrency.rate;
+        min.value = firstCurrency.minLimit;
+        max.value = firstCurrency.maxLimit;
+        fixedCharge.value = firstCurrency.fixedCharge;
+        percentCharge.value = firstCurrency.percentCharge;
+
+        print('💵 Rate: ${gateWayCurrencyRate.value}');
+        print('📊 Min: ${min.value}, Max: ${max.value}');
+        print(
+            '💸 Fixed: ${fixedCharge.value}, Percent: ${percentCharge.value}');
+
+        // Check wallets controller and its data
+        if (walletsController.walletsInfoModel.data?.userWallets == null) {
+          print('❌ User wallets data is null');
+          CustomSnackBar.error('Wallet information not available');
+          return;
+        }
+
+        if (walletsController.walletsInfoModel.data!.userWallets.isEmpty) {
+          print('❌ No user wallets available');
+          CustomSnackBar.error('No wallets available');
+          return;
+        }
+
+        // ✅ Safe wallet assignment
+        selectMainWallet.value =
+            walletsController.walletsInfoModel.data!.userWallets.first;
+        print('👛 Main wallet selected: ${selectMainWallet.value!.currency}');
+
+        // Clear existing wallets before adding new ones
+        walletsList.clear();
+
+        for (var element
+            in walletsController.walletsInfoModel.data!.userWallets) {
+          walletsList.add(
+            MainUserWallet(
+              balance: element.balance ?? 0.0,
+              currency: element.currency ,
+              status: element.status ?? 0,
             ),
           );
         }
-      }
 
-      Currency currency =
-          _moneyOutPaymentGatewayModel.data!.gateways.first.currencies.first;
-      Gateway gateway = _moneyOutPaymentGatewayModel.data!.gateways.first;
+        print('✅ Processed ${walletsList.length} wallets');
 
-      selectedCurrencyAlias.value = currency.alias;
-      selectedCurrencyType.value = currency.type;
-      selectedGatewaySlug.value = gateway.slug;
-      selectedCurrencyId.value = currency.id;
-      selectedCurrencyName.value = currency.name;
-      crypto.value = currency.crypto;
-      // currencyCode.value = currency.currencyCode;
+        updateExchangeRate();
+        print('🔄 Exchange rate updated');
 
-      gateWayCurrencyRate.value = currency.rate.toDouble();
-
-      /// wrong function
-      // fee.value = currency.fixedCharge.toDouble();
-      // min.value = currency.minLimit.toDouble() / gateWayCurrencyRate.value;
-      // max.value = currency.maxLimit.toDouble() / gateWayCurrencyRate.value;
-      // percentCharge.value = currency.percentCharge.toDouble();
-
-      min.value = currency.minLimit.toDouble();
-      max.value = currency.maxLimit.toDouble();
-      fixedCharge.value = currency.fixedCharge.toDouble();
-      percentCharge.value = currency.percentCharge.toDouble();
-
-      //Base Currency
-      selectMainWallet.value =
-          walletsController.walletsInfoModel.data?.userWallets.first;
-      for (var element
-          in walletsController.walletsInfoModel.data!.userWallets) {
-        walletsList.add(
-          MainUserWallet(
-            balance: element.balance,
-            currency: element.currency,
-            status: element.status,
-          ),
-        );
-      }
-      updateExchangeRate();
-
-      update();
-    }).catchError((onError) {
-      log.e(onError);
-    });
+        update();
+        print('✅ Controller updated successfully');
+      }).catchError((onError) {
+        print('❌ API Error caught: $onError');
+        log.e('Withdraw info API error: $onError');
+        CustomSnackBar.error('Failed to load withdrawal information');
+      });
+    } catch (e) {
+      print('❌ Exception in getWithdrawInfoData: $e');
+      log.e('Exception in getWithdrawInfoData: $e');
+      CustomSnackBar.error('An error occurred while loading withdrawal data');
+    }
 
     _isLoading.value = false;
     update();
+    print('🏁 getWithdrawInfoData completed');
+
     return _moneyOutPaymentGatewayModel;
   }
 
