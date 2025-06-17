@@ -12,6 +12,7 @@ import 'package:qrpay/merchantlib/views/navbar/bottom_navbar_screen.dart';
 import 'package:qrpay/merchantlib/views/navbar/dashboard_screen.dart';
 import 'package:qrpay/merchantlib/views/navbar/notification_screen.dart';
 import 'package:qrpay/merchantlib/views/profile/2fa/enable_2fa_screen.dart';
+import 'package:qrpay/merchantlib/views/profile/2fa/two_fa_otp_screen.dart';
 import 'package:qrpay/merchantlib/views/profile/profile_screen.dart';
 import 'package:qrpay/merchantlib/views/profile/update_kyc_screen.dart';
 import 'package:qrpay/merchantlib/views/profile/update_profile_screen.dart';
@@ -37,7 +38,7 @@ import 'package:qrpay/merchantlib/views/drawer/gateway_settings_screen.dart';
 import 'package:qrpay/merchantlib/views/drawer/web_view.dart';
 import 'package:qrpay/merchantlib/views/navbar/wallets_screen.dart';
 import 'package:qrpay/merchantlib/views/onboard/onboard_screen.dart';
-import 'package:qrpay/merchantlib/views/profile/2fa/two_fa_otp_screen.dart';
+// import 'package:qrpay/merchantlib/views/profile/2fa/two_fa_otp_screen.dart';
 import 'package:qrpay/merchantlib/views/splash_screen/splash_screen.dart';
 
 class RoutePageList {

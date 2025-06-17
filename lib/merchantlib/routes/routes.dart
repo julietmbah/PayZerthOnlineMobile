@@ -6,111 +6,112 @@ class Routes {
 
   // Route Names
   //!auth
-  static const String splashScreen = '/splashScreen';
-  static const String unsupportedCountryScreen = '/splashScreen2';
-  static const String exampleScreen = '/exampleScreen';
-  static const String onboardScreen = '/onboardScreen';
+  static const String splashScreen = '/merchantsplashScreen';
+  static const String unsupportedCountryScreen = '/merchantsplashScreen2';
+  static const String exampleScreen = '/merchantexampleScreen';
+  static const String onboardScreen = '/merchantonboardScreen';
 
-  // static const String biometricScreen = '/biometricScreen';
-  static const String signInScreen = '/signInScreen';
-  static const String resetOtpScreen = '/resetOtpScreen';
-  static const String resetPasswordScreen = '/resetPasswordScreen';
-  static const String emailOtpScreen = '/emailOtpScreen';
-  static const String registrationScreen = '/registrationScreen';
+  // /merchant/merchant
+   static const String biometricScreen = '/merchantbiometricScreen';
+  static const String signInScreen = '/merchantsignInScreen';
+  static const String resetOtpScreen = '/merchantresetOtpScreen';
+  static const String resetPasswordScreen = '/merchantresetPasswordScreen';
+  static const String emailOtpScreen = '/merchantemailOtpScreen';
+  static const String registrationScreen = '/merchantregistrationScreen';
 
-  static const String fingerprintScreen = '/fingerprintScreen';
-  static const String kycFromScreen = '/kycFromScreen';
-  static const String waitForApprovalScreen = '/waitForApprovalScreen';
+  static const String fingerprintScreen = '/merchantfingerprintScreen';
+  static const String kycFromScreen = '/merchantkycFromScreen';
+  static const String waitForApprovalScreen = '/merchantwaitForApprovalScreen';
 
-  //!dashboard
-  static const String bottomNavBarScreen = '/bottomNavBarScreen';
-  static const String dashboardScreen = '/dashboardScreen';
-  static const String qRCodeScreen = '/qRCodeScreen';
-  static const String notificationScreen = '/notificationScreen';
+  // /merchant/merchant!dashboard
+  static const String bottomNavBarScreen = '/merchantbottomNavBarScreen';
+  static const String dashboardScreen = '/merchantdashboardScreen';
+  static const String qRCodeScreen = '/merchantqRCodeScreen';
+  static const String notificationScreen = '/merchantnotificationScreen';
 
-  //!categories
-  static const String moneyTransferScreen = '/moneyTransferScreen';
-  static const String sendMoneyPreviewScreen = '/sendMoneyPreviewScreen';
-  static const String moneyReceiveScreen = '/moneyReceiveScreen';
-  static const String remittanceScreen = '/remittanceScreen';
-  static const String remittancePreviewScreen = '/remittancePreviewScreen';
-  static const String addRecipientScreen = '/addRecipientScreen';
-  static const String editRecipientScreen = '/editRecipientScreen';
+  // /merchant/merchant!categories
+  static const String moneyTransferScreen = '/merchantmoneyTransferScreen';
+  static const String sendMoneyPreviewScreen = '/merchantsendMoneyPreviewScreen';
+  static const String moneyReceiveScreen = '/merchantmoneyReceiveScreen';
+  static const String remittanceScreen = '/merchantremittanceScreen';
+  static const String remittancePreviewScreen = '/merchantremittancePreviewScreen';
+  static const String addRecipientScreen = '/merchantaddRecipientScreen';
+  static const String editRecipientScreen = '/merchanteditRecipientScreen';
 
-  static const String makePaymentScreen = '/makePaymentScreen';
-  static const String makePaymentPreviewScreen = '/makePaymentPreviewScreen';
-  static const String makePaymentQRCodeScreen = '/makePaymentQRCodeScreen';
+  static const String makePaymentScreen = '/merchantmakePaymentScreen';
+  static const String makePaymentPreviewScreen = '/merchantmakePaymentPreviewScreen';
+  static const String makePaymentQRCodeScreen = '/merchantmakePaymentQRCodeScreen';
 
-  // virtual card
-  static const String virtualCardScreen = '/virtualCardScreen';
-  static const String cardDetailsScreen = '/cardDetailsScreen';
-  static const String addFundScreen = '/addFundScreen';
-  static const String buyCardScreen = '/buyCard';
-  static const String addFundPreviewScreen = '/addFundPreviewScreen';
-  static const String transactionHistoryScreen = '/transactionHistoryScreen';
+  // /merchant/merchant virtual card
+  static const String virtualCardScreen = '/merchantvirtualCardScreen';
+  static const String cardDetailsScreen = '/merchantcardDetailsScreen';
+  static const String addFundScreen = '/merchantaddFundScreen';
+  static const String buyCardScreen = '/merchantbuyCard';
+  static const String addFundPreviewScreen = '/merchantaddFundPreviewScreen';
+  static const String transactionHistoryScreen = '/merchanttransactionHistoryScreen';
 
-  //deposit profile
-  static const String billPayScreen = '/billPayScreen';
-  static const String billPayPreviewScreen = '/billPayPreviewScreen';
-  static const String addMoneyScreen = '/depositScreen';
-  static const String depositPreviewScreen = '/depositPreviewScreen';
-  static const String mobileToUpScreen = '/mobileTopUpScreen';
-  static const String mobilePreviewScreen = '/mobilePreviewScreen';
-  static const String withdrawScreen = '/withdrawScreen';
-  static const String withdrawPreviewScreen = '/withdrawPreviewScreen';
+  // /merchant/merchantdeposit profile
+  static const String billPayScreen = '/merchantbillPayScreen';
+  static const String billPayPreviewScreen = '/merchantbillPayPreviewScreen';
+  static const String addMoneyScreen = '/merchantdepositScreen';
+  static const String depositPreviewScreen = '/merchantdepositPreviewScreen';
+  static const String mobileToUpScreen = '/merchantmobileTopUpScreen';
+  static const String mobilePreviewScreen = '/merchantmobilePreviewScreen';
+  static const String withdrawScreen = '/merchantwithdrawScreen';
+  static const String withdrawPreviewScreen = '/merchantwithdrawPreviewScreen';
 
-  //! drawer screens
-  static const String settingScreen = '/settingScreen';
-  static const String helpCenterScreen = '/helpCenterScreen';
-  static const String aboutUsScreen = '/aboutUsScreen';
-  static const String privacyScreen = '/privacyScreen';
-  static const String changePasswordScreen = '/changePasswordScreen';
-  static const String mobileLogScreen = '/mobileLogScreen';
-  static const String billPaymentLogScreen = '/billPaymentLogScreen';
-  static const String giftCardLogScreen = '/giftCardLogScreen';
-  static const String transactionLogScreen = '/transactionLogScreen';
-  static const String saveRecipientScreen = '/saveRecipientScreen';
+  // /merchant/merchant! drawer screens
+  static const String settingScreen = '/merchantsettingScreen';
+  static const String helpCenterScreen = '/merchanthelpCenterScreen';
+  static const String aboutUsScreen = '/merchantaboutUsScreen';
+  static const String privacyScreen = '/merchantprivacyScreen';
+  static const String changePasswordScreen = '/merchantchangePasswordScreen';
+  static const String mobileLogScreen = '/merchantmobileLogScreen';
+  static const String billPaymentLogScreen = '/merchantbillPaymentLogScreen';
+  static const String giftCardLogScreen = '/merchantgiftCardLogScreen';
+  static const String transactionLogScreen = '/merchanttransactionLogScreen';
+  static const String saveRecipientScreen = '/merchantsaveRecipientScreen';
 
-  //!profile
-  static const String myWalletScreen = '/myWalletScreen';
-  static const String profileScreen = '/profileScreen';
+  // /merchant/merchant!profile
+  static const String myWalletScreen = '/merchantmyWalletScreen';
+  static const String profileScreen = '/merchantprofileScreen';
 
-  static const String buyGiftCardDetailsScreen = '/buyGiftCardDetailsScreen';
-  static const String enable2FaScreen = '/enable2FaScreen';
-  static const String otp2FaScreen = '/otp2FaScreen';
-  static const String buyCardPreviewScreen = '/buyCardPreviewScreen';
-  static const String updateProfileScreen = '/updateProfileScreen';
-  static const String updateKycScreen = '/updateKycScreen';
-  static const String paypalWebPaymentScreen = '/webPaymentScreen';
-  static const String flutterWaveWebPaymentScreen = '/webPaymentScreen2';
+  static const String buyGiftCardDetailsScreen = '/merchantbuyGiftCardDetailsScreen';
+  static const String enable2FaScreen = '/merchantenable2FaScreen';
+  static const String otp2FaScreen = '/merchantotp2FaScreen';
+  static const String buyCardPreviewScreen = '/merchantbuyCardPreviewScreen';
+  static const String updateProfileScreen = '/merchantupdateProfileScreen';
+  static const String updateKycScreen = '/merchantupdateKycScreen';
+  static const String paypalWebPaymentScreen = '/merchantwebPaymentScreen';
+  static const String flutterWaveWebPaymentScreen = '/merchantwebPaymentScreen2';
   static const String sendMoneyStripeAnimatedScreen =
-      '/sendMoneyStripeAnimatedScreen';
+      '/merchantsendMoneyStripeAnimatedScreen';
   static const String sendMoneyManualPaymentScreen =
-      '/sendMoneyManualPaymentScreen';
+      '/merchantsendMoneyManualPaymentScreen';
 
   static const String withdrawManualPaymentScreen =
-      '/moneyOutManualPaymentScreen';
+      '/merchantmoneyOutManualPaymentScreen';
 
-  static const String withdrawFlutterwaveScreen = '/withdrawFlutterwaveScreen';
+  static const String withdrawFlutterwaveScreen = '/merchantwithdrawFlutterwaveScreen';
 
-  static const String emailVerificationScreen = '/smsVerificationScreen';
-  static const String aPIKeyScreen = '/aPIKeyScreen';
-  static const String gatewaySettingsScreen = '/gatewaySettingsScreen';
+  static const String emailVerificationScreen = '/merchantsmsVerificationScreen';
+  static const String aPIKeyScreen = '/merchantaPIKeyScreen';
+  static const String gatewaySettingsScreen = '/merchantgatewaySettingsScreen';
 
-  // Paylink
-  static const String paymentLogScreen = '/paymentLogScreen';
-  static const String paymentsEditScreen = '/paymentsEditScreen';
-  static const String paymentsScreen = '/paymentsScreen';
-  static const String requestMoneyScreen = '/requestMoneyScreen';
-  static const String requestMoneyPreviewScreen = '/requestMoneyPreviewScreen';
-  static const String requestMoneyQRCodeScreen = '/requestMoneyQRCodeScreen';
-  static const String requestMoneyLogScreen = '/requestMoneyLogScreen';
+  // /merchant/merchant Paylink
+  static const String paymentLogScreen = '/merchantpaymentLogScreen';
+  static const String paymentsEditScreen = '/merchantpaymentsEditScreen';
+  static const String paymentsScreen = '/merchantpaymentsScreen';
+  static const String requestMoneyScreen = '/merchantrequestMoneyScreen';
+  static const String requestMoneyPreviewScreen = '/merchantrequestMoneyPreviewScreen';
+  static const String requestMoneyQRCodeScreen = '/merchantrequestMoneyQRCodeScreen';
+  static const String requestMoneyLogScreen = '/merchantrequestMoneyLogScreen';
 
-  // Exchange Money
+  // /merchant/merchant Exchange Money
   static const String exchangeMoneyPreviewScreen =
-      '/exchangeMoneyPreviewScreen';
-  static const String exchangeMoneyScreen = '/exchangeMoneyScreen';
+      '/merchantexchangeMoneyPreviewScreen';
+  static const String exchangeMoneyScreen = '/merchantexchangeMoneyScreen';
 
-  /// wallets
-  static const String walletsScreen = '/walletsScreen';
+  // /merchant/merchant/merchant wallets
+  static const String walletsScreen = '/merchantwalletsScreen';
 }
