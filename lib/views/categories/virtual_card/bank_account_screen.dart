@@ -12,6 +12,7 @@ import 'package:qrpay/controller/categories/virtual_account/virtual_account_cont
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
+import 'package:qrpay/views/categories/virtual_card/initiateVirtualAcc.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -155,13 +156,18 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                     ),
                                     ElevatedButton(
                                       onPressed: () {
-                                        profController.profileModel.data?.user
-                                                    .kycnfo.validationId ==
-                                                null
-                                            ? Get.toNamed(Routes.autoKycScreen)
-                                            :
-                                            // controller.initiateVirtualAccount();
-                                            _accountTypeSheet(context);
+                                        Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                                builder: (_) =>
+                                                    VirtualAccountScreen()));
+
+                                        // profController.profileModel.data?.user
+                                        //             .kycnfo.validationId ==
+                                        //         null
+                                        //     ? Get.toNamed(Routes.autoKycScreen)
+                                        //     :
+                                        //     // controller.initiateVirtualAccount();
+                                        //     _accountTypeSheet(context);
                                       },
                                       style: ElevatedButton.styleFrom(
                                         foregroundColor: CustomColor.whiteColor,
