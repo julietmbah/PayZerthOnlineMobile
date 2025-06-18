@@ -22,7 +22,7 @@ class ApiService {
 
   static Future<InitiateCreateResponse> initiateCreate() async {
     try {
-      final response = await http.post(
+      final response = await http.get(
         Uri.parse('${baseUrl}/user/virtual-account/initiate-create'),
         headers: {
           'Content-Type': 'application/json',
@@ -66,7 +66,7 @@ class ApiService {
         return VirtualAccountResponse.fromJson(json.decode(response.body));
       } else {
         throw Exception(
-            'Failed to create virtual account: ${response.statusCode}');
+            'Failed to create virtual account: ${response.body}');
       }
     } catch (e) {
       throw Exception('Network error: $e');

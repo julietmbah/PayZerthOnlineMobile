@@ -369,28 +369,52 @@ class ApiServices {
 
 //!  dashboard Api method
 
-  static Future<DashboardModel?> dashboardApi() async {
+  // static Future<DashboardModel?> dashboardApi() async {
+  //   logg.log(
+  //       "this is the endpoint i am tryimng to call from maerchant dashboardapi ${ApiEndpoint.dashboardURL}");
+  //   Map<String, dynamic>? mapResponse;
+  //   try {
+  //     mapResponse = await ApiMethod(isBasic: false).get(
+  //       ApiEndpoint.dashboardURL,
+  //       code: 200,
+  //     );
+  //     if (mapResponse != null) {
+  //       DashboardModel dashboardModel = DashboardModel.fromJson(mapResponse);
+  //       // print("this is is the model ofthe dash board email ${dashboardModel.data.merchant.email}");
+  //       return dashboardModel;
+  //     }
+  //   } catch (e) {
+  //     log.e('🐞🐞🐞 err from Dashboard Api service ==> $e 🐞🐞🐞');
+  //     CustomSnackBar.error(Strings.somethingWentWrong);
+  //     return null;
+  //   }
+  //   return null;
+  // }
+
+
+static Future<DashboardModel?> dashboardApi() async {
     logg.log(
-        "this is the endpoint i am tryimng to call from maerchant dashboardapi ${ApiEndpoint.dashboardURL}");
-    Map<String, dynamic>? mapResponse;
+        "this is the endpoint i am trying to call from merchant dashboardapi ${ApiEndpoint.dashboardURL}");
+
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      final response = await ApiMethod(isBasic: false).get(
         ApiEndpoint.dashboardURL,
         code: 200,
       );
-      if (mapResponse != null) {
-        DashboardModel dashboardModel = DashboardModel.fromJson(mapResponse);
-        print("this is is the model ofthe dash board email ${dashboardModel.data.merchant.email}");
-        return dashboardModel;
+
+      if (response == null || response.isEmpty) {
+        log.e('Empty or null response from dashboard API');
+        CustomSnackBar.error(Strings.somethingWentWrong);
+        return null;
       }
+
+      return DashboardModel.fromJson(response);
     } catch (e) {
       log.e('🐞🐞🐞 err from Dashboard Api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error(Strings.somethingWentWrong);
       return null;
     }
-    return null;
   }
-
   /// get notification process
   static Future<NotificationModel?> getNotificationAPi() async {
     Map<String, dynamic>? mapResponse;
