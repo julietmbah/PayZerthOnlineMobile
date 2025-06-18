@@ -30,7 +30,8 @@ class BillPaymentLogScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
-    return controller.transactioData.data?.transactions?.billPay != null
+    return 
+    controller.transactioData.data?.transactions?.billPay != null
         ? ListView.builder(
             padding: EdgeInsets.symmetric(
               horizontal: Dimensions.marginSizeHorizontal * 0.9,

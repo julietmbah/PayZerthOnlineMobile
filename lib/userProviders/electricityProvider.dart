@@ -2,9 +2,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/backend/services/api_endpoint.dart';
 
 class ElectricityProvider extends ChangeNotifier {
-  static const String baseUrl = 'https://pay.zerth.online/api/user';
+  static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
 
   // Loading states
   bool _isProviderLoading = false;
@@ -65,53 +66,57 @@ class ElectricityProvider extends ChangeNotifier {
   }
 
   // Verify meter number
-  Future<bool> verifyMeterNumber({
-    required String meterNumber,
-    required String serviceCategoryId,
-    required String meterType,
-  }) async {
-    _isVerifying = true;
-    _meterVerificationData = {};
-    notifyListeners();
+  // Verify meter number
+Future<bool> verifyMeterNumber({
+  required String meterNumber,
+  required String serviceCategoryId,
+  required String meterType,
+}) async {
+  _isVerifying = true;
+  _meterVerificationData = {};
+  notifyListeners();
 
-    try {
-      final response = await http.post(
-        Uri.parse('$baseUrl/bill-pay/electricity/verify-meter-number'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $_bearerToken',
+  try {
+    print("this is what i am passing ${meterNumber}, ${serviceCategoryId} , ${meterType}");
 
-          // Add your authorization header here if needed
-          // 'Authorization': 'Bearer $token',
-        },
+    final response = await http.post(
+      Uri.parse('$baseUrl/bill-pay/electricity/verify-meter'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $_bearerToken',
+      },
+      body: json.encode({
+        'meterNumber': meterNumber,
+        'serviceCategoryId': serviceCategoryId,
+        'meter_type': meterType,
+      }),
+    );
 
+    print("this is the response of verify electricity ${response.body}");
 
-
-
-        
-        body: json.encode({
-          'meter_number': meterNumber,
-          'serviceCategoryId': serviceCategoryId,
-          'meter_type': meterType,
-        }),
-      );
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        if (data['data'] != null && data['data']['content'] != null) {
-          _meterVerificationData = data['data']['content'];
-          return true;
-        }
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      
+      // Check if data exists and WrongBillersCode is false
+      if (data['data'] != null && 
+          data['data']['WrongBillersCode'] == false) {
+        _meterVerificationData = data['data'];
+        return true;
+      } else {
+        // Handle wrong meter number case
+        _meterVerificationData = {};
+        return false;
       }
-      return false;
-    } catch (e) {
-      debugPrint('Error verifying meter: $e');
-      return false;
-    } finally {
-      _isVerifying = false;
-      notifyListeners();
     }
+    return false;
+  } catch (e) {
+    debugPrint('Error verifying meter: $e');
+    return false;
+  } finally {
+    _isVerifying = false;
+    notifyListeners();
   }
+}
 
   // Pay electricity bill
   Future<bool> payElectricityBill({
@@ -140,6 +145,7 @@ class ElectricityProvider extends ChangeNotifier {
           'vendType': vendType,
         }),
       );
+
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);

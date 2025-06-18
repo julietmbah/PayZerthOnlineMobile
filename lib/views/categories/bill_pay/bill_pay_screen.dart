@@ -52,13 +52,15 @@ class _BillPayScreenState extends State<BillPayScreen> {
       TextEditingController(); // Add this line
   final TextEditingController profileIdController =
       TextEditingController(); // Add this for education
-final TextEditingController emailController = TextEditingController(); // Add this line
-  final TextEditingController meterNumberController = TextEditingController(); // Add this line
+  final TextEditingController emailController =
+      TextEditingController(); // Add this line
+  final TextEditingController meterNumberController =
+      TextEditingController(); // Add this line
 
   PdfReceiptService receiptService = PdfReceiptService();
   String selectedCountry = '';
   String selectedBillType = '';
-@override
+  @override
   void initState() {
     super.initState();
     selectedCountry = 'Nigeria';
@@ -414,7 +416,7 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
           ],
 
           // Card Number Input
-         if (tvProvider.selectedPackage != null) ...[
+          if (tvProvider.selectedPackage != null) ...[
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -431,8 +433,7 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
                       tvProvider.setCardNumber(value);
                       tvProvider.verifyCardNumber(
                           tvProvider.selectedProvider!, value);
-                    } 
-                    else if (value.length < 10) {
+                    } else if (value.length < 10) {
                       // Clear verification data if less than 10 digits
                       tvProvider.clearVerificationData();
                     }
@@ -571,84 +572,96 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
     );
   }
 
- _buttonWidget(BuildContext context, TvSubscriptionProvider tvProvider) {
-  return Container(
-    margin: EdgeInsets.symmetric(
-      vertical: Dimensions.marginSizeVertical * 2,
-    ),
-    child: tvProvider.isSubscribeLoading
-        ? const CustomLoadingAPI()
-        : PrimaryButton(
-            title: "Subscribe TV".tr,
-            onPressed:()=> _canSubscribe(tvProvider) ? () async {
-              // Add debug prints to check values
-              print("=== SUBSCRIPTION DEBUG ===");
-              print("Selected Provider: ${tvProvider.selectedProvider}");
-              print("Selected Package: ${tvProvider.selectedPackage}");
-              print("Card Number: ${widget.cardNumberController.text}");
-              print("Amount: ${widget.amountController.text}");
-              print("Current Bouquet: ${tvProvider.currentBouquet}");
-              print("Card Verification: ${tvProvider.cardVerification != null}");
-              
-              try {
-                final success = await tvProvider.subscribeTvBundle(
-                  currentBundle: tvProvider.currentBouquet ?? '',
-                  serviceCategoryId: tvProvider.selectedProvider!,
-                  bundle: tvProvider.selectedPackage!,
-                  amount: widget.amountController.text,
-                  cardNumber: widget.cardNumberController.text,
-                );
+  _buttonWidget(BuildContext context, TvSubscriptionProvider tvProvider) {
+    return Container(
+      margin: EdgeInsets.symmetric(
+        vertical: Dimensions.marginSizeVertical * 2,
+      ),
+      child: tvProvider.isSubscribeLoading
+          ? const CustomLoadingAPI()
+          : PrimaryButton(
+              title: "Subscribe TV".tr,
+              onPressed: 
+                // _canSubscribe(tvProvider)
+                     () async {
 
-                if (success) {
-                  // Show success screen
-                  StatusScreen.show(
-                    context: context,
-                    subTitle: "TV Subscription Successful".tr,
-                    onPressed: () {
-                      Get.offAllNamed(Routes.bottomNavBarScreen);
-                    },
-                  );
-                } else {
-                  // Show error
-                  CustomSnackBar.error(
-                    tvProvider.errorMessage ?? 'Subscription failed',
-                  );
-                }
-              } catch (e) {
-                print("Subscription Error: $e");
-                CustomSnackBar.error('An error occurred: ${e.toString()}');
-              }
-            } : null, // Disable button if conditions not met
-          ),
-  );
-}
+
+                        // Add debug prints to check values
+                        print("=== SUBSCRIPTION DEBUG ===");
+                        print(
+                            "Selected Provider: ${tvProvider.selectedProvider}");
+                        print(
+                            "Selected Package: ${tvProvider.selectedPackage}");
+                        print(
+                            "Card Number: ${widget.cardNumberController.text}");
+                        print("Amount: ${widget.amountController.text}");
+                        print("Current Bouquet: ${tvProvider.currentBouquet}");
+                        print(
+                            "Card Verification: ${tvProvider.cardVerification != null}");
+
+                        try {
+                          final success = await tvProvider.subscribeTvBundle(
+                            currentBundle: tvProvider.currentBouquet ?? '',
+                            serviceCategoryId: tvProvider.selectedProvider!,
+                            bundle: tvProvider.selectedPackage!,
+                            amount: widget.amountController.text,
+                            cardNumber: widget.cardNumberController.text,
+                          );
+
+                          if (success) {
+                            // Show success screen
+                            StatusScreen.show(
+                              context: context,
+                              subTitle: "TV Subscription Successful".tr,
+                              onPressed: () {
+                                Get.offAllNamed(Routes.bottomNavBarScreen);
+                              },
+                            );
+                          } else {
+                            // Show error
+                            CustomSnackBar.error(
+                              tvProvider.errorMessage ?? 'Subscription failed',
+                            );
+                          }
+                        } catch (e) {
+                          print("Subscription Error: $e");
+                          CustomSnackBar.error(
+                              'An error occurred: ${e.toString()}');
+                        }
+                      }
+                    // : null
+              // Disable button if conditions not met
+              ),
+    );
+  }
 
 // Updated _canSubscribe method with better validation
-bool _canSubscribe(TvSubscriptionProvider tvProvider) {
-  final canSubscribe = tvProvider.selectedProvider != null &&
-      tvProvider.selectedPackage != null &&
-      tvProvider.cardVerification != null &&
-      widget.cardNumberController.text.isNotEmpty &&
-      widget.cardNumberController.text.length == 10 &&
-      widget.amountController.text.isNotEmpty &&
-      !tvProvider.isVerifyLoading &&
-      !tvProvider.isSubscribeLoading;
-      
-  // Debug print
-  print("Can Subscribe: $canSubscribe");
-  if (!canSubscribe) {
-    print("Missing requirements:");
-    print("- Provider: ${tvProvider.selectedProvider != null}");
-    print("- Package: ${tvProvider.selectedPackage != null}");
-    print("- Card Verification: ${tvProvider.cardVerification != null}");
-    print("- Card Number (10 digits): ${widget.cardNumberController.text.length == 10}");
-    print("- Amount: ${widget.amountController.text.isNotEmpty}");
-    print("- Not Loading: ${!tvProvider.isVerifyLoading && !tvProvider.isSubscribeLoading}");
+  bool _canSubscribe(TvSubscriptionProvider tvProvider) {
+    final canSubscribe = tvProvider.selectedProvider != null &&
+        tvProvider.selectedPackage != null &&
+        tvProvider.cardVerification != null &&
+        widget.cardNumberController.text.isNotEmpty &&
+        widget.cardNumberController.text.length == 10 &&
+        widget.amountController.text.isNotEmpty &&
+        !tvProvider.isVerifyLoading &&
+        !tvProvider.isSubscribeLoading;
+
+    // Debug print
+    print("Can Subscribe: $canSubscribe");
+    if (!canSubscribe) {
+      print("Missing requirements:");
+      print("- Provider: ${tvProvider.selectedProvider != null}");
+      print("- Package: ${tvProvider.selectedPackage != null}");
+      print("- Card Verification: ${tvProvider.cardVerification != null}");
+      print(
+          "- Card Number (10 digits): ${widget.cardNumberController.text.length == 10}");
+      print("- Amount: ${widget.amountController.text.isNotEmpty}");
+      print(
+          "- Not Loading: ${!tvProvider.isVerifyLoading && !tvProvider.isSubscribeLoading}");
+    }
+
+    return canSubscribe;
   }
-  
-  return canSubscribe;
-}
- 
 }
 
 

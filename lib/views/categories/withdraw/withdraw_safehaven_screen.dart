@@ -9,6 +9,7 @@ import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
 import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/dropdown/safehaven_banks_drop_down.dart';
@@ -238,6 +239,19 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
                           },
                           child: const Text(
                             "Forgot PIN?, Reset here",
+                            style: TextStyle(
+                                fontSize: 14, fontWeight: FontWeight.w500),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+
+                         InkWell(
+                           onTap: () {
+                            Navigator.of(context).push(
+                                MaterialPageRoute(builder: (_) =>resetPinPage.ResetPinPage()));
+                          },
+                          child: const Text(
+                            "Reset Pin",
                             style: TextStyle(
                                 fontSize: 14, fontWeight: FontWeight.w500),
                           ),

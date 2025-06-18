@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/backend/services/api_endpoint.dart';
 
 // Education Models
 class EducationModel {
@@ -97,7 +98,7 @@ class EducationPurchaseResponse {
 
 // Education Provider Class
 class EducationProvider with ChangeNotifier {
-  static const String baseUrl = 'https://pay.zerth.online/api/user';
+  static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
 
   List<EducationModel> _educationProviders = [];
   List<EducationPayment> _educationPayments = [];
@@ -251,7 +252,7 @@ class EducationProvider with ChangeNotifier {
         return true;
       } else {
         final errorResponse = json.decode(response.body);
-        _errorMessage = errorResponse['message'] ?? 'Purchase failed';
+        _errorMessage = errorResponse['message']["error"][0] ?? 'Purchase failed';
         return false;
       }
     } catch (e) {

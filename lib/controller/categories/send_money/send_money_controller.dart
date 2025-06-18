@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/backend/model/categories/send_money/send_money_info_model.dart';
 import 'package:qrpay/routes/routes.dart';
 
@@ -199,8 +200,102 @@ class SendMoneyController extends GetxController {
 
   // ------------------------------API Function---------------------------------
   //
-  Future<CommonSuccessModel> sendMoneyProcess(context) async {
+  // Future<CommonSuccessModel> sendMoneyProcess(context) async {
+  //   _isSendMoneyLoading.value = true;
+
+  //   Map<String, dynamic> inputBody = {
+  //     'email': copyInputController.text,
+  //     'sender_amount': senderAmountController.text,
+  //     'receiver_amount': receiverAmountController.text,
+  //     'sender_wallet': selectSenderWallet.value!.currency.code,
+  //     'receiver_wallet': selectReceiverWallet.value!.currency.code,
+  //     'remark': remarkController.text,
+  //   };
+  //   update();
+
+  //   await ApiServices.sendMoneyApi(body: inputBody).then((value) {
+  //     _sendMoneyModel = value!;
+  //     update();
+  //     // Get.offAllNamed(Routes.bottomNavBarScreen);
+  //   }).catchError((onError) {
+  //     isValidUser.value = false;
+  //     log.e(onError);
+  //   });
+
+  //   _isSendMoneyLoading.value = false;
+  //   update();
+  //   return _sendMoneyModel;
+  // }
+
+
+Future<CommonSuccessModel?> sendMoneyProcess(context) async {
     _isSendMoneyLoading.value = true;
+
+    // Null checks for controllers and selected wallets
+    if (copyInputController.text.isEmpty) {
+      log.e('Email is empty');
+      CustomSnackBar.error('Email is required');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
+
+    if (senderAmountController.text.isEmpty) {
+      log.e('Sender amount is empty');
+      CustomSnackBar.error('Sender amount is required');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
+
+    if (receiverAmountController.text.isEmpty) {
+      log.e('Receiver amount is empty');
+      CustomSnackBar.error('Receiver amount is required');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
+
+    if (selectSenderWallet.value == null) {
+      log.e('Sender wallet is null');
+      CustomSnackBar.error('Please select sender wallet');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
+
+    if (selectSenderWallet.value!.currency == null) {
+      log.e('Sender wallet currency is null');
+      CustomSnackBar.error('Sender wallet currency is invalid');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
+
+    if (selectSenderWallet.value!.currency.code == null ||
+        selectSenderWallet.value!.currency.code.isEmpty) {
+      log.e('Sender wallet currency code is null or empty');
+      CustomSnackBar.error('Sender wallet currency code is invalid');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
+
+    if (selectReceiverWallet.value == null) {
+      log.e('Receiver wallet is null');
+      CustomSnackBar.error('Please select receiver wallet');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
+
+    if (selectReceiverWallet.value!.currency == null) {
+      log.e('Receiver wallet currency is null');
+      CustomSnackBar.error('Receiver wallet currency is invalid');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
+
+    if (selectReceiverWallet.value!.currency.code == null ||
+        selectReceiverWallet.value!.currency.code.isEmpty) {
+      log.e('Receiver wallet currency code is null or empty');
+      CustomSnackBar.error('Receiver wallet currency code is invalid');
+      _isSendMoneyLoading.value = false;
+      return null;
+    }
 
     Map<String, dynamic> inputBody = {
       'email': copyInputController.text,
@@ -208,24 +303,34 @@ class SendMoneyController extends GetxController {
       'receiver_amount': receiverAmountController.text,
       'sender_wallet': selectSenderWallet.value!.currency.code,
       'receiver_wallet': selectReceiverWallet.value!.currency.code,
-      'remark': remarkController.text,
+      'remark': remarkController
+          .text, // This can be empty, but add null check if needed
     };
+
+    log.i('Input body: $inputBody'); // Debug log
     update();
 
-    await ApiServices.sendMoneyApi(body: inputBody).then((value) {
-      _sendMoneyModel = value!;
-      update();
-      // Get.offAllNamed(Routes.bottomNavBarScreen);
-    }).catchError((onError) {
+    CommonSuccessModel? result;
+
+    try {
+      result = await ApiServices.sendMoneyApi(body: inputBody);
+
+      if (result != null) {
+        _sendMoneyModel = result;
+        log.i('Send money successful: ${result.message.success}');
+      } else {
+        log.e('Send money API returned null');
+        isValidUser.value = false;
+      }
+    } catch (onError) {
       isValidUser.value = false;
-      log.e(onError);
-    });
+      log.e('Error in sendMoneyProcess: $onError');
+    }
 
     _isSendMoneyLoading.value = false;
     update();
-    return _sendMoneyModel;
+    return result;
   }
-
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
     value = value +

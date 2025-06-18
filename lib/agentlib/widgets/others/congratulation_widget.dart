@@ -39,7 +39,7 @@ class StatusScreen {
     CustomImageWidget(
     path: ifSuccess
     ? Assets.clipart.confirmation
-        : Assets.clipart.confirmation,
+        : Assets.clipart.waitForApproval,
     height: Dimensions.iconSizeLarge * 6,
     width: Dimensions.iconSizeLarge * 6,
     ),

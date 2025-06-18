@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/routes/routes.dart';
 
 import '../../../backend/model/categories/make_payment/check_merchant_scan_model.dart';
@@ -214,8 +215,68 @@ class MakePaymentController extends GetxController {
 
   // ------------------------------API Function---------------------------------
   //
-  Future<CommonSuccessModel> makePaymentProcess() async {
+  // Future<CommonSuccessModel> makePaymentProcess() async {
+  //   _isSendMoneyLoading.value = true;
+
+  //   Map<String, dynamic> inputBody = {
+  //     'email': copyInputController.text,
+  //     'sender_amount': senderAmountController.text,
+  //     'sender_wallet': selectSenderWallet.value!.currency.code,
+  //     'receiver_amount': senderAmountController.text,
+  //     'receiver_wallet': selectReceiverWallet.value!.currency.code,
+  //     'remark': remarkController.text,
+  //   };
+  //   update();
+
+  //   await ApiServices.makePaymentApi(body: inputBody).then((value) {
+  //     _makePaymentModelData = value!;
+  //     update();
+  //   }).catchError((onError) {
+  //     isValidUser.value = false;
+  //     log.e(onError);
+  //   });
+
+  //   _isSendMoneyLoading.value = false;
+  //   update();
+  //   return _makePaymentModelData;
+  // }
+
+
+
+
+
+
+
+Future<CommonSuccessModel?> makePaymentProcess() async {
+    print('🎯 makePaymentProcess - Starting payment process');
+
     _isSendMoneyLoading.value = true;
+
+    // Validate input data before making API call
+    print('📝 makePaymentProcess - Validating input data...');
+    print('📝 Email: ${copyInputController.text}');
+    print('📝 Sender Amount: ${senderAmountController.text}');
+    print('📝 Sender Wallet: ${selectSenderWallet.value?.currency.code}');
+    print('📝 Receiver Amount: ${senderAmountController.text}');
+    print('📝 Receiver Wallet: ${selectReceiverWallet.value?.currency.code}');
+    print('📝 Remark: ${remarkController.text}');
+
+    // Null checks for required fields
+    if (selectSenderWallet.value == null) {
+      print('❌ makePaymentProcess - Sender wallet is null');
+      CustomSnackBar.error('Please select sender wallet');
+      _isSendMoneyLoading.value = false;
+      update();
+      return null;
+    }
+
+    if (selectReceiverWallet.value == null) {
+      print('❌ makePaymentProcess - Receiver wallet is null');
+      CustomSnackBar.error('Please select receiver wallet');
+      _isSendMoneyLoading.value = false;
+      update();
+      return null;
+    }
 
     Map<String, dynamic> inputBody = {
       'email': copyInputController.text,
@@ -225,21 +286,49 @@ class MakePaymentController extends GetxController {
       'receiver_wallet': selectReceiverWallet.value!.currency.code,
       'remark': remarkController.text,
     };
+
+    print('📤 makePaymentProcess - Request body: $inputBody');
     update();
 
-    await ApiServices.makePaymentApi(body: inputBody).then((value) {
-      _makePaymentModelData = value!;
-      update();
-    }).catchError((onError) {
+    try {
+      print('🔄 makePaymentProcess - Calling API...');
+
+      CommonSuccessModel? result =
+          await ApiServices.makePaymentApi(body: inputBody);
+
+      if (result != null) {
+        print('✅ makePaymentProcess - API call successful');
+        _makePaymentModelData = result;
+        isValidUser.value = true;
+
+        // Show success message
+        if (result.message.success.isNotEmpty) {
+          CustomSnackBar.success(result.message.success.first);
+        }
+      } else {
+        print('❌ makePaymentProcess - API returned null');
+        isValidUser.value = false;
+      }
+    } catch (onError) {
+      print('❌ makePaymentProcess - Error caught: $onError');
+      print('❌ makePaymentProcess - Error type: ${onError.runtimeType}');
       isValidUser.value = false;
-      log.e(onError);
-    });
+      log.e('🐞 Controller error in makePaymentProcess ==> $onError');
 
-    _isSendMoneyLoading.value = false;
-    update();
+      // Show specific error message based on error type
+      if (onError is FormatException) {
+        CustomSnackBar.error('Invalid response format from server');
+      } else {
+        CustomSnackBar.error('Payment process failed');
+      }
+    } finally {
+      _isSendMoneyLoading.value = false;
+      update();
+    }
+
+    print('🏁 makePaymentProcess - Process completed');
     return _makePaymentModelData;
   }
-
   RxDouble getFee({required double rate}) {
     double value = fixedCharge.value * rate;
     value = value +
