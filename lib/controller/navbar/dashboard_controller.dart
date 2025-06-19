@@ -15,8 +15,7 @@ import '../wallets/wallets_controller.dart';
 
 class DashBoardController extends GetxController {
   List<CategoriesModel> categoriesData = [];
-  final CarouselSliderController carouselController =
-      CarouselSliderController();
+  final CarouselSliderController carouselController = CarouselSliderController();
   final walletController = Get.put(WalletsController());
   RxInt current = 0.obs;
   RxInt switchCurrency = 0.obs;
