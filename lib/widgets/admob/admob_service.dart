@@ -5,10 +5,10 @@ class AdmobService {
   //BannerAd
   static String get bannerAdUnitId {
     if (Platform.isAndroid) {
-      return "ca-app-pub-3940256099942544/6300978111";
+      return "ca-app-pub-4882420821319352/2790749293"; // LIVE Credential
     }
     if (Platform.isIOS) {
-      return "ca-app-pub-3940256099942544/2934735716";
+      return "ca-app-pub-4882420821319352/8363667561"; // LIVE Credential
     } else {
       return "";
     }
@@ -17,10 +17,10 @@ class AdmobService {
   //nativeAd
   static String get nativeAdUnitId {
     if (Platform.isAndroid) {
-      return "ca-app-pub-3940256099942544/2247696110";
+      return "ca-app-pub-4882420821319352/4352270368"; // LIVE Credential
     }
     if (Platform.isIOS) {
-      return "ca-app-pub-3940256099942544/3986624511";
+      return "ca-app-pub-4882420821319352/8894134696"; // LIVE Credential
     } else {
       return "";
     }
@@ -29,10 +29,10 @@ class AdmobService {
   //interstitialAd
   static String get interstitialAdUnitId {
     if (Platform.isAndroid) {
-      return "ca-app-pub-3940256099942544/1033173712";
+      return "ca-app-pub-4882420821319352/4275140401"; // LIVE Credential
     }
     if (Platform.isIOS) {
-      return "ca-app-pub-3940256099942544/4411468910";
+      return "ca-app-pub-4882420821319352/4645550880"; // LIVE Credential
     } else {
       return "";
     }

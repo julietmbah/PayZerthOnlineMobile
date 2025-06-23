@@ -27,7 +27,7 @@ if (flutterVersionName == null) {
 
 android {
     namespace "com.KPIE.KEKE"
-    compileSdk 34
+    compileSdk 35
 
     ndkVersion = "27.0.12077973"
 
@@ -54,7 +54,7 @@ android {
     defaultConfig {
         applicationId "com.KPIE.KEKE"
         minSdkVersion 24
-        targetSdkVersion 34
+        targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         multiDexEnabled true
@@ -89,5 +89,5 @@ dependencies {
     implementation 'com.pusher:push-notifications-android:1.10.0'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     testImplementation 'junit:junit:4.13.2'
-    implementation 'com.google.android.gms:play-services-ads:24.3.0'
+    implementation 'com.google.android.gms:play-services-ads:24.4.0'
 }
