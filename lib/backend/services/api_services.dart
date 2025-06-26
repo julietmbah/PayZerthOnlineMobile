@@ -495,6 +495,7 @@ class ApiServices {
 //!  dashboard Api method
 
   static Future<DashboardModel?> dashboardApi() async {
+    print("i am calling this edoit from user${ApiEndpoint.dashboardURL} ");
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
@@ -1264,8 +1265,7 @@ class ApiServices {
     return null;
   }
 
-
-static Future<CommonSuccessModel?> sendMoneyApi(
+  static Future<CommonSuccessModel?> sendMoneyApi(
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
 
@@ -1332,7 +1332,8 @@ static Future<CommonSuccessModel?> sendMoneyApi(
       } catch (parseError) {
         log.e('🐞🐞🐞 Error parsing JSON response: $parseError 🐞🐞🐞');
         log.e('🐞🐞🐞 Raw response that failed to parse: $mapResponse 🐞🐞🐞');
-        CustomSnackBar.error('Failed to parse server response ${mapResponse["message"]["error"][0]}');
+        CustomSnackBar.error(
+            'Failed to parse server response ${mapResponse["message"]["error"][0]}');
         return null;
       }
     } catch (e) {
@@ -1353,8 +1354,6 @@ static Future<CommonSuccessModel?> sendMoneyApi(
       return null;
     }
   }
-
-
 
   // check user api
   // static Future<CommonSuccessModel?> sendMoneyApi(
@@ -1404,7 +1403,6 @@ static Future<CommonSuccessModel?> sendMoneyApi(
   //   }
   //   return null;
   // }
-
 
 // FIXED API SERVICE METHOD
   static Future<WithdrawInfoModel?> withdrawInfoAPi() async {
@@ -1501,6 +1499,7 @@ static Future<CommonSuccessModel?> sendMoneyApi(
       return null;
     }
   }
+
   /// get flutter wave banks list
   static Future<FlutterWaveBanksModel?> getFlutterWaveBanksApi(
       String trx) async {
@@ -1998,9 +1997,7 @@ static Future<CommonSuccessModel?> sendMoneyApi(
       );
 
       print("this is the responseeeeeee ${mapResponse}");
-            // log("this is the response ${mapResponse}");
-
-
+      // log("this is the response ${mapResponse}");
 
       if (mapResponse != null) {
         TransactionLogModel modelData =
@@ -2177,7 +2174,7 @@ static Future<CommonSuccessModel?> sendMoneyApi(
   //   return null;
   // }
 
-static Future<CommonSuccessModel?> makePaymentApi(
+  static Future<CommonSuccessModel?> makePaymentApi(
       {required Map<String, dynamic> body}) async {
     print('🚀 makePaymentApi - Starting API call with body: $body');
 
@@ -2213,7 +2210,8 @@ static Future<CommonSuccessModel?> makePaymentApi(
               '❌ makePaymentApi - Error parsing response to CommonSuccessModel: $parseError');
           print('❌ makePaymentApi - Failed response structure: $mapResponse');
           log.e('🐞 Parsing error in makePaymentApi ==> $parseError');
-          CustomSnackBar.error('Failed to parse server response ${mapResponse["message"]["error"][0]}');
+          CustomSnackBar.error(
+              'Failed to parse server response ${mapResponse["message"]["error"][0]}');
           return null;
         }
       } else {
@@ -2230,6 +2228,7 @@ static Future<CommonSuccessModel?> makePaymentApi(
       return null;
     }
   }
+
   // check user sms verify submit
   static Future<CommonSuccessModel?> smsVerifyApi(
       {required Map<String, dynamic> body}) async {

@@ -6,7 +6,8 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:pusher_beams/pusher_beams.dart';
-import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/merchantlib/routes/routes.dart';
+import 'package:qrpay/routes/routes.dart'as  user;
 import 'package:qrpay/controller/referral/referral_controller.dart';
 import 'package:qrpay/userProviders/airtimeProvider.dart';
 import 'package:qrpay/userProviders/dataProvider.dart';
@@ -14,6 +15,7 @@ import 'package:qrpay/userProviders/educationProvider.dart';
 import 'package:qrpay/userProviders/electricityProvider.dart';
 import 'package:qrpay/userProviders/insuranceProvider.dart';
 import 'package:qrpay/userProviders/tvProvider.dart';
+import 'package:qrpay/userProviders/virtualAccProv.dart';
 import 'backend/services/notification_service.dart';
 import 'backend/utils/network_check/dependency_injection.dart';
 import 'controller/app_settings/app_settings_controller.dart';
@@ -102,6 +104,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             ChangeNotifierProvider(create: (_) => EducationProvider()),
                         ChangeNotifierProvider(create: (_) => InsuranceProvider()),
         ChangeNotifierProvider(create: (_) => ElectricityProvider()),
+        ChangeNotifierProvider(create: (_) => VirtualAccountProvider()),
 
 
         ChangeNotifierProvider(create: (_) => TvSubscriptionProvider()),
@@ -123,8 +126,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           // initialRoute: Routes.tsaroSplash, // Routes.tsaroSplash, // FOr tsaro Start Screen
           // initialRoute:
           //     Routes.splashScreen, // Routes.fynxSplash, // For fynix Start Screen
-          initialRoute: Routes.splashScreen, //Routes.splashScreen, // For ZERTH Pay
-          getPages: Routes.list,
+          initialRoute: user.Routes.splashScreen, //Routes.splashScreen, // For ZERTH Pay
+          getPages: [
+            ...user.Routes.list, 
+
+                      ...Routes.list,
+
+          ],
           initialBinding: BindingsBuilder(
             () {
               Get.put(LanguageController(), permanent: true);

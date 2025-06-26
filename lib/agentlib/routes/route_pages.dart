@@ -270,14 +270,14 @@ class RoutePageList {
       name: Routes.updateKycScreen,
       page: () => UpdateKycScreen(),
     ),
-    GetPage(
-      name: Routes.enable2FaScreen,
-      page: () => Enable2FaScreen(),
-    ),
-    GetPage(
-      name: Routes.otp2FaScreen,
-      page: () => Otp2FaScreen(),
-    ),
+    // GetPage(
+    //   name: Routes.enable2FaScreen,
+    //   page: () => Enable2FaScreen(),
+    // ),
+    // GetPage(
+    //   name: Routes.otp2FaScreen,
+    //   page: () => Otp2FaScreen(),
+    // ),
     GetPage(
       name: Routes.paypalWebPaymentScreen,
       page: () => PaypalWebPaymentScreen(),

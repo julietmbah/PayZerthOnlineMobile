@@ -1,3 +1,5 @@
+import 'dart:developer' as logg;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/merchantlib/backend/local_storage/local_storage.dart';
@@ -9,7 +11,6 @@ import 'package:qrpay/merchantlib/backend/services/pusher/pusher_api_services.da
 import 'package:pusher_beams/pusher_beams.dart';
 
 import '../wallets/wallets_controller.dart';
-
 
 class DashBoardController extends GetxController {
   RxBool receiveMoney = false.obs;
@@ -35,7 +36,8 @@ class DashBoardController extends GetxController {
   Future<DashboardModel> getDashboardData() async {
     _isLoading.value = true;
     update();
-
+   logg. log(
+        "i am trying to get the dashboard data from merchat dashboard controller ");
     // calling  from api service
     await ApiServices.dashboardApi().then((value) async {
       _dashboardModel = value!;

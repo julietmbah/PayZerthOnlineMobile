@@ -52,23 +52,39 @@ class Data {
     required this.transactions,
   });
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
-        pusherCredentials:
-            PusherCredentials.fromJson(json["pusher_credentials"]),
-        baseCurr: json["base_curr"],
-        moduleAccess: ModuleAccess.fromJson(json["module_access"]),
-        userWallets: List<UserWallet>.from(
-            json["userWallets"].map((x) => UserWallet.fromJson(x))),
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
-        merchant: Merchant.fromJson(json["merchant"]),
-        totalMoneyOut: json["totalMoneyOut"],
-        receiveMoney: json["receiveMoney"],
-        gatewayAmount: json["gateway_amount"],
-        transactions: List<Transaction>.from(
-            json["transactions"].map((x) => Transaction.fromJson(x))),
-      );
-
+  // factory Data.fromJson(Map<String, dynamic> json) => Data(
+  //       pusherCredentials:
+  //           PusherCredentials.fromJson(json["pusher_credentials"]),
+  //       baseCurr: json["base_curr"],
+  //       moduleAccess: ModuleAccess.fromJson(json["module_access"]),
+  //       userWallets: List<UserWallet>.from(
+  //           json["userWallets"].map((x) => UserWallet.fromJson(x))),
+  //       defaultImage: json["default_image"],
+  //       imagePath: json["image_path"],
+  //       merchant: Merchant.fromJson(json["merchant"]),
+  //       totalMoneyOut: json["totalMoneyOut"],
+  //       receiveMoney: json["receiveMoney"],
+  //       gatewayAmount: json["gateway_amount"],
+  //       transactions: List<Transaction>.from(
+  //           json["transactions"].map((x) => Transaction.fromJson(x))),
+  //     );
+factory Data.fromJson(Map<String, dynamic> json) => Data(
+  pusherCredentials: PusherCredentials.fromJson(json["pusher_credentials"]),
+  baseCurr: json["base_curr"],
+  moduleAccess: ModuleAccess.fromJson(json["module_access"]),
+  userWallets: List<UserWallet>.from(
+      json["userWallets"].map((x) => UserWallet.fromJson(x))),
+  defaultImage: json["default_image"],
+  imagePath: json["image_path"],
+  merchant: Merchant.fromJson(json["merchant"]),
+  totalMoneyOut: json["totalMoneyOut"],
+  receiveMoney: json["receiveMoney"],
+  gatewayAmount: json["gateway_amount"],
+  transactions: (json["transactions"] as List)
+      .where((item) => item != null) // Filter out null values
+      .map((x) => Transaction.fromJson(x))
+      .toList(),
+);
   Map<String, dynamic> toJson() => {
         "pusher_credentials": pusherCredentials.toJson(),
         "base_curr": baseCurr,
@@ -228,17 +244,17 @@ class Transaction {
     required this.dateTime,
   });
 
-  factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
-        id: json["id"],
-        type: json["type"],
-        trx: json["trx"],
-        transactionType: json["transaction_type"],
-        requestAmount: json["request_amount"],
-        payable: json["payable"],
-        status: json["status"],
-        remark: json["remark"],
-        dateTime: DateTime.parse(json["date_time"]),
-      );
+  // factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
+  //       id: json["id"],
+  //       type: json["type"],
+  //       trx: json["trx"],
+  //       transactionType: json["transaction_type"],
+  //       requestAmount: json["request_amount"],
+  //       payable: json["payable"],
+  //       status: json["status"],
+  //       remark: json["remark"],
+  //       dateTime: DateTime.parse(json["date_time"]),
+  //     );
 
   Map<String, dynamic> toJson() => {
         "id": id,
@@ -251,6 +267,19 @@ class Transaction {
         "remark": remark,
         "date_time": dateTime.toIso8601String(),
       };
+  factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
+        id: json["id"] ?? 0,
+        type: json["type"] ?? '',
+        trx: json["trx"] ?? '',
+        transactionType: json["transaction_type"] ?? '',
+        requestAmount: json["request_amount"] ?? 0,
+        payable: json["payable"] ?? 0,
+        status: json["status"] ?? '',
+        remark: json["remark"] ?? '',
+        dateTime: json["date_time"] != null
+            ? DateTime.parse(json["date_time"])
+            : DateTime.now(),
+      );
 }
 
 class StatusInfo {

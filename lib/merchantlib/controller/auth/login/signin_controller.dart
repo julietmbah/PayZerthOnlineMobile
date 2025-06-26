@@ -249,23 +249,6 @@
 // //   }
 // // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // import 'dart:io';
 // import 'package:flutter/foundation.dart';
 // import 'package:flutter/material.dart';
@@ -614,32 +597,6 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -738,28 +695,33 @@ class MerchantSignInController extends GetxController {
         deviceInfo = {
           'os': 'Android ${androidInfo.version.release}',
           'browser': 'In-App Mobile',
-          'user_agent': 'MyApp/1.2.3 (Android ${androidInfo.version.release}; ${androidInfo.model})',
+          'user_agent':
+              'MyApp/1.2.3 (Android ${androidInfo.version.release}; ${androidInfo.model})',
         };
       } else if (Platform.isIOS) {
         final iosInfo = await _deviceInfoPlugin.iosInfo;
         deviceInfo = {
           'os': 'iOS ${iosInfo.systemVersion}',
           'browser': 'In-App Mobile',
-          'user_agent': 'MyApp/1.2.3 (iOS ${iosInfo.systemVersion}; ${iosInfo.model})',
+          'user_agent':
+              'MyApp/1.2.3 (iOS ${iosInfo.systemVersion}; ${iosInfo.model})',
         };
       } else if (Platform.isWindows) {
         final windowsInfo = await _deviceInfoPlugin.windowsInfo;
         deviceInfo = {
-          'os': 'Windows ${windowsInfo.majorVersion}.${windowsInfo.minorVersion}',
+          'os':
+              'Windows ${windowsInfo.majorVersion}.${windowsInfo.minorVersion}',
           'browser': 'Desktop App',
-          'user_agent': 'MyApp/1.2.3 (Windows ${windowsInfo.majorVersion}.${windowsInfo.minorVersion})',
+          'user_agent':
+              'MyApp/1.2.3 (Windows ${windowsInfo.majorVersion}.${windowsInfo.minorVersion})',
         };
       } else if (Platform.isMacOS) {
         final macOsInfo = await _deviceInfoPlugin.macOsInfo;
         deviceInfo = {
           'os': 'macOS ${macOsInfo.osRelease}',
           'browser': 'Desktop App',
-          'user_agent': 'MyApp/1.2.3 (macOS ${macOsInfo.osRelease}; ${macOsInfo.model})',
+          'user_agent':
+              'MyApp/1.2.3 (macOS ${macOsInfo.osRelease}; ${macOsInfo.model})',
         };
       } else if (Platform.isLinux) {
         final linuxInfo = await _deviceInfoPlugin.linuxInfo;
@@ -830,7 +792,8 @@ class MerchantSignInController extends GetxController {
             'lon': position.longitude.toString(),
             'city': place.locality ?? 'Unknown',
             'country': place.country ?? 'Unknown',
-            'timezone': await _getTimezone(position.latitude, position.longitude),
+            'timezone':
+                await _getTimezone(position.latitude, position.longitude),
           };
         } else {
           locationInfo = {
@@ -1025,6 +988,8 @@ class MerchantSignInController extends GetxController {
         /// this is for 2fa check
         if (twoFaStatus.value == 1 && twoFaVerified.value == 0) {
           debugPrint("2FA required - redirecting to OTP screen");
+
+          // print("it is supposed to go here ");
           Get.toNamed(Routes.otp2FaScreen);
         } else {
           LocalStorages.isLoginSuccess(isLoggedIn: true);
@@ -1052,7 +1017,8 @@ class MerchantSignInController extends GetxController {
   late CommonSuccessModel _verifyEmailModel;
   CommonSuccessModel get verifyEmailModel => _verifyEmailModel;
 
-  Future<CommonSuccessModel> verifyEmailProcess({required String otpCode}) async {
+  Future<CommonSuccessModel> verifyEmailProcess(
+      {required String otpCode}) async {
     _isLoading2.value = true;
     update();
 
@@ -1116,7 +1082,8 @@ class MerchantSignInController extends GetxController {
   late CommonSuccessModel _verifyForgotEmailModel;
   CommonSuccessModel get verifyForgotEmailModel => _verifyForgotEmailModel;
 
-  Future<CommonSuccessModel> verifyForgotEmailProcess({required String otpCode}) async {
+  Future<CommonSuccessModel> verifyForgotEmailProcess(
+      {required String otpCode}) async {
     _isLoading2.value = true;
     update();
 

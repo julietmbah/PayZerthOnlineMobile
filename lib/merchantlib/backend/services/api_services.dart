@@ -1,9 +1,12 @@
+import 'dart:developer' as logg;
+
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/merchantlib/backend/model/api_key/api_key_model.dart';
 import 'package:qrpay/merchantlib/backend/model/auth/login/reset_password.dart';
 import 'package:qrpay/merchantlib/backend/model/auth/registation/basic_data_model.dart';
 import 'package:qrpay/merchantlib/backend/model/categories/receive_money/receive_money_model.dart';
+import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 
 import '../model/app_settings/app_settings_model.dart';
@@ -28,13 +31,13 @@ import '../model/wallets/wallets_model.dart';
 import '../utils/api_method.dart';
 import '../utils/custom_snackbar.dart';
 import '../utils/logger.dart';
-import 'api_endpoint.dart';
+// import 'api_endpoint.dart';
 
 final log = logger(ApiServices);
 
 class ApiServices {
   static var client = http.Client();
- static Future<T?> apiService<T>(
+  static Future<T?> apiService<T>(
     T Function(Map<String, dynamic>) fromJson,
     String apiEndpoint, {
     Map<String, dynamic>? body,
@@ -72,6 +75,7 @@ class ApiServices {
       return null;
     }
   }
+
 // App Settings Api
   static Future<AppSettingsModel?> appSettingsApi() async {
     Map<String, dynamic>? mapResponse;
@@ -365,26 +369,52 @@ class ApiServices {
 
 //!  dashboard Api method
 
-  static Future<DashboardModel?> dashboardApi() async {
-    Map<String, dynamic>? mapResponse;
+  // static Future<DashboardModel?> dashboardApi() async {
+  //   logg.log(
+  //       "this is the endpoint i am tryimng to call from maerchant dashboardapi ${ApiEndpoint.dashboardURL}");
+  //   Map<String, dynamic>? mapResponse;
+  //   try {
+  //     mapResponse = await ApiMethod(isBasic: false).get(
+  //       ApiEndpoint.dashboardURL,
+  //       code: 200,
+  //     );
+  //     if (mapResponse != null) {
+  //       DashboardModel dashboardModel = DashboardModel.fromJson(mapResponse);
+  //       // print("this is is the model ofthe dash board email ${dashboardModel.data.merchant.email}");
+  //       return dashboardModel;
+  //     }
+  //   } catch (e) {
+  //     log.e('🐞🐞🐞 err from Dashboard Api service ==> $e 🐞🐞🐞');
+  //     CustomSnackBar.error(Strings.somethingWentWrong);
+  //     return null;
+  //   }
+  //   return null;
+  // }
+
+
+static Future<DashboardModel?> dashboardApi() async {
+    logg.log(
+        "this is the endpoint i am trying to call from merchant dashboardapi ${ApiEndpoint.dashboardURL}");
+
     try {
-      mapResponse = await ApiMethod(isBasic: false).get(
+      final response = await ApiMethod(isBasic: false).get(
         ApiEndpoint.dashboardURL,
         code: 200,
       );
-      if (mapResponse != null) {
-        DashboardModel dashboardModel = DashboardModel.fromJson(mapResponse);
 
-        return dashboardModel;
+      if (response == null || response.isEmpty) {
+        log.e('Empty or null response from dashboard API');
+        CustomSnackBar.error(Strings.somethingWentWrong);
+        return null;
       }
+
+      return DashboardModel.fromJson(response);
     } catch (e) {
       log.e('🐞🐞🐞 err from Dashboard Api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error(Strings.somethingWentWrong);
       return null;
     }
-    return null;
   }
-
   /// get notification process
   static Future<NotificationModel?> getNotificationAPi() async {
     Map<String, dynamic>? mapResponse;
@@ -412,6 +442,7 @@ class ApiServices {
   static Future<ProfileModel?> profileAPi() async {
     Map<String, dynamic>? mapResponse;
     try {
+      logg.log("this is the url ${ApiEndpoint.dashboardURL}");
       mapResponse = await ApiMethod(isBasic: false).get(
         ApiEndpoint.dashboardURL,
         code: 200,

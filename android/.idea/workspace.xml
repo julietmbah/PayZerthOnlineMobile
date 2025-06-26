@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AndroidLayouts">
+    <shared>
+      <config />
+    </shared>
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3c7dc0ec-6ba9-4220-8286-1b858bf14243" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/../.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/../.flutter-plugins-dependencies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/arm64-v8a/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/arm64-v8a/configure_fingerprint.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/problems/problems-report.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/problems/problems-report.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/../pubspec.yaml" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/dev/devicelab/test/adb_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/dev/devicelab/test/adb_test.dart" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/dev/tools/localization/language_subtag_registry.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/dev/tools/localization/language_subtag_registry.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/lib/src/material/carousel.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/lib/src/material/carousel.dart" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/lib/src/widgets/shortcuts.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/lib/src/widgets/shortcuts.dart" afterDir="false" />
+      <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/material/carousel_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/material/carousel_test.dart" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/material/ink_sparkle_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/material/ink_sparkle_test.dart" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/widgets/reparent_state_harder_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/test/widgets/reparent_state_harder_test.dart" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/android/gradle_errors.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter_tools/lib/src/android/gradle_errors.dart" afterDir="false" />
@@ -40,8 +46,8 @@
     </projectState>
   </component>
   <component name="GenerateSignedApkSettings">
-    <option name="KEY_STORE_PATH" value="$PROJECT_DIR$/../Signinkey/zerthonline.jks" />
-    <option name="KEY_ALIAS" value="zerthonline" />
+    <option name="KEY_STORE_PATH" value="$PROJECT_DIR$/../Signinkey/keke/kekecustomer.jks" />
+    <option name="KEY_ALIAS" value="kekecustomer" />
     <option name="REMEMBER_PASSWORDS" value="true" />
     <option name="BUILD_TARGET_KEY" value="apk" />
   </component>
@@ -59,7 +65,9 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ApkExportedModule": "android.app",
-    "ExportApk.ApkPathForandroid.app": "/Volumes/Seagate BUP 2TB/MacBookPro-Bamidele/WORKS/ZERTH.Online/PAY/MobileApp/PayZerthOnlineMobile/android/app",
+    "BundleExportedModule": "android.app",
+    "ExportApk.ApkPathForandroid.app": "/Users/mac/Documents/works/ZERTH-PAY/Mobile/PayZerthOnlineMobile/android/app",
+    "ExportBundle.BundlePathForandroid.app": "/Users/mac/Documents/works/ZERTH-PAY/Mobile/PayZerthOnlineMobile/android/app",
     "Gradle.Upgrade Gradle wrapper.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -69,7 +77,7 @@
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "alex",
+    "git-widget-placeholder": "joseph",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Volumes/Seagate BUP 2TB/MacBookPro-Bamidele/WORKS/ZERTH.Online/PAY/MobileApp/PayZerthOnlineMobile/android",
     "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
@@ -165,5 +173,21 @@
       <updated>1727343899365</updated>
     </task>
     <servers />
+  </component>
+  <component name="play_dynamic_filters_status">
+    <option name="appIdToCheckInfo">
+      <map>
+        <entry key="com.KPIE.KEKE">
+          <value>
+            <CheckInfo lastCheckTimestamp="1750336099431" />
+          </value>
+        </entry>
+        <entry key="com.KPIE.KEKE.test">
+          <value>
+            <CheckInfo lastCheckTimestamp="1750336099431" />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
