@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class RecipientBankScreen extends StatefulWidget {
+  const RecipientBankScreen({super.key});
+
   @override
   _RecipientBankScreenState createState() => _RecipientBankScreenState();
 }
@@ -43,7 +45,7 @@ class _RecipientBankScreenState extends State<RecipientBankScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -64,15 +66,15 @@ class _RecipientBankScreenState extends State<RecipientBankScreen> {
                 color: Colors.green[800],
               ),
             ),
-            SizedBox(height: 8),
-            Text(
+            const SizedBox(height: 8),
+            const Text(
               "Enter the receiver’s bank to be sure that you are sending money to the right one.",
               style: TextStyle(fontSize: 16, color: Colors.black54),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             TextField(
               controller: _searchController,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Name of the bank',
                 border: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.green),
@@ -80,15 +82,15 @@ class _RecipientBankScreenState extends State<RecipientBankScreen> {
                 prefixIcon: Icon(Icons.search),
               ),
             ),
-            SizedBox(height: 16),
-            Text(
+            const SizedBox(height: 16),
+            const Text(
               "Banks",
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Expanded(
               child: _filteredBanks.isNotEmpty
                   ? ListView.builder(
@@ -102,14 +104,14 @@ class _RecipientBankScreenState extends State<RecipientBankScreen> {
                             height: 40,
                           ),
                           title: Text(bank['name']!),
-                          trailing: Icon(Icons.arrow_forward_ios, size: 16),
+                          trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                           onTap: () {
                             // Handle tap
                           },
                         );
                       },
                     )
-                  : Center(
+                  : const Center(
                       child: Text(
                         'No banks found.',
                         style: TextStyle(fontSize: 16, color: Colors.black54),

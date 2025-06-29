@@ -24,6 +24,8 @@ import '../merchantlib/utils/strings.dart';
 
 class HolypayDashboard extends StatelessWidget {
   final controller = Get.put(DashBoardController());
+
+  // const HolypayDashboard({super.key});
   @override
   Widget build(BuildContext context) {
         return StreamBuilder<DashboardModel>(
@@ -39,12 +41,12 @@ class HolypayDashboard extends StatelessWidget {
                           mobileScaffold: Scaffold(
                             body: Container(
                               color: Colors.white54,
-                              padding: EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                   horizontal: 16, vertical: 24),
                               child: ListView(
                                   children: [
                                     _appBarWidget(context),
-                                    SizedBox(height: 24,),
+                                    const SizedBox(height: 24,),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment
                                           .spaceBetween,
@@ -56,13 +58,13 @@ class HolypayDashboard extends StatelessWidget {
 /*<<<<<<< HEAD*/
 
                                             Text('Hello ${controller.dashBoardModel.data.user.fullname},',
-                                              style: TextStyle(
+                                              style: const TextStyle(
                                                   fontFamily: 'DM Sans',
                                                   fontSize: 18,
                                                   fontWeight: FontWeight.w700,
                                                   color: Color(0xff030319)
                                               ),),
-                                            Text('Your available balance',
+                                            const Text('Your available balance',
                                               style: TextStyle(
                                                   fontFamily: 'DM Sans',
                                                   fontSize: 14,
@@ -78,13 +80,13 @@ class HolypayDashboard extends StatelessWidget {
                                                 onTap: () {
                                                   controller.setObscure();
                                                 },
-                                                child: Icon(Icons
+                                                child: const Icon(Icons
                                                     .remove_red_eye_outlined)),
                                             Text(controller.obscure
                                                 ? "*****"
                                                 : ' ₦'
                                                 ' ${controller.walletController.walletsInfoModel.data?.userWallets.first.balance.toDouble()}',
-                                              style: TextStyle(
+                                              style: const TextStyle(
                                                   fontFamily: 'DM Sans',
                                                   fontSize: 15,
                                                   fontWeight: FontWeight.w700,
@@ -94,13 +96,13 @@ class HolypayDashboard extends StatelessWidget {
                                         ),
                                       ],
                                     ),
-                                    SizedBox(height: 24,),
+                                    const SizedBox(height: 24,),
                                     Container(
                                       height: 84.h,
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(
                                               16),
-                                          color: Color(0xff4cd080)
+                                          color: const Color(0xff4cd080)
                                       ),
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment
@@ -223,12 +225,12 @@ class HolypayDashboard extends StatelessWidget {
                                     ),
                                     _categoryGridWidget(context, controller),
                                     const BannerAdWidget(),
-                                    SizedBox(height: 6,),
+                                    const SizedBox(height: 6,),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment
                                           .spaceBetween,
                                       children: [
-                                        Text('Recent Transactions',
+                                        const Text('Recent Transactions',
                                           style: TextStyle(
                                               fontFamily: 'DM Sans',
                                               fontSize: 18,
@@ -240,7 +242,7 @@ class HolypayDashboard extends StatelessWidget {
                                             Get.toNamed(
                                                 Routes.transactionLogScreen);
                                           },
-                                          child: Text('See More',
+                                          child: const Text('See More',
                                             style: TextStyle(
                                                 fontFamily: 'DM Sans',
                                                 fontSize: 14,
@@ -275,7 +277,7 @@ class HolypayDashboard extends StatelessWidget {
         children: [
           Image.asset(image, width: 32, height: 32,),
           Text(title,
-            style: TextStyle(
+            style: const TextStyle(
                 fontFamily: 'DM Sans',
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
@@ -297,16 +299,16 @@ class HolypayDashboard extends StatelessWidget {
               child: Container(
                 height: 40,
                 width: 107,
-                padding: EdgeInsets.all(10),
+                padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  border: Border.all(color: Color(0xff030319).withOpacity(0.1)),
+                  border: Border.all(color: const Color(0xff030319).withOpacity(0.1)),
                   borderRadius: BorderRadius.circular(10),
                   color: Colors.white,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('My Wallets',
+                    const Text('My Wallets',
                       style: TextStyle(
                           fontFamily: 'DM Sans',
                           fontSize: 13,
@@ -327,8 +329,8 @@ class HolypayDashboard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 24,),
-          Text('Bill Payment',
+          const SizedBox(height: 24,),
+          const Text('Bill Payment',
             style: TextStyle(
                 fontFamily: 'DM Sans',
                 fontSize: 18,
@@ -336,7 +338,7 @@ class HolypayDashboard extends StatelessWidget {
                 color: Color(0xff030319)
             ),
             textAlign: TextAlign.start,),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           SizedBox(
             height: 190,
             child: GridView.count(
@@ -498,15 +500,15 @@ class HolypayDashboard extends StatelessWidget {
           Container(
             height: 54,
             width: 54,
-            padding: EdgeInsets.all(15),
+            padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                color: Color(0xfff6fafd)
+                color: const Color(0xfff6fafd)
             ),
             child: Image.asset(image, width: 24, height: 24,),
           ),
           Text(category,
-            style: TextStyle(
+            style: const TextStyle(
                 fontFamily: 'DM Sans',
                 fontSize: 14,
                 fontWeight: FontWeight.w400,

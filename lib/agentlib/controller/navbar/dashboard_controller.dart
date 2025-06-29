@@ -15,6 +15,9 @@ import 'package:qrpay/agentlib/language/english.dart';
 import 'package:qrpay/agentlib/model/categories_model.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
+// import 'package:qrpay/agentlib/utils/basic_screen_imports.dart' as agent;
+
+
 class DashBoardController extends GetxController {
   List<CategoriesModel> categoriesData = [];
   final CarouselController carouselController = CarouselController();
