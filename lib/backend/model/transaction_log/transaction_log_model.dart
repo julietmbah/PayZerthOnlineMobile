@@ -13,9 +13,9 @@ class TransactionLogModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    if (this.message != null) {
-      data['message'] = this.message!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (message != null) {
+      data['message'] = message!.toJson();
     }
     if (this.data != null) {
       data['data'] = this.data!.toJson();
@@ -34,8 +34,8 @@ class Message {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['success'] = this.success;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
     return data;
   }
 }
@@ -56,12 +56,12 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    if (this.transactionTypes != null) {
-      data['transaction_types'] = this.transactionTypes!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (transactionTypes != null) {
+      data['transaction_types'] = transactionTypes!.toJson();
     }
-    if (this.transactions != null) {
-      data['transactions'] = this.transactions!.toJson();
+    if (transactions != null) {
+      data['transactions'] = transactions!.toJson();
     }
     return data;
   }
@@ -141,29 +141,29 @@ class TransactionTypes {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['add_money'] = this.addMoney;
-    data['money_out'] = this.moneyOut;
-    data['transfer_money'] = this.transferMoney;
-    data['exchange_money'] = this.exchangeMoney;
-    data['money_in'] = this.moneyIn;
-    data['agent_money_out'] = this.agentMoneyOut;
-    data['request_money'] = this.requestMoney;
-    data['pay_link'] = this.payLink;
-    data['pay_user_pay_link'] = this.payUserPayLink;
-    data['bill_pay'] = this.billPay;
-    data['mobile_top_up'] = this.mobileTopUp;
-    data['virtual_card'] = this.virtualCard;
-    data['remittance'] = this.remittance;
-    data['merchant-payment'] = this.merchantPayment;
-    data['make_payment'] = this.makePayment;
-    data['gift_cards'] = this.giftCards;
-    data['add_sub_balance'] = this.addSubBalance;
-    data['create_virtual_account'] = this.createVirtualAccount;
-    data['bank_transfer'] = this.bankTransfer;
-    data['tv_bundle'] = this.tvBundle;
-    data['mobile_data'] = this.mobileData;
-    data['checkout'] = this.checkout;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['add_money'] = addMoney;
+    data['money_out'] = moneyOut;
+    data['transfer_money'] = transferMoney;
+    data['exchange_money'] = exchangeMoney;
+    data['money_in'] = moneyIn;
+    data['agent_money_out'] = agentMoneyOut;
+    data['request_money'] = requestMoney;
+    data['pay_link'] = payLink;
+    data['pay_user_pay_link'] = payUserPayLink;
+    data['bill_pay'] = billPay;
+    data['mobile_top_up'] = mobileTopUp;
+    data['virtual_card'] = virtualCard;
+    data['remittance'] = remittance;
+    data['merchant-payment'] = merchantPayment;
+    data['make_payment'] = makePayment;
+    data['gift_cards'] = giftCards;
+    data['add_sub_balance'] = addSubBalance;
+    data['create_virtual_account'] = createVirtualAccount;
+    data['bank_transfer'] = bankTransfer;
+    data['tv_bundle'] = tvBundle;
+    data['mobile_data'] = mobileData;
+    data['checkout'] = checkout;
     return data;
   }
 }
@@ -352,80 +352,80 @@ class Transactions {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    if (this.mobileData != null) {
-      data['mobile_data'] = this.mobileData!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (mobileData != null) {
+      data['mobile_data'] = mobileData!.map((v) => v.toJson()).toList();
     }
-    if (this.billPay != null) {
-      data['bill_pay'] = this.billPay!.map((v) => v.toJson()).toList();
+    if (billPay != null) {
+      data['bill_pay'] = billPay!.map((v) => v.toJson()).toList();
     }
-    if (this.mobileTopUp != null) {
-      data['mobile_top_up'] = this.mobileTopUp!.map((v) => v.toJson()).toList();
+    if (mobileTopUp != null) {
+      data['mobile_top_up'] = mobileTopUp!.map((v) => v.toJson()).toList();
     }
-    if (this.addMoney != null) {
-      data['add_money'] = this.addMoney!.map((v) => v.toJson()).toList();
+    if (addMoney != null) {
+      data['add_money'] = addMoney!.map((v) => v.toJson()).toList();
     }
-    if (this.moneyOut != null) {
-      data['money_out'] = this.moneyOut!.map((v) => v.toJson()).toList();
+    if (moneyOut != null) {
+      data['money_out'] = moneyOut!.map((v) => v.toJson()).toList();
     }
-    if (this.sendMoney != null) {
-      data['send_money'] = this.sendMoney!.map((v) => v.toJson()).toList();
+    if (sendMoney != null) {
+      data['send_money'] = sendMoney!.map((v) => v.toJson()).toList();
     }
-    if (this.exchangeMoney != null) {
+    if (exchangeMoney != null) {
       data['exchange_money'] =
-          this.exchangeMoney!.map((v) => v.toJson()).toList();
+          exchangeMoney!.map((v) => v.toJson()).toList();
     }
-    if (this.moneyIn != null) {
-      data['money_in'] = this.moneyIn!.map((v) => v.toJson()).toList();
+    if (moneyIn != null) {
+      data['money_in'] = moneyIn!.map((v) => v.toJson()).toList();
     }
-    if (this.agentMoneyOut != null) {
+    if (agentMoneyOut != null) {
       data['agent_money_out'] =
-          this.agentMoneyOut!.map((v) => v.toJson()).toList();
+          agentMoneyOut!.map((v) => v.toJson()).toList();
     }
-    if (this.requestMoney != null) {
+    if (requestMoney != null) {
       data['request_money'] =
-          this.requestMoney!.map((v) => v.toJson()).toList();
+          requestMoney!.map((v) => v.toJson()).toList();
     }
-    if (this.virtualCard != null) {
-      data['virtual_card'] = this.virtualCard!.map((v) => v.toJson()).toList();
+    if (virtualCard != null) {
+      data['virtual_card'] = virtualCard!.map((v) => v.toJson()).toList();
     }
-    if (this.payLink != null) {
-      data['pay_link'] = this.payLink!.map((v) => v.toJson()).toList();
+    if (payLink != null) {
+      data['pay_link'] = payLink!.map((v) => v.toJson()).toList();
     }
-    if (this.payUserPayLink != null) {
+    if (payUserPayLink != null) {
       data['pay_user_pay_link'] =
-          this.payUserPayLink!.map((v) => v.toJson()).toList();
+          payUserPayLink!.map((v) => v.toJson()).toList();
     }
-    if (this.remittance != null) {
-      data['remittance'] = this.remittance!.map((v) => v.toJson()).toList();
+    if (remittance != null) {
+      data['remittance'] = remittance!.map((v) => v.toJson()).toList();
     }
-    if (this.merchantPayment != null) {
+    if (merchantPayment != null) {
       data['merchant_payment'] =
-          this.merchantPayment!.map((v) => v.toJson()).toList();
+          merchantPayment!.map((v) => v.toJson()).toList();
     }
-    if (this.makePayment != null) {
-      data['make_payment'] = this.makePayment!.map((v) => v.toJson()).toList();
+    if (makePayment != null) {
+      data['make_payment'] = makePayment!.map((v) => v.toJson()).toList();
     }
-    if (this.giftCards != null) {
-      data['gift_cards'] = this.giftCards!.map((v) => v.toJson()).toList();
+    if (giftCards != null) {
+      data['gift_cards'] = giftCards!.map((v) => v.toJson()).toList();
     }
-    if (this.addSubBalance != null) {
+    if (addSubBalance != null) {
       data['add_sub_balance'] =
-          this.addSubBalance!.map((v) => v.toJson()).toList();
+          addSubBalance!.map((v) => v.toJson()).toList();
     }
-    if (this.createVirtualAccount != null) {
+    if (createVirtualAccount != null) {
       data['create_virtual_account'] =
-          this.createVirtualAccount!.map((v) => v.toJson()).toList();
+          createVirtualAccount!.map((v) => v.toJson()).toList();
     }
-    if (this.bankTransfer != null) {
+    if (bankTransfer != null) {
       data['bank_transfer'] =
-          this.bankTransfer!.map((v) => v.toJson()).toList();
+          bankTransfer!.map((v) => v.toJson()).toList();
     }
-    if (this.tvBundle != null) {
-      data['tv_bundle'] = this.tvBundle!.map((v) => v.toJson()).toList();
+    if (tvBundle != null) {
+      data['tv_bundle'] = tvBundle!.map((v) => v.toJson()).toList();
     }
-    if (this.checkout != null) {
-      data['checkout'] = this.checkout!.map((v) => v.toJson()).toList();
+    if (checkout != null) {
+      data['checkout'] = checkout!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -486,23 +486,23 @@ class MoneyIn {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['transaction_heading'] = this.transactionHeading;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['exchange_rate'] = this.exchangeRate;
-    data['total_charge'] = this.totalCharge;
-    data['recipient_received'] = this.recipientReceived;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['transaction_heading'] = transactionHeading;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['exchange_rate'] = exchangeRate;
+    data['total_charge'] = totalCharge;
+    data['recipient_received'] = recipientReceived;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }
@@ -563,23 +563,23 @@ class RequestMoney {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['transaction_heading'] = this.transactionHeading;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['exchange_rate'] = this.exchangeRate;
-    data['total_charge'] = this.totalCharge;
-    data['recipient_received'] = this.recipientReceived;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['transaction_heading'] = transactionHeading;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['exchange_rate'] = exchangeRate;
+    data['total_charge'] = totalCharge;
+    data['recipient_received'] = recipientReceived;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }
@@ -640,23 +640,23 @@ class GiftCards {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['transaction_heading'] = this.transactionHeading;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['exchange_rate'] = this.exchangeRate;
-    data['total_charge'] = this.totalCharge;
-    data['recipient_received'] = this.recipientReceived;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['transaction_heading'] = transactionHeading;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['exchange_rate'] = exchangeRate;
+    data['total_charge'] = totalCharge;
+    data['recipient_received'] = recipientReceived;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }
@@ -714,22 +714,22 @@ class MobileData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['data_network'] = this.dataNetwork;
-    data['receiver_phone'] = this.receiverPhone;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['total_charge'] = this.totalCharge;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['data_network'] = dataNetwork;
+    data['receiver_phone'] = receiverPhone;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }
@@ -787,22 +787,22 @@ class TVBundle {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['data_network'] = this.dataNetwork;
-    data['receiver_phone'] = this.receiverPhone;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['total_charge'] = this.totalCharge;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['data_network'] = dataNetwork;
+    data['receiver_phone'] = receiverPhone;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }
@@ -822,10 +822,10 @@ class StatusInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['success'] = this.success;
-    data['pending'] = this.pending;
-    data['rejected'] = this.rejected;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['pending'] = pending;
+    data['rejected'] = rejected;
     return data;
   }
 }
@@ -897,28 +897,28 @@ class BillPay {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['exchange_rate'] = this.exchangeRate;
-    data['bill_provider'] = this.billProvider;
-    data['meter_number'] = this.meterNumber;
-    data['buyer_name'] = this.buyerName;
-    data['buyer_address'] = this.buyerAddress;
-    data['electricity_token'] = this.electricityToken;
-    data['bill_amount'] = this.billAmount;
-    data['total_charge'] = this.totalCharge;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['exchange_rate'] = exchangeRate;
+    data['bill_provider'] = billProvider;
+    data['meter_number'] = meterNumber;
+    data['buyer_name'] = buyerName;
+    data['buyer_address'] = buyerAddress;
+    data['electricity_token'] = electricityToken;
+    data['bill_amount'] = billAmount;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
-    data['status_value'] = this.statusValue;
-    data['rejection_reason'] = this.rejectionReason;
+    data['status_value'] = statusValue;
+    data['rejection_reason'] = rejectionReason;
     return data;
   }
 }
@@ -981,25 +981,25 @@ class MobileTopUp {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['request_amount'] = this.requestAmount;
-    data['exchange_rate'] = this.exchangeRate;
-    data['payable'] = this.payable;
-    data['will_get'] = this.willGet;
-    data['topup_type'] = this.topupType;
-    data['mobile_number'] = this.mobileNumber;
-    data['total_charge'] = this.totalCharge;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['request_amount'] = requestAmount;
+    data['exchange_rate'] = exchangeRate;
+    data['payable'] = payable;
+    data['will_get'] = willGet;
+    data['topup_type'] = topupType;
+    data['mobile_number'] = mobileNumber;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
-    data['rejection_reason'] = this.rejectionReason;
+    data['rejection_reason'] = rejectionReason;
     return data;
   }
 }
@@ -1067,28 +1067,28 @@ class AddMoney {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['trx'] = this.trx;
-    data['gateway_name'] = this.gatewayName;
-    data['transaction_type'] = this.transactionType;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['exchange_rate'] = this.exchangeRate;
-    data['total_charge'] = this.totalCharge;
-    data['current_balance'] = this.currentBalance;
-    data['confirm'] = this.confirm;
-    if (this.dynamicInputs != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['trx'] = trx;
+    data['gateway_name'] = gatewayName;
+    data['transaction_type'] = transactionType;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['exchange_rate'] = exchangeRate;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['confirm'] = confirm;
+    if (dynamicInputs != null) {
       data['dynamic_inputs'] =
-          this.dynamicInputs!.map((v) => v.toJson()).toList();
+          dynamicInputs!.map((v) => v.toJson()).toList();
     }
-    data['confirm_url'] = this.confirmUrl;
-    data['status'] = this.status;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    data['confirm_url'] = confirmUrl;
+    data['status'] = status;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
-    data['rejection_reason'] = this.rejectionReason;
+    data['rejection_reason'] = rejectionReason;
     return data;
   }
 }
@@ -1148,23 +1148,23 @@ class SendMoney {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['transaction_heading'] = this.transactionHeading;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['exchange_rate'] = this.exchangeRate;
-    data['total_charge'] = this.totalCharge;
-    data['recipient_received'] = this.recipientReceived;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['transaction_heading'] = transactionHeading;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['exchange_rate'] = exchangeRate;
+    data['total_charge'] = totalCharge;
+    data['recipient_received'] = recipientReceived;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }
@@ -1225,23 +1225,23 @@ class CreateVirtualAccount {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['transaction_remark'] = this.transactionRemark;
-    data['verification_type'] = this.verificationType;
-    data['verified'] = this.verified;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['total_charge'] = this.totalCharge;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['transaction_remark'] = transactionRemark;
+    data['verification_type'] = verificationType;
+    data['verified'] = verified;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }
@@ -1302,23 +1302,23 @@ class BankTransfer {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['transaction_remark'] = this.transactionRemark;
-    data['receiver'] = this.receiver;
-    data['receiving_account'] = this.receivingAccount;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['total_charge'] = this.totalCharge;
-    data['current_balance'] = this.currentBalance;
-    data['status'] = this.status;
-    data['status_value'] = this.statusValue;
-    data['date_time'] = this.dateTime;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['transaction_remark'] = transactionRemark;
+    data['receiver'] = receiver;
+    data['receiving_account'] = receivingAccount;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['status'] = status;
+    data['status_value'] = statusValue;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }
@@ -1376,22 +1376,22 @@ class Checkout {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['id'] = this.id;
-    data['type'] = this.type;
-    data['trx'] = this.trx;
-    data['transaction_type'] = this.transactionType;
-    data['transaction_remark'] = this.transactionRemark;
-    data['receiving_account'] = this.receivingAccount;
-    data['sending_account'] = this.sendingAccount;
-    data['request_amount'] = this.requestAmount;
-    data['payable'] = this.payable;
-    data['remark'] = this.remark;
-    data['status'] = this.status;
-    data['date_time'] = this.dateTime;
-    data['status_value'] = this.statusValue;
-    if (this.statusInfo != null) {
-      data['status_info'] = this.statusInfo!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['type'] = type;
+    data['trx'] = trx;
+    data['transaction_type'] = transactionType;
+    data['transaction_remark'] = transactionRemark;
+    data['receiving_account'] = receivingAccount;
+    data['sending_account'] = sendingAccount;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['remark'] = remark;
+    data['status'] = status;
+    data['date_time'] = dateTime;
+    data['status_value'] = statusValue;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
     }
     return data;
   }

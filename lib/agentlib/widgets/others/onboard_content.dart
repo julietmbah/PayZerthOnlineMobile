@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OnboardContent extends StatelessWidget {
-  const OnboardContent({Key? key, required this.image}) : super(key: key);
+  const OnboardContent({super.key, required this.image});
 
   final String image;
 

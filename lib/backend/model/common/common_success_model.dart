@@ -217,7 +217,7 @@ class CommonSuccessModel {
     // Null check for json
     if (json.isEmpty) {
       print('❌ CommonSuccessModel - JSON is empty');
-      throw FormatException('JSON is empty');
+      throw const FormatException('JSON is empty');
     }
 
     // Check if message key exists
@@ -231,7 +231,7 @@ class CommonSuccessModel {
     // Check if message value is null
     if (json["message"] == null) {
       print('❌ CommonSuccessModel - Message value is null');
-      throw FormatException('Message value is null');
+      throw const FormatException('Message value is null');
     }
 
     print(
@@ -266,7 +266,7 @@ class Message {
     // Null check for json
     if (json.isEmpty) {
       print('❌ Message - JSON is empty');
-      throw FormatException('Message JSON is empty');
+      throw const FormatException('Message JSON is empty');
     }
 
     // Check if success key exists
@@ -280,7 +280,7 @@ class Message {
     // Check if success value is null
     if (json["success"] == null) {
       print('❌ Message - Success value is null');
-      throw FormatException('Success value is null');
+      throw const FormatException('Success value is null');
     }
 
     print('✅ Message - Success key found, value: ${json["success"]}');

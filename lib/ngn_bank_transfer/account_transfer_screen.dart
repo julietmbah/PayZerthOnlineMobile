@@ -3,7 +3,7 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/ngn_bank_transfer/send_screen.dart';
 
 class AccountTransferScreen extends StatefulWidget {
-  AccountTransferScreen({Key? key}) : super(key: key);
+  const AccountTransferScreen({super.key});
 
   @override
   State<AccountTransferScreen> createState() => _AccountTransferScreenState();
@@ -16,7 +16,7 @@ class _AccountTransferScreenState extends State<AccountTransferScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWidget(
+      appBar: const AppBarWidget(
         text: "",
       ),
       body: Padding(
@@ -101,7 +101,7 @@ class _AccountTransferScreenState extends State<AccountTransferScreen> {
       onTap: () {
         // Handle bank selection
         Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return SendMoneyScreen(); // Replace with actual screen
+          return const SendMoneyScreen(); // Replace with actual screen
         }));
       },
     );

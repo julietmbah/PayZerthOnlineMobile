@@ -450,24 +450,24 @@ class WalletCurrency {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['admin_id'] = this.adminId;
-    data['country'] = this.country;
+    data['admin_id'] = adminId;
+    data['country'] = country;
     data['name'] = name;
-    data['code'] = this.code;
-    data['symbol'] = this.symbol;
-    data['type'] = this.type;
-    data['flag'] = this.flag;
+    data['code'] = code;
+    data['symbol'] = symbol;
+    data['type'] = type;
+    data['flag'] = flag;
     data['rate'] = rate;
-    data['sender'] = this.sender;
-    data['receiver'] = this.receiver;
-    data['default'] = this.defaults;
-    data['status'] = this.status;
+    data['sender'] = sender;
+    data['receiver'] = receiver;
+    data['default'] = defaults;
+    data['status'] = status;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
-    data['both'] = this.both;
-    data['senderCurrency'] = this.senderCurrency;
-    data['receiverCurrency'] = this.receiverCurrency;
-    data['currencyImage'] = this.currencyImage;
+    data['both'] = both;
+    data['senderCurrency'] = senderCurrency;
+    data['receiverCurrency'] = receiverCurrency;
+    data['currencyImage'] = currencyImage;
     return data;
   }
 }

@@ -10,39 +10,39 @@ import '../../../../backend/model/wallets/wallets_model.dart';
 import '../../../../backend/services/api_services.dart';
 import '../../../../backend/utils/logger.dart';
 import '../../../../routes/routes.dart';
-import '../../../../utils/basic_screen_imports.dart';
+import '../../../../utils/basic_screen_imports.dart' as customer;
 import '../../../navbar/dashboard_controller.dart';
 import '../../../wallets/wallets_controller.dart';
 
 final log = logger(VirtualCardController);
 
-class VirtualCardController extends GetxController {
-  RxString baseCurrency = "".obs;
-  RxString flutterWaveCardId = "".obs;
+class VirtualCardController extends customer.GetxController {
+  customer.RxString baseCurrency = "".obs;
+  customer.RxString flutterWaveCardId = "".obs;
   List<String> baseCurrencyList = [];
-  final dashboardController = Get.find<DashBoardController>();
-  final walletsController = Get.find<WalletsController>();
-  final fundAmountController = TextEditingController();
-  RxDouble fee = 0.0.obs;
-  RxDouble limitMin = 0.0.obs;
-  RxDouble limitMax = 0.0.obs;
-  RxDouble percentCharge = 0.0.obs;
-  RxDouble fixedCharge = 0.0.obs;
-  RxDouble rate = 0.0.obs;
-  RxDouble totalFee = 0.0.obs;
+  final dashboardController = customer.Get.find<DashBoardController>();
+  final walletsController = customer.Get.find<WalletsController>();
+  final fundAmountController = customer.TextEditingController();
+  customer.RxDouble fee = 0.0.obs;
+  customer.RxDouble limitMin = 0.0.obs;
+  customer.RxDouble limitMax = 0.0.obs;
+  customer.RxDouble percentCharge = 0.0.obs;
+  customer.RxDouble fixedCharge = 0.0.obs;
+  customer.RxDouble rate = 0.0.obs;
+  customer.RxDouble totalFee = 0.0.obs;
 
-  RxDouble totalCharge = 0.00.obs;
-  RxDouble totalPay = 0.00.obs;
+  customer.RxDouble totalCharge = 0.00.obs;
+  customer.RxDouble totalPay = 0.00.obs;
 
   List<SupportedCurrency> supportedCurrencyList = [];
-  Rxn<SupportedCurrency> selectedSupportedCurrency = Rxn<SupportedCurrency>();
-  Rxn<MainUserWallet> selectMainWallet = Rxn<MainUserWallet>();
+  customer.Rxn<SupportedCurrency> selectedSupportedCurrency = customer.Rxn<SupportedCurrency>();
+  customer.Rxn<MainUserWallet> selectMainWallet = customer.Rxn<MainUserWallet>();
   List<MainUserWallet> walletsList = [];
 
   //-- for slider
   final CarouselSliderController carouselController =
       CarouselSliderController();
-  RxInt current = 0.obs;
+  customer.RxInt current = 0.obs;
 
   @override
   void onInit() {
@@ -252,7 +252,7 @@ class VirtualCardController extends GetxController {
   Future<CardTransactionModel> getCardTransactionData(String id) async {
     _isLoading.value = true;
     update();
-    Get.toNamed(Routes.transactionHistoryScreen);
+    customer.Get.toNamed(Routes.transactionHistoryScreen);
     await ApiServices.cardTransactionApi(id: id).then((value) {
       _cardTransactionModel = value!;
       update();

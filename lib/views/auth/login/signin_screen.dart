@@ -90,7 +90,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       side: BorderSide(
                         color: CustomColor.primaryLightColor,
-                        width: 5,
+                        width: 2,
                       ),
                     ),
                     onPressed: () {
@@ -115,7 +115,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       side: BorderSide(
                         color: CustomColor.primaryLightColor,
-                        width: 5,
+                        width: 2,
                       ),
                     ),
                     onPressed: () {

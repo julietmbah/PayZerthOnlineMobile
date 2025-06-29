@@ -32,13 +32,13 @@ class HPBottomNavBarScreen extends StatelessWidget {
           onPressed: () { 
             Get.toNamed(Routes.qRCodeScreen);
           },
-          backgroundColor: Color(0xffFFAE58),
-          shape: CircleBorder(),
+          backgroundColor: const Color(0xffFFAE58),
+          shape: const CircleBorder(),
           child: Container(
             height: 56,
             width: 56,
-            padding: EdgeInsets.all(15),
-            decoration: BoxDecoration(
+            padding: const EdgeInsets.all(15),
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
               color: Color(0xffFFAE58)
             ),
@@ -48,7 +48,7 @@ class HPBottomNavBarScreen extends StatelessWidget {
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         body: hpBottomNavBarController.selectedIndex.value == 1 ?
         SingleChildScrollView(
-          child: Container(
+          child: SizedBox(
             height: 700,
             child: hpBottomNavBarController
                   .page[hpBottomNavBarController.selectedIndex.value],
@@ -63,7 +63,7 @@ class HPBottomNavBarScreen extends StatelessWidget {
   buildHPBottomNavigationMenu(BuildContext context, HPNavbarController hpBottomNavBarController) {
     return BottomAppBar(
       color: Colors.white,
-     child: Container(
+     child: SizedBox(
        height: 107,
        child: Row(
          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -72,28 +72,28 @@ class HPBottomNavBarScreen extends StatelessWidget {
              onTap: (){
                hpBottomNavBarController.selectedIndex.value = 0;},
              child: Image.asset('assets/hpcon/navIcon4.png', width: 24, height: 24,
-               color: hpBottomNavBarController.selectedIndex.value == 0 ? Color(0xff105D38) : Color(0xffBDBDBD),),
+               color: hpBottomNavBarController.selectedIndex.value == 0 ? const Color(0xff105D38) : const Color(0xffBDBDBD),),
            ),
            InkWell(
              onTap: (){
       hpBottomNavBarController.selectedIndex.value = 1;
              },
              child: Image.asset('assets/hpcon/navIcon.png', width: 24, height: 24,
-               color: hpBottomNavBarController.selectedIndex.value == 1 ? Color(0xff105D38) : Color(0xffBDBDBD),),
+               color: hpBottomNavBarController.selectedIndex.value == 1 ? const Color(0xff105D38) : const Color(0xffBDBDBD),),
            ),
            InkWell(
              onTap: (){
                hpBottomNavBarController.selectedIndex.value = 2;
              },
              child: Image.asset('assets/hpcon/navIcon2.png',width: 24, height: 24,
-               color: hpBottomNavBarController.selectedIndex.value == 2? Color(0xff105D38) : Color(0xffBDBDBD),),
+               color: hpBottomNavBarController.selectedIndex.value == 2? const Color(0xff105D38) : const Color(0xffBDBDBD),),
            ),
            InkWell(
              onTap: (){
                hpBottomNavBarController.selectedIndex.value = 3;
              },
              child: Image.asset('assets/hpcon/navIcon5.png', width: 24, height: 24,
-               color: hpBottomNavBarController.selectedIndex.value == 3 ? Color(0xff105D38) : Color(0xffBDBDBD),),
+               color: hpBottomNavBarController.selectedIndex.value == 3 ? const Color(0xff105D38) : const Color(0xffBDBDBD),),
            ),
          ],
        )
