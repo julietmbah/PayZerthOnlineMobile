@@ -11,10 +11,10 @@ import 'package:qrpay/fynix/dashboard_page.dart';
 import 'package:qrpay/fynix/navigation/navigation_page.dart';
 import 'package:qrpay/fynix/onboard/onbording_page.dart';
 import 'package:qrpay/fynix/splash/splash_page.dart';
-import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/holypay/holypay_dashboard.dart';
 import 'package:qrpay/holypay/navbar.dart';
 import 'package:qrpay/merchantlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/paycom/paycom_dashboard.dart';
 import 'package:qrpay/paycom/pcNavBarScreen.dart';
 import 'package:qrpay/paystreet/paystreet_dashboard.dart';
@@ -25,8 +25,15 @@ import 'package:qrpay/views/auth/login/otp_verification_screen.dart';
 import 'package:qrpay/views/auth/registration/email_otp_screen.dart';
 import 'package:qrpay/views/auth/registration/registration_screen.dart';
 import 'package:qrpay/views/categories/add_money/add_money_preview_screen.dart';
+import 'package:qrpay/views/categories/add_money/deposit/selectDepositType.dart';
 import 'package:qrpay/views/categories/add_money/safehave_web_payment.dart';
 import 'package:qrpay/views/categories/bill_pay/bill_pay_screen.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/assetscreen.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/deposit/depositcrypto.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/homescreen.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/recieve/recieve_crypto.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/send/Sendcryptoscreen.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/send/sendcrypto.dart';
 import 'package:qrpay/views/categories/mobile_topup/mobile_topup_screen.dart';
 import 'package:qrpay/views/categories/pdf/pdf_viewer.dart';
 import 'package:qrpay/views/categories/remittance/remitance_preview_screen.dart';
@@ -75,7 +82,6 @@ import '../views/auth/login/email_verification_screen.dart';
 import '../views/auth/login/reset_password_screen.dart';
 import '../views/auth/login/signin_screen.dart';
 import '../views/categories/add_money/add_money_manual_payment_screen.dart';
-import '../views/categories/add_money/add_money_screen.dart';
 import '../views/categories/add_money/coingate_payment_screen.dart';
 import '../views/categories/add_money/flutterwave_web_payment_screen.dart';
 import '../views/categories/add_money/pagadito_web_payment_screen.dart';
@@ -278,7 +284,7 @@ class RoutePageList {
     //deposti,withdraw,mobile,billpay
     GetPage(
       name: Routes.addMoneyScreen,
-      page: () => DepositScreen(),
+      page: () => const DepositTypeSelectionScreen(),
     ),
     GetPage(
       name: Routes.depositPreviewScreen,
@@ -376,11 +382,11 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.referalScreen,
-      page: () => Referalscreen(),
+      page: () => const Referalscreen(),
     ),
     GetPage(
       name: Routes.referalHistory,
-      page: () => ReferallHistory(),
+      page: () => const ReferallHistory(),
     ),
     GetPage(
       name: Routes.myWalletScreen,
@@ -517,6 +523,25 @@ class RoutePageList {
       name: Routes.requestMoneyScreen,
       page: () => RequestMoneyScreen(),
     ),
+
+    GetPage(name: Routes.homeCrypto, page: () => const HomescreenCrypt()),
+    GetPage(name: Routes.deposit, page: () => const Depositcryptoscreen()),
+    GetPage(name: Routes.sendcrypto, page: () => const Sendscreen()),
+    GetPage(name: Routes.recievercrypto, page: () => const RecieveCrypto()),
+    GetPage(
+      name: Routes.sendcryptodetailscreen,
+      page: () => const Sendcryptodetailscreen(),
+    ),
+    GetPage(
+      name: Routes.depositcryptoscreendetails,
+      page: () => const Sendcryptodetailscreen(),
+    ),
+    GetPage(name: Routes.assetscreen, page: () => const AssetScreen()),
+
+    GetPage(
+      name: Routes.requestMoneyScreen,
+      page: () => const HomescreenCrypt(),
+    ),
     GetPage(
       name: Routes.requestMoneyPreviewScreen,
       page: () => RequestMoneyPreviewScreen(),
@@ -619,7 +644,7 @@ class RoutePageList {
               file: Get.arguments[0],
               name: Get.arguments[1],
             ),
-        arguments: <String>[]),
+        arguments: const <String>[]),
 
     GetPage(
       name: Routes.tsaroNavBarScreen,
@@ -639,11 +664,11 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.tsaroOnboard,
-      page: () => OnboardingPage(),
+      page: () => const OnboardingPage(),
     ),
     GetPage(
       name: Routes.tsaroSplash,
-      page: () => SplashPage(),
+      page: () => const SplashPage(),
     ),
 
     GetPage(
@@ -664,11 +689,11 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.fynxOnboard,
-      page: () => FynxOnboardingPage(),
+      page: () => const FynxOnboardingPage(),
     ),
     GetPage(
       name: Routes.fynxSplash,
-      page: () => FynxSplashPage(),
+      page: () => const FynxSplashPage(),
     ),
 
     GetPage(
