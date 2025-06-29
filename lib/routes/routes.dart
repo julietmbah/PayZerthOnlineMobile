@@ -119,6 +119,20 @@ class Routes {
   static const String paymentsEditScreen = '/paymentsEditScreen';
   static const String paymentsScreen = '/paymentsScreen';
   static const String requestMoneyScreen = '/requestMoneyScreen';
+
+  static const homeCrypto = '/homescreencrypto';
+  static const deposit = '/Depositcryptoscreencrypto';
+  static const sendcrypto = '/sendtoscreencrypto';
+  static const recievercrypto = '/RecieveCryptocrypto';
+  static const sendcryptodetailscreen = '/sendcrpytodecrypto';
+  static const addcrypto = '/addcryptocrypto';
+  static const depositcryptoscreendetails = '/depositicrypto';
+  static const assetscreen = '/assetscreencrypto';
+
+
+
+
+
   static const String requestMoneyPreviewScreen = '/requestMoneyPreviewScreen';
   static const String requestMoneyQRCodeScreen = '/requestMoneyQRCodeScreen';
   static const String requestMoneyLogScreen = '/requestMoneyLogScreen';

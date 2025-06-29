@@ -131,6 +131,8 @@ class ModuleAccess {
   bool billPay;
   bool mobileTopUp;
   bool requestMoney;
+    bool cryptoCustody;
+
   bool payLink;
 
   ModuleAccess({
@@ -138,6 +140,7 @@ class ModuleAccess {
     required this.receiveMoney,
     required this.remittanceMoney,
     required this.addMoney,
+    required this.cryptoCustody,
     required this.withdrawMoney,
     required this.makePayment,
     required this.virtualCard,
@@ -157,6 +160,8 @@ class ModuleAccess {
         virtualCard: json["virtual_card"] ?? true,
         billPay: json["bill_pay"] ?? true,
         mobileTopUp: json["mobile_top_up"] ?? true,
+                cryptoCustody: json["cryptoCustody"] ?? true,
+
         requestMoney: json["request_money"] ?? true,
         payLink: json["pay_link"] ?? true,
       );

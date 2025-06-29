@@ -161,7 +161,13 @@ class DashBoardController extends GetxController {
           }),
         );
       }
-
+if (data.cryptoCustody) {
+        categoriesData.add(
+          CategoriesModel(Assets.icon.exchangeAlt, Strings.cryptoCustody, () {
+            Get.toNamed(Routes.homeCrypto);
+          }),
+        );
+      }
       if (data.requestMoney) {
         categoriesData.add(
           CategoriesModel(Assets.icon.agent, Strings.agentMoneyOut, () {
