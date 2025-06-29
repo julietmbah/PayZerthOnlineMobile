@@ -1,4 +1,5 @@
 
+import 'package:carousel_slider/carousel_controller.dart' as agent;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pusher_beams/pusher_beams.dart';
@@ -15,12 +16,12 @@ import 'package:qrpay/agentlib/language/english.dart';
 import 'package:qrpay/agentlib/model/categories_model.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-// import 'package:qrpay/agentlib/utils/basic_screen_imports.dart' as agent;
+import 'package:qrpay/agentlib/utils/basic_screen_imports.dart' as agent;
 
 
 class DashBoardController extends GetxController {
   List<CategoriesModel> categoriesData = [];
-  final CarouselController carouselController = CarouselController();
+  final agent.CarouselSliderController carouselController = agent.CarouselSliderController();
   final walletController = Get.put(WalletsController());
   RxInt switchCurrency = 0.obs;
   RxInt current = 0.obs;
