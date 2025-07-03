@@ -1,6 +1,8 @@
 
 
 // crypto_deposit_screen.dart
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -10,7 +12,7 @@ import 'package:qrpay/utils/custom_style.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositProvider.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositScreen.dart';
-
+import 'package:url_launcher/url_launcher.dart'; // Add this import
 class CryptoDepositScreen extends StatefulWidget {
   final CryptoCurrency currency;
   final MinimumAmountData minimumAmount;
@@ -38,25 +40,43 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
     super.dispose();
   }
 
+  Future<void> _launchURL(String url) async {
+    final Uri uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      _showErrorDialog('Unable to open payment page. Please try again.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final theme = Theme.of(context);
+    
     return Scaffold(
-      backgroundColor: CustomColor.primaryBGDarkColor,
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+        backgroundColor: isDarkMode 
+            ? CustomColor.primaryDarkColor 
+            : CustomColor.primaryLightColor,
+        elevation: 1,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: CustomColor.whiteColor),
+          icon: Icon(Icons.arrow_back, 
+              color: isDarkMode 
+                  ? CustomColor.whiteColor 
+                  : CustomColor.blackColor),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Deposit ${widget.currency.name}',
-          style: CustomStyle.darkHeading3TextStyle,
+          style: isDarkMode
+              ? CustomStyle.darkHeading3TextStyle
+              : CustomStyle.lightHeading3TextStyle,
         ),
         centerTitle: true,
       ),
       body: Container(
-        // decoration: CustomStyle.screenGradientBG2,
         child: SingleChildScrollView(
           padding: EdgeInsets.all(Dimensions.paddingSize * 1.5),
           child: Form(
@@ -69,10 +89,12 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                   width: double.infinity,
                   padding: EdgeInsets.all(Dimensions.paddingSize * 1.5),
                   decoration: BoxDecoration(
-                    color: CustomColor.primaryDarkColor.withOpacity(0.5),
+                    color: isDarkMode
+                        ? CustomColor.primaryDarkColor.withOpacity(0.5)
+                        : CustomColor.primaryLightColor.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(Dimensions.radius),
                     border: Border.all(
-                      color: CustomColor.primaryLightColor.withOpacity(0.3),
+                      color: theme.primaryColor.withOpacity(0.3),
                       width: 1,
                     ),
                   ),
@@ -82,17 +104,14 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                         width: 60,
                         height: 60,
                         decoration: BoxDecoration(
-                          color: CustomColor.primaryLightColor.withOpacity(0.2),
+                          color: theme.primaryColor.withOpacity(0.2),
                           borderRadius: BorderRadius.circular(30),
                         ),
                         child: Center(
-                          child: Text(
-                            widget.currency.icon,
-                            style: TextStyle(
-                              color: CustomColor.primaryLightColor,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          child: Image.network(
+                            widget.currency.image,
+                            height: 20,
+                            width: 20,
                           ),
                         ),
                       ),
@@ -103,12 +122,16 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                           children: [
                             Text(
                               widget.currency.name,
-                              style: CustomStyle.darkHeading3TextStyle,
+                              style: isDarkMode
+                                  ? CustomStyle.darkHeading3TextStyle
+                                  : CustomStyle.lightHeading3TextStyle,
                             ),
                             SizedBox(height: Dimensions.heightSize * 0.5),
                             Text(
                               'Min: ${widget.minimumAmount.minAmount.toStringAsFixed(8)} ${widget.currency.symbol}',
-                              style: CustomStyle.darkHeading4TextStyle,
+                              style: isDarkMode
+                                  ? CustomStyle.darkHeading4TextStyle
+                                  : CustomStyle.lightHeading4TextStyle,
                             ),
                           ],
                         ),
@@ -122,17 +145,21 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                 // Wallet Currency Selection
                 Text(
                   'Wallet Currency',
-                  style: CustomStyle.labelTextStyle,
+                  style: isDarkMode
+                  ? CustomStyle.darkHeading4TextStyle
+                      : CustomStyle.lightHeading4TextStyle,
                 ),
                 SizedBox(height: Dimensions.heightSize),
                 Container(
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSize),
                   decoration: BoxDecoration(
-                    color: CustomColor.primaryDarkColor.withOpacity(0.3),
+                    color: isDarkMode
+                        ? CustomColor.primaryDarkColor.withOpacity(0.3)
+                        : CustomColor.primaryLightColor.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(Dimensions.radius),
                     border: Border.all(
-                      color: CustomColor.primaryLightColor.withOpacity(0.3),
+                      color: theme.primaryColor.withOpacity(0.3),
                       width: 1,
                     ),
                   ),
@@ -140,11 +167,17 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                     child: DropdownButton<String>(
                       value: _selectedWalletCurrency,
                       isExpanded: true,
-                      dropdownColor: CustomColor.primaryDarkColor,
-                      style: CustomStyle.darkHeading5TextStyle,
+                      dropdownColor: isDarkMode
+                          ? CustomColor.primaryDarkColor
+                          : CustomColor.primaryLightColor,
+                      style: isDarkMode
+                          ? CustomStyle.darkHeading5TextStyle
+                          : CustomStyle.lightHeading5TextStyle,
                       icon: Icon(
                         Icons.arrow_drop_down,
-                        color: CustomColor.whiteColor,
+                        color: isDarkMode
+                            ? CustomColor.whiteColor
+                            : CustomColor.blackColor,
                       ),
                       onChanged: (String? newValue) {
                         setState(() {
@@ -166,7 +199,9 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                 // Amount Input
                 Text(
                   'Amount (${widget.currency.symbol})',
-                  style: CustomStyle.labelTextStyle,
+                  style: isDarkMode
+                       ? CustomStyle.darkHeading4TextStyle
+                      : CustomStyle.lightHeading4TextStyle,
                 ),
                 SizedBox(height: Dimensions.heightSize),
                 TextFormField(
@@ -175,30 +210,36 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,8}')),
                   ],
-                  style: CustomStyle.darkHeading5TextStyle,
+                  style: isDarkMode
+                      ? CustomStyle.darkHeading5TextStyle
+                      : CustomStyle.lightHeading5TextStyle,
                   decoration: InputDecoration(
                     hintText: 'Enter amount',
-                    hintStyle: CustomStyle.darkHeading4TextStyle,
+                    hintStyle: isDarkMode
+                        ? CustomStyle.darkHeading4TextStyle
+                        : CustomStyle.lightHeading4TextStyle,
                     filled: true,
-                    fillColor: CustomColor.primaryDarkColor.withOpacity(0.3),
+                    fillColor: isDarkMode
+                        ? CustomColor.primaryDarkColor.withOpacity(0.3)
+                        : CustomColor.primaryLightColor.withOpacity(0.1),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(Dimensions.radius),
                       borderSide: BorderSide(
-                        color: CustomColor.primaryLightColor.withOpacity(0.3),
+                        color: theme.primaryColor.withOpacity(0.3),
                         width: 1,
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(Dimensions.radius),
                       borderSide: BorderSide(
-                        color: CustomColor.primaryLightColor.withOpacity(0.3),
+                        color: theme.primaryColor.withOpacity(0.3),
                         width: 1,
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(Dimensions.radius),
                       borderSide: BorderSide(
-                        color: CustomColor.primaryLightColor,
+                        color: theme.primaryColor,
                         width: 2,
                       ),
                     ),
@@ -219,7 +260,9 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                     suffixIcon: IconButton(
                       icon: Icon(
                         Icons.clear,
-                        color: CustomColor.whiteColor.withOpacity(0.7),
+                        color: isDarkMode
+                            ? CustomColor.whiteColor.withOpacity(0.7)
+                            : CustomColor.blackColor.withOpacity(0.7),
                       ),
                       onPressed: () {
                         _amountController.clear();
@@ -246,13 +289,13 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                 // Quick Amount Buttons
                 Row(
                   children: [
-                    _buildQuickAmountButton('Min', widget.minimumAmount.minAmount),
+                    _buildQuickAmountButton('Min', widget.minimumAmount.minAmount, isDarkMode),
                     SizedBox(width: Dimensions.widthSize),
-                    _buildQuickAmountButton('0.01', 0.01),
+                    _buildQuickAmountButton('0.01', 0.01, isDarkMode),
                     SizedBox(width: Dimensions.widthSize),
-                    _buildQuickAmountButton('0.1', 0.1),
+                    _buildQuickAmountButton('0.1', 0.1, isDarkMode),
                     SizedBox(width: Dimensions.widthSize),
-                    _buildQuickAmountButton('1.0', 1.0),
+                    _buildQuickAmountButton('1.0', 1.0, isDarkMode),
                   ],
                 ),
 
@@ -293,7 +336,9 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                         '• Network fees may apply\n'
                         '• Deposits typically take 10-30 minutes to confirm\n'
                         '• Double-check all details before confirming',
-                        style: CustomStyle.darkHeading4TextStyle,
+                        style: isDarkMode
+                            ? CustomStyle.darkHeading4TextStyle
+                            : CustomStyle.lightHeading4TextStyle,
                       ),
                     ],
                   ),
@@ -309,8 +354,8 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                       child: ElevatedButton(
                         onPressed: provider.isLoading ? null : _submitDeposit,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: CustomColor.primaryLightColor,
-                          disabledBackgroundColor: CustomColor.primaryLightColor.withOpacity(0.5),
+                          backgroundColor: theme.primaryColor,
+                          disabledBackgroundColor: theme.primaryColor.withOpacity(0.5),
                           padding: EdgeInsets.symmetric(
                             vertical: Dimensions.paddingSize * 1.5,
                           ),
@@ -326,20 +371,30 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                                     width: 20,
                                     height: 20,
                                     child: CircularProgressIndicator(
-                                      color: CustomColor.whiteColor,
+                                      color: isDarkMode
+                                          ? CustomColor.whiteColor
+                                          : CustomColor.blackColor,
                                       strokeWidth: 2,
                                     ),
                                   ),
                                   SizedBox(width: Dimensions.widthSize),
                                   Text(
                                     'Processing...',
-                                    style: CustomStyle.whiteTextStyle,
+                                    style: TextStyle(
+                                      color: isDarkMode
+                                          ? CustomColor.whiteColor
+                                          : CustomColor.blackColor,
+                                    ),
                                   ),
                                 ],
                               )
                             : Text(
                                 'Confirm Deposit',
-                                style: CustomStyle.whiteTextStyle,
+                                style: TextStyle(
+                                  color: isDarkMode
+                                      ? CustomColor.whiteColor
+                                      : CustomColor.blackColor,
+                                ),
                               ),
                       ),
                     );
@@ -355,7 +410,7 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
     );
   }
 
-  Widget _buildQuickAmountButton(String label, double amount) {
+  Widget _buildQuickAmountButton(String label, double amount, bool isDarkMode) {
     return Expanded(
       child: GestureDetector(
         onTap: () {
@@ -366,16 +421,20 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
             vertical: Dimensions.paddingSize * 0.8,
           ),
           decoration: BoxDecoration(
-            color: CustomColor.primaryDarkColor.withOpacity(0.3),
+            color: isDarkMode
+                ? CustomColor.primaryDarkColor.withOpacity(0.3)
+                : CustomColor.primaryLightColor.withOpacity(0.1),
             borderRadius: BorderRadius.circular(Dimensions.radius * 0.5),
             border: Border.all(
-              color: CustomColor.primaryLightColor.withOpacity(0.3),
+              color: Theme.of(context).primaryColor.withOpacity(0.3),
               width: 1,
             ),
           ),
           child: Text(
             label,
-            style: CustomStyle.darkHeading5TextStyle,
+            style: isDarkMode
+                ? CustomStyle.darkHeading5TextStyle
+                : CustomStyle.lightHeading5TextStyle,
             textAlign: TextAlign.center,
           ),
         ),
@@ -386,17 +445,21 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
   void _submitDeposit() async {
     if (_formKey.currentState!.validate()) {
       final amount = double.parse(_amountController.text);
+      final isDarkMode = Theme.of(context).brightness == Brightness.dark;
       
-      // Show confirmation dialog
       final confirm = await showDialog<bool>(
         context: context,
         barrierDismissible: false,
         builder: (BuildContext context) {
           return AlertDialog(
-            backgroundColor: CustomColor.primaryDarkColor,
+            backgroundColor: isDarkMode
+                ? CustomColor.primaryDarkColor
+                : CustomColor.primaryLightColor,
             title: Text(
               'Confirm Deposit',
-              style: CustomStyle.darkHeading3TextStyle,
+              style: isDarkMode
+                  ? CustomStyle.darkHeading3TextStyle
+                  : CustomStyle.lightHeading3TextStyle,
             ),
             content: Column(
               mainAxisSize: MainAxisSize.min,
@@ -404,12 +467,14 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
               children: [
                 Text(
                   'Please confirm your deposit details:',
-                  style: CustomStyle.darkHeading4TextStyle,
+                  style: isDarkMode
+                      ? CustomStyle.darkHeading4TextStyle
+                      : CustomStyle.lightHeading4TextStyle,
                 ),
                 SizedBox(height: Dimensions.heightSize),
-                _buildConfirmationRow('Currency:', widget.currency.name),
-                _buildConfirmationRow('Amount:', '${amount.toStringAsFixed(8)} ${widget.currency.symbol}'),
-                _buildConfirmationRow('Wallet Currency:', _selectedWalletCurrency),
+                _buildConfirmationRow('Currency:', widget.currency.name, isDarkMode),
+                _buildConfirmationRow('Amount:', '${amount.toStringAsFixed(3)} ${widget.currency.symbol}', isDarkMode),
+                _buildConfirmationRow('Wallet Currency:', _selectedWalletCurrency, isDarkMode),
                 SizedBox(height: Dimensions.heightSize),
                 Text(
                   'This action cannot be undone.',
@@ -422,17 +487,23 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                 onPressed: () => Navigator.of(context).pop(false),
                 child: Text(
                   'Cancel',
-                  style: CustomStyle.darkHeading5TextStyle,
+                  style: isDarkMode
+                      ? CustomStyle.darkHeading5TextStyle
+                      : CustomStyle.lightHeading5TextStyle,
                 ),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(true),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: CustomColor.primaryLightColor,
+                  backgroundColor: Theme.of(context).primaryColor,
                 ),
                 child: Text(
                   'Confirm',
-                  style: CustomStyle.whiteTextStyle,
+                  style: TextStyle(
+                    color: isDarkMode
+                        ? CustomColor.whiteColor
+                        : CustomColor.blackColor,
+                  ),
                 ),
               ),
             ],
@@ -441,20 +512,21 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
       );
 
       if (confirm == true) {
-        final success = await context.read<CryptoDepositProvider>().submitDeposit(
+        final checkoutUrl = await context.read<CryptoDepositProvider>().submitDeposit(
           walletCurrency: _selectedWalletCurrency,
           assets: widget.currency.id,
           amount: amount,
         );
 
-        if (success) {
-          // Show success dialog
+        if (checkoutUrl != null && checkoutUrl.isNotEmpty) {
           showDialog(
             context: context,
             barrierDismissible: false,
             builder: (BuildContext context) {
               return AlertDialog(
-                backgroundColor: CustomColor.primaryDarkColor,
+                backgroundColor: isDarkMode
+                    ? CustomColor.primaryDarkColor
+                    : CustomColor.primaryLightColor,
                 title: Row(
                   children: [
                     Icon(
@@ -465,82 +537,119 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                     SizedBox(width: Dimensions.widthSize),
                     Text(
                       'Success!',
-                      style: CustomStyle.darkHeading3TextStyle,
+                      style: isDarkMode
+                          ? CustomStyle.darkHeading3TextStyle
+                          : CustomStyle.lightHeading3TextStyle,
                     ),
                   ],
                 ),
                 content: Text(
-                  'Your deposit request has been submitted successfully. You will receive a confirmation shortly.',
-                  style: CustomStyle.darkHeading4TextStyle,
+                  'Your deposit request has been created successfully. You will be redirected to the payment page.',
+                  style: isDarkMode
+                      ? CustomStyle.darkHeading4TextStyle
+                      : CustomStyle.lightHeading4TextStyle,
                 ),
                 actions: [
                   ElevatedButton(
-                    onPressed: () {
+                    onPressed: () async {
                       Navigator.of(context).pop();
+                      await _launchURL(checkoutUrl);
                       Navigator.of(context).pop();
                       Navigator.of(context).pop();
                       Navigator.of(context).pop();
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: CustomColor.primaryLightColor,
+                      backgroundColor: Theme.of(context).primaryColor,
                     ),
                     child: Text(
-                      'Done',
-                      style: CustomStyle.whiteTextStyle,
+                      'Continue to Payment',
+                      style: TextStyle(
+                        color: isDarkMode
+                            ? CustomColor.whiteColor
+                            : CustomColor.blackColor,
+                      ),
                     ),
                   ),
                 ],
               );
             },
           );
+
+          Timer(Duration(seconds: 2), () {
+            if (Navigator.canPop(context)) {
+              Navigator.of(context).pop();
+              _launchURL(checkoutUrl);
+              Navigator.of(context).pop();
+              Navigator.of(context).pop();
+              Navigator.of(context).pop();
+            }
+          });
+
         } else {
-          // Show error dialog
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                backgroundColor: CustomColor.primaryDarkColor,
-                title: Row(
-                  children: [
-                    Icon(
-                      Icons.error_outline,
-                      color: CustomColor.yellowColor,
-                      size: 30,
-                    ),
-                    SizedBox(width: Dimensions.widthSize),
-                    Text(
-                      'Error',
-                      style: CustomStyle.darkHeading3TextStyle,
-                    ),
-                  ],
-                ),
-                content: Text(
-                  context.read<CryptoDepositProvider>().error.isEmpty
-                      ? 'Failed to process deposit. Please try again.'
-                      : context.read<CryptoDepositProvider>().error,
-                  style: CustomStyle.darkHeading4TextStyle,
-                ),
-                actions: [
-                  ElevatedButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: CustomColor.primaryLightColor,
-                    ),
-                    child: Text(
-                      'OK',
-                      style: CustomStyle.whiteTextStyle,
-                    ),
-                  ),
-                ],
-              );
-            },
+          _showErrorDialog(
+            context.read<CryptoDepositProvider>().error.isEmpty
+                ? 'Failed to process deposit. Please try again.'
+                : context.read<CryptoDepositProvider>().error
           );
         }
       }
     }
   }
 
-  Widget _buildConfirmationRow(String label, String value) {
+  void _showErrorDialog(String message) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: isDarkMode
+              ? CustomColor.primaryDarkColor
+              : CustomColor.primaryLightColor,
+          title: Row(
+            children: [
+              Icon(
+                Icons.error_outline,
+                color: CustomColor.yellowColor,
+                size: 30,
+              ),
+              SizedBox(width: Dimensions.widthSize),
+              Text(
+                'Error',
+                style: isDarkMode
+                    ? CustomStyle.darkHeading3TextStyle
+                    : CustomStyle.lightHeading3TextStyle,
+              ),
+            ],
+          ),
+          content: Text(
+            message,
+            style: isDarkMode
+                ? CustomStyle.darkHeading4TextStyle
+                : CustomStyle.lightHeading4TextStyle,
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).pop(),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).primaryColor,
+              ),
+              child: Text(
+                'OK',
+                style: TextStyle(
+                  color: isDarkMode
+                      ? CustomColor.whiteColor
+                      : CustomColor.blackColor,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildConfirmationRow(String label, String value, bool isDarkMode) {
     return Padding(
       padding: EdgeInsets.only(bottom: Dimensions.heightSize * 0.5),
       child: Row(
@@ -548,13 +657,19 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
         children: [
           Text(
             label,
-            style: CustomStyle.darkHeading5TextStyle,
+            style: isDarkMode
+                ? CustomStyle.darkHeading5TextStyle
+                : CustomStyle.lightHeading5TextStyle,
           ),
           Text(
             value,
-            style: CustomStyle.darkHeading5TextStyle.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: isDarkMode
+                ? CustomStyle.darkHeading5TextStyle.copyWith(
+                    fontWeight: FontWeight.w600,
+                  )
+                : CustomStyle.lightHeading5TextStyle.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
           ),
         ],
       ),

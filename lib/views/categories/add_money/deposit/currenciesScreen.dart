@@ -8,7 +8,6 @@ import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositProvider.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositScreen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoMinimumAmount.dart';
-
 class CryptoCurrenciesScreen extends StatefulWidget {
   @override
   _CryptoCurrenciesScreenState createState() => _CryptoCurrenciesScreenState();
@@ -25,29 +24,34 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: CustomColor.primaryBGDarkColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+        backgroundColor: isDarkMode
+            ? CustomColor.primaryDarkColor
+            : CustomColor.primaryLightColor,
+        elevation: 1,
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: CustomColor.whiteColor),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Select Cryptocurrency',
-          style: CustomStyle.darkHeading3TextStyle,
+          style: isDarkMode
+              ? CustomStyle.darkHeading3TextStyle
+              : CustomStyle.lightHeading3TextStyle,
         ),
         centerTitle: true,
       ),
       body: Container(
-        // decoration: CustomStyle.screenGradientBG2,
         child: Consumer<CryptoDepositProvider>(
           builder: (context, provider, child) {
             if (provider.isLoading) {
               return Center(
                 child: CircularProgressIndicator(
-                  color: CustomColor.primaryLightColor,
+                  color: Theme.of(context).primaryColor,
                 ),
               );
             }
@@ -65,12 +69,16 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
                     SizedBox(height: Dimensions.heightSize),
                     Text(
                       'Error loading currencies',
-                      style: CustomStyle.darkHeading3TextStyle,
+                      style: isDarkMode
+                          ? CustomStyle.darkHeading3TextStyle
+                          : CustomStyle.lightHeading3TextStyle,
                     ),
                     SizedBox(height: Dimensions.heightSize),
                     Text(
                       provider.error,
-                      style: CustomStyle.darkHeading4TextStyle,
+                      style: isDarkMode
+                          ? CustomStyle.darkHeading4TextStyle
+                          : CustomStyle.lightHeading4TextStyle,
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: Dimensions.heightSize * 2),
@@ -80,7 +88,7 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
                         provider.fetchCryptoCurrencies();
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: CustomColor.primaryLightColor,
+                        backgroundColor: Theme.of(context).primaryColor,
                         padding: EdgeInsets.symmetric(
                           horizontal: Dimensions.paddingSize * 2,
                           vertical: Dimensions.paddingSize,
@@ -88,7 +96,11 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
                       ),
                       child: Text(
                         'Retry',
-                        style: CustomStyle.whiteTextStyle,
+                        style: TextStyle(
+                          color: isDarkMode
+                              ? CustomColor.whiteColor
+                              : CustomColor.blackColor,
+                        ),
                       ),
                     ),
                   ],
@@ -101,7 +113,7 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
               itemCount: provider.currencies.length,
               itemBuilder: (context, index) {
                 final currency = provider.currencies[index];
-                return _buildCurrencyTile(context, currency);
+                return _buildCurrencyTile(context, currency, isDarkMode);
               },
             );
           },
@@ -110,7 +122,8 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
     );
   }
 
-  Widget _buildCurrencyTile(BuildContext context, CryptoCurrency currency) {
+  Widget _buildCurrencyTile(
+      BuildContext context, CryptoCurrency currency, bool isDarkMode) {
     return Container(
       margin: EdgeInsets.only(bottom: Dimensions.heightSize),
       child: Material(
@@ -128,12 +141,17 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
           },
           borderRadius: BorderRadius.circular(Dimensions.radius),
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSize * 1,   vertical: Dimensions.paddingSize * 0.5),
+            padding: EdgeInsets.symmetric(
+              horizontal: Dimensions.paddingSize * 1,
+              vertical: Dimensions.paddingSize * 0.5,
+            ),
             decoration: BoxDecoration(
-              color: CustomColor.primaryDarkColor.withOpacity(0.5),
+              color: isDarkMode
+                  ? CustomColor.primaryDarkColor.withOpacity(0.5)
+                  : CustomColor.primaryLightColor.withOpacity(0.1),
               borderRadius: BorderRadius.circular(Dimensions.radius),
               border: Border.all(
-                color: CustomColor.primaryLightColor.withOpacity(0.3),
+                color: Theme.of(context).primaryColor.withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -143,17 +161,14 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
                   width: 50,
                   height: 50,
                   decoration: BoxDecoration(
-                    color: CustomColor.primaryLightColor.withOpacity(0.2),
+                    color: Theme.of(context).primaryColor.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(25),
                   ),
                   child: Center(
-                    child: Text(
-                      currency.icon,
-                      style: TextStyle(
-                        color: CustomColor.primaryLightColor,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    child: Image.network(
+                      height: 20,
+                      width: 20,
+                      currency.image,
                     ),
                   ),
                 ),
@@ -164,19 +179,25 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
                     children: [
                       Text(
                         currency.name,
-                        style: CustomStyle.darkHeading3TextStyle,
+                        style: isDarkMode
+                            ? CustomStyle.darkHeading3TextStyle
+                            : CustomStyle.lightHeading3TextStyle,
                       ),
                       SizedBox(height: Dimensions.heightSize * 0.2),
                       Text(
                         currency.symbol,
-                        style: CustomStyle.darkHeading4TextStyle,
+                        style: isDarkMode
+                            ? CustomStyle.darkHeading4TextStyle
+                            : CustomStyle.lightHeading4TextStyle,
                       ),
                     ],
                   ),
                 ),
                 Icon(
                   Icons.arrow_forward_ios,
-                  color: CustomColor.whiteColor.withOpacity(0.7),
+                  color: isDarkMode
+                      ? CustomColor.whiteColor.withOpacity(0.7)
+                      : CustomColor.blackColor.withOpacity(0.7),
                   size: 16,
                 ),
               ],

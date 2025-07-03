@@ -1,25 +1,27 @@
 
 // crypto_deposit_provider.dart
+import 'dart:developer';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
 import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/services/api_endpoint.dart';
-
 class CryptoDepositProvider with ChangeNotifier {
   static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
-   String? get _bearerToken {
+  String? get _bearerToken {
     // Replace this with your actual token retrieval method
     // For example: return LocalStorages.getToken();
     return LocalStorages
         .getToken()!; // You'll need to implement this based on your auth system
   }
+
   List<CryptoCurrency> _currencies = [];
   bool _isLoading = false;
   String _error = '';
   MinimumAmountData? _minimumAmount;
-  
+
   List<CryptoCurrency> get currencies => _currencies;
   bool get isLoading => _isLoading;
   String get error => _error;
@@ -33,29 +35,29 @@ class CryptoDepositProvider with ChangeNotifier {
 
     try {
       // Simulate API delay
-      await Future.delayed(Duration(seconds: 1));
-      
+      // await Future.delayed(Duration(seconds: 1));
+
       // Pseudo response - replace with actual API call when backend is ready
-      _currencies = [
-        CryptoCurrency(id: 'btc', name: 'Bitcoin', symbol: 'BTC', icon: '₿'),
-        CryptoCurrency(id: 'eth', name: 'Ethereum', symbol: 'ETH', icon: 'Ξ'),
-        CryptoCurrency(id: 'usdt', name: 'Tether', symbol: 'USDT', icon: '₮'),
-        CryptoCurrency(id: 'bnb', name: 'Binance Coin', symbol: 'BNB', icon: 'BNB'),
-        CryptoCurrency(id: 'okb', name: 'OKB', symbol: 'OKB', icon: 'OKB'),
-        CryptoCurrency(id: 'ada', name: 'Cardano', symbol: 'ADA', icon: 'ADA'),
-        CryptoCurrency(id: 'sol', name: 'Solana', symbol: 'SOL', icon: 'SOL'),
-        CryptoCurrency(id: 'dot', name: 'Polkadot', symbol: 'DOT', icon: 'DOT'),
-      ];
-      
-      // Actual API call (uncomment when backend is ready)
-      /*
+      // _currencies = [
+      //   CryptoCurrency(id: 'btc', name: 'Bitcoin', symbol: 'BTC', icon: '₿'),
+      //   CryptoCurrency(id: 'eth', name: 'Ethereum', symbol: 'ETH', icon: 'Ξ'),
+      //   CryptoCurrency(id: 'usdt', name: 'Tether', symbol: 'USDT', icon: '₮'),
+      //   CryptoCurrency(id: 'bnb', name: 'Binance Coin', symbol: 'BNB', icon: 'BNB'),
+      //   CryptoCurrency(id: 'okb', name: 'OKB', symbol: 'OKB', icon: 'OKB'),
+      //   CryptoCurrency(id: 'ada', name: 'Cardano', symbol: 'ADA', icon: 'ADA'),
+      //   CryptoCurrency(id: 'sol', name: 'Solana', symbol: 'SOL', icon: 'SOL'),
+      //   CryptoCurrency(id: 'dot', name: 'Polkadot', symbol: 'DOT', icon: 'DOT'),
+      // ];
+
       final response = await http.get(
-        Uri.parse('$baseUrl/crypto/currencies'),
+        Uri.parse(ApiEndpoint.getCureencies),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
         },
       );
+log("this is the currencies statsucode ${response.statusCode}");
+log("this is the currencies statsucode ${response.body}");
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -65,7 +67,6 @@ class CryptoDepositProvider with ChangeNotifier {
       } else {
         _error = 'Failed to fetch currencies';
       }
-      */
     } catch (e) {
       _error = 'Network error: $e';
     }
@@ -81,7 +82,8 @@ class CryptoDepositProvider with ChangeNotifier {
 
     try {
       final response = await http.get(
-        Uri.parse('$baseUrl/crypto/get-minimum-amount?currency_from=ngn&currency_to=$currencyTo'),
+        Uri.parse(
+            '$baseUrl/crypto/get-minimum-amount?currency_from=ngn&currency_to=$currencyTo'),
         headers: {
           'Authorization': 'Bearer $token', // Add your token here
           'Content-Type': 'application/json',
@@ -102,7 +104,8 @@ class CryptoDepositProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> submitDeposit({
+  // Updated submitDeposit method to return checkout URL
+  Future<String?> submitDeposit({
     required String walletCurrency,
     required String assets,
     required double amount,
@@ -120,27 +123,29 @@ class CryptoDepositProvider with ChangeNotifier {
         },
         body: json.encode({
           'wallet_currency': walletCurrency,
-          'assets': assets,
+          'asset': assets,
           'amount': amount,
         }),
       );
 
       if (response.statusCode == 200) {
+        final data = json.decode(response.body);
         _isLoading = false;
         notifyListeners();
-        return true;
-      } else {
 
+        // Return the checkout URL from the response
+        return data['checkout_url'] as String?;
+      } else {
         _error = 'Failed to submit deposit: ${response.body}';
         _isLoading = false;
         notifyListeners();
-        return false;
+        return null;
       }
     } catch (e) {
       _error = 'Network error: $e';
       _isLoading = false;
       notifyListeners();
-      return false;
+      return null;
     }
   }
 
@@ -158,13 +163,13 @@ class CryptoCurrency {
   final String id;
   final String name;
   final String symbol;
-  final String icon;
+  final String image;
 
   CryptoCurrency({
     required this.id,
     required this.name,
     required this.symbol,
-    required this.icon,
+    required this.image,
   });
 
   factory CryptoCurrency.fromJson(Map<String, dynamic> json) {
@@ -172,7 +177,7 @@ class CryptoCurrency {
       id: json['id'] ?? '',
       name: json['name'] ?? '',
       symbol: json['symbol'] ?? '',
-      icon: json['icon'] ?? '',
+      image: json['image'] ?? '',
     );
   }
 }

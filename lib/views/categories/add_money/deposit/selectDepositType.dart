@@ -8,30 +8,44 @@ import 'package:qrpay/views/categories/add_money/add_money_screen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositProvider.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositScreen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/currenciesScreen.dart';
-
 class DepositTypeSelectionScreen extends StatelessWidget {
   const DepositTypeSelectionScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    // Get the current theme
+    final theme = Theme.of(context);
+    final isDarkMode = theme.brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: CustomColor.primaryBGDarkColor,
+      // backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: CustomColor.whiteColor),
+          icon: Icon(
+            Icons.arrow_back,
+            color: isDarkMode
+                ? CustomColor.whiteColor
+                : theme.colorScheme.onSurface,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Deposit Funds',
-          style: CustomStyle.darkHeading3TextStyle,
+          style: isDarkMode
+              ? CustomStyle.darkHeading3TextStyle
+              : CustomStyle.lightHeading3TextStyle ??
+                  TextStyle(
+                    color: theme.colorScheme.onSurface,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
         ),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
         child: Container(
-          // decoration: CustomStyle.screenGradientBG2,
           child: Padding(
             padding: EdgeInsets.all(Dimensions.paddingSize * 1),
             child: Column(
@@ -40,22 +54,35 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                 Icon(
                   Icons.account_balance_wallet,
                   size: 50,
-                  color: CustomColor.primaryLightColor,
+                  color: theme.primaryColor,
                 ),
                 SizedBox(height: Dimensions.heightSize * 2),
                 Text(
                   'Choose Deposit Method',
-                  style: CustomStyle.darkHeading2TextStyle,
+                  style: isDarkMode
+                      ? CustomStyle.darkHeading2TextStyle
+                      : CustomStyle.lightHeading2TextStyle ??
+                          TextStyle(
+                            color: theme.colorScheme.onSurface,
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                          ),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: Dimensions.heightSize),
                 Text(
                   'Select how you\'d like to fund your account',
-                  style: CustomStyle.darkHeading4TextStyle,
+                  style: isDarkMode
+                      ? CustomStyle.darkHeading4TextStyle
+                      : CustomStyle.lightHeading4TextStyle ??
+                          TextStyle(
+                            color: theme.colorScheme.onSurface.withOpacity(0.7),
+                            fontSize: 14,
+                          ),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: Dimensions.heightSize * 4),
-                
+
                 // Naira Deposit Option
                 _buildDepositOption(
                   context,
@@ -63,12 +90,15 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                   title: 'Naira Deposit',
                   subtitle: 'Deposit using Nigerian Naira',
                   onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => DepositScreen()));
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => DepositScreen()));
                   },
                 ),
-                
+
                 SizedBox(height: Dimensions.heightSize * 2),
-                
+
                 // Crypto Deposit Option
                 _buildDepositOption(
                   context,
@@ -99,30 +129,45 @@ class DepositTypeSelectionScreen extends StatelessWidget {
     required String subtitle,
     required VoidCallback onTap,
   }) {
+    final theme = Theme.of(context);
+    final isDarkMode = theme.brightness == Brightness.dark;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.all(Dimensions.paddingSize * 0.5),
         decoration: BoxDecoration(
-          color: CustomColor.primaryDarkColor.withOpacity(0.5),
+          color: isDarkMode
+              ? CustomColor.primaryDarkColor.withOpacity(0.5)
+              : theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(Dimensions.radius * 1.5),
           border: Border.all(
-            color: CustomColor.primaryLightColor.withOpacity(0.3),
+            color: theme.primaryColor.withOpacity(0.3),
             width: 1,
           ),
+          // Add subtle shadow for light mode
+          boxShadow: !isDarkMode
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 8,
+                    offset: Offset(0, 2),
+                  ),
+                ]
+              : null,
         ),
         child: Row(
           children: [
             Container(
               padding: EdgeInsets.all(Dimensions.paddingSize),
               decoration: BoxDecoration(
-                color: CustomColor.primaryLightColor.withOpacity(0.2),
+                color: theme.primaryColor.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(Dimensions.radius),
               ),
               child: Icon(
                 icon,
-                color: CustomColor.primaryLightColor,
+                color: theme.primaryColor,
                 size: 30,
               ),
             ),
@@ -133,19 +178,35 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: CustomStyle.darkHeading3TextStyle,
+                    style: isDarkMode
+                        ? CustomStyle.darkHeading3TextStyle
+                        : CustomStyle.lightHeading3TextStyle ??
+                            TextStyle(
+                              color: theme.colorScheme.onSurface,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
                   ),
                   SizedBox(height: Dimensions.heightSize * 0.5),
                   Text(
                     subtitle,
-                    style: CustomStyle.darkHeading4TextStyle,
+                    style: isDarkMode
+                        ? CustomStyle.darkHeading4TextStyle
+                        : CustomStyle.lightHeading4TextStyle ??
+                            TextStyle(
+                              color:
+                                  theme.colorScheme.onSurface.withOpacity(0.7),
+                              fontSize: 14,
+                            ),
                   ),
                 ],
               ),
             ),
             Icon(
               Icons.arrow_forward_ios,
-              color: CustomColor.whiteColor.withOpacity(0.7),
+              color: isDarkMode
+                  ? CustomColor.whiteColor.withOpacity(0.7)
+                  : theme.colorScheme.onSurface.withOpacity(0.7),
               size: 20,
             ),
           ],

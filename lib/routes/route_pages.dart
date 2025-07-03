@@ -19,6 +19,7 @@ import 'package:qrpay/paycom/paycom_dashboard.dart';
 import 'package:qrpay/paycom/pcNavBarScreen.dart';
 import 'package:qrpay/paystreet/paystreet_dashboard.dart';
 import 'package:qrpay/paystreet/psNavBarScreen.dart';
+import 'package:qrpay/routes/getmiddleware.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/views/auth/kyc_from/wait_for_approval_screen.dart';
 import 'package:qrpay/views/auth/login/otp_verification_screen.dart';
@@ -180,9 +181,10 @@ class RoutePageList {
       page: () => BottomNavBarScreen(),
       binding: InitialScreenBindings(),
     ),
-    GetPage(
+  GetPage(
       name: Routes.dashboardScreen,
       page: () => DashboardScreen(),
+      middlewares: [AuthMiddleware()],
     ),
     GetPage(
       name: Routes.notificationScreen,

@@ -3,6 +3,7 @@ import 'package:qrpay/extentions/custom_extentions.dart';
 class ApiEndpoint {
   static const String mainDomain = "https://pay.zerth.online";
   static const String baseUrl = "$mainDomain/api";
+
   //! auth
   static String loginURL = '/user/login'.addBaseURl();
   static String logOutURL = '/user/logout'.addBaseURl();
@@ -48,8 +49,10 @@ class ApiEndpoint {
 
   //! send money
   static String sendMoneyInsertURL = '/user/add-money/submit-data'.addBaseURl();
-  static String sendMoneyStripeConfirmURL = '/user/add-money/stripe/payment/confirm'.addBaseURl();
-  static String sendMoneyManualConfirmURL = '/user/add-money/manual/payment/confirmed'.addBaseURl();
+  static String sendMoneyStripeConfirmURL =
+      '/user/add-money/stripe/payment/confirm'.addBaseURl();
+  static String sendMoneyManualConfirmURL =
+      '/user/add-money/manual/payment/confirmed'.addBaseURl();
 
   ///flutterwave virtual card
   static String cardInfoURL = '/user/my-card'.addBaseURl();
@@ -244,7 +247,8 @@ class ApiEndpoint {
   static String pusherBeamsAuthURL =
       '/user/pusher/beams-auth?user_id='.addDBaseURl();
   static String pusherBeamsAuthMain = '/user/pusher/beams-auth'.addDBaseURl();
-
+  static String getCureencies =
+      'https://pay.zerth.online/api/crypto/get-currencies';
   // Gift Card
   static String myGiftCardURL = '/user/gift-card'.addBaseURl();
   static String allGiftCardURL = '/user/gift-card/all'.addBaseURl();
@@ -259,13 +263,16 @@ class ApiEndpoint {
 
   // Money Exchange
   static String moneyExchangeInfoURL = '/user/money-exchange'.addBaseURl();
-  static String moneyExchangeSubmitURL = '/user/money-exchange/submit'.addBaseURl();
+  static String moneyExchangeSubmitURL =
+      '/user/money-exchange/submit'.addBaseURl();
 
   // Referral Details
   static String referrerDetailsURL = '/user/referral-data/'.addBaseURl();
   // Transaction History
-  static String referrerTrxHistoryURL = '/user/referred-users-transactions/'.addBaseURl();
+  static String referrerTrxHistoryURL =
+      '/user/referred-users-transactions/'.addBaseURl();
+  static String getBalance =
+      'https://pay.zerth.online/api/user/crypto/get-balances';
 
-
-  
+      static String createCustody = "https://pay.zerth.online/api/user/crypto/create-custody-account";
 }

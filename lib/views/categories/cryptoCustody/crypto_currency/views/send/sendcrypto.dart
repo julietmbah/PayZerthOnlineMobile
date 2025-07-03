@@ -1,8 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
-import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/Routes/app_route.dart';
+import 'package:provider/provider.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/constants/colors.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/constants/data.dart';
+import 'package:qrpay/views/categories/cryptoCustody/provider/cryptoProv.dart';
+
+import 'package:flutter/material.dart';
+import 'package:get/route_manager.dart';
+import 'package:provider/provider.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/constants/colors.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/constants/data.dart';
+import 'package:qrpay/views/categories/cryptoCustody/provider/cryptoProv.dart';
 
 class Sendscreen extends StatefulWidget {
   const Sendscreen({super.key});
@@ -12,116 +23,247 @@ class Sendscreen extends StatefulWidget {
 }
 
 class _SendscreenState extends State<Sendscreen> {
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController.addListener(() {
+      Provider.of<CryptoProvider>(context, listen: false)
+          .updateSearchQuery(_searchController.text);
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     var h = MediaQuery.of(context).size.height.round();
     var w = MediaQuery.of(context).size.width.round();
+
     return Scaffold(
-      backgroundColor: Appcolor.mainappcolor,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.all(h * 0.02),
-              child: Column(
-                children: [
-                  SizedBox(height: h * 0.04),
-                  ListTile(
-                    leading: InkWell(
-                      onTap: () => Get.back(),
-                      child: Icon(
-                        Icons.arrow_drop_down,
-                        color: Appcolor.textcolor,
-                      ),
-                    ),
-                    title: Text(
-                      'Send Crypto',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: Appcolor.textcolor,
-                      ),
-                    ),
-                  ),
-                  Center(
-                    child: TextField(
-                      autocorrect: true,
-                      decoration: InputDecoration(
-                        hintText: 'Search',
-                        prefixIcon: Icon(Icons.search),
-                        isDense: true,
-                        fillColor: const Color.fromARGB(213, 184, 182, 182),
-                        filled: true,
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide.none,
-                          borderRadius: BorderRadius.circular(h * 0.02),
-                        ),
-                      ),
-                    ),
+      backgroundColor: theme.colorScheme.background,
+      appBar: AppBar(
+        backgroundColor: theme.colorScheme.background,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              color: theme.colorScheme.onBackground),
+          onPressed: () => Get.back(),
+        ),
+        title: Text(
+          'Send Crypto',
+          style: theme.brightness == Brightness.dark
+              ? CustomStyle.darkHeading2TextStyle
+              : CustomStyle.lightHeading2TextStyle,
+        ),
+        centerTitle: true,
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding:
+                EdgeInsets.symmetric(horizontal: w * 0.05, vertical: h * 0.02),
+            child: TextField(
+              controller: _searchController,
+              decoration: InputDecoration(
+                hintText: 'Search crypto...',
+                hintStyle: TextStyle(
+                  color: theme.colorScheme.onBackground.withOpacity(0.5),
+                ),
+                prefixIcon: Icon(Icons.search_rounded,
+                    color: theme.colorScheme.onBackground.withOpacity(0.7)),
+                filled: true,
+                fillColor: theme.colorScheme.surface,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+                contentPadding: EdgeInsets.symmetric(vertical: h * 0.015),
+              ),
+              style: TextStyle(color: theme.colorScheme.onBackground),
+            ),
+          ),
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surface,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 20,
+                    spreadRadius: 5,
                   ),
                 ],
               ),
-            ),
+              child: Consumer<CryptoProvider>(
+                builder: (context, cryptoProvider, child) {
+                  if (cryptoProvider.isLoading) {
+                    return Center(
+                      child: CircularProgressIndicator(
+                        color: theme.colorScheme.primary,
+                      ),
+                    );
+                  }
 
-            Container(
-              width: w.toDouble(),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(h * 0.01),
-                  topRight: Radius.circular(h * 0.01),
-                ),
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(h * 0.02),
-                child: Column(
-                  children: [
-                    Column(
-                      children: List.generate(appdatalist.length, (index) {
-                        return Column(
-                          children: [
-                            ListTile(
-                              onTap: () =>
-                                  Get.toNamed(Routes.sendcryptodetailscreen),
-                              contentPadding: EdgeInsets.all(0),
-                              minVerticalPadding: 0,
-                              trailing: Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [],
-                              ),
-                              title: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    appdatalist[index]['crypto'],
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
+                  if (cryptoProvider.error != null) {
+                    return Center(
+                      child: Text(
+                        'Error: ${cryptoProvider.error}',
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    );
+                  }
+
+                  final currencies = cryptoProvider.currencies;
+
+                  if (currencies.isEmpty) {
+                    return Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.search_off_rounded,
+                            size: 60,
+                            color:
+                                theme.colorScheme.onBackground.withOpacity(0.3),
+                          ),
+                          SizedBox(height: 16),
+                          Text(
+                            'No cryptocurrencies found',
+                            style: theme.brightness == Brightness.dark
+                                ? CustomStyle.darkHeading4TextStyle
+                                : CustomStyle.lightHeading4TextStyle,
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+
+                  return ListView.separated(
+                    padding: EdgeInsets.only(
+                      top: h * 0.02,
+                      left: w * 0.05,
+                      right: w * 0.05,
+                      bottom: h * 0.05,
+                    ),
+                    itemCount: currencies.length,
+                    separatorBuilder: (context, index) => Divider(
+                      height: h * 0.03,
+                      thickness: 0.5,
+                      color: theme.colorScheme.onBackground.withOpacity(0.1),
+                    ),
+                    itemBuilder: (context, index) {
+                      final currency = currencies[index];
+                      final balance = currency['amount'] ?? 0.0;
+                      final symbol = currency['symbol'] ?? '';
+                      final name = currency['name'] ?? '';
+
+                      return Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () {
+                            Get.toNamed(
+                              Routes.sendcryptodetailscreen,
+                              arguments: currency,
+                            );
+                          },
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: h * 0.01,
+                              horizontal: w * 0.02,
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: w * 0.12,
+                                  height: w * 0.12,
+                                  decoration: BoxDecoration(
+                                    color: theme.colorScheme.primary
+                                        .withOpacity(0.1),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      symbol.substring(0, 1),
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: w * 0.05,
+                                        color: theme.colorScheme.primary,
+                                      ),
                                     ),
                                   ),
-                                  Text(
-                                    appdatalist[index]['price'],
-                                    style: TextStyle(fontSize: h * 0.02),
-                                  ),
-                                ],
-                              ),
-                              leading: CircleAvatar(
-                                radius: w * 0.06,
-                                backgroundImage: AssetImage(
-                                  appdatalist[index]['image'],
                                 ),
-                              ),
+                                SizedBox(width: w * 0.04),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        name,
+                                        style: theme.brightness ==
+                                                Brightness.dark
+                                            ? CustomStyle.darkHeading3TextStyle
+                                            : CustomStyle
+                                                .lightHeading3TextStyle,
+                                      ),
+                                      SizedBox(height: 2),
+                                      Text(
+                                        symbol,
+                                        style: TextStyle(
+                                          color: theme.colorScheme.onBackground
+                                              .withOpacity(0.6),
+                                          fontSize: w * 0.03,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      balance.toStringAsFixed(4),
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        color: balance > 0
+                                            ? Colors.green
+                                            : Colors.grey,
+                                        fontSize: w * 0.035,
+                                      ),
+                                    ),
+                                    SizedBox(height: 2),
+                                    Text(
+                                      symbol,
+                                      style: TextStyle(
+                                        fontSize: w * 0.03,
+                                        color: theme.colorScheme.onBackground
+                                            .withOpacity(0.6),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
-                            SizedBox(height: h * 0.02),
-                          ],
-                        );
-                      }),
-                    ),
-                  ],
-                ),
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
