@@ -247,8 +247,8 @@ class ApiEndpoint {
   static String pusherBeamsAuthURL =
       '/user/pusher/beams-auth?user_id='.addDBaseURl();
   static String pusherBeamsAuthMain = '/user/pusher/beams-auth'.addDBaseURl();
-  static String getCureencies =
-      'https://pay.zerth.online/api/crypto/get-currencies';
+  static String getCureencies = '/crypto/get-currencies'.addDBaseURl();
+      // 'https://pay.zerth.online/api/crypto/get-currencies';
   // Gift Card
   static String myGiftCardURL = '/user/gift-card'.addBaseURl();
   static String allGiftCardURL = '/user/gift-card/all'.addBaseURl();
@@ -271,8 +271,9 @@ class ApiEndpoint {
   // Transaction History
   static String referrerTrxHistoryURL =
       '/user/referred-users-transactions/'.addBaseURl();
-  static String getBalance =
-      'https://pay.zerth.online/api/user/crypto/get-balances';
+  static String getBalance = '/user/crypto/get-balances'.addBaseURl();
+      // 'https://pay.zerth.online/api/user/crypto/get-balances';
 
-      static String createCustody = "https://pay.zerth.online/api/user/crypto/create-custody-account";
+  static String createCustody = '/user/crypto/create-custody-account'.addBaseURl();
+    // "https://pay.zerth.online/api/user/crypto/create-custody-account";
 }

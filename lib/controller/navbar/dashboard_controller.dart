@@ -163,8 +163,8 @@ class DashBoardController extends customer.GetxController {
       }
 if (data.cryptoCustody) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.exchangeAlt, Strings.cryptoCustody, () {
-            Get.toNamed(Routes.homeCrypto);
+          CategoriesModel(Assets.icon.exchangeAlt, customer.Strings.cryptoCustody, () {
+            customer.Get.toNamed(Routes.homeCrypto);
           }),
         );
       }
