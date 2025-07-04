@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
 class SendMoneyScreen extends StatelessWidget {
-  const SendMoneyScreen({Key? key}) : super(key: key);
+  const SendMoneyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

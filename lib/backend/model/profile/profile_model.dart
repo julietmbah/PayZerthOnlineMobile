@@ -284,15 +284,15 @@ class KycModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['user_id'] = this.userId;
-    data['type'] = this.type;
-    data['id_no'] = this.idNo;
-    data['validation_id'] = this.validationId;
-    data['kyc_details'] = this.kycDetails;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['user_id'] = userId;
+    data['type'] = type;
+    data['id_no'] = idNo;
+    data['validation_id'] = validationId;
+    data['kyc_details'] = kycDetails;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

@@ -4,7 +4,7 @@ import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/model/pusher/pusher_beams_model.dart';
 import 'package:qrpay/backend/services/api_endpoint.dart';
 import 'package:qrpay/backend/services/pusher/pusher_api_services.dart';
-import 'package:qrpay/utils/basic_screen_imports.dart';
+import 'package:qrpay/utils/basic_screen_imports.dart' as customer;
 
 import '../../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../../backend/services/api_services.dart';
@@ -13,18 +13,18 @@ import '../../model/categories_model.dart';
 import '../../routes/routes.dart';
 import '../wallets/wallets_controller.dart';
 
-class DashBoardController extends GetxController {
+class DashBoardController extends customer.GetxController {
   List<CategoriesModel> categoriesData = [];
   final CarouselSliderController carouselController = CarouselSliderController();
-  final walletController = Get.put(WalletsController());
-  RxInt current = 0.obs;
-  RxInt switchCurrency = 0.obs;
+  final walletController = customer.Get.put(WalletsController());
+  customer.RxInt current = 0.obs;
+  customer.RxInt switchCurrency = 0.obs;
 
-  RxDouble percentCharge = 0.0.obs;
-  RxDouble fixedCharge = 0.0.obs;
-  RxDouble rate = 0.0.obs;
-  RxDouble limitMin = 0.0.obs;
-  RxDouble limitMax = 0.0.obs;
+  customer.RxDouble percentCharge = 0.0.obs;
+  customer.RxDouble fixedCharge = 0.0.obs;
+  customer.RxDouble rate = 0.0.obs;
+  customer.RxDouble limitMin = 0.0.obs;
+  customer.RxDouble limitMax = 0.0.obs;
   bool obscure = true;
 
   void setObscure() {
@@ -32,8 +32,8 @@ class DashBoardController extends GetxController {
     update();
   }
 
-  RxBool isFirst = true.obs;
-  RxBool isLoggedIn = true.obs;
+  customer.RxBool isFirst = true.obs;
+  customer.RxBool isLoggedIn = true.obs;
   Stream<DashboardModel> getDashboardDataStream() async* {
     //  while (isLoggedIn.value) {
     //   await Future.delayed(Duration(seconds: isFirst.value ? 0 : 1000));
@@ -77,45 +77,45 @@ class DashBoardController extends GetxController {
       categoriesData.clear();
 
       if (data.sendMoney) {
-        categoriesData.add(CategoriesModel(Assets.icon.send, Strings.send, () {
-          Get.toNamed(Routes.moneyTransferScreen);
+        categoriesData.add(CategoriesModel(Assets.icon.send, customer.Strings.send, () {
+          customer.Get.toNamed(Routes.moneyTransferScreen);
         }));
       }
 
       if (data.receiveMoney) {
         categoriesData
-            .add(CategoriesModel(Assets.icon.receive, Strings.receive, () {
-          Get.toNamed(Routes.moneyReceiveScreen);
+            .add(CategoriesModel(Assets.icon.receive, customer.Strings.receive, () {
+          customer.Get.toNamed(Routes.moneyReceiveScreen);
         }));
       }
 
       if (data.remittanceMoney) {
         categoriesData.add(
-            CategoriesModel(Assets.icon.remittance, Strings.remittance, () {
-          Get.toNamed(Routes.remittanceScreen);
+            CategoriesModel(Assets.icon.remittance, customer.Strings.remittance, () {
+              customer.Get.toNamed(Routes.remittanceScreen);
         }));
       }
 
       if (data.addMoney) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.deposit, Strings.addMoney, () {
-            Get.toNamed(Routes.addMoneyScreen);
+          CategoriesModel(Assets.icon.deposit, customer.Strings.addMoney, () {
+            customer.Get.toNamed(Routes.addMoneyScreen);
           }),
         );
       }
 
       if (data.withdrawMoney) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.withdraw, Strings.withdraw, () {
-            Get.toNamed(Routes.withdrawScreen);
+          CategoriesModel(Assets.icon.withdraw, customer.Strings.withdraw, () {
+            customer.Get.toNamed(Routes.withdrawScreen);
           }),
         );
       }
 
       if (data.makePayment) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.receipt, Strings.makePayment, () {
-            Get.toNamed(Routes.makePaymentScreen);
+          CategoriesModel(Assets.icon.receipt, customer.Strings.makePayment, () {
+            customer.Get.toNamed(Routes.makePaymentScreen);
           }),
         );
       }
@@ -124,9 +124,9 @@ class DashBoardController extends GetxController {
         categoriesData.add(
           CategoriesModel(
             Assets.icon.virtualCard,
-            Strings.virtualCard,
+            customer.Strings.virtualCard,
             () {
-              Get.toNamed(Routes.virtualCardScreen);
+              customer.Get.toNamed(Routes.virtualCardScreen);
             },
           ),
         );
@@ -134,30 +134,30 @@ class DashBoardController extends GetxController {
 
       if (data.billPay) {
         categoriesData
-            .add(CategoriesModel(Assets.icon.billPay, Strings.billPay, () {
-          Get.toNamed(Routes.billPayScreen);
+            .add(CategoriesModel(Assets.icon.billPay, customer.Strings.billPay, () {
+          customer.Get.toNamed(Routes.billPayScreen);
         }));
       }
 
       if (data.mobileTopUp) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.mobileTopUp, Strings.mobileTopUp, () {
-            Get.toNamed(Routes.mobileToUpScreen);
+          CategoriesModel(Assets.icon.mobileTopUp, customer.Strings.mobileTopUp, () {
+            customer.Get.toNamed(Routes.mobileToUpScreen);
           }),
         );
       }
       if (data.payLink) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.paylink, Strings.payLink, () {
-            Get.toNamed(Routes.paymentLogScreen);
+          CategoriesModel(Assets.icon.paylink, customer.Strings.payLink, () {
+            customer.Get.toNamed(Routes.paymentLogScreen);
           }),
         );
       }
 
       if (data.requestMoney) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.requestMoney2, Strings.requestMoney, () {
-            Get.toNamed(Routes.requestMoneyScreen);
+          CategoriesModel(Assets.icon.requestMoney2, customer.Strings.requestMoney, () {
+            customer.Get.toNamed(Routes.requestMoneyScreen);
           }),
         );
       }
@@ -170,15 +170,15 @@ if (data.cryptoCustody) {
       }
       if (data.requestMoney) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.agent, Strings.agentMoneyOut, () {
-            Get.toNamed(Routes.agentMoneyOutScreen);
+          CategoriesModel(Assets.icon.agent, customer.Strings.agentMoneyOut, () {
+            customer.Get.toNamed(Routes.agentMoneyOutScreen);
           }),
         );
       }
 
       categoriesData.add(
-        CategoriesModel(Assets.icon.exchangeAlt, Strings.moneyExchange, () {
-          Get.toNamed(Routes.moneyExchange);
+        CategoriesModel(Assets.icon.exchangeAlt, customer.Strings.moneyExchange, () {
+          customer.Get.toNamed(Routes.moneyExchange);
         }),
       );
       _isLoading.value = false;
@@ -231,7 +231,7 @@ if (data.cryptoCustody) {
       '1',
       provider,
       (error) => {
-        if (error != null) {debugPrint("----------$error---------")}
+        if (error != null) {customer.debugPrint("----------$error---------")}
       },
     );
   }

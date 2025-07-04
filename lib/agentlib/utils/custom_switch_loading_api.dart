@@ -4,9 +4,9 @@ import 'basic_screen_imports.dart';
 
 class CustomSwitchLoading extends StatelessWidget {
   const CustomSwitchLoading({
-    Key? key,
+    super.key,
     this.color = Colors.white,
-  }) : super(key: key);
+  });
   final Color color;
 
   @override
