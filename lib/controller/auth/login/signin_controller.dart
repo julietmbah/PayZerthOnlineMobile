@@ -412,7 +412,8 @@ class SignInController extends GetxController {
           LocalStorages.isLoggedIn();
           LocalStorages.saveUserId(id: loginModel.data.user.id);
           update();
-          Get.offAllNamed(Routes.bottomNavBarScreen);
+          // Get.offAllNamed(Routes.bottomNavBarScreen); // ZERTH PAY Home Page
+          Get.offAllNamed(Routes.tsaroNavBarScreen); // TSARO Home Page
         }
       }
 
@@ -463,7 +464,8 @@ class SignInController extends GetxController {
         LocalStorages.isLoginSuccess(isLoggedIn: true);
         LocalStorages.isLoggedIn();
         update();
-        Get.offAllNamed(Routes.bottomNavBarScreen);
+        // Get.offAllNamed(Routes.bottomNavBarScreen); // ZERTH Pay Home
+        Get.offAllNamed(Routes.tsaroNavBarScreen); // TSARO Home Page
       }
     }).catchError((onError) {
       log.e(onError);

@@ -98,7 +98,7 @@ class LoginPage extends StatelessWidget {
                   // validator: (value) {
                   //   if (value == null || value.isEmpty) {
                   //     return 'Please enter password';
-                  //   } else if (value.length < 7) {
+                  //   } else if (value.length < 3) {
                   //     return 'Please enter at least 8 characters password';
                   //   }
                   //   return null;

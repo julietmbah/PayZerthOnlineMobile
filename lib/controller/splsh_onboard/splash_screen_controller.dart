@@ -15,10 +15,10 @@ class SplashController extends GetxController {
       seconds: 3,
       onChanged: () {
         LocalStorages.isLoggedIn()
-            ? Get.offAndToNamed(Routes.signInScreen)
+            ? Get.offAndToNamed(Routes.fynxSgn)
             : Get.offAndToNamed(
                 LocalStorages.isOnBoardDone()
-                    ? Routes.signInScreen
+                    ? Routes.tsaroSgn
                     : Get.find<AppSettingsController>()
                             .appSettingsModel
                             .data
@@ -26,10 +26,29 @@ class SplashController extends GetxController {
                             .user
                             .onboardScreen
                             .isEmpty
-                        ? Routes.signInScreen
-                        : Routes.onboardScreen,
+                        ? Routes.fynxSgn
+                        : Routes.fynxOnboard,
               );
       },
+
+      // onChanged: () {
+      //   LocalStorages.isLoggedIn()
+      //       ? Get.offAndToNamed(Routes.signInScreen)
+      //       : Get.offAndToNamed(
+      //     LocalStorages.isOnBoardDone()
+      //         ? Routes.signInScreen
+      //         : Get.find<AppSettingsController>()
+      //         .appSettingsModel
+      //         .data
+      //         .appSettings
+      //         .user
+      //         .onboardScreen
+      //         .isEmpty
+      //         ? Routes.signInScreen
+      //         : Routes.onboardScreen,
+      //   );
+      // },
+
     );
   }
 
