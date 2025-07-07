@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/Tsaro/dashboard_page.dart';
-import 'package:qrpay/Tsaro/profile/profile_page.dart';
+import 'package:qrpay/fynix/dashboard_page.dart';
+import 'package:qrpay/fynix/profile/profile_page.dart';
 
 import '../../views/drawer/transaction_logs_screen.dart';
 import '../../views/navbar/wallets_screen.dart';
@@ -9,10 +9,10 @@ import '../../views/navbar/wallets_screen.dart';
 
 class FynxNavController extends GetxController{
  List<Widget> widgetOptions = <Widget>[
-    TsaroDashboard(),
+    FynxDashboard(),
     WalletsScreen(),
     TransactionLogScreen(),
-    ProfilePage()
+   FynxProfilePage()
   ];
 
   void onItemTapped(int index) {

@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:qrpay/Tsaro/components/c_text_form_field.dart';
-import 'package:qrpay/Tsaro/constants.dart';
+import 'package:qrpay/fynix/components/c_text_form_field.dart';
+import 'package:qrpay/fynix/constants.dart';
 import 'package:qrpay/language/english.dart';
 import 'package:qrpay/language/language_controller.dart';
 
@@ -50,12 +50,12 @@ class FynxRegisterPage extends StatelessWidget {
               SizedBox(
                 height: 136.h,
               ),
-              Text('Creating New Account', style: largeTextStyle),
+              Text( languageController.getTranslation(Strings.signUpInformation), style: largeTextStyle),
               SizedBox(
                 height: 8.h,
               ),
               Text(
-                'Fill in your data correctly and completely, so you can proceed to the next step',
+                languageController.getTranslation(Strings.signUpDetails),
                 style: xSmallTextStyle,
                 textAlign: TextAlign.center,
               ),
@@ -63,7 +63,7 @@ class FynxRegisterPage extends StatelessWidget {
                 height: 60.h,
               ),
               CTextFormField(
-                hintText: 'E-mail',
+                hintText: languageController.getTranslation(Strings.email),
                 textControllor: controller.emailController,
                 textInputAction: TextInputAction.next,
                 keyboardType: TextInputType.text,
@@ -71,59 +71,59 @@ class FynxRegisterPage extends StatelessWidget {
               SizedBox(
                 height: 20.h,
               ),
-          Container(
-            margin: EdgeInsets.only(
-              bottom: Dimensions.marginSizeVertical,
-              top: Dimensions.marginSizeVertical,
-            ),
-            child: Column(
-              mainAxisAlignment: mainCenter,
-              children: [
-                Obx(
-                      () => controller.isLoading
-                      ? const CustomLoadingAPI()
-                      : PrimaryButton(
-                    title: Strings.signUp.tr,
-                    onPressed: () {
-                      if (_signUpFormKey.currentState!.validate()) {
-                        controller.checkExistUserProcess();
-                      }
-                    },
-                    buttonTextColor: whiteColor,
-                  ),
+              Container(
+                margin: EdgeInsets.only(
+                  bottom: Dimensions.marginSizeVertical,
+                  top: Dimensions.marginSizeVertical,
                 ),
-                verticalSpace(Dimensions.heightSize * 2.5),
-                RichText(
-                  text: TextSpan(
-                    text: languageController
-                        .getTranslation(Strings.alreadyHaveAnAccount),
-                    style: GoogleFonts.inter(
-                      fontSize: Dimensions.headingTextSize5,
-                      color: Get.isDarkMode
-                          ? CustomColor.primaryDarkTextColor.withOpacity(0.8)
-                          : CustomColor.primaryTextColor.withOpacity(0.8),
-                      fontWeight: FontWeight.w500,
+                child: Column(
+                  mainAxisAlignment: mainCenter,
+                  children: [
+                    Obx(
+                          () => controller.isLoading
+                          ? const CustomLoadingAPI()
+                          : PrimaryButton(
+                        title: Strings.signUp.tr,
+                        onPressed: () {
+                          if (_signUpFormKey.currentState!.validate()) {
+                            controller.checkExistUserProcess();
+                          }
+                        },
+                        buttonTextColor: whiteColor,
+                      ),
                     ),
-                    children: [
-                      WidgetSpan(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: Dimensions.widthSize * 0.3,
-                          ),
-                          child: CustomTextButton(
-                            onPressed: () {
-                              controller.onPressedSignIn();
-                            },
-                            text:
-                            languageController.getTranslation(Strings.richSignIn),
-                          ),
+                    verticalSpace(Dimensions.heightSize * 2.5),
+                    RichText(
+                      text: TextSpan(
+                        text: languageController
+                            .getTranslation(Strings.alreadyHaveAnAccount),
+                        style: GoogleFonts.inter(
+                          fontSize: Dimensions.headingTextSize5,
+                          color: Get.isDarkMode
+                              ? CustomColor.primaryDarkTextColor.withOpacity(0.8)
+                              : CustomColor.primaryTextColor.withOpacity(0.8),
+                          fontWeight: FontWeight.w500,
                         ),
-                      ),],
-                  ),
+                        children: [
+                          WidgetSpan(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: Dimensions.widthSize * 0.3,
+                              ),
+                              child: CustomTextButton(
+                                onPressed: () {
+                                  controller.onPressedSignIn();
+                                },
+                                text:
+                                languageController.getTranslation(Strings.signIn),
+                              ),
+                            ),
+                          ),],
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          )
+              )
             ],
           ),
         ),

@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/Tsaro/constants.dart';
+import 'package:qrpay/fynix/constants.dart';
+import 'package:qrpay/language/english.dart';
+import 'package:qrpay/language/language_controller.dart';
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 
 
 class BalanceCard extends StatelessWidget {
   final DashBoardController controller ;
-  const BalanceCard({super.key, required this.controller});
-
+  BalanceCard({super.key, required this.controller});
+  final languageController = Get.put(LanguageController());
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -25,7 +28,7 @@ class BalanceCard extends StatelessWidget {
               width: 319.w,
               height: 88.h,
               decoration: BoxDecoration(
-                  // boxShadow: kDefaultBoxShadow,
+                // boxShadow: kDefaultBoxShadow,
                   color: yellowColor,
                   borderRadius: BorderRadius.all(Radius.circular(10.r))),
             ),
@@ -35,7 +38,7 @@ class BalanceCard extends StatelessWidget {
               width: 3327.w,
               height: 88.h,
               decoration: BoxDecoration(
-                  // boxShadow: kDefaultBoxShadow,
+                // boxShadow: kDefaultBoxShadow,
                   color: yellowColor,
                   borderRadius: BorderRadius.all(Radius.circular(6.r))),
             ),
@@ -45,44 +48,44 @@ class BalanceCard extends StatelessWidget {
           ),
           Positioned(
               child: RPadding(
-            padding: REdgeInsets.all(16.0),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                padding: REdgeInsets.all(16.0),
+                child: Column(
                   children: [
-                    Text(
-                      'Current Balance',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w400,
-                        color: const Color(0xFF160D07),
-                      ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          languageController.getTranslation(Strings.currentBalance),
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w400,
+                            color: const Color(0xFF160D07),
+                          ),
+                        ),
+                        const Icon(
+                          Icons.more_horiz,
+                          color: primaryColor,
+                        )
+                      ],
                     ),
-                    const Icon(
-                      Icons.more_horiz,
-                      color: primaryColor,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          controller.obscure ? "**********" : '₦ ${controller.walletController.walletsInfoModel.data?.userWallets.first.balance.toDouble()} ',
+                          style: heading2,
+                        ),
+                        InkWell(
+                            onTap: () {
+                              controller.setObscure();
+
+                            },
+                            child: Icon(Icons.remove_red_eye_outlined)),
+                      ],
                     )
                   ],
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      controller.obscure ? "**********" : '₦ ${controller.walletController.walletsInfoModel.data?.userWallets.first.balance.toDouble()} ',
-                      style: heading2,
-                    ),
-                    InkWell(
-                        onTap: () {
-                          controller.setObscure();
-
-                        },
-                        child: const Icon(Icons.remove_red_eye_outlined)),
-                  ],
-                )
-              ],
-            ),
-          ))
+              ))
         ],
       ),
     );

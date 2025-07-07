@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/Tsaro/components/c_elevated_button.dart';
-import 'package:qrpay/Tsaro/constants.dart';
-import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/fynix/components/c_elevated_button.dart';
+import 'package:qrpay/fynix/constants.dart';
+
 
 import '../../routes/routes.dart';
+import '../../widgets/buttons/primary_button.dart';
 
 class FynxOnboardingPage extends StatefulWidget {
   const FynxOnboardingPage({super.key});
@@ -80,13 +81,13 @@ class _FynxOnboardingPageState extends State<FynxOnboardingPage> {
                           const Expanded(child: SizedBox()),
                           SizedBox(
                             width: 135.w,
-                            child: CElevatedButton(
-                              child: Text(currentIndex == contents.length - 1
+                            child: PrimaryButton(
+                              title: currentIndex == contents.length - 1
                                   ? "Get Started"
-                                  : "Continue"),
+                                  : "Continue",
                               onPressed: () {
                                 if (currentIndex == contents.length - 1) {
-                                  Get.toNamed(Routes.tsaroSgn);
+                                  Get.toNamed(Routes.fynxSgn);
                                 }
                                 _controller!.nextPage(
                                   duration: const Duration(milliseconds: 100),
@@ -122,19 +123,19 @@ class _FynxOnboardingPageState extends State<FynxOnboardingPage> {
 
   List<OnbordingContent> contents = [
     OnbordingContent(
-        title: 'Spend Less, Save More',
+        title: 'Safe and easy',
         image: 'assets/images/onboarding_1.png',
-        discription: "Fynix gives you the best rates on all spend activities. Making your financial life a bliss."
+        discription: "The safest and easiest way to save and save money"
     ),
     OnbordingContent(
-        title: 'Integrated & Fast Process',
+        title: 'Integrated process',
         image: 'assets/images/onboarding_2.png',
-        discription: "Say goodbye to slow and inconvenient processes. Do every transaction in few clicks. No TIME!"
+        discription: "Say goodbye to slow and inconvenient processes"
     ),
     OnbordingContent(
-        title: 'Make Purchase With Just 1 tap!',
+        title: 'With just one app',
         image: 'assets/images/onboarding_3.png',
-        discription: "All your needs are integrated with just one application. Start Tapping!"
+        discription: "All your needs are integrated with just one application"
     ),
   ];
 

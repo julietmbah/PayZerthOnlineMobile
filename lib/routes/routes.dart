@@ -91,6 +91,9 @@ class Routes {
   static const String referalScreen = '/referalScreen';
   static const String referalHistory = '/referalHistory';
 
+  // referrals and affiliates
+  static const String referAndEarnScreen = '/referAndEarnScreen';
+
   static const String buyGiftCardDetailsScreen = '/buyGiftCardDetailsScreen';
   static const String enable2FaScreen = '/enable2FaScreen';
   static const String otp2FaScreen = '/otp2FaScreen';

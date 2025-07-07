@@ -3,10 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:qrpay/Tsaro/components/c_elevated_button.dart';
-import 'package:qrpay/Tsaro/components/c_text_form_field.dart';
-import 'package:qrpay/Tsaro/components/secondary_button.dart';
-import 'package:qrpay/Tsaro/constants.dart';
+import 'package:qrpay/fynix/components/c_elevated_button.dart';
+import 'package:qrpay/fynix/components/c_text_form_field.dart';
+import 'package:qrpay/fynix/components/secondary_button.dart';
+import 'package:qrpay/fynix/constants.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/auth/login/signin_controller.dart';
@@ -14,7 +14,7 @@ import 'package:qrpay/controller/fingerprint/fingerprint_controller.dart';
 import 'package:qrpay/language/language_controller.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
-import '../../../merchantlib/utils/strings.dart';
+import '../../../language/english.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/size.dart';
@@ -37,7 +37,6 @@ class FynxLoginPage extends StatelessWidget {
 
   final fingerprintController = Get.put(FingerprintController());
   final languageController = Get.put(LanguageController());
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,14 +54,14 @@ class FynxLoginPage extends StatelessWidget {
                   height: 200.h,
                 ),
                 Text(
-                  'Holla, Welcome Back!',
+                  languageController.getTranslation(Strings.welcomeBack2),
                   style: largeTextStyle,
                 ),
                 SizedBox(
                   height: 8.h,
                 ),
                 Text(
-                  'Login or create an account and experience something amazing',
+                  languageController.getTranslation(Strings.logAndCreate),
                   style: xSmallTextStyle,
                   textAlign: TextAlign.center,
                 ),
@@ -70,7 +69,7 @@ class FynxLoginPage extends StatelessWidget {
                   height: 60.h,
                 ),
                 CTextFormField(
-                  hintText: 'E-mail',
+                  hintText: languageController.getTranslation(Strings.emailAddress.tr),
                   textControllor: controller.emailController,
                   textInputAction: TextInputAction.next,
                   keyboardType: TextInputType.text,
@@ -82,7 +81,8 @@ class FynxLoginPage extends StatelessWidget {
                   textControllor: controller.passwordController,
                   textInputAction: TextInputAction.done,
                   keyboardType: TextInputType.text,
-                  hintText: 'Password',
+                  hintText: languageController.getTranslation(Strings.password.tr),
+
                   /*suffixIcon: IconButton(
                     onPressed: () {
                       pp.toggleIsObscure();
@@ -111,7 +111,7 @@ class FynxLoginPage extends StatelessWidget {
                   child: Align(
                     alignment: Alignment.bottomLeft,
                     child: Text(
-                      'Forgot Password',
+                      languageController.getTranslation(Strings.forgotPassword.tr),
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
@@ -124,14 +124,11 @@ class FynxLoginPage extends StatelessWidget {
                 SizedBox(
                   height: 24.h,
                 ),
-                SizedBox(
-                  width: double.infinity,
-                  child: CElevatedButton(
-                    child: const Text('Sign In'),
-                    onPressed: () {
-                      controller.loginProcess();
-                    },
-                  ),
+                controller.isLoading == true ? CustomLoadingAPI() :  PrimaryButton(
+                  title: Strings.signIn,
+                  onPressed: () {
+                    controller.loginProcess();
+                  },
                 ),
                 SizedBox(
                   height: 16.h,
@@ -148,10 +145,7 @@ class FynxLoginPage extends StatelessWidget {
 
                       if (isAuthenticated) {
                         ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-                        Get.offAndToNamed(
-                            Routes.fynxNavBarScreen); // To switch to FYNIX PAY
-                        // Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-                        //   Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
+                        Get.offAllNamed(Routes.fynxNavBarScreen);
                       } else {
                         debugPrint('isAuthenticated : false');
                       }
@@ -173,9 +167,9 @@ class FynxLoginPage extends StatelessWidget {
                       TextSpan(
                         children: [
                           TextSpan(
-                              text: 'Not Register? ', style: xSmallTextStyle),
+                              text: "${languageController.getTranslation(Strings.doNotHaveAnAccount)}? ", style: xSmallTextStyle),
                           TextSpan(
-                              text: 'Create an Account',
+                              text: languageController.getTranslation(Strings.createAnAccount),
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.w600,

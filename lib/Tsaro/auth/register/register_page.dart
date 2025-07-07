@@ -50,12 +50,12 @@ class RegisterPage extends StatelessWidget {
               SizedBox(
                 height: 136.h,
               ),
-              Text('Creating New Account', style: largeTextStyle),
+              Text( languageController.getTranslation(Strings.signUpInformation), style: largeTextStyle),
               SizedBox(
                 height: 8.h,
               ),
               Text(
-                'Fill in your data correctly and completely, so you can proceed to the next step',
+                languageController.getTranslation(Strings.signUpDetails),
                 style: xSmallTextStyle,
                 textAlign: TextAlign.center,
               ),
@@ -63,7 +63,7 @@ class RegisterPage extends StatelessWidget {
                 height: 60.h,
               ),
               CTextFormField(
-                hintText: 'E-mail',
+                hintText: languageController.getTranslation(Strings.email),
                 textControllor: controller.emailController,
                 textInputAction: TextInputAction.next,
                 keyboardType: TextInputType.text,
@@ -115,7 +115,7 @@ class RegisterPage extends StatelessWidget {
                               controller.onPressedSignIn();
                             },
                             text:
-                            languageController.getTranslation(Strings.richSignIn),
+                            languageController.getTranslation(Strings.signIn),
                           ),
                         ),
                       ),],

@@ -18,30 +18,30 @@ class PSBottomNavBarScreen extends StatelessWidget {
         buildPCBottomNavigationMenu(context,  psBottomNavBarController),
         body: psBottomNavBarController.selectedIndex.value == 2 ?
         SingleChildScrollView(
-          child: Container(
-              height: 790,
-              child: psBottomNavBarController
-                .page[psBottomNavBarController.selectedIndex.value]
-        )) :  psBottomNavBarController
+            child: SizedBox(
+                height: 790,
+                child: psBottomNavBarController
+                    .page[psBottomNavBarController.selectedIndex.value]
+            )) :  psBottomNavBarController
             .page[psBottomNavBarController.selectedIndex.value],
       ),
     );
   }
 
-  buildPCBottomNavigationMenu(BuildContext context, PSNavbarController psBottomNavBarController) {
+  buildPCBottomNavigationMenu(BuildContext context, PSNavbarController hpBottomNavBarController) {
     return BottomAppBar(
-color: Colors.white,
+        color: Colors.white,
         child: Container(
           height: 91,
           color: Colors.white,
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            buildBottomNavigationBarItem('assets/pcicon/home (2) 1.png','Home', 0),
-            buildBottomNavigationBarItem('assets/pcicon/Group 2.png','Scan', 1),
-            buildBottomNavigationBarItem('assets/hpcon/navIcon.png','History', 2),
-            buildBottomNavigationBarItem('assets/pcicon/Vector2.png','More', 3),
-          ]
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                buildBottomNavigationBarItem('assets/pcicon/home (2) 1.png','Home', 0),
+                buildBottomNavigationBarItem('assets/pcicon/Group 2.png','Scan', 1),
+                buildBottomNavigationBarItem('assets/hpcon/navIcon.png','History', 2),
+                buildBottomNavigationBarItem('assets/pcicon/Vector2.png','More', 3),
+              ]
           ),
         ));
   }
@@ -49,41 +49,40 @@ color: Colors.white,
   buildBottomNavigationBarItem(String icon, String label, int index) {
     return
       psBottomNavBarController.selectedIndex.value == index ?
-          InkWell(
-            onTap: (){
-              psBottomNavBarController.selectedIndex.value = index;
-            },
-            child: Container(
-                width: 92,
-                height: 36,
-                //padding: EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                    // color: Color(0xff3629B7),
-                    color: Color(0xff000000),
-                    borderRadius: BorderRadius.circular(20)
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Image.asset(icon, width: 20, height: 20, color: Colors.white,),
-                    Text(label,
-                      style: TextStyle(
-                          fontFamily: 'DM Sans',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.white),)
+      InkWell(
+        onTap: (){
+          psBottomNavBarController.selectedPage(index);
 
-                  ],
-                )),
-          ):
-          InkWell(
-          onTap: (){
+        },
+        child: Container(
+            width: 92,
+            height: 36,
+            //padding: EdgeInsets.all(6),
+            decoration: BoxDecoration(
+                color: const Color(0xff3629B7),
+                borderRadius: BorderRadius.circular(20)
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Image.asset(icon, width: 20, height: 20, color: Colors.white,),
+                Text(label,
+                  style: const TextStyle(
+                      fontFamily: 'DM Sans',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.white),)
 
-            psBottomNavBarController.selectedIndex.value = index;
+              ],
+            )),
+      ):
+      InkWell(
+        onTap: (){
 
-          },
-          child: Image.asset(icon, width: 24, height: 24, color: Color(0xff898989),),
-        );
+          psBottomNavBarController.selectedPage(index);
+        },
+        child: Image.asset(icon, width: 24, height: 24, color: const Color(0xff898989),),
+      );
   }
 
 

@@ -3,12 +3,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:qrpay/Tsaro/constants.dart';
+import 'package:qrpay/fynix/constants.dart';
+
+import '../../widgets/text_labels/title_heading3_widget.dart';
 
 
 class CElevatedButton extends StatefulWidget {
-  const CElevatedButton({
-    required this.child,
+const CElevatedButton({
+    required this.title,
     required this.onPressed,
     this.focusNode,
     this.onFocusChange,
@@ -17,8 +19,8 @@ class CElevatedButton extends StatefulWidget {
     this.key,
   }) : super(key: key);
 
-  final void Function() onPressed;
-  final Widget child;
+  final VoidCallback onPressed;
+  final String title;
   final FocusNode? focusNode;
   final void Function(bool)? onFocusChange;
   final void Function(bool)? onHover;
@@ -34,28 +36,35 @@ class CElevatedButton extends StatefulWidget {
 class _CElevatedButtonState extends State<CElevatedButton> {
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: widget.onPressed,
-      style: ElevatedButton.styleFrom(
-        
-        //disabledBackgroundColor: Color(0xFF292E32),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6.r),
+    return SizedBox(
+      width: 200,
+      child: ElevatedButton(
+        onPressed: widget.onPressed,
+        style: ElevatedButton.styleFrom(
+
+          //disabledBackgroundColor: Color(0xFF292E32),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6.r),
+          ),
+          padding: EdgeInsets.symmetric(vertical: 12.h),
+          backgroundColor: primaryColor,
+          textStyle: GoogleFonts.plusJakartaSans(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w500,
+            color: whiteColor,
+          ),
         ),
-        padding: EdgeInsets.symmetric(vertical: 12.h),
-        backgroundColor: primaryColor,
-        textStyle: GoogleFonts.plusJakartaSans(
-          fontSize: 16.sp,
-          fontWeight: FontWeight.w500,
-          color: whiteColor,
+        focusNode: widget.focusNode,
+        onFocusChange: widget.onFocusChange,
+        onHover: widget.onHover,
+        onLongPress: widget.onLongPress,
+        key: widget.key,
+        child: TitleHeading3Widget(
+          text: widget.title,
+          //fontWeight: FontWeight.w600,
+         // color: CustomColor.whiteColor,
         ),
       ),
-      focusNode: widget.focusNode,
-      onFocusChange: widget.onFocusChange,
-      onHover: widget.onHover,
-      onLongPress: widget.onLongPress,
-      key: widget.key,
-      child: widget.child,
     );
   }
 }

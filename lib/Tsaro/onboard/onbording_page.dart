@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/Tsaro/components/c_elevated_button.dart';
 import 'package:qrpay/Tsaro/constants.dart';
-import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 import '../../routes/routes.dart';
+import '../../widgets/buttons/primary_button.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -80,10 +80,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           const Expanded(child: SizedBox()),
                           SizedBox(
                             width: 135.w,
-                            child: CElevatedButton(
-                              child: Text(currentIndex == contents.length - 1
+                            child: PrimaryButton(
+                              title: currentIndex == contents.length - 1
                                   ? "Get Started"
-                                  : "Continue"),
+                                  : "Continue",
                               onPressed: () {
                                 if (currentIndex == contents.length - 1) {
                                   Get.toNamed(Routes.tsaroSgn);
@@ -122,19 +122,19 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   List<OnbordingContent> contents = [
     OnbordingContent(
-        title: 'Safe and easy',
+        title: 'Aminci da sauki',
         image: 'assets/images/onboarding_1.png',
-        discription: "The safest and easiest way to save and save money"
+        discription: "Hanya mafi aminci kuma mafi sauƙi don adanawa da adana kuɗi"
     ),
     OnbordingContent(
-        title: 'Integrated process',
+        title: 'Haɗin tsari',
         image: 'assets/images/onboarding_2.png',
-        discription: "Say goodbye to slow and inconvenient processes"
+        discription: "Yi bankwana da tafiyar hawainiya da rashin dacewa"
     ),
     OnbordingContent(
-        title: 'With just one app',
+        title: 'Tare da app guda ɗaya kawai',
         image: 'assets/images/onboarding_3.png',
-        discription: "All your needs are integrated with just one application"
+        discription: "An haɗa duk buƙatun ku don ta'aziyya da samun dama"
     ),
   ];
 
