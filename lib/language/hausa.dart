@@ -1,5 +1,5 @@
 class Strings {
-  static String appName = "ZERTH Pay";
+  static String appName = "FYNIX";
   static const String appVersion = "appVersion";
   static const String pleaseFillOutTheField = "Da fatan za a cika Filin";
   static const String signIn = "Shiga";

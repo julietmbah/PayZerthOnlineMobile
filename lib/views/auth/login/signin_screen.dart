@@ -78,6 +78,7 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
+            // // COMMENT ZERTH PAY AGENT AND MERCHANT BUTTON
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
@@ -138,7 +139,8 @@ class _SignInScreenState extends State<SignInScreen> {
             ),
             _logoWidget(
               context,
-              logoHeight: height * 0.01,
+              logoHeight: height * 0.15,
+              // logoHeight: height * 0.01, // Uncomment This if you want to make logo not show at all
             ),
             _bottomContainerWidget(
               context,
@@ -146,7 +148,7 @@ class _SignInScreenState extends State<SignInScreen> {
               child: ListView(
                 physics: const BouncingScrollPhysics(),
                 children: [
-                  _titleAndSubtitleWidget(context),
+                  // _titleAndSubtitleWidget(context),
                   _inputAndForgotWidget(context),
                   _buttonWidget(context),
                   verticalSpace(Dimensions.heightSize * 4.5)
@@ -290,10 +292,9 @@ class _SignInScreenState extends State<SignInScreen> {
 
                 if (isAuthenticated) {
                   ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-                  Get.offAndToNamed(
-                      Routes.bottomNavBarScreen); // To switch to ZERTH PAY
-                  // Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-                  //   Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
+                  // Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
+                  // Get.offAndToNamed(Routes.hpNavBarScreen); // To switch to holypay
+                  Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to Paycom
                 } else {
                   debugPrint('isAuthenticated : false');
                 }

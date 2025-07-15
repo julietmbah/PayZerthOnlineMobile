@@ -65,9 +65,8 @@ class AddFundPreviewScreen extends StatelessWidget {
                 context: context,
                 subTitle: Strings.addMoneySuccessfully.tr,
                 onPressed: () {
-                  Get.toNamed(
-                    Routes.bottomNavBarScreen,
-                  );
+                  Get.toNamed(Routes.bottomNavBarScreen);
+                  // Get.toNamed(Routes.bottomNavBarScreen);
                 });
           }),
     );

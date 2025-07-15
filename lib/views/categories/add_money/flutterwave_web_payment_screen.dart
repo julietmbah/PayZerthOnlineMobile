@@ -22,6 +22,7 @@ class FlutterWaveWebPaymentScreen extends StatelessWidget {
       canPop: true,
       onPopInvoked: (value) {
         Get.offAllNamed(Routes.bottomNavBarScreen);
+        // Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -29,6 +30,7 @@ class FlutterWaveWebPaymentScreen extends StatelessWidget {
           text: Strings.flutterwavePayment,
           onTapLeading: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
+            // Get.offAllNamed(Routes.bottomNavBarScreen);
           },
         ),
         body: Obx(
@@ -56,6 +58,7 @@ class FlutterWaveWebPaymentScreen extends StatelessWidget {
             subTitle: Strings.yourMoneyAddedSucces.tr,
             onPressed: () {
               Get.offAllNamed(Routes.bottomNavBarScreen);
+              // Get.offAllNamed(Routes.bottomNavBarScreen);
             },
           );
         }

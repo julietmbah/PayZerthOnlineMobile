@@ -146,7 +146,7 @@ class LoginPage extends StatelessWidget {
 
                       if (isAuthenticated) {
                         ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-                        Get.offAllNamed(Routes.tsaroNavBarScreen);
+                        Get.offAllNamed(Routes.bottomNavBarScreen);
                       } else {
                         debugPrint('isAuthenticated : false');
                       }

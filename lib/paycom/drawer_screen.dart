@@ -61,8 +61,8 @@ class DrawerScreen extends StatelessWidget{
             height: double.infinity,
             width: double.infinity,
             fit: BoxFit.cover,
-            image:
-            NetworkImage(data?.user.image == null ? image : defaultImage),
+            image: NetworkImage(
+                data?.imagePath.isNotEmpty ? image : defaultImage),
             placeholder: AssetImage(
               Assets.clipart.user.path,
             ),

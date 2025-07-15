@@ -145,7 +145,7 @@ class FynxLoginPage extends StatelessWidget {
 
                       if (isAuthenticated) {
                         ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-                        Get.offAllNamed(Routes.fynxNavBarScreen);
+                        Get.offAllNamed(Routes.bottomNavBarScreen); // ZERTH PAY bottomNavBarScreen
                       } else {
                         debugPrint('isAuthenticated : false');
                       }

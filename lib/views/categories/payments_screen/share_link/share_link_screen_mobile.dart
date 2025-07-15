@@ -30,6 +30,7 @@ class ShareLinkScreenMobile extends StatelessWidget {
       canPop: true,
       onPopInvoked: (value) async {
         await Get.offAllNamed(Routes.bottomNavBarScreen);
+        // await Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         body: _bodyWidget(
@@ -135,6 +136,7 @@ class ShareLinkScreenMobile extends StatelessWidget {
     return InkWell(
       onTap: () {
         Get.offAllNamed(Routes.bottomNavBarScreen);
+        // Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Padding(
         padding: EdgeInsets.only(top: Dimensions.paddingVerticalSize),

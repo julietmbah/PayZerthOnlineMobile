@@ -26,6 +26,7 @@ class AddMoneyManualPaymentScreen extends StatelessWidget {
       canPop: true,
       onPopInvoked: (value) {
         Get.offAllNamed(Routes.bottomNavBarScreen);
+        //Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: const AppBarWidget(text: Strings.preview),
@@ -75,6 +76,7 @@ class AddMoneyManualPaymentScreen extends StatelessWidget {
                           subTitle: Strings.yourmoneyDepositSuccess.tr,
                           onPressed: () {
                             Get.offAllNamed(Routes.bottomNavBarScreen);
+                            // Get.offAllNamed(Routes.bottomNavBarScreen);
                           },
                         ),
                       );

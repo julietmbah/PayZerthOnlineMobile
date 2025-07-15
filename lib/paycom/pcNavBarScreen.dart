@@ -31,7 +31,7 @@ class PCBottomNavBarScreen extends StatelessWidget {
         buildPCBottomNavigationMenu(context,  pcBottomNavBarController),
         body: pcBottomNavBarController.selectedIndex.value == 2 ?
         SingleChildScrollView(
-          child: Container(
+          child: SizedBox(
               height: 790,
               child: pcBottomNavBarController
                 .page[pcBottomNavBarController.selectedIndex.value]
@@ -64,14 +64,15 @@ color: Colors.white,
           pcBottomNavBarController.selectedIndex.value == index ?
           InkWell(
             onTap: (){
-              pcBottomNavBarController.selectedIndex.value = index;
+              pcBottomNavBarController.selectedPage(index);
+
             },
             child: Container(
                 width: 92,
                 height: 36,
                 //padding: EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                    color: Color(0xff3629B7),
+                    color: const Color(0xff3629B7),
                     borderRadius: BorderRadius.circular(20)
                 ),
                 child: Row(
@@ -79,7 +80,7 @@ color: Colors.white,
                   children: [
                     Image.asset(icon, width: 20, height: 20, color: Colors.white,),
                     Text(label,
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontFamily: 'DM Sans',
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
@@ -91,10 +92,9 @@ color: Colors.white,
           InkWell(
           onTap: (){
 
-            pcBottomNavBarController.selectedIndex.value = index;
-
+            pcBottomNavBarController.selectedPage(index);
           },
-          child: Image.asset(icon, width: 24, height: 24, color: Color(0xff898989),),
+          child: Image.asset(icon, width: 24, height: 24, color: const Color(0xff898989),),
         );
   }
 

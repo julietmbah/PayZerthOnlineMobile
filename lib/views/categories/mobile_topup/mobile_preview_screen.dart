@@ -78,6 +78,7 @@ class MobilePreviewScreen extends StatelessWidget {
                 subTitle: Strings.yourMobileTopUp.tr,
                 onPressed: () {
                   Get.toNamed(Routes.bottomNavBarScreen);
+                  // Get.toNamed(Routes.bottomNavBarScreen);
                 });
           }),
     );

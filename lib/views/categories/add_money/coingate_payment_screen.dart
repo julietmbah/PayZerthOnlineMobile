@@ -21,6 +21,7 @@ class CoinGateWebPaymentScreen extends StatelessWidget {
       canPop: true,
       onPopInvoked: (value) {
         Get.offAllNamed(Routes.bottomNavBarScreen);
+        // Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -28,6 +29,7 @@ class CoinGateWebPaymentScreen extends StatelessWidget {
           text: Strings.coinGatePayment,
           onTapLeading: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
+            // Get.offAllNamed(Routes.bottomNavBarScreen);
           },
         ),
         body: Obx(
@@ -55,6 +57,7 @@ class CoinGateWebPaymentScreen extends StatelessWidget {
             subTitle: Strings.addMoneySuccessfully,
             onPressed: () {
               Get.offAllNamed(Routes.bottomNavBarScreen);
+              // Get.offAllNamed(Routes.bottomNavBarScreen);
             },
           );
         }

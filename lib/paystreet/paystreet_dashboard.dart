@@ -40,7 +40,7 @@ class PaystreetDashboard extends StatelessWidget {
                   builder: (controller) {
                     return ResponsiveLayout(
                         mobileScaffold: Scaffold(
-                          backgroundColor: Color(0xff3629B7),
+                          backgroundColor: const Color(0xff000000),
                           body: SingleChildScrollView(
                             child: SizedBox(
                               child: Stack(
@@ -68,14 +68,14 @@ class PaystreetDashboard extends StatelessWidget {
         height: 900,
         decoration: BoxDecoration(
             color: Colors.white.withOpacity(0.97),
-            borderRadius: BorderRadius.only(
+            borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(30),
                 topRight: Radius.circular(30))),
-        padding: EdgeInsets.symmetric(horizontal: 16,),
-        margin: EdgeInsets.only(top: 130),
+        padding: const EdgeInsets.symmetric(horizontal: 16,),
+        margin: const EdgeInsets.only(top: 130),
         child: Column(
           children: [
-            SizedBox(
+            const SizedBox(
               height: 24,
             ),
             Row(
@@ -87,17 +87,17 @@ class PaystreetDashboard extends StatelessWidget {
                   child: Container(
                     height: 40,
                     width: 121,
-                    padding: EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       border: Border.all(
-                          color: Color(0xff030319).withOpacity(0.1)),
+                          color: const Color(0xff030319).withOpacity(0.1)),
                       borderRadius: BorderRadius.circular(10),
                       color: Colors.white54,
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
+                        const Text(
                           'My Accounts',
                           style: TextStyle(
                               fontFamily: 'DM Sans',
@@ -123,7 +123,7 @@ class PaystreetDashboard extends StatelessWidget {
                           controller.obscure ? "**********" : '₦ ${controller
                               .walletController.walletsInfoModel.data
                               ?.userWallets.first.balance.toDouble()} ',
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontFamily: 'DM Sans',
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
@@ -133,10 +133,10 @@ class PaystreetDashboard extends StatelessWidget {
                             onTap: () {
                               controller.setObscure();
                             },
-                            child: Icon(Icons.remove_red_eye_outlined)),
+                            child: const Icon(Icons.remove_red_eye_outlined)),
                       ],
                     ),
-                    Text(
+                    const Text(
                       'Your available balance',
                       style: TextStyle(
                           fontFamily: 'DM Sans',
@@ -149,21 +149,21 @@ class PaystreetDashboard extends StatelessWidget {
               ],
             ),
             _categoryGridWidget(context, controller),
-            SizedBox(
+            const SizedBox(
               height: 6,
             ),
-            Flexible(child: const BannerAdWidget()),
-            SizedBox(
+            const Flexible(child: BannerAdWidget()),
+            const SizedBox(
               height: 24,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                const Text(
                   'Recent Transactions',
                   style: TextStyle(
                       fontFamily: 'DM Sans',
-                      fontSize: 18,
+                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: Color(0xff030319)),
                 ),
@@ -171,11 +171,11 @@ class PaystreetDashboard extends StatelessWidget {
                   onTap: () {
                     Get.toNamed(Routes.transactionLogScreen);
                   },
-                  child: Text(
+                  child: const Text(
                     'See More',
                     style: TextStyle(
                         fontFamily: 'DM Sans',
-                        fontSize: 14,
+                        fontSize: 13,
                         fontWeight: FontWeight.w500,
                         color: Color(0xff3629B7)),
                   ),)
@@ -188,20 +188,20 @@ class PaystreetDashboard extends StatelessWidget {
     }
 
     _appBarWidget(BuildContext context) {
-      return Container(
+      return SizedBox(
         height: 170,
         // padding: EdgeInsets.only(left: 16, right: 16, top: 40),
         // color: Color(0xff3629B7),
         child: Stack(
           children: [
             Image.asset(
-              'assets/images/pexels-pixabay-164527.jpg',
+              'assets/images/paystreet-home-landscape.png',
               fit: BoxFit.fill,
               width: 360,
               height: 159.08,
             ),
             Padding(
-              padding: EdgeInsets.only(left: 16, right: 16, top: 40),
+              padding: const EdgeInsets.only(left: 16, right: 16, top: 40),
               child: Row(
                 //mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -218,17 +218,17 @@ class PaystreetDashboard extends StatelessWidget {
                       height: 39.08,
                     ),
                   ),
-                  SizedBox(width: 16,),
+                  const SizedBox(width: 6,),
                   Text(
                     'Hi, ${controller.dashBoardModel.data.user.fullname}',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontFamily: 'DM Sans',
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
                     ),
                   ),
-                  Spacer(),
+                  const Spacer(),
                   InkWell(
                     onTap: () => Get.toNamed(Routes.notificationScreen),
                     child: Image.asset(
@@ -250,17 +250,17 @@ class PaystreetDashboard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 24,
             ),
             SizedBox(
-              height: 300,
+              height: 330,
               child: GridView.count(
                 crossAxisCount: 3,
                 mainAxisSpacing: 16,
                 crossAxisSpacing: 36,
                 padding: EdgeInsets.zero,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 children: [
                   categoryItem('Transfer', 'assets/pcicon/sync-devices 1.png',
                           () async {
@@ -421,7 +421,7 @@ class PaystreetDashboard extends StatelessWidget {
         child: Container(
           height: 80,
           width: 80,
-          padding: EdgeInsets.all(10),
+          padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16), color: Colors.white),
           child: Column(
@@ -435,7 +435,7 @@ class PaystreetDashboard extends StatelessWidget {
               ),
               Text(
                 category,
-                style: TextStyle(
+                style: const TextStyle(
                     fontFamily: 'DM Sans',
                     fontSize: 12,
                     fontWeight: FontWeight.w500,

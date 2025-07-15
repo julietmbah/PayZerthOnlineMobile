@@ -412,8 +412,10 @@ class SignInController extends GetxController {
           LocalStorages.isLoggedIn();
           LocalStorages.saveUserId(id: loginModel.data.user.id);
           update();
-          // Get.offAllNamed(Routes.bottomNavBarScreen); // ZERTH PAY Home Page
-          Get.offAllNamed(Routes.tsaroNavBarScreen); // TSARO Home Page
+          // Get.offAllNamed(Routes.tsaroNavBarScreen); // TSARO PAY Home Page
+          Get.offAllNamed(Routes.bottomNavBarScreen); // ZERTH Home Page
+          // Get.offAllNamed(Routes.hpNavBarScreen); // HOLY PAY Home Page
+          // Get.offAllNamed(Routes.bottomNavBarScreen); // Paystreet Home Page
         }
       }
 
@@ -464,8 +466,10 @@ class SignInController extends GetxController {
         LocalStorages.isLoginSuccess(isLoggedIn: true);
         LocalStorages.isLoggedIn();
         update();
-        // Get.offAllNamed(Routes.bottomNavBarScreen); // ZERTH Pay Home
-        Get.offAllNamed(Routes.tsaroNavBarScreen); // TSARO Home Page
+        Get.offAllNamed(Routes.bottomNavBarScreen); // ZERTH Pay Home
+        // Get.offAllNamed(Routes.bottomNavBarScreen); // TSARO Home Page
+        // Get.offAllNamed(Routes.hpNavBarScreen); // HOLY PAY Home Page
+        // Get.offAllNamed(Routes.bottomNavBarScreen); // PAYCOM Home Page
       }
     }).catchError((onError) {
       log.e(onError);

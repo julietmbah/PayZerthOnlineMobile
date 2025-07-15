@@ -139,7 +139,7 @@ class UpdateProfileController extends GetxController {
         .then((value) {
       _profileUpdateModel = value!;
       // getProfileData();
-      // Get.offAllNamed(Routes.bottomNavBarScreen);
+      // Get.offAllNamed(Routes.fynxNavBarScreen);
       _isUpdateLoading.value = false;
       update();
       update();
@@ -178,7 +178,7 @@ class UpdateProfileController extends GetxController {
     ).then((value) {
       _profileUpdateModel = value!;
       // getProfileData();
-      // Get.offAllNamed(Routes.bottomNavBarScreen);
+      // Get.offAllNamed(Routes.fynxNavBarScreen);
       _isUpdateLoading.value = false;
       update();
       update();

@@ -111,6 +111,7 @@ class SendMoneyPreviewScreen extends StatelessWidget {
                           subTitle: Strings.yourmoneySenSuccess,
                           onPressed: () {
                             Get.offAllNamed(Routes.bottomNavBarScreen);
+                            // Get.offAllNamed(Routes.bottomNavBarScreen);
                           },
                           showrecept: true,
                           download: () async {

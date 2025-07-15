@@ -102,6 +102,7 @@ class WithdrawFlutterWaveScreen extends StatelessWidget {
                             onPressed: () {
                               controller.isButtonEnable.value = false;
                               Get.offAllNamed(Routes.bottomNavBarScreen);
+                              // Get.offAllNamed(Routes.bottomNavBarScreen);
                             },
                           );
                         }

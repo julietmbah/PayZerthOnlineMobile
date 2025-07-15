@@ -3108,8 +3108,8 @@ class ApiServices {
     Map<String, dynamic>? mapResponse;
     try {
       mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
-        //"${ApiEndpoint.referrerDetailsURL}$userId",
-        "https://pay.zerth.online/api/user/referral-data/$userId",
+        "${ApiEndpoint.referrerDetailsURL}$userId",
+        // "https://pay.zerth.online/api/user/referral-data/$userId",
         code: 200,
         showResult: false,
       );
@@ -3131,7 +3131,8 @@ class ApiServices {
       int userId) async {
     try {
       final mapResponse = await ApiMethod(isBasic: false, isSafe: false).get(
-        "https://pay.zerth.online/api/user/referred-users-transactions/$userId",
+        "${ApiEndpoint.referrerTrxHistoryURL}$userId",
+        // "https://pay.zerth.online/api/user/referred-users-transactions/$userId",
         code: 200,
         showResult: false,
       );

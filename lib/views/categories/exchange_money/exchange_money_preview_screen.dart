@@ -100,6 +100,7 @@ class ExchangeMoneyPreviewScreen extends StatelessWidget {
                           subTitle: value.message.success.first,
                           onPressed: () {
                             Get.offAllNamed(Routes.bottomNavBarScreen);
+                            // Get.offAllNamed(Routes.bottomNavBarScreen);
                           },
                         ),
                       );

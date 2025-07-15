@@ -44,9 +44,8 @@ class AddFundScreen extends StatelessWidget {
                         context: context,
                         subTitle: Strings.addMoneySuccessfully.tr,
                         onPressed: () {
-                          Get.offAllNamed(
-                            Routes.bottomNavBarScreen,
-                          );
+                          Get.offAllNamed(Routes.bottomNavBarScreen);
+                          // Get.offAllNamed(Routes.bottomNavBarScreen);
                         }),
                   );
             } else {

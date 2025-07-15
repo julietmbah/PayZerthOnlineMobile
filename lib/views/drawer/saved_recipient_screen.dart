@@ -72,7 +72,8 @@ class SaveRecipientScreen extends StatelessWidget {
                         .recipientDeleteApiProcess(
                             id: data?.value.id.toString() ?? '')
                         .then((value) =>
-                            Get.offAllNamed(Routes.bottomNavBarScreen));
+                            Get.offAllNamed(Routes.psNavBarScreen));
+                            // Get.offAllNamed(Routes.psNavBarScreen));
                   } else if (value == "Edit Recipient") {
                     controller.recipientEditApiProcess(
                         id: data?.value.id.toString() ?? '');

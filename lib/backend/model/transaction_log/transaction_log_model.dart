@@ -90,6 +90,9 @@ class TransactionTypes {
   String? tvBundle;
   String? mobileData;
   String? checkout;
+  String? subAccountTopUp;
+  String? subAccountTransfer;
+  String? subAccountWithdraw;
 
   TransactionTypes(
       {this.addMoney,
@@ -113,7 +116,10 @@ class TransactionTypes {
         this.bankTransfer,
         this.tvBundle,
         this.mobileData,
-        this.checkout});
+        this.checkout,
+        this.subAccountTopUp,
+        this.subAccountTransfer,
+        this.subAccountWithdraw});
 
   TransactionTypes.fromJson(Map<String, dynamic> json) {
     addMoney = json['add_money'];
@@ -138,6 +144,9 @@ class TransactionTypes {
     tvBundle = json['tv_bundle'];
     mobileData = json['mobile_data'];
     checkout = json['checkout'];
+    subAccountTopUp = json['subAccountTopUp'];
+    subAccountTransfer = json['subAccountTransfer'];
+    subAccountWithdraw = json['subAccountWithdraw'];
   }
 
   Map<String, dynamic> toJson() {
@@ -164,6 +173,9 @@ class TransactionTypes {
     data['tv_bundle'] = tvBundle;
     data['mobile_data'] = mobileData;
     data['checkout'] = checkout;
+    data['subAccountTopUp'] = subAccountTopUp;
+    data['subAccountTransfer'] = subAccountTransfer;
+    data['subAccountWithdraw'] = subAccountWithdraw;
     return data;
   }
 }
@@ -191,6 +203,9 @@ class Transactions {
   List<RequestMoney>? requestMoney;
   List<GiftCards>? giftCards;
   List<Checkout>? checkout;
+  List<SubAccountTopUp>? subAccountTopUp;
+  List<SubAccountTransfer>? subAccountTransfer;
+  List<SubAccountWithdraw>? subAccountWithdraw;
 
   Transactions(
       {this.mobileData,
@@ -214,7 +229,10 @@ class Transactions {
         this.createVirtualAccount,
         this.bankTransfer,
         this.tvBundle,
-        this.checkout});
+        this.checkout,
+        this.subAccountTopUp,
+        this.subAccountTransfer,
+        this.subAccountWithdraw});
 
   Transactions.fromJson(Map<String, dynamic> json) {
     if (json['mobile_data'] != null) {
@@ -349,6 +367,24 @@ class Transactions {
         checkout!.add(Checkout.fromJson(v));
       });
     }
+    if (json['sub_account_top_up'] != null) {
+      subAccountTopUp = <SubAccountTopUp>[];
+      json['sub_account_top_up'].forEach((v) {
+        subAccountTopUp!.add(SubAccountTopUp.fromJson(v));
+      });
+    }
+    if (json['sub_account_transfer'] != null) {
+      subAccountTransfer = <SubAccountTransfer>[];
+      json['sub_account_transfer'].forEach((v) {
+        subAccountTransfer!.add(SubAccountTransfer.fromJson(v));
+      });
+    }
+    if (json['sub_account_withdraw'] != null) {
+      subAccountWithdraw = <SubAccountWithdraw>[];
+      json['sub_account_withdraw'].forEach((v) {
+        subAccountWithdraw!.add(SubAccountWithdraw.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -426,6 +462,15 @@ class Transactions {
     }
     if (checkout != null) {
       data['checkout'] = checkout!.map((v) => v.toJson()).toList();
+    }
+    if (subAccountTopUp != null) {
+      data['sub_account_top_up'] = subAccountTopUp!.map((v) => v.toJson()).toList();
+    }
+    if (subAccountTransfer != null) {
+      data['sub_account_transfer'] = subAccountTransfer!.map((v) => v.toJson()).toList();
+    }
+    if (subAccountWithdraw != null) {
+      data['sub_account_withdraw'] = subAccountWithdraw!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -2265,4 +2310,159 @@ class ExchangeMoney {
         "date_time": dateTime.toIso8601String(),
         "status_info": statusInfo.toJson(),
       };
+}
+
+class SubAccountTopUp {
+  int? id;
+  String? trx;
+  String? ref;
+  String? gatewayName;
+  String? transactionType;
+  dynamic requestAmount;
+  dynamic payable;
+  String? totalCharge;
+  dynamic currentBalance;
+  bool? confirm;
+  String? status;
+  String? dateTime;
+  StatusInfo? statusInfo;
+  String? rejectionReason;
+
+  SubAccountTopUp({
+    this.id,
+    this.trx,
+    this.ref,
+    this.gatewayName,
+    this.transactionType,
+    this.requestAmount,
+    this.payable,
+    this.totalCharge,
+    this.currentBalance,
+    this.confirm,
+    this.status,
+    this.dateTime,
+    this.statusInfo,
+    this.rejectionReason,
+  });
+
+  SubAccountTopUp.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    trx = json['trx'];
+    ref = json['ref'];
+    gatewayName = json['gateway_name'];
+    transactionType = json['transaction_type'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    confirm = json['confirm'];
+    status = json['status'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+    rejectionReason = json['rejection_reason'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['trx'] = trx;
+    data['ref'] = ref;
+    data['gateway_name'] = gatewayName;
+    data['transaction_type'] = transactionType;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['confirm'] = confirm;
+    data['status'] = status;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
+    }
+    data['rejection_reason'] = rejectionReason;
+    return data;
+  }
+}
+
+class SubAccountWithdraw {
+  int? id;
+  String? trx;
+  String? ref;
+  String? gatewayName;
+  String? transactionType;
+  dynamic requestAmount;
+  dynamic payable;
+  String? totalCharge;
+  dynamic currentBalance;
+  bool? confirm;
+  String? status;
+  String? dateTime;
+  StatusInfo? statusInfo;
+  String? rejectionReason;
+
+  SubAccountWithdraw({
+    this.id,
+    this.trx,
+    this.ref,
+    this.gatewayName,
+    this.transactionType,
+    this.requestAmount,
+    this.payable,
+    this.totalCharge,
+    this.currentBalance,
+    this.confirm,
+    this.status,
+    this.dateTime,
+    this.statusInfo,
+    this.rejectionReason,
+  });
+
+  SubAccountWithdraw.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    trx = json['trx'];
+    ref = json['ref'];
+    gatewayName = json['gateway_name'];
+    transactionType = json['transaction_type'];
+    requestAmount = json['request_amount'];
+    payable = json['payable'];
+    totalCharge = json['total_charge'];
+    currentBalance = json['current_balance'];
+    confirm = json['confirm'];
+    status = json['status'];
+    dateTime = json['date_time'];
+    statusInfo = json['status_info'] != null
+        ? StatusInfo.fromJson(json['status_info'])
+        : null;
+    rejectionReason = json['rejection_reason'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['trx'] = trx;
+    data['ref'] = ref;
+    data['gateway_name'] = gatewayName;
+    data['transaction_type'] = transactionType;
+    data['request_amount'] = requestAmount;
+    data['payable'] = payable;
+    data['total_charge'] = totalCharge;
+    data['current_balance'] = currentBalance;
+    data['confirm'] = confirm;
+    data['status'] = status;
+    data['date_time'] = dateTime;
+    if (statusInfo != null) {
+      data['status_info'] = statusInfo!.toJson();
+    }
+    data['rejection_reason'] = rejectionReason;
+    return data;
+  }
+}
+
+class SubAccountTransfer {
+  // Add fields as per your API if needed
+  SubAccountTransfer();
+  SubAccountTransfer.fromJson(Map<String, dynamic> json);
+  Map<String, dynamic> toJson() => {};
 }

@@ -22,6 +22,7 @@ class PaypalWebPaymentScreen extends StatelessWidget {
       canPop: true,
       onPopInvoked: (value) {
         Get.offAllNamed(Routes.bottomNavBarScreen);
+        // Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -29,9 +30,11 @@ class PaypalWebPaymentScreen extends StatelessWidget {
           text: Strings.paypalPayment,
           onTapAction: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
+            // Get.offAllNamed(Routes.bottomNavBarScreen);
           },
           onTapLeading: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
+            // Get.offAllNamed(Routes.bottomNavBarScreen);
           },
         ),
         body: Obx(
@@ -63,6 +66,7 @@ class PaypalWebPaymentScreen extends StatelessWidget {
             subTitle: Strings.yourMoneyAddedSucces.tr,
             onPressed: () {
               Get.offAllNamed(Routes.bottomNavBarScreen);
+              // Get.offAllNamed(Routes.bottomNavBarScreen);
             },
           );
         }

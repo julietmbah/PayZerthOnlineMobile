@@ -177,6 +177,7 @@ class VAOtpScreen extends StatelessWidget {
                                   'Virtual Account created Successfully'.tr,
                               onPressed: () {
                                 Get.offAllNamed(Routes.bottomNavBarScreen);
+                                // Get.offAllNamed(Routes.bottomNavBarScreen);
                               },
                             ),
                           );

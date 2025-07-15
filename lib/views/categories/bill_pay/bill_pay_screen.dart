@@ -615,6 +615,7 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
                               subTitle: "TV Subscription Successful".tr,
                               onPressed: () {
                                 Get.offAllNamed(Routes.bottomNavBarScreen);
+                                // Get.offAllNamed(Routes.bottomNavBarScreen);
                               },
                             );
                           } else {

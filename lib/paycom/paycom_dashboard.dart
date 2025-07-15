@@ -2,17 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/backend/utils/no_data_widget.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
-import 'package:qrpay/merchantlib/utils/custom_style.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 import '../../widgets/bottom_navbar/transaction_history_widget.dart';
-import 'package:qrpay/paycom/controller/paycomdashboard_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
@@ -24,7 +21,6 @@ import '../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../merchantlib/utils/strings.dart';
 
 class PaycomDashboard extends StatelessWidget {
-
   final controller = Get.put(DashBoardController());
 
   @override
@@ -41,14 +37,18 @@ class PaycomDashboard extends StatelessWidget {
                 builder: (controller) {
                   return ResponsiveLayout(
                       mobileScaffold: Scaffold(
-                        backgroundColor: Color(0xff3629B7),
-                        body: Stack(
-                            children: [
-                              _appBarWidget(context),
-                              _bodyWidget(context, controller),
+                        backgroundColor: const Color(0xff3629B7),
+                        body: SingleChildScrollView(
+                          child: SizedBox(
+                            child: Stack(
+                                children: [
+                                  _appBarWidget(context),
+                                  _bodyWidget(context, controller),
 
 
-                            ]),
+                                ]),
+                          ),
+                        ),
                       ));
                 }
             );
@@ -65,33 +65,35 @@ class PaycomDashboard extends StatelessWidget {
           height: 900,
           decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.97),
-              borderRadius: BorderRadius.only(
+              borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(30),
                   topRight: Radius.circular(30))),
-          padding: EdgeInsets.symmetric(horizontal: 16,),
-          margin: EdgeInsets.only(top: 130),
-          child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 16,),
+          margin: const EdgeInsets.only(top: 130),
+          child: Column(
             children: [
+              const SizedBox(
+                height: 14,
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  InkWell(
-                    // onTap: () => Get.toNamed(Routes.myWalletScreen), //walletsScreen
+                  InkWell(//walletsScreen
                     onTap: () => Get.toNamed(Routes.walletsScreen), //walletsScreen
                     child: Container(
                       height: 40,
                       width: 121,
-                      padding: EdgeInsets.all(10),
+                      padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         border: Border.all(
-                            color: Color(0xff030319).withOpacity(0.1)),
+                            color: const Color(0xff030319).withOpacity(0.1)),
                         borderRadius: BorderRadius.circular(10),
                         color: Colors.white54,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
+                          const Text(
                             'My Accounts',
                             style: TextStyle(
                                 fontFamily: 'DM Sans',
@@ -115,7 +117,7 @@ class PaycomDashboard extends StatelessWidget {
                         children: [
                           Text(
                             controller.obscure ? "**********" : '₦ ${controller.walletController.walletsInfoModel.data?.userWallets.first.balance.toDouble()} ',
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontFamily: 'DM Sans',
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
@@ -129,7 +131,7 @@ class PaycomDashboard extends StatelessWidget {
                               child: Icon(Icons.remove_red_eye_outlined)),
                         ],
                       ),
-                      Text(
+                      const Text(
                         'Your available balance',
                         style: TextStyle(
                             fontFamily: 'DM Sans',
@@ -142,17 +144,17 @@ class PaycomDashboard extends StatelessWidget {
                 ],
               ),
               _categoryGridWidget(context, controller),
-              SizedBox(
+              const SizedBox(
                 height: 6,
               ),
-              const BannerAdWidget(),
-              SizedBox(
+           const Flexible(child:   BannerAdWidget()),
+              const SizedBox(
                 height: 24,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     'Recent Transactions',
                     style: TextStyle(
                         fontFamily: 'DM Sans',
@@ -164,7 +166,7 @@ class PaycomDashboard extends StatelessWidget {
                     onTap: () {
                       Get.toNamed(Routes.transactionLogScreen);
                     },
-                  child: Text(
+                  child: const Text(
                     'See More',
                     style: TextStyle(
                         fontFamily: 'DM Sans',
@@ -181,44 +183,58 @@ class PaycomDashboard extends StatelessWidget {
   }
 
   _appBarWidget(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 170,
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+     // padding: EdgeInsets.only(left: 16, right: 16, top: 40),
      // color: Color(0xff3629B7),
-      child: Row(
-        //mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      child: Stack(
         children: [
-          controller.dashBoardModel.data.user.image == null ?
           Image.asset(
-            'assets/pcicon/Girl.png',
-            width: 39.08,
-            height: 39.08,
-          ) : CircleAvatar(
-            child: Image.network(
-              controller.dashBoardModel.data.user.image,
-              width: 39.08,
-              height: 39.08,
+              'assets/pcicon/paycom-home-landscape.png',
+            fit: BoxFit.fill,
+            width: 360,
+            height: 159.08,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 16, right: 16, top: 40),
+            child: Row(
+              //mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                controller.dashBoardModel.data.user.image == '' ?
+                Image.asset(
+                  'assets/logo/app_launcher.jpeg',
+                  width: 39.08,
+                  height: 39.08,
+                ) : CircleAvatar(
+                  radius: 20,
+                  child: Image.network(
+                    controller.dashBoardModel.data.user.userImage,
+                    width: 39.08,
+                    height: 39.08,
+                  ),
+                ),
+                SizedBox(width: 16,),
+                Text(
+                  'Hi, ${controller.dashBoardModel.data.user.fullname}',
+                  style: const TextStyle(
+                    fontFamily: 'DM Sans',
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white,
+                  ),
+                ),
+                Spacer(),
+                InkWell(
+                  onTap: () => Get.toNamed(Routes.notificationScreen),
+                  child: Image.asset(
+                   "assets/pcicon/Group.png",
+                    width: 24,
+                    height: 24,
+                  ),
+                )
+              ],
             ),
           ),
-          SizedBox(width: 16,),
-          Text(
-            'Hi, ${controller.dashBoardModel.data.user.fullname}',
-            style: TextStyle(
-              fontFamily: 'DM Sans',
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-              color: Colors.white,
-            ),
-          ),
-          Spacer(),
-          InkWell(
-            onTap: () => Get.toNamed(Routes.notificationScreen),
-            child: Image.asset(
-             "assets/pcicon/Group.png",
-              width: 24,
-              height: 24,
-            ),
-          )
         ],
       ),
     );
@@ -229,17 +245,17 @@ class PaycomDashboard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
+          const SizedBox(
             height: 24,
           ),
           SizedBox(
-            height: 300,
+            height: 350,
             child: GridView.count(
               crossAxisCount: 3,
               mainAxisSpacing: 16,
               crossAxisSpacing: 36,
               padding: EdgeInsets.zero,
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               children: [
                 categoryItem('Transfer', 'assets/pcicon/sync-devices 1.png',
                         ()  async {
@@ -319,8 +335,8 @@ class PaycomDashboard extends StatelessWidget {
                     () => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('Electricity Bills', 'assets/pcicon/Vector1.png',
                     () => Get.toNamed(Routes.billPayScreen)),
-                categoryItem('Betting', 'assets/pcicon/Vector (1).png',
-                    () => Get.toNamed(Routes.billPayScreen)),
+                categoryItem('Deposit', 'assets/pcicon/wallet.png',
+                    () =>  Get.toNamed(Routes.addMoneyScreen)),
                 categoryItem('Bill Payment', 'assets/pcicon/receipt-list-43 1.png',
                     () => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('More', 'assets/hpcon/Icon (7).png',
@@ -391,9 +407,9 @@ class PaycomDashboard extends StatelessWidget {
     return InkWell(
       onTap: () => onTap(),
       child: Container(
-      height: 80,
-      width: 80,
-      padding: EdgeInsets.all(10),
+      height: 60,
+      width: 60,
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(16), color: Colors.white),
       child: Column(
@@ -407,7 +423,7 @@ class PaycomDashboard extends StatelessWidget {
             ),
           Text(
             category,
-            style: TextStyle(
+            style: const TextStyle(
                 fontFamily: 'DM Sans',
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -423,11 +439,14 @@ class PaycomDashboard extends StatelessWidget {
   _transactionWidget(BuildContext context, DashBoardController controller) {
     var data = controller.dashBoardModel.data.transactions;
     return SizedBox(
-      height: 200,
+     // height: 200,
       child: data.isEmpty
-          ? NoDataWidget(
-              title: Strings.noTransaction.tr,
-            )
+          ? SizedBox(
+        height: 200,
+            child: NoDataWidget(
+                title: Strings.noTransaction.tr,
+              ),
+          )
           : SizedBox(
                         height: MediaQuery.of(context).size.height,
                         child: ListView.builder(

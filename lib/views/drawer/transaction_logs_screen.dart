@@ -196,6 +196,24 @@ class TransactionLogScreen extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
       ),
+      // Tab(
+      //   child: _textWidget(
+      //     Strings.subAccountTopUpLog,
+      //     textAlign: TextAlign.center,
+      //   ),
+      // ),
+      // Tab(
+      //   child: _textWidget(
+      //     Strings.subAccountTransferLog,
+      //     textAlign: TextAlign.center,
+      //   ),
+      // ),
+      // Tab(
+      //   child: _textWidget(
+      //     Strings.subAccountWithdrawLog,
+      //     textAlign: TextAlign.center,
+      //   ),
+      // ),
     ],
   );
 

@@ -95,6 +95,7 @@ class _ReferalscreenState extends State<Referalscreen> {
                             GestureDetector(
                               onTap: () {
                                 Get.toNamed(Routes.bottomNavBarScreen);
+                                // Get.toNamed(Routes.bottomNavBarScreen);
                               },
                               child: Container(
                                 padding: EdgeInsets.all(4),

@@ -26,6 +26,7 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
       canPop: true,
       onPopInvoked: (value) {
         Get.offAllNamed(Routes.bottomNavBarScreen);
+        // Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: const AppBarWidget(text: Strings.preview),
@@ -76,6 +77,7 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
                           subTitle: Strings.yourmoneyWithdrawSuccess.tr,
                           onPressed: () {
                             Get.offAllNamed(Routes.bottomNavBarScreen);
+                            // Get.offAllNamed(Routes.bottomNavBarScreen);
                           },
                         ),
                       );
