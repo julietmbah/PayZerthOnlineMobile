@@ -211,7 +211,7 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
                 child: CircleAvatar(
                   radius: w * 0.06,
                   backgroundColor: CustomColor.primaryLightColor,
-                  backgroundImage: AssetImage(Appimages.open),
+                  backgroundImage: const AssetImage(Appimages.open),
                 ),
               ),
 
@@ -232,7 +232,7 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
                     Row(
                       children: [
                         Text(
-                          'ID: ${cryptoProvider.getUserId()}',
+                          'Crypto Custody ID: ${cryptoProvider.getUserId()}',
                           style: isDarkMode
                               ? CustomStyle.darkHeading5TextStyle
                               : CustomStyle.lightHeading5TextStyle,
@@ -695,16 +695,28 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
         onTap: (value) {
           if (value == 1) {
             Get.toNamed(Routes.assetscreen);
+          } else if (value == 2) {
+            Get.toNamed(Routes.transactionLogScreen);
+          } else if (value == 3) {
+            Get.toNamed(Routes.settingScreen);
           }
         },
-        items: [
+        items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_rounded),
-            label: 'Dashboard',
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.currency_bitcoin_rounded),
+            label: 'Coins',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.wallet_rounded),
             label: 'Assets',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'Settings',
           ),
         ],
       ),
