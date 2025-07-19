@@ -103,8 +103,8 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => PaycomDashboard(),
-                        //builder: (context) => CryptoCurrenciesScreen(),
+                        // builder: (context) => PaycomDashboard(),
+                        builder: (context) => CryptoCurrenciesScreen(),
                       ),
                     );
                   },
