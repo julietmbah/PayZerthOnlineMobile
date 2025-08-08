@@ -423,38 +423,38 @@ class _AssetScreenState extends State<AssetScreen>
                                       ],
                                     ),
                                     SizedBox(height: h * 0.02),
-                                    Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: w * 0.04,
-                                        vertical: h * 0.01,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: CustomColor.whiteColor
-                                            .withOpacity(0.2),
-                                        borderRadius:
-                                            BorderRadius.circular(h * 0.02),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.person_rounded,
-                                            color: CustomColor.whiteColor,
-                                            size: h * 0.02,
-                                          ),
-                                          SizedBox(width: w * 0.02),
-                                          Text(
-                                            cryptoProvider.getUserDisplayName(),
-                                            style: TextStyle(
-                                              color: CustomColor.whiteColor,
-                                              fontSize:
-                                                  Dimensions.headingTextSize5,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
+                                    // Container(
+                                    //   padding: EdgeInsets.symmetric(
+                                    //     horizontal: w * 0.04,
+                                    //     vertical: h * 0.01,
+                                    //   ),
+                                    //   decoration: BoxDecoration(
+                                    //     color: CustomColor.whiteColor
+                                    //         .withOpacity(0.2),
+                                    //     borderRadius:
+                                    //         BorderRadius.circular(h * 0.02),
+                                    //   ),
+                                    //   child: Row(
+                                    //     mainAxisSize: MainAxisSize.min,
+                                    //     children: [
+                                    //       // Icon(
+                                    //       //   Icons.person_rounded,
+                                    //       //   color: CustomColor.whiteColor,
+                                    //       //   size: h * 0.02,
+                                    //       // ),
+                                    //       // SizedBox(width: w * 0.02),
+                                    //       // Text(
+                                    //       //   cryptoProvider.getUserDisplayName(),
+                                    //       //   style: TextStyle(
+                                    //       //     color: CustomColor.whiteColor,
+                                    //       //     fontSize:
+                                    //       //         Dimensions.headingTextSize5,
+                                    //       //     fontWeight: FontWeight.w500,
+                                    //       //   ),
+                                    //       // ),
+                                    //     ],
+                                    //   ),
+                                    // ),
                                   ],
                                 ),
                               ),

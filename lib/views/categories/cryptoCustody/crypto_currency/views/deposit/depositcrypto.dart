@@ -69,7 +69,7 @@ class Depositcryptoscreen extends StatelessWidget {
                   SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () =>
-                        cryptoProvider.refreshData(LocalStorages.getToken()!),
+                        cryptoProvider.refreshData(LocalStorages.getToken()!, context),
                     child: Text('Retry'),
                   ),
                 ],

@@ -29,6 +29,7 @@ import 'package:qrpay/views/categories/add_money/add_money_preview_screen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/selectDepositType.dart';
 import 'package:qrpay/views/categories/add_money/safehave_web_payment.dart';
 import 'package:qrpay/views/categories/bill_pay/bill_pay_screen.dart';
+import 'package:qrpay/views/categories/cryptoCustody/conversion/cryptoConversion.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/assetscreen.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/deposit/depositcrypto.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/homescreen.dart';
@@ -181,7 +182,7 @@ class RoutePageList {
       page: () => BottomNavBarScreen(),
       binding: InitialScreenBindings(),
     ),
-  GetPage(
+    GetPage(
       name: Routes.dashboardScreen,
       page: () => DashboardScreen(),
       middlewares: [AuthMiddleware()],
@@ -210,6 +211,12 @@ class RoutePageList {
       name: Routes.moneyReceiveScreen,
       page: () => MoneyReceiveScreen(),
     ),
+
+    GetPage(
+      name: Routes.convertCrypto,
+      page: () => const CryptoConversionScreen(),
+    ),
+
     GetPage(
       name: Routes.remittanceScreen,
       page: () => RemittanceScreen(),
@@ -262,7 +269,7 @@ class RoutePageList {
 // account Transfer
     GetPage(
       name: Routes.bankAccount,
-      page: () => AccountTransferScreen(),
+      page: () => const AccountTransferScreen(),
     ),
 
     // TODO: Review

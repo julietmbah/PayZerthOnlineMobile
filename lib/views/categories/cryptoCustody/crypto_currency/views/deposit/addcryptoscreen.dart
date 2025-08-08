@@ -264,22 +264,7 @@ class _DepositcryptoscreendetailsState
                             ? CustomColor.whiteColor.withOpacity(0.7)
                             : CustomColor.primaryLightColor.withOpacity(0.7),
                       ),
-                      suffixIcon: TextButton(
-                        onPressed: () {
-                          _amountController.text =
-                              (widget.currency['amount'] ?? 0.0)
-                                  .toStringAsFixed(4);
-                        },
-                        child: Text(
-                          'MAX',
-                          style: TextStyle(
-                            color: isDark
-                                ? CustomColor.primaryDarkColor
-                                : CustomColor.primaryLightColor,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
+                     
                     ),
                   ),
                 ),

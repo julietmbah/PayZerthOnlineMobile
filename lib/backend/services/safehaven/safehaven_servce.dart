@@ -1477,6 +1477,28 @@ class SafehavenServices {
     return null;
   }
 
+  // static Future<CommonSuccessModel?> sendMoneySafeHavenApi(
+  //     {required Map<String, dynamic> body}) async {
+  //   Map<String, dynamic>? mapResponse;
+  //   try {
+  //     mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
+  //         SafehavenApiEndpoint.sendMoneyURL, body,
+  //         code: 200, showResult: true);
+
+  //     if (mapResponse != null) {
+  //       CommonSuccessModel sendMoneyCommonSuccessModel =
+  //           CommonSuccessModel.fromJson(mapResponse);
+  //       // CustomSnackBar.success(
+  //       //     sendMoneyFlutterWaveInsertModel.message.success.first.toString());
+  //       return sendMoneyCommonSuccessModel;
+  //     }
+  //   } catch (e) {
+  //     log.e('err from send money flutter wave api service ==> $e');
+  //     CustomSnackBar.error('Something went Wrong! ${mapResponse!["data"]["message"]}');
+  //     return null;
+  //   }
+  //   return null;
+  // }
   static Future<CommonSuccessModel?> sendMoneySafeHavenApi(
       {required Map<String, dynamic> body}) async {
     Map<String, dynamic>? mapResponse;
@@ -1484,16 +1506,50 @@ class SafehavenServices {
       mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
           SafehavenApiEndpoint.sendMoneyURL, body,
           code: 200, showResult: true);
+
+      print("this is the reposnse ${mapResponse}");
+
       if (mapResponse != null) {
+        // Check if this is an error response
+        if (mapResponse.containsKey('statusCode') &&
+            mapResponse['statusCode'] != 200) {
+          // Handle error response
+          String errorMessage = 'Something went wrong!';
+
+          if (mapResponse['message'] != null &&
+              mapResponse['message']['error'] != null) {
+            errorMessage = mapResponse['message']['error'][0].toString();
+          } else if (mapResponse['data'] != null &&
+              mapResponse['data']['message'] != null) {
+            errorMessage = mapResponse['data']['message'].toString();
+          }
+
+          CustomSnackBar.error(
+              "${errorMessage} ${mapResponse["error"]} ${mapResponse["data"]["message"]}");
+          return null;
+        }
+
+        // Only try to parse as CommonSuccessModel if it's actually a success response
         CommonSuccessModel sendMoneyCommonSuccessModel =
             CommonSuccessModel.fromJson(mapResponse);
-        // CustomSnackBar.success(
-        //     sendMoneyFlutterWaveInsertModel.message.success.first.toString());
         return sendMoneyCommonSuccessModel;
       }
     } catch (e) {
       log.e('err from send money flutter wave api service ==> $e');
-      CustomSnackBar.error('Something went Wrong!');
+
+      // Better error handling - check if we have response data
+      String errorMessage = 'Something went Wrong!';
+      if (mapResponse != null) {
+        if (mapResponse['message'] != null &&
+            mapResponse['message']['error'] != null) {
+          errorMessage += ' ${mapResponse['message']['error'][0]}';
+        } else if (mapResponse['data'] != null &&
+            mapResponse['data']['message'] != null) {
+          errorMessage += ' ${mapResponse['data']['message']}';
+        }
+      }
+
+      CustomSnackBar.error("$errorMessage ${mapResponse!["error"]}");
       return null;
     }
     return null;
@@ -1506,6 +1562,8 @@ class SafehavenServices {
       mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
           SafehavenApiEndpoint.withdrawURL, body,
           code: 200, showResult: true);
+
+      print("this is the reposense ${mapResponse}");
       if (mapResponse != null) {
         WithdrawFlutterWaveInsertModel sendMoneyManualInsertModel =
             WithdrawFlutterWaveInsertModel.fromJson(mapResponse);
@@ -1514,8 +1572,10 @@ class SafehavenServices {
         return sendMoneyManualInsertModel;
       }
     } catch (e) {
+      print("this error comes from withdrawsafeheavenapi $e");
       log.e('err from money out manual api service ==> $e');
-      CustomSnackBar.error('Something went Wrong!');
+      CustomSnackBar.error(
+          'Something went Wrong! ${mapResponse!["message"]["error"][0]}');
       return null;
     }
     return null;

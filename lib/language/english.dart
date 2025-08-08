@@ -7,7 +7,7 @@ class Strings {
   static const String signUp = 'signUp';
   static const String richSignUp = 'richSignUp';
   static const String welcomeBack = 'welcomeBack';
-    static const String cryptoCustody = 'cryptoCustody';
+    static const String cryptoCustody = 'Crypto Custody';
 
   static const String country = 'country';
   static const String billingInformation = 'billingInformation';

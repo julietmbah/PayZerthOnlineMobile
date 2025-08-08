@@ -93,7 +93,7 @@ class _SendcryptodetailscreenState extends State<Sendcryptodetailscreen> {
         backgroundColor: Colors.green,
         colorText: Colors.white,
       );
-      await cryptoProvider.refreshData(token);
+      await cryptoProvider.refreshData(token, context);
       Get.back();
     } else {
       Get.snackbar(

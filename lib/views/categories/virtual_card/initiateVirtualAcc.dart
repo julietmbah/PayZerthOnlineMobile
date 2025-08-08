@@ -26,17 +26,17 @@ class InitiateCreateResponse {
 }
 
 class InitiateData {
-  final String verifyClientId;
+  // final String verifyClientId;
   final String verifyClientType;
 
   InitiateData({
-    required this.verifyClientId,
+    // required this.verifyClientId,
     required this.verifyClientType,
   });
 
   factory InitiateData.fromJson(Map<String, dynamic> json) {
     return InitiateData(
-      verifyClientId: json['verify_client_id'],
+      // verifyClientId: json['verify_client_id'],
       verifyClientType: json['verify_client_type'],
     );
   }
@@ -184,10 +184,8 @@ class _VirtualAccountScreenState extends State<VirtualAccountScreen> {
       case VirtualAccountState.initial:
       case VirtualAccountState.loading:
         return _buildLoadingWidget();
-      case VirtualAccountState.needsDateOfBirth:
-        return _buildDateOfBirthWidget(context, provider);
-      case VirtualAccountState.needsKycVerification:
-        return _buildKycVerificationWidget();
+      case VirtualAccountState.needsOtpAndDob:
+        return _buildOtpAndDobWidget(context, provider);
       case VirtualAccountState.success:
         return _buildSuccessWidget(provider);
       case VirtualAccountState.error:
@@ -216,186 +214,331 @@ class _VirtualAccountScreenState extends State<VirtualAccountScreen> {
       ),
     );
   }
-
-  Widget _buildDateOfBirthWidget(
+Widget _buildOtpAndDobWidget(
       BuildContext context, VirtualAccountProvider provider) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Select Your Date of Birth',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: CustomColor.primaryLightTextColor,
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Please select your date of birth to continue with virtual account setup.',
-          style: TextStyle(
-            fontSize: 16,
-            color: CustomColor.primaryTextColor,
-          ),
-        ),
-        const SizedBox(height: 32),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: CustomColor.whiteColor,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.1),
-                spreadRadius: 1,
-                blurRadius: 5,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              Icon(
-                Icons.calendar_today,
-                size: 48,
-                color: CustomColor.primaryDarkColor,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                provider.selectedDateOfBirth != null
-                    ? '${provider.selectedDateOfBirth!.day}/${provider.selectedDateOfBirth!.month}/${provider.selectedDateOfBirth!.year}'
-                    : 'No date selected',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: CustomColor.primaryLightTextColor,
-                ),
-              ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () => _selectDate(context, provider),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: CustomColor.primaryDarkColor,
-                  foregroundColor: CustomColor.whiteColor,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                child: const Text('Select Date'),
-              ),
-            ],
-          ),
-        ),
-        // Show OTP field if needed (when coming from KYC verification flow)
-        if (provider.initiateResponse?.statusCode == 400) ...[
-          const SizedBox(height: 24),
-          const Text(
-            'Enter OTP',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: CustomColor.primaryLightTextColor,
-            ),
-          ),
-          const SizedBox(height: 8),
-          TextFormField(
-            controller: _otpController,
-            keyboardType: TextInputType.number,
-            maxLength: 6,
-            onChanged: (value) => provider.setOtpCode(value),
-            decoration: InputDecoration(
-              hintText: 'Enter 6-digit OTP',
-              filled: true,
-              fillColor: CustomColor.whiteColor,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide:
-                    const BorderSide(color: CustomColor.cardLightTextColor),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(color: CustomColor.primaryDarkColor),
-              ),
-            ),
-          ),
-        ],
-        const Spacer(),
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: provider.selectedDateOfBirth != null
-                ? () => provider.createVirtualAccount()
-                : null,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: CustomColor.primaryDarkColor,
-              foregroundColor: CustomColor.whiteColor,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            child: const Text(
-              'Continue',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildKycVerificationWidget() {
-    return Center(
+    return SingleChildScrollView(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.security,
-            size: 64,
-            color: CustomColor.yellowColor,
-          ),
-          const SizedBox(height: 24),
           const Text(
-            'KYC Verification Required',
+            'Verify Your Identity',
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: CustomColor.primaryLightTextColor,
             ),
-            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           const Text(
-            'You must update your BVN or NIN in your KYC data before proceeding.',
+            'Enter the OTP sent to your phone and select your date of birth.',
             style: TextStyle(
               fontSize: 16,
               color: CustomColor.primaryTextColor,
             ),
-            textAlign: TextAlign.center,
           ),
           const SizedBox(height: 32),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => UpdateKycScreen()));
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: CustomColor.primaryDarkColor,
-              foregroundColor: CustomColor.whiteColor,
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+
+          // OTP Input Section
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: CustomColor.whiteColor,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.withOpacity(0.1),
+                  spreadRadius: 1,
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: CustomColor.primaryDarkColor.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(
+                        Icons.sms_outlined,
+                        size: 24,
+                        color: CustomColor.primaryDarkColor,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Text(
+                        'Enter OTP',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: CustomColor.primaryLightTextColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  decoration: BoxDecoration(
+                    color: CustomColor.primaryBGLightColor,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: provider.otpCode?.length == 6
+                          ? CustomColor.greenColor
+                          : CustomColor.cardLightTextColor,
+                      width: 2,
+                    ),
+                  ),
+                  child: TextFormField(
+                    controller: _otpController,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 8,
+                      color: CustomColor.primaryLightTextColor,
+                    ),
+                    onChanged: (value) => provider.setOtpCode(value),
+                    decoration: const InputDecoration(
+                      hintText: '------',
+                      hintStyle: TextStyle(
+                        fontSize: 24,
+                        letterSpacing: 8,
+                        color: CustomColor.cardLightTextColor,
+                      ),
+                      border: InputBorder.none,
+                      counterText: '',
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 20,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline,
+                      size: 16,
+                      color: CustomColor.primaryTextColor,
+                    ),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(
+                        'Enter the 6-digit code sent to your registered phone',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: CustomColor.primaryTextColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 24),
+
+          // Date of Birth Section
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: CustomColor.whiteColor,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.withOpacity(0.1),
+                  spreadRadius: 1,
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: CustomColor.primaryDarkColor.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(
+                        Icons.calendar_today_outlined,
+                        size: 24,
+                        color: CustomColor.primaryDarkColor,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Text(
+                        'Date of Birth',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: CustomColor.primaryLightTextColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                GestureDetector(
+                  onTap: () => _selectDate(context, provider),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 20,
+                    ),
+                    decoration: BoxDecoration(
+                      color: CustomColor.primaryBGLightColor,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: provider.selectedDateOfBirth != null
+                            ? CustomColor.greenColor
+                            : CustomColor.cardLightTextColor,
+                        width: 2,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            provider.selectedDateOfBirth != null
+                                ? '${provider.selectedDateOfBirth!.day.toString().padLeft(2, '0')}/${provider.selectedDateOfBirth!.month.toString().padLeft(2, '0')}/${provider.selectedDateOfBirth!.year}'
+                                : 'Select your date of birth',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              color: provider.selectedDateOfBirth != null
+                                  ? CustomColor.primaryLightTextColor
+                                  : CustomColor.cardLightTextColor,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          Icons.arrow_drop_down,
+                          color: CustomColor.primaryDarkColor,
+                          size: 24,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Error message display
+          if (provider.errorMessage != null) ...[
+            const SizedBox(height: 16),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: CustomColor.redColor.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: CustomColor.redColor),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    color: CustomColor.redColor,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      provider.errorMessage!,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: CustomColor.redColor,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            child: const Text('Verify KYC'),
+          ],
+
+          const SizedBox(height: 32),
+
+          // Continue Button
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: (provider.selectedDateOfBirth != null &&
+                      provider.otpCode?.length == 6)
+                  ? () => provider.createVirtualAccount()
+                  : null,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: CustomColor.primaryDarkColor,
+                foregroundColor: CustomColor.whiteColor,
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                elevation: 2,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'Create Virtual Account',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    Icons.arrow_forward,
+                    size: 20,
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Resend OTP option
+          Center(
+            child: TextButton(
+              onPressed: () => provider.initiateVirtualAccountCreation(),
+              child:  Text(
+                'Didn\'t receive OTP? Resend',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: CustomColor.primaryDarkColor,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
           ),
         ],
       ),
     );
   }
+
+  
 
   Widget _buildSuccessWidget(VirtualAccountProvider provider) {
     final accountDetails = provider.virtualAccountResponse?.accountDetails;

@@ -3,7 +3,6 @@ import 'package:qrpay/extentions/custom_extentions.dart';
 class ApiEndpoint {
   static const String mainDomain = "https://pay.zerth.online";
   static const String baseUrl = "$mainDomain/api";
-
   //! auth
   static String loginURL = '/user/login'.addBaseURl();
   static String logOutURL = '/user/logout'.addBaseURl();
@@ -273,6 +272,9 @@ class ApiEndpoint {
       '/user/referred-users-transactions/'.addBaseURl();
   static String getBalance =
       'https://pay.zerth.online/api/user/crypto/get-balances';
-
+ static String convertCryptoToWallet =
+      '/user/crypto/crypto-to-wallet-conversion';
+       static String convertWalletToCrypto =
+      '/user/crypto/wallet-to-crypto-conversion';
       static String createCustody = "https://pay.zerth.online/api/user/crypto/create-custody-account";
 }

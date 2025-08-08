@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/local_storage/local_storage.dart';
@@ -24,6 +26,161 @@ class CryptoProvider with ChangeNotifier {
   String get searchQuery => _searchQuery;
 
   final String baseUrl = ApiEndpoint.baseUrl;
+  bool _isConverting = false;
+  Map<String, dynamic>? _lastConversionResult;
+  String _selectedConversionType =
+      'wallet-to-crypto'; // 'wallet-to-crypto' or 'crypto-to-wallet'
+  String _selectedCryptoAsset = '';
+  String _selectedWalletCurrency = 'USD';
+  double _conversionAmount = 0.0;
+
+// Getters (add these to your getters section)
+  bool get isConverting => _isConverting;
+  Map<String, dynamic>? get lastConversionResult => _lastConversionResult;
+  String get selectedConversionType => _selectedConversionType;
+  String get selectedCryptoAsset => _selectedCryptoAsset;
+  String get selectedWalletCurrency => _selectedWalletCurrency;
+  double get conversionAmount => _conversionAmount;
+
+// Conversion methods
+  Future<Map<String, dynamic>?> walletToCryptoConversion({
+    required String token,
+    required String amount,
+    required String cryptoAsset,
+    required String walletCurrency,
+  }) async {
+    _setConverting(true);
+    _clearError();
+
+    try {
+      final response = await http.post(
+        Uri.parse('${baseUrl}${ApiEndpoint.convertWalletToCrypto}'),
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+        body: json.encode({
+          'amount': amount,
+          'crypto_asset': cryptoAsset,
+          'wallet_currency': walletCurrency,
+        }),
+      );
+
+      log(response.body);
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        _lastConversionResult = data['data'];
+        notifyListeners();
+        return data['data'];
+      } else {
+        throw Exception(
+            'Wallet to crypto conversion failed: ${response.body}');
+      }
+    } catch (e) {
+      _setError('Wallet to crypto conversion error: ${e.toString()}');
+      return null;
+    } finally {
+      _setConverting(false);
+    }
+  }
+
+  Future<Map<String, dynamic>?> cryptoToWalletConversion({
+    required String token,
+    required String amount,
+    required String cryptoAsset,
+    required String walletCurrency,
+  }) async {
+    _setConverting(true);
+    _clearError();
+
+    try {
+      final response = await http.post(
+        Uri.parse('${baseUrl}${ApiEndpoint.convertCryptoToWallet}'),
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+        body: json.encode({
+          'amount': amount,
+          'crypto_asset': cryptoAsset,
+          'wallet_currency': walletCurrency,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        _lastConversionResult = data['data'];
+        notifyListeners();
+        return data['data'];
+      } else {
+        throw Exception(
+            'Crypto to wallet conversion failed: ${response.statusCode}');
+      }
+    } catch (e) {
+      _setError('Crypto to wallet conversion error: ${e.toString()}');
+      return null;
+    } finally {
+      _setConverting(false);
+    }
+  }
+
+// Conversion helper methods
+  void setConversionType(String type) {
+    _selectedConversionType = type;
+    notifyListeners();
+  }
+
+  void setSelectedCryptoAsset(String asset) {
+    _selectedCryptoAsset = asset;
+    notifyListeners();
+  }
+
+  void setSelectedWalletCurrency(String currency) {
+    _selectedWalletCurrency = currency;
+    notifyListeners();
+  }
+
+  void setConversionAmount(double amount) {
+    _conversionAmount = amount;
+    notifyListeners();
+  }
+
+  void clearConversionData() {
+    _lastConversionResult = null;
+    _selectedCryptoAsset = '';
+    _conversionAmount = 0.0;
+    notifyListeners();
+  }
+
+// Get available wallet currencies
+  List<String> getAvailableWalletCurrencies() {
+    return ['USD', 'NGN']; // Add more currencies as needed
+  }
+
+// Get crypto assets with balance > 0 (for crypto-to-wallet conversion)
+  List<Map<String, dynamic>> getCryptoAssetsWithBalance() {
+    return _currencies.where((currency) {
+      double amount = (currency['amount'] ?? 0.0).toDouble();
+      return amount > 0;
+    }).toList();
+  }
+
+// Helper method for conversion loading state
+  void _setConverting(bool converting) {
+    _isConverting = converting;
+    notifyListeners();
+  }
+
+// Calculate conversion preview (you can implement rate calculation logic here)
+  // double calculateConversionPreview({
+  //   required double amount,
+  //   required String fromCurrency,
+  //   required String toCurrency,
+  // }) {
+  //   // This is a placeholder - implement your actual rate calculation
+  //   // You might want to fetch real-time rates from your API
+  //   return amount * 0.95; // Example: 5% fee deduction
+  // }
 
   // Initialize crypto account
   Future<void> initializeCryptoAccount(
@@ -128,7 +285,7 @@ class CryptoProvider with ChangeNotifier {
         },
       );
       print("this is the body ${response.body}");
-      if (response.statusCode == 200||response.statusCode ==409) {
+      if (response.statusCode == 200 || response.statusCode == 409) {
         final data = json.decode(response.body);
         _custodyAccount = data['data'];
         notifyListeners();
@@ -139,7 +296,8 @@ class CryptoProvider with ChangeNotifier {
       throw Exception('Custody account error: ${e.toString()}');
     }
   }
-Future<void> _getBalances(String token) async {
+
+  Future<void> _getBalances(String token) async {
     try {
       final response = await http.get(
         Uri.parse('${ApiEndpoint.getBalance}'),
@@ -162,6 +320,7 @@ Future<void> _getBalances(String token) async {
       throw Exception('Balance error: ${e.toString()}');
     }
   }
+
   // Get currencies
   Future<void> _getCurrencies(String token) async {
     try {
@@ -184,7 +343,8 @@ Future<void> _getBalances(String token) async {
       throw Exception('Currencies error: ${e.toString()}');
     }
   }
-void _processCurrenciesWithBalances() {
+
+  void _processCurrenciesWithBalances() {
     Map<String, dynamic> balanceData = {};
 
     if (_balances != null && _balances!['balances'] != null) {
@@ -250,8 +410,8 @@ void _processCurrenciesWithBalances() {
   }
 
   // Get formatted balance for wallet display
-  
-String getFormattedBalance() {
+
+  String getFormattedBalance() {
     if (_balances == null || _balances!['balances'] == null) return '\$0.00';
 
     try {
@@ -269,7 +429,6 @@ String getFormattedBalance() {
       return '\$0.00';
     }
   }
-
 
   // Get user display name
   String getUserDisplayName() {
@@ -299,9 +458,8 @@ String getFormattedBalance() {
     notifyListeners();
   }
 
-  // Refresh data
-  Future<void> refreshData(String token) async {
-    await initializeCryptoAccount(token, null as BuildContext);
+  Future<void> refreshData(String token, BuildContext context) async {
+    await initializeCryptoAccount(token, context);
   }
 
   // Add this method to your CryptoProvider class

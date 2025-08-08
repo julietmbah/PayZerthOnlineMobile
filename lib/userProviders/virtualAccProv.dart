@@ -1,5 +1,6 @@
 // lib/services/api_service.dart
 import 'dart:convert';
+import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
@@ -31,6 +32,8 @@ class ApiService {
         },
       );
 
+
+log("this is the reposne for initiate ${response.body}");
       if (response.statusCode == 200 || response.statusCode == 400) {
         return InitiateCreateResponse.fromJson(json.decode(response.body));
       } else {
@@ -79,8 +82,7 @@ class ApiService {
 enum VirtualAccountState {
   initial,
   loading,
-  needsDateOfBirth,
-  needsKycVerification,
+  needsOtpAndDob, // New state for OTP and DOB input
   success,
   error,
 }
@@ -109,8 +111,7 @@ class VirtualAccountProvider with ChangeNotifier {
     _otpCode = otp;
     notifyListeners();
   }
-
-  Future<void> initiateVirtualAccountCreation() async {
+Future<void> initiateVirtualAccountCreation() async {
     _state = VirtualAccountState.loading;
     _errorMessage = null;
     notifyListeners();
@@ -118,12 +119,9 @@ class VirtualAccountProvider with ChangeNotifier {
     try {
       _initiateResponse = await ApiService.initiateCreate();
 
-      if (_initiateResponse!.statusCode == 400 &&
-          _initiateResponse!.message
-              .contains("You must update your BVN or NIN")) {
-        _state = VirtualAccountState.needsKycVerification;
-      } else if (_initiateResponse!.data != null) {
-        _state = VirtualAccountState.needsDateOfBirth;
+      if (_initiateResponse!.message
+          .contains("ID verification initiated successfully")) {
+        _state = VirtualAccountState.needsOtpAndDob;
       } else {
         _state = VirtualAccountState.error;
         _errorMessage = _initiateResponse!.message;
@@ -135,10 +133,16 @@ class VirtualAccountProvider with ChangeNotifier {
 
     notifyListeners();
   }
-
-  Future<void> createVirtualAccount() async {
+Future<void> createVirtualAccount() async {
     if (_selectedDateOfBirth == null) {
       _errorMessage = "Please select your date of birth";
+      notifyListeners();
+      return;
+    }
+
+    if (_otpCode == null || _otpCode!.length != 6) {
+      _errorMessage = "Please enter a valid 6-digit OTP";
+      notifyListeners();
       return;
     }
 
@@ -152,7 +156,7 @@ class VirtualAccountProvider with ChangeNotifier {
 
       _virtualAccountResponse = await ApiService.createVirtualAccount(
         dob: dobString,
-        otp: _otpCode,
+        otp: _otpCode!,
       );
 
       _state = VirtualAccountState.success;
@@ -163,7 +167,6 @@ class VirtualAccountProvider with ChangeNotifier {
 
     notifyListeners();
   }
-
   void reset() {
     _state = VirtualAccountState.initial;
     _errorMessage = null;

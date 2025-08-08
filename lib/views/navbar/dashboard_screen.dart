@@ -1,11 +1,12 @@
 import 'package:intl/intl.dart';
-import 'package:qrpay/ngn_bank_transfer/account_transfer_screen.dart';
 import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/homescreen.dart';
+import 'package:qrpay/views/fcmb/dashboard.dart';
 import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
@@ -204,7 +205,10 @@ class DashboardScreen extends StatelessWidget {
                               CategoriesWidget(
                                 onTap: () async {
                                   Navigator.pop(context); //Remove bottomsheet
-                                  Get.toNamed(Routes.bankAccount);
+                                  // Get.toNamed(Routes.bankAccount);
+
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (_) => FCMBDashboardScreen()));
                                 },
                                 icon: Assets.icon.virtualCard,
                                 text: "Naira Bank Account",
@@ -505,6 +509,8 @@ class DashboardScreen extends StatelessWidget {
         GestureDetector(
           onTap: () {
             controller.switchCurrency.value = 1;
+            Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const HomescreenCrypt()));
           },
           child: Chip(
             backgroundColor: controller.switchCurrency.value == 1

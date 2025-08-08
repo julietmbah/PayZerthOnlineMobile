@@ -123,6 +123,8 @@ class Routes {
   static const homeCrypto = '/homescreencrypto';
   static const deposit = '/Depositcryptoscreencrypto';
   static const sendcrypto = '/sendtoscreencrypto';
+    static const convertCrypto = '/convertCrypto';
+
   static const recievercrypto = '/RecieveCryptocrypto';
   static const sendcryptodetailscreen = '/sendcrpytodecrypto';
   static const addcrypto = '/addcryptocrypto';

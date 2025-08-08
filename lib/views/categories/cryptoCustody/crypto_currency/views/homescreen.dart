@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:provider/provider.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/backend/services/api_endpoint.dart';
+import 'package:qrpay/controller/profile/update_profile_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/Routes/app_route.dart';
@@ -116,11 +118,16 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
 
   Future<void> _handleRefresh() async {
     final cryptoProvider = Provider.of<CryptoProvider>(context, listen: false);
-    await cryptoProvider.refreshData(_getAuthToken());
+    await cryptoProvider.refreshData(_getAuthToken(), context);
   }
+    final controller = Get.put(UpdateProfileController());
+
 
   @override
   Widget build(BuildContext context) {
+      var data = controller.profileModel.data;
+
+    
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     var h = MediaQuery.of(context).size.height.round();
     var w = MediaQuery.of(context).size.width.round();
@@ -182,6 +189,12 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
 
   Widget _buildHeader(BuildContext context, CryptoProvider cryptoProvider,
       int h, int w, bool isDarkMode) {
+
+          var data = controller.profileModel.data;
+final image =
+        '${ApiEndpoint.mainDomain}/${data?.imagePath}/${data?.user.image}';
+    final defaultImage =
+        '${ApiEndpoint.mainDomain}/${data?.imagePath}/${data?.defaultImage}';
     return FadeTransition(
       opacity: _fadeAnimation,
       child: SlideTransition(
@@ -211,7 +224,8 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
                 child: CircleAvatar(
                   radius: w * 0.06,
                   backgroundColor: CustomColor.primaryLightColor,
-                  backgroundImage: AssetImage(Appimages.open),
+                  backgroundImage: NetworkImage(
+                      data?.user.image.isNotEmpty ? image : defaultImage),
                 ),
               ),
 
@@ -223,7 +237,7 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      cryptoProvider.getUserDisplayName(),
+                      data?.user.username ?? '',
                       style: isDarkMode
                           ? CustomStyle.darkHeading3TextStyle
                           : CustomStyle.lightHeading3TextStyle,
@@ -269,8 +283,7 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
       ),
     );
   }
-
-  Widget _buildWalletSection(BuildContext context,
+Widget _buildWalletSection(BuildContext context,
       CryptoProvider cryptoProvider, int h, int w, bool isDarkMode) {
     return FadeTransition(
       opacity: _fadeAnimation,
@@ -372,29 +385,54 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
 
               SizedBox(height: h * 0.04),
 
-              // Action Buttons
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _buildActionButton(
-                    'Send',
-                    Icons.arrow_outward_rounded,
-                    () => Get.toNamed(Routes.sendcrypto),
-                    CustomColor.primaryLightColor,
-                    h,
-                    w,
-                    isDarkMode,
-                  ),
-                  _buildActionButton(
-                    'Deposit',
-                    Icons.add_rounded,
-                    () => Get.toNamed(Routes.deposit),
-                    CustomColor.primaryLightColor,
-                    h,
-                    w,
-                    isDarkMode,
-                  ),
-                ],
+              // Action Buttons - Fixed Overflow Issue
+              Container(
+                width: double.infinity,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Expanded(
+                      flex: 1,
+                      child: _buildActionButton(
+                        'Send',
+                        Icons.arrow_outward_rounded,
+                        () => Get.toNamed(Routes.sendcrypto),
+                        CustomColor.primaryLightColor,
+                        h,
+                        w,
+                        isDarkMode,
+                      ),
+                    ),
+                    SizedBox(
+                        width: w * 0.015), // Reduced spacing between buttons
+                    Expanded(
+                      flex: 1,
+                      child: _buildActionButton(
+                        'Deposit',
+                        Icons.add_rounded,
+                        () => Get.toNamed(Routes.deposit),
+                        CustomColor.primaryLightColor,
+                        h,
+                        w,
+                        isDarkMode,
+                      ),
+                    ),
+                    SizedBox(
+                        width: w * 0.015), // Reduced spacing between buttons
+                    Expanded(
+                      flex: 1,
+                      child: _buildActionButton(
+                        'Convert',
+                        Icons.swap_horiz_rounded,
+                        () => Get.toNamed(Routes.convertCrypto),
+                        CustomColor.primaryLightColor,
+                        h,
+                        w,
+                        isDarkMode,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -409,11 +447,11 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
       scale: _scaleAnimation,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+        borderRadius: BorderRadius.circular(Dimensions.radius * 1.5),
         child: Container(
           padding: EdgeInsets.symmetric(
-            horizontal: w * 0.06,
-            vertical: h * 0.015,
+            horizontal: w * 0.008, // Reduced horizontal padding
+            vertical: h * 0.01, // Reduced vertical padding
           ),
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -433,18 +471,25 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 icon,
-                size: h * 0.025,
+                size: h * 0.018, // Smaller icon to prevent overflow
                 color: CustomColor.whiteColor,
               ),
-              SizedBox(width: w * 0.02),
-              Text(
-                label,
-                style: CustomStyle.whiteTextStyle.copyWith(
-                  fontSize: h * 0.018,
-                  fontWeight: FontWeight.w600,
+              SizedBox(
+                  width: w * 0.008), // Reduced spacing between icon and text
+              Flexible(
+                // Wrap text in Flexible to prevent overflow
+                child: Text(
+                  label,
+                  style: CustomStyle.whiteTextStyle.copyWith(
+                    fontSize: h * 0.014, // Smaller text size
+                    fontWeight: FontWeight.w600,
+                  ),
+                  overflow: TextOverflow.ellipsis, // Handle text overflow
+                  maxLines: 1,
                 ),
               ),
             ],
