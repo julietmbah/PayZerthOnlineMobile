@@ -224,7 +224,7 @@ final image =
                 child: CircleAvatar(
                   radius: w * 0.06,
                   backgroundColor: CustomColor.primaryLightColor,
-                  backgroundImage: NetworkImage(
+                  backgroundImage:  NetworkImage(
                       data?.user.image.isNotEmpty ? image : defaultImage),
                 ),
               ),
@@ -246,7 +246,7 @@ final image =
                     Row(
                       children: [
                         Text(
-                          'ID: ${cryptoProvider.getUserId()}',
+                          'Crypto Custody ID: ${cryptoProvider.getUserId()}',
                           style: isDarkMode
                               ? CustomStyle.darkHeading5TextStyle
                               : CustomStyle.lightHeading5TextStyle,
@@ -740,16 +740,28 @@ Widget _buildWalletSection(BuildContext context,
         onTap: (value) {
           if (value == 1) {
             Get.toNamed(Routes.assetscreen);
+          } else if (value == 2) {
+            Get.toNamed(Routes.transactionLogScreen);
+          } else if (value == 3) {
+            Get.toNamed(Routes.settingScreen);
           }
         },
-        items: [
+        items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_rounded),
-            label: 'Dashboard',
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.currency_bitcoin_rounded),
+            label: 'Coins',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.wallet_rounded),
             label: 'Assets',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'Settings',
           ),
         ],
       ),

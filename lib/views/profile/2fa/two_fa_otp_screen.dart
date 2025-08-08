@@ -109,6 +109,7 @@ class Otp2FaScreen extends StatelessWidget {
                         LocalStorages.isLoggedIn();
 
                         Get.offAllNamed(Routes.bottomNavBarScreen);
+                        // Get.offAllNamed(Routes.bottomNavBarScreen);
                       }));
             },
           ));

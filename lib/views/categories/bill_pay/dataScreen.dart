@@ -43,6 +43,26 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
           children: [
             verticalSpace(Dimensions.heightSize),
 
+            // Phone Number Input
+            CustomTitleHeadingWidget(
+              text: "Phone Number",
+              style: CustomStyle.darkHeading4TextStyle.copyWith(
+                fontWeight: FontWeight.w600,
+                color: Get.isDarkMode
+                    ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
+                    : CustomColor.primaryTextColor,
+              ),
+            ),
+            verticalSpace(Dimensions.heightSize * 0.0),
+
+            PrimaryTextInputWidget(
+              controller: widget.phoneNumberController,
+              labelText: "",
+              keyboardType: TextInputType.phone,
+            ),
+
+            verticalSpace(Dimensions.heightSize),
+
             // Network Selection
             CustomTitleHeadingWidget(
               text: "Select Network",
@@ -73,23 +93,23 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
 
             verticalSpace(Dimensions.heightSize),
 
-            // Phone Number Input
-            CustomTitleHeadingWidget(
-              text: "Phone Number",
-              style: CustomStyle.darkHeading4TextStyle.copyWith(
-                fontWeight: FontWeight.w600,
-                color: Get.isDarkMode
-                    ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
-                    : CustomColor.primaryTextColor,
-              ),
-            ),
-            verticalSpace(Dimensions.heightSize * 0.5),
-
-            PrimaryTextInputWidget(
-              controller: widget.phoneNumberController,
-              labelText: "Enter phone number",
-              keyboardType: TextInputType.phone,
-            ),
+            // // Phone Number Input
+            // CustomTitleHeadingWidget(
+            //   text: "Phone Number",
+            //   style: CustomStyle.darkHeading4TextStyle.copyWith(
+            //     fontWeight: FontWeight.w600,
+            //     color: Get.isDarkMode
+            //         ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
+            //         : CustomColor.primaryTextColor,
+            //   ),
+            // ),
+            // verticalSpace(Dimensions.heightSize * 0.5),
+            //
+            // PrimaryTextInputWidget(
+            //   controller: widget.phoneNumberController,
+            //   labelText: "Enter phone number",
+            //   keyboardType: TextInputType.phone,
+            // ),
 
             // Data Bundles Selection
             if (dataProvider.selectedNetworkId.isNotEmpty) ...[
@@ -200,6 +220,26 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
                           ],
                         ),
             ],
+
+            // verticalSpace(Dimensions.heightSize),
+            //
+            // // Phone Number Input
+            // CustomTitleHeadingWidget(
+            //   text: "Phone Number",
+            //   style: CustomStyle.darkHeading4TextStyle.copyWith(
+            //     fontWeight: FontWeight.w600,
+            //     color: Get.isDarkMode
+            //         ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
+            //         : CustomColor.primaryTextColor,
+            //   ),
+            // ),
+            // verticalSpace(Dimensions.heightSize * 0.5),
+            //
+            // PrimaryTextInputWidget(
+            //   controller: widget.phoneNumberController,
+            //   labelText: "Enter phone number",
+            //   keyboardType: TextInputType.phone,
+            // ),
 
             // Error Message
             if (dataProvider.errorMessage.isNotEmpty) ...[

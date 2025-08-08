@@ -3,8 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/Tsaro/constants.dart';
-import 'package:qrpay/Tsaro/navigation/tsara_nav_controller.dart';
+import 'package:qrpay/fynix/constants.dart';
 import 'package:qrpay/fynix/navigation/Fynx_nav_controller.dart';
 
 import '../../routes/routes.dart';

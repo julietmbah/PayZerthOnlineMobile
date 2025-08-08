@@ -30,6 +30,25 @@ class SplashController extends GetxController {
                         : Routes.onboardScreen,
               );
       },
+
+      // onChanged: () {
+      //   LocalStorages.isLoggedIn()
+      //       ? Get.offAndToNamed(Routes.signInScreen)
+      //       : Get.offAndToNamed(
+      //     LocalStorages.isOnBoardDone()
+      //         ? Routes.signInScreen
+      //         : Get.find<AppSettingsController>()
+      //         .appSettingsModel
+      //         .data
+      //         .appSettings
+      //         .user
+      //         .onboardScreen
+      //         .isEmpty
+      //         ? Routes.signInScreen
+      //         : Routes.onboardScreen,
+      //   );
+      // },
+
     );
   }
 

@@ -162,6 +162,7 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
                             onPressed: () {
                               controller.isButtonEnable.value = false;
                               Get.offAllNamed(Routes.bottomNavBarScreen);
+                              // Get.offAllNamed(Routes.bottomNavBarScreen);
                             },
                             showrecept: true,
                             download: () async {

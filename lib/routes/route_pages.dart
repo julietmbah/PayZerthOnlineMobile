@@ -133,6 +133,9 @@ import '../views/gift_card/gift_card_screen.dart';
 import '../views/navbar/wallets_screen.dart';
 import '../views/splash_screen/splash_screen.dart';
 
+import '../controller/referral/referral_controller.dart';
+import '../views/referalScreen/referalScreen.dart';
+
 class RoutePageList {
   static var list = [
     //!auth
@@ -269,7 +272,15 @@ class RoutePageList {
 // account Transfer
     GetPage(
       name: Routes.bankAccount,
-      page: () => const AccountTransferScreen(),
+      page: () => const  AccountTransferScreen(),
+    ),
+
+    GetPage(
+      name: Routes.referAndEarnScreen,
+      page: () => const Referalscreen(),
+      binding: BindingsBuilder(() {
+        Get.put(ReferralController());
+      }),
     ),
 
     // TODO: Review
@@ -653,7 +664,9 @@ class RoutePageList {
               file: Get.arguments[0],
               name: Get.arguments[1],
             ),
-        arguments: const <String>[]),
+        arguments: const <String>[]
+    ),
+
 
     GetPage(
       name: Routes.tsaroNavBarScreen,

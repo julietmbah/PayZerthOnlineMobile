@@ -1,3 +1,4 @@
+import 'package:qrpay/agentlib/views/profile/profile_screen.dart';
 import 'package:qrpay/holypay/holypay_dashboard.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/paycom/drawer_screen.dart';
@@ -11,5 +12,6 @@ class HPNavbarController extends GetxController {
 
   void selectedPage(int index) {
     selectedIndex.value = index;
+    update();
   }
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../backend/model/transaction_log/transaction_log_model.dart';
+import 'package:qrpay/backend/model/transaction_log/transaction_log_model.dart';
 import '../../../backend/utils/no_data_widget.dart';
 import '../../../controller/drawer/transaction_controller.dart';
 import '../../../language/english.dart';

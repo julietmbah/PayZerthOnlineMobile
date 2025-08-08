@@ -78,58 +78,129 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
+            // // COMMENT ZERTH PAY AGENT AND MERCHANT BUTTON
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 20),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //     children: [
+            //       ElevatedButton(
+            //         style: ElevatedButton.styleFrom(
+            //           shape: RoundedRectangleBorder(
+            //             borderRadius: BorderRadius.circular(10),
+            //           ),
+            //           side: BorderSide(
+            //             color: CustomColor.primaryLightColor,
+            //             width: 2,
+            //           ),
+            //         ),
+            //         onPressed: () {
+            //           Get.to(() => agent_splashscreen.SplashScreen());
+            //           Future.delayed(const Duration(seconds: 2), () {
+            //             // Navigate to the agent sign-in screen after the delay
+            //             Get.off(() => const agent_signin.SignInScreen());
+            //           });
+            //         },
+            //         child: const Text(
+            //           'For Sales Agents',
+            //           style: TextStyle(
+            //             color: CustomColor.primaryLightTextColor,
+            //             fontWeight: FontWeight.w600,
+            //           ),
+            //         ),
+            //       ),
+            //       ElevatedButton(
+            //         style: ElevatedButton.styleFrom(
+            //           shape: RoundedRectangleBorder(
+            //             borderRadius: BorderRadius.circular(10),
+            //           ),
+            //           side: BorderSide(
+            //             color: CustomColor.primaryLightColor,
+            //             width: 2,
+            //           ),
+            //         ),
+            //         onPressed: () {
+            //           Get.to(() => merchant_splashscreen.SplashScreen());
+            //           Future.delayed(const Duration(seconds: 2), () {
+            //             // Navigate to the agent sign-in screen after the delay
+            //             Get.off(() => const merchant_signin.SignInScreen());
+            //           });
+            //         },
+            //         child: const Text(
+            //           'Online Merchants',
+            //           style: TextStyle(
+            //             color: CustomColor.primaryLightTextColor,
+            //             fontWeight: FontWeight.w600,
+            //           ),
+            //         ),
+            //       ),
+            //     ],
+            //   ),
+            // ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        elevation: 4,
+                        shadowColor: CustomColor.primaryLightColor.withOpacity(0.15),
+                        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                        foregroundColor: CustomColor.primaryLightTextColor,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: BorderSide(
+                            color: CustomColor.primaryLightColor,
+                            width: 1, // thin border
+                          ),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 18),
                       ),
-                      side: BorderSide(
-                        color: CustomColor.primaryLightColor,
-                        width: 2,
-                      ),
-                    ),
-                    onPressed: () {
-                      Get.to(() => agent_splashscreen.SplashScreen());
-                      Future.delayed(const Duration(seconds: 2), () {
-                        // Navigate to the agent sign-in screen after the delay
-                        Get.off(() => const agent_signin.SignInScreen());
-                      });
-                    },
-                    child: const Text(
-                      'For Sales Agents',
-                      style: TextStyle(
-                        color: CustomColor.primaryLightTextColor,
-                        fontWeight: FontWeight.w600,
+                      onPressed: () {
+                        Get.to(() => agent_splashscreen.SplashScreen());
+                        Future.delayed(const Duration(seconds: 2), () {
+                          Get.off(() => const agent_signin.SignInScreen());
+                        });
+                      },
+                      child: const Text(
+                        'Agents',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
                   ),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        elevation: 4,
+                        shadowColor: CustomColor.primaryLightColor.withOpacity(0.15),
+                        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                        foregroundColor: CustomColor.primaryLightTextColor,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: BorderSide(
+                            color: CustomColor.primaryLightColor,
+                            width: 1, // thin border
+                          ),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 18),
                       ),
-                      side: BorderSide(
-                        color: CustomColor.primaryLightColor,
-                        width: 2,
-                      ),
-                    ),
-                    onPressed: () {
-                      Get.to(() => merchant_splashscreen.SplashScreen());
-                      Future.delayed(const Duration(seconds: 2), () {
-                        // Navigate to the agent sign-in screen after the delay
-                        Get.off(() => const merchant_signin.SignInScreen());
-                      });
-                    },
-                    child: const Text(
-                      'Online Merchants',
-                      style: TextStyle(
-                        color: CustomColor.primaryLightTextColor,
-                        fontWeight: FontWeight.w600,
+                      onPressed: () {
+                        Get.to(() => merchant_splashscreen.SplashScreen());
+                        Future.delayed(const Duration(seconds: 2), () {
+                          Get.off(() => const merchant_signin.SignInScreen());
+                        });
+                      },
+                      child: const Text(
+                        'Merchants',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
                   ),
@@ -138,7 +209,8 @@ class _SignInScreenState extends State<SignInScreen> {
             ),
             _logoWidget(
               context,
-              logoHeight: height * 0.01,
+              logoHeight: height * 0.15,
+              // logoHeight: height * 0.01, // Uncomment This if you want to make logo not show at all
             ),
             _bottomContainerWidget(
               context,
@@ -146,7 +218,7 @@ class _SignInScreenState extends State<SignInScreen> {
               child: ListView(
                 physics: const BouncingScrollPhysics(),
                 children: [
-                  _titleAndSubtitleWidget(context),
+                  // _titleAndSubtitleWidget(context),
                   _inputAndForgotWidget(context),
                   _buttonWidget(context),
                   verticalSpace(Dimensions.heightSize * 4.5)
@@ -290,10 +362,9 @@ class _SignInScreenState extends State<SignInScreen> {
 
                 if (isAuthenticated) {
                   ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-                  Get.offAndToNamed(
-                      Routes.bottomNavBarScreen); // To switch to ZERTH PAY
-                  // Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-                  //   Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
+                  // Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
+                  // Get.offAndToNamed(Routes.hpNavBarScreen); // To switch to holypay
+                  Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to Paycom
                 } else {
                   debugPrint('isAuthenticated : false');
                 }

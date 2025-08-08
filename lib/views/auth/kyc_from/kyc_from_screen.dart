@@ -172,8 +172,8 @@ class KycFromScreen extends StatelessWidget {
                 top: Dimensions.marginSizeVertical * 0.5,
               ),
               height: kycController.inputFileFields.length == 2
-                  ? MediaQuery.of(context).size.height * 0.20
-                  : MediaQuery.of(context).size.height * 0.25,
+                  ? MediaQuery.of(context).size.height * 0.30
+                  : MediaQuery.of(context).size.height * 0.35,
               child: GridView.builder(
                   physics: const BouncingScrollPhysics(),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

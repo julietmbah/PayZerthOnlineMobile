@@ -1,6 +1,7 @@
 import 'package:qrpay/extentions/custom_extentions.dart';
 
 class SafehavenApiEndpoint {
+  // static const String mainDomain = "https://web.paystreet.ng";
   static const String mainDomain = "https://pay.zerth.online";
   static const String baseUrl = "$mainDomain/api";
 

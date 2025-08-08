@@ -5,10 +5,10 @@ import 'package:provider/provider.dart';
 import 'package:qrpay/agentlib/backend/utils/custom_loading_api.dart';
 
 import 'package:qrpay/agentlib/backend/utils/custom_snackbar.dart';
-import 'package:qrpay/agentlib/routes/routes.dart';
-import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
-import 'package:qrpay/agentlib/widgets/inputs/primary_text_input_widget.dart';
-import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/utils/basic_screen_imports.dart';
+import 'package:qrpay/widgets/inputs/primary_text_input_widget.dart';
+import 'package:qrpay/widgets/others/congratulation_widget.dart';
 import 'package:qrpay/userProviders/airtimeProvider.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
 
@@ -176,6 +176,7 @@ class _NgnAirtimeTopupWidgetState extends State<NgnAirtimeTopupWidget> {
                       subTitle: "Airtime Purchase Successful".tr,
                       onPressed: () {
                         Get.offAllNamed(Routes.bottomNavBarScreen);
+                        // Get.offAllNamed(Routes.bottomNavBarScreen);
                       },
                     );
                   } else {

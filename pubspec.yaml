@@ -2,7 +2,7 @@ name: qrpay
 description: A new Flutter project.
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: 2025.06.26+20250626
+version: 2025.06.30+20250630
 
 environment:
   sdk: ">=3.5.0 <4.2.0"

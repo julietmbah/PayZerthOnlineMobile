@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
-import 'package:qrpay/Tsaro/constants.dart';
-import 'package:qrpay/Tsaro/list_tile_card.dart';
+import 'package:qrpay/fynix/constants.dart';
+import 'package:qrpay/fynix/list_tile_card.dart';
 import 'package:qrpay/backend/services/api_endpoint.dart';
 import 'package:qrpay/controller/others/log_out_controller.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
@@ -123,7 +123,7 @@ class FynxProfilePage extends StatelessWidget {
 
                 ListTileCard(
                   iconPath: 'assets/images/logout_icon.svg',
-                  title: 'Log Out',
+                  title: Strings.signOut,
                   onTap: () {
                     _logOutDialogueWidget(context);
                   },

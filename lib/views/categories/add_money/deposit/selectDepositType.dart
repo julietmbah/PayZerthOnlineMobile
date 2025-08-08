@@ -8,6 +8,8 @@ import 'package:qrpay/views/categories/add_money/add_money_screen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositProvider.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositScreen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/currenciesScreen.dart';
+
+import '../../../../paycom/paycom_dashboard.dart';
 class DepositTypeSelectionScreen extends StatelessWidget {
   const DepositTypeSelectionScreen({Key? key}) : super(key: key);
 
@@ -61,12 +63,7 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                   'Choose Deposit Method',
                   style: isDarkMode
                       ? CustomStyle.darkHeading2TextStyle
-                      : CustomStyle.lightHeading2TextStyle ??
-                          TextStyle(
-                            color: theme.colorScheme.onSurface,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                          ),
+                      : CustomStyle.lightHeading2TextStyle,
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: Dimensions.heightSize),
@@ -74,11 +71,7 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                   'Select how you\'d like to fund your account',
                   style: isDarkMode
                       ? CustomStyle.darkHeading4TextStyle
-                      : CustomStyle.lightHeading4TextStyle ??
-                          TextStyle(
-                            color: theme.colorScheme.onSurface.withOpacity(0.7),
-                            fontSize: 14,
-                          ),
+                      : CustomStyle.lightHeading4TextStyle,
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: Dimensions.heightSize * 4),
@@ -88,7 +81,7 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                   context,
                   icon: Icons.money,
                   title: 'Naira Deposit',
-                  subtitle: 'Deposit using Nigerian Naira',
+                  subtitle: 'Deposit using Nigerian Naira via bank transfer option',
                   onTap: () {
                     Navigator.push(
                         context,
@@ -104,11 +97,13 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                   context,
                   icon: Icons.currency_bitcoin,
                   title: 'Crypto Deposit',
-                  subtitle: 'Deposit using cryptocurrencies',
+                  // subtitle: 'Deposit using cryptocurrencies',
+                  subtitle: 'This option is coming soon. Thanks for your patience',
                   onTap: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
+                        // builder: (context) => PaycomDashboard(),
                         builder: (context) => CryptoCurrenciesScreen(),
                       ),
                     );

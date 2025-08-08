@@ -80,6 +80,7 @@ class BillPayPreviewScreen extends StatelessWidget {
             subTitle: Strings.yourBillHasBeenPaid.tr,
             onPressed: () {
               Get.toNamed(Routes.bottomNavBarScreen);
+              // Get.toNamed(Routes.bottomNavBarScreen);
             },
           );
         },

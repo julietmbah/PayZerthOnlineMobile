@@ -5,7 +5,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:qrpay/Tsaro/balance_card.dart';
 import 'package:qrpay/Tsaro/constants.dart';
 import 'package:qrpay/backend/model/bottom_navbar_model/dashboard_model.dart';
@@ -17,6 +16,8 @@ import 'package:qrpay/language/english.dart';
 import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
+import 'package:qrpay/language/language_controller.dart';
+
 import '../routes/routes.dart';
 import '../utils/dimensions.dart';
 import '../utils/responsive_layout.dart';
@@ -27,6 +28,8 @@ class TsaroDashboard extends StatelessWidget {
   TsaroDashboard({super.key});
 
   final controller = Get.put(DashBoardController());
+
+  final languageController = Get.put(LanguageController());
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +62,7 @@ class TsaroDashboard extends StatelessWidget {
                         color: const Color(0xFF160D07),
                       ),
                     ),
-                    Text('Welcome Back!', style: smallTextStyle),
+                    Text(languageController.getTranslation(Strings.welcomeBack), style: smallTextStyle),
                   ],
                 ),
               ),
@@ -102,98 +105,99 @@ class TsaroDashboard extends StatelessWidget {
                 SizedBox(
                   height: 200,
                   child: Wrap(
-                    spacing: 16,
-                      runSpacing: 16,
-                    children: [ _card('assets/images/send_icon.svg', 'Transfer', () async {
-                      showModalBottomSheet(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return Padding(
-                            padding: EdgeInsets.only(
-                              left: Dimensions.marginSizeHorizontal,
-                              right: Dimensions.marginSizeVertical,
-                            ),
-                            child: Column(
-                              mainAxisSize: mainMin,
-                              children: [
-                                Container(
-                                  width: Dimensions.widthSize * 4.5,
-                                  height: Dimensions.heightSize * 0.55,
-                                  margin: EdgeInsets.only(
-                                    top: Dimensions.heightSize,
-                                    bottom: Dimensions.heightSize * 1.5,
+                    spacing: 12,
+                      runSpacing: 14,
+                    children: [
+                      _card('assets/images/send_icon.svg', Strings.transfer, () async {
+                        showModalBottomSheet(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return Padding(
+                              padding: EdgeInsets.only(
+                                left: Dimensions.marginSizeHorizontal,
+                                right: Dimensions.marginSizeVertical,
+                              ),
+                              child: Column(
+                                mainAxisSize: mainMin,
+                                children: [
+                                  Container(
+                                    width: Dimensions.widthSize * 4.5,
+                                    height: Dimensions.heightSize * 0.55,
+                                    margin: EdgeInsets.only(
+                                      top: Dimensions.heightSize,
+                                      bottom: Dimensions.heightSize * 1.5,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                        Dimensions.radius,
+                                      ),
+                                      color: Colors.grey.shade400,
+                                    ),
                                   ),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                      Dimensions.radius,
-                                    ),
-                                    color: Colors.grey.shade400,
+                                  GridView.count(
+                                    padding: const EdgeInsets.only(),
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    scrollDirection: Axis.vertical,
+                                    crossAxisCount: 4,
+                                    crossAxisSpacing: 4.0,
+                                    mainAxisSpacing: 10.0,
+                                    childAspectRatio: 0.8,
+                                    shrinkWrap: true,
+                                    children: [
+                                      //send
+                                      CategoriesWidget(
+                                        onTap: () async {
+                                          //
+                                          Navigator.pop(
+                                              context); //Remove bottomsheet
+                                          Get.toNamed(
+                                              Routes.moneyTransferScreen);
+                                        },
+                                        icon: Assets.icon.send,
+                                        text: "Internal Fund Transfer",
+                                      ),
+                                      // bank transfer
+                                      CategoriesWidget(
+                                        onTap: () async {
+                                          Navigator.pop(
+                                              context); //Remove bottomsheet
+                                          Get.toNamed(Routes.withdrawScreen);
+                                        },
+                                        icon: Assets.icon.transaction,
+                                        text: "Bank Transfer (₦)",
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                GridView.count(
-                                  padding: const EdgeInsets.only(),
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  scrollDirection: Axis.vertical,
-                                  crossAxisCount: 4,
-                                  crossAxisSpacing: 4.0,
-                                  mainAxisSpacing: 10.0,
-                                  childAspectRatio: 0.8,
-                                  shrinkWrap: true,
-                                  children: [
-                                    //send
-                                    CategoriesWidget(
-                                      onTap: () async {
-                                        //
-                                        Navigator.pop(
-                                            context); //Remove bottomsheet
-                                        Get.toNamed(
-                                            Routes.moneyTransferScreen);
-                                      },
-                                      icon: Assets.icon.send,
-                                      text: "Internal Fund Transfer",
-                                    ),
-                                    // bank transfer
-                                    CategoriesWidget(
-                                      onTap: () async {
-                                        Navigator.pop(
-                                            context); //Remove bottomsheet
-                                        Get.toNamed(Routes.withdrawScreen);
-                                      },
-                                      icon: Assets.icon.transaction,
-                                      text: "Bank Transfer (₦)",
-                                    ),
-                                  ],
-                                ),
-                                verticalSpace(Dimensions.heightSize)
-                              ],
-                            ),
-                          );
-                        },
-                      );
+                                  verticalSpace(Dimensions.heightSize)
+                                ],
+                              ),
+                            );
+                          },
+                        );
 
 
+                      }),_card('assets/images/recieve_icon.svg', Strings.deposit, () {
+                      Get.toNamed(Routes.addMoneyScreen);
                     }),
-                      _card('assets/images/recieve_icon.svg', 'Deposit', () {
-                        Get.toNamed(Routes.addMoneyScreen);
-                      }),
-                      _card('assets/images/withdraw_icon.svg', 'Withdraw', () {
+                      _card('assets/images/withdraw_icon.svg', Strings.withdraw, () {
                         Get.toNamed(Routes.withdrawScreen);
                       }),
-                      _card('assets/images/bill_icon.svg', 'Exchange', () {
+                      _card('assets/images/bill_icon.svg', Strings.billPay, () {
+                        Get.toNamed(Routes.billPayScreen);
+                      }),
+                      _card('assets/images/chip_icon.svg', Strings.vir, () {
+                        Get.toNamed(Routes.bankAccount);
+                      }),
+                      _card('assets/images/bill_icon.svg', Strings.exchange, () {
                         Get.toNamed(Routes.moneyExchange);
                       }),
-                      _card('assets/images/send_icon.svg', 'Airtime', () {
+                      _card('assets/images/bill_icon.svg', Strings.airtime, () {
                         Get.toNamed(Routes.mobileToUpScreen);
                       }),
-                      _card('assets/images/bill_icon.svg', 'Bill', () {
+
+                      _card('assets/images/internet_icon.svg', Strings.mobileData, () {
                         Get.toNamed(Routes.billPayScreen);
                       }),
-                      _card('assets/images/internet_icon.svg', 'Data', () {
-                        Get.toNamed(Routes.billPayScreen);
-                      }),
-                      _card('assets/images/chip_icon.svg', 'Accounts', () {
-                        Get.toNamed(Routes.bankAccount);
-                      })
                     ],
                   ),
                 ),
@@ -218,7 +222,7 @@ class TsaroDashboard extends StatelessWidget {
    _transactionWidget(BuildContext context, DashBoardController controller) {
      var data = controller.dashBoardModel.data.transactions;
      return SizedBox(
-         height: 200,
+         height: 300,
          child: data.isEmpty
              ? NoDataWidget(
            title: Strings.noTransaction.tr,
@@ -276,9 +280,9 @@ class TsaroDashboard extends StatelessWidget {
             height: 8.h,
           ),
           Text(
-            title,
+            languageController.getTranslation(title),
             style: GoogleFonts.plusJakartaSans(
-              fontSize: 12.sp,
+              fontSize: 9.sp,
               fontWeight: FontWeight.w500,
               color: const Color(0xFF767D88),
             ),

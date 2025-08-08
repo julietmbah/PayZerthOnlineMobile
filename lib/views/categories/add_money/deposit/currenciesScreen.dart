@@ -34,7 +34,7 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
             : CustomColor.primaryLightColor,
         elevation: 1,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: CustomColor.whiteColor),
+          icon: const Icon(Icons.arrow_back, color: CustomColor.whiteColor),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -61,7 +61,7 @@ class _CryptoCurrenciesScreenState extends State<CryptoCurrenciesScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.error_outline,
                       color: CustomColor.yellowColor,
                       size: 60,

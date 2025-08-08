@@ -25,6 +25,7 @@ class PaymentLogScreenMobile extends StatelessWidget {
       onPopInvoked: (value) {
         if (!value) {
           Get.offAllNamed(Routes.bottomNavBarScreen);
+          // Get.offAllNamed(Routes.bottomNavBarScreen);
         }
       },
       child: Scaffold(
@@ -32,6 +33,7 @@ class PaymentLogScreenMobile extends StatelessWidget {
           text: Strings.payments,
           onTapLeading: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
+            // Get.offAllNamed(Routes.bottomNavBarScreen);
           },
         ),
         floatingActionButton: Obx(() {

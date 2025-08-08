@@ -184,6 +184,7 @@ class UpdateProfileScreen extends StatelessWidget {
                               showAppName: false,
                               onPressed: () {
                                 Get.offAllNamed(Routes.bottomNavBarScreen);
+                                // Get.offAllNamed(Routes.bottomNavBarScreen);
                               },
                             ),
                           );
@@ -195,6 +196,7 @@ class UpdateProfileScreen extends StatelessWidget {
                               showAppName: false,
                               onPressed: () {
                                 Get.offAllNamed(Routes.bottomNavBarScreen);
+                                // Get.offAllNamed(Routes.bottomNavBarScreen);
                               },
                             ),
                           );

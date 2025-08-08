@@ -22,6 +22,7 @@ class SafeHavenWebPaymentScreen extends StatelessWidget {
       canPop: true,
       onPopInvoked: (value) {
         Get.offAllNamed(Routes.bottomNavBarScreen);
+        // Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
@@ -29,6 +30,7 @@ class SafeHavenWebPaymentScreen extends StatelessWidget {
           text: 'Safe Haven Payment',
           onTapLeading: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
+            // Get.offAllNamed(Routes.bottomNavBarScreen);
           },
         ),
         body: Obx(
@@ -57,6 +59,7 @@ class SafeHavenWebPaymentScreen extends StatelessWidget {
             subTitle: Strings.yourMoneyAddedSucces.tr,
             onPressed: () {
               Get.offAllNamed(Routes.bottomNavBarScreen);
+              // Get.offAllNamed(Routes.bottomNavBarScreen);
             },
           );
         }

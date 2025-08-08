@@ -22,6 +22,7 @@ class PayStackWebPaymentScreen extends StatelessWidget {
       onPopInvokedWithResult: (bool didPop, Object? result) {
         if (didPop) {
           Get.offAllNamed(Routes.bottomNavBarScreen);
+          // Get.offAllNamed(Routes.bottomNavBarScreen);
         }
       },
       child: Scaffold(
@@ -30,6 +31,7 @@ class PayStackWebPaymentScreen extends StatelessWidget {
           text: "Paystack",
           onTapLeading: () {
             Get.offAllNamed(Routes.bottomNavBarScreen);
+            // Get.offAllNamed(Routes.bottomNavBarScreen);
           },
         ),
         body: Obx(
@@ -57,6 +59,7 @@ class PayStackWebPaymentScreen extends StatelessWidget {
             subTitle: "Funds Added Successfully",
             onPressed: () {
               Get.offAllNamed(Routes.bottomNavBarScreen);
+              // Get.offAllNamed(Routes.bottomNavBarScreen);
             },
           );
         }

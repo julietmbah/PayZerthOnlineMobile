@@ -123,7 +123,7 @@ class ProfilePage extends StatelessWidget {
 
                 ListTileCard(
                   iconPath: 'assets/images/logout_icon.svg',
-                  title: 'Log Out',
+                  title: Strings.signOut,
                   onTap: () {
                     _logOutDialogueWidget(context);
                   },

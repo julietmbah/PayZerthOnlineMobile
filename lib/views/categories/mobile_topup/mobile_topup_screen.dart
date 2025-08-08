@@ -626,7 +626,7 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                   context: context,
                   subTitle: Strings.yourTopUpSuccess.tr,
                   onPressed: () {
-                    Get.offAllNamed(Routes.pcNavBarScreen);
+                    Get.offAllNamed(Routes.bottomNavBarScreen);
                   },
                   showrecept: true,
                   download: () async {
@@ -645,7 +645,7 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                   context: context,
                   subTitle: Strings.yourTopUpSuccess.tr,
                   onPressed: () {
-                    Get.offAllNamed(Routes.pcNavBarScreen);
+                    Get.offAllNamed(Routes.bottomNavBarScreen);
                   },
                 ),
               );
@@ -659,7 +659,7 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                   context: context,
                   subTitle: Strings.yourTopUpSuccess.tr,
                   onPressed: () {
-                    Get.offAllNamed(Routes.pcNavBarScreen);
+                    Get.offAllNamed(Routes.bottomNavBarScreen);
                   },
                 ),
               );

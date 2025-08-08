@@ -13,8 +13,7 @@ import 'package:qrpay/controller/auth/login/signin_controller.dart';
 import 'package:qrpay/controller/fingerprint/fingerprint_controller.dart';
 import 'package:qrpay/language/language_controller.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
-
-import '../../../merchantlib/utils/strings.dart';
+import '../../../language/english.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/size.dart';
@@ -55,14 +54,14 @@ class LoginPage extends StatelessWidget {
                   height: 200.h,
                 ),
                 Text(
-                  'Holla, Welcome Back!',
+                  languageController.getTranslation(Strings.welcomeBack2),
                   style: largeTextStyle,
                 ),
                 SizedBox(
                   height: 8.h,
                 ),
                 Text(
-                  'Login or create an account and experience amazing mobile payment and financial settlements',
+                  languageController.getTranslation(Strings.logAndCreate),
                   style: xSmallTextStyle,
                   textAlign: TextAlign.center,
                 ),
@@ -70,7 +69,7 @@ class LoginPage extends StatelessWidget {
                   height: 60.h,
                 ),
                 CTextFormField(
-                  hintText: 'E-mail',
+                  hintText: languageController.getTranslation(Strings.emailAddress.tr),
                   textControllor: controller.emailController,
                   textInputAction: TextInputAction.next,
                   keyboardType: TextInputType.text,
@@ -82,7 +81,9 @@ class LoginPage extends StatelessWidget {
                   textControllor: controller.passwordController,
                   textInputAction: TextInputAction.done,
                   keyboardType: TextInputType.text,
-                  hintText: 'Password',
+                  obscureText: true,
+                  hintText: languageController.getTranslation(Strings.password.tr),
+
                   /*suffixIcon: IconButton(
                     onPressed: () {
                       pp.toggleIsObscure();
@@ -97,7 +98,7 @@ class LoginPage extends StatelessWidget {
                   // validator: (value) {
                   //   if (value == null || value.isEmpty) {
                   //     return 'Please enter password';
-                  //   } else if (value.length < 7) {
+                  //   } else if (value.length < 3) {
                   //     return 'Please enter at least 8 characters password';
                   //   }
                   //   return null;
@@ -111,7 +112,7 @@ class LoginPage extends StatelessWidget {
                   child: Align(
                     alignment: Alignment.bottomLeft,
                     child: Text(
-                      'Forgot Password',
+                      languageController.getTranslation(Strings.forgotPassword.tr),
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
@@ -124,14 +125,11 @@ class LoginPage extends StatelessWidget {
                 SizedBox(
                   height: 24.h,
                 ),
-                SizedBox(
-                  width: double.infinity,
-                  child: CElevatedButton(
-                    child: const Text('Sign In'),
-                    onPressed: () {
-                      controller.loginProcess();
-                    },
-                  ),
+                controller.isLoading == true ? const CustomLoadingAPI() :  PrimaryButton(
+                  title: Strings.signIn,
+                  onPressed: () {
+                    controller.loginProcess();
+                  },
                 ),
                 SizedBox(
                   height: 16.h,
@@ -148,10 +146,7 @@ class LoginPage extends StatelessWidget {
 
                       if (isAuthenticated) {
                         ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-                        Get.offAndToNamed(
-                            Routes.tsaroNavBarScreen); // To switch to TSARO
-                        // Get.offAllNamed(Routes.hpNavBarScreen); // To switch to holypay
-                        //   Get.offAllNamed(Routes.pcNavBarScreen); // To switch to Paycom
+                        Get.offAllNamed(Routes.bottomNavBarScreen);
                       } else {
                         debugPrint('isAuthenticated : false');
                       }
@@ -173,9 +168,9 @@ class LoginPage extends StatelessWidget {
                       TextSpan(
                         children: [
                           TextSpan(
-                              text: 'Not Register? ', style: xSmallTextStyle),
+                              text: "${languageController.getTranslation(Strings.doNotHaveAnAccount)}? ", style: xSmallTextStyle),
                           TextSpan(
-                              text: 'Create an Account',
+                              text: languageController.getTranslation(Strings.createAnAccount),
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.w600,

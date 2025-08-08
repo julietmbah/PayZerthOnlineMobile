@@ -4,12 +4,16 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/Tsaro/constants.dart';
 import 'package:qrpay/controller/navbar/dashboard_controller.dart';
+import 'package:get/get.dart';
+import 'package:qrpay/language/english.dart';
+import 'package:qrpay/language/language_controller.dart';
+
 
 
 class BalanceCard extends StatelessWidget {
   final DashBoardController controller ;
-  const BalanceCard({super.key, required this.controller});
-
+  BalanceCard({super.key, required this.controller});
+  final languageController = Get.put(LanguageController());
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -52,7 +56,7 @@ class BalanceCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Current Balance',
+                      languageController.getTranslation(Strings.currentBalance),
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w400,

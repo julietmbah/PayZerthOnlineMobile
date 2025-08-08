@@ -141,6 +141,7 @@ class MakePaymentScreen extends StatelessWidget {
                             showAppName: false,
                             onPressed: () {
                               Get.offAllNamed(Routes.bottomNavBarScreen);
+                              // Get.offAllNamed(Routes.bottomNavBarScreen);
                             },
                           ),
                         );

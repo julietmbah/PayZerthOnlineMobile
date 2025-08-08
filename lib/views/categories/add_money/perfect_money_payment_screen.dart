@@ -22,12 +22,14 @@ class PerfectMoneyWebPaymentScreen extends StatelessWidget {
       canPop: true,
       onPopInvoked: (value) {
         Get.offAllNamed(Routes.bottomNavBarScreen);
+        // Get.offAllNamed(Routes.bottomNavBarScreen);
       },
       child: Scaffold(
         appBar: AppBarWidget(
           homeButtonShow: false,
           text: Strings.perfectMoney,
           onTapLeading: () {
+            // Get.offAllNamed(Routes.bottomNavBarScreen);
             Get.offAllNamed(Routes.bottomNavBarScreen);
           },
         ),

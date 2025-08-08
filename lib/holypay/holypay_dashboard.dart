@@ -24,8 +24,6 @@ import '../merchantlib/utils/strings.dart';
 
 class HolypayDashboard extends StatelessWidget {
   final controller = Get.put(DashBoardController());
-
-  // const HolypayDashboard({super.key});
   @override
   Widget build(BuildContext context) {
         return StreamBuilder<DashboardModel>(
@@ -55,8 +53,6 @@ class HolypayDashboard extends StatelessWidget {
                                           crossAxisAlignment: CrossAxisAlignment
                                               .start,
                                           children: [
-/*<<<<<<< HEAD*/
-
                                             Text('Hello ${controller.dashBoardModel.data.user.fullname},',
                                               style: const TextStyle(
                                                   fontFamily: 'DM Sans',
@@ -71,7 +67,6 @@ class HolypayDashboard extends StatelessWidget {
                                                   fontWeight: FontWeight.w400,
                                                   color: Color(0xff8f92a1)
                                               ),),
-//>>>>>>> 984bb1196578ad7ca970bfc55deff71a6690003b
                                           ],
                                         ),
                                         Row(
@@ -184,13 +179,12 @@ class HolypayDashboard extends StatelessWidget {
                                                                 onTap: () async {
                                                                   Navigator.pop(
                                                                       context); //Remove bottomsheet
-                                                                  Get.to(() =>
-                                                                      AccountTransferScreen());
+                                                                  Get.toNamed(Routes.withdrawScreen);
                                                                 },
                                                                 icon: Assets
                                                                     .icon
                                                                     .transaction,
-                                                                text: "Bank Tranfer",
+                                                                text: "Bank Transfer",
                                                               ),
                                                             ],
                                                           ),
@@ -205,7 +199,7 @@ class HolypayDashboard extends StatelessWidget {
                                               }
                                           ),
                                           actionItem(
-                                              'Top Up',
+                                              'Deposit',
                                               'assets/hpcon/Icon (1).png',
                                                   () =>
                                                   Get.toNamed(
@@ -215,8 +209,14 @@ class HolypayDashboard extends StatelessWidget {
                                               'History',
                                               'assets/hpcon/Icon (9).png',
                                                   () {
-                                                Get.toNamed(Routes
-                                                    .transactionHistoryScreen);
+                                                Get.toNamed(Routes.transactionHistoryScreen);
+                                              }
+                                          ),
+                                          actionItem(
+                                              'Referrals',
+                                              'assets/hpcon/Icon (9).png',
+                                                  () {
+                                                Get.toNamed(Routes.referAndEarnScreen);
                                               }
                                           ),
                                         ],
@@ -225,7 +225,7 @@ class HolypayDashboard extends StatelessWidget {
                                     ),
                                     _categoryGridWidget(context, controller),
                                     const BannerAdWidget(),
-                                    const SizedBox(height: 6,),
+                                    const SizedBox(height: 24,),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment
                                           .spaceBetween,
@@ -346,7 +346,8 @@ class HolypayDashboard extends StatelessWidget {
               children: [
                 categoryItem('Electricity', 'assets/hpcon/Icon (2).png',() => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('Data', 'assets/hpcon/Icon (0).png',() => Get.toNamed(Routes.billPayScreen)),
-                categoryItem('Gift Cards', 'assets/hpcon/Icon (3).png',() => Get.toNamed(Routes.giftCardScreen)),
+                categoryItem('Exchange', 'assets/hpcon/Icon (10).png',() => Get.toNamed(Routes.moneyExchange)),
+              //  categoryItem('Gift Cards', 'assets/hpcon/Icon (3).png',() => Get.toNamed(Routes.giftCardScreen)),
                 categoryItem('My Bank', 'assets/hpcon/bank.png',() async {
                   showModalBottomSheet(
                     context: context,
@@ -426,7 +427,7 @@ class HolypayDashboard extends StatelessWidget {
                     },
                   );
                 },),
-                categoryItem('Merchant', 'assets/hpcon/Icon (4).png',() => Get.toNamed(Routes.billPayScreen)),
+                categoryItem('Withdraw', 'assets/hpcon/Icon (4).png',() => Get.toNamed(Routes.withdrawScreen)),
                 categoryItem('Airtime', 'assets/hpcon/Icon (5).png',() => Get.toNamed(Routes.mobileToUpScreen)),
                 categoryItem('Bill Pay', 'assets/hpcon/Icon (6).png', () => Get.toNamed(Routes.billPayScreen)),
                 categoryItem('More', 'assets/hpcon/Icon (7).png',() async { showModalBottomSheet(
@@ -537,15 +538,15 @@ class HolypayDashboard extends StatelessWidget {
           itemCount: data.length,
           itemBuilder: (context, index) {
             return TransactionWidget(
-              status: data[index].status!,
-              amount: data[index].requestAmount!,
-              payableAmount: data[index].payable!,
-              title: data[index].transactionType!,
+              status: data[index].status ?? '',
+              amount: data[index].requestAmount ?? '',
+              payableAmount: data[index].payable ?? '',
+              title: data[index].transactionType?? '',
               dateText:
-              DateFormat.d().format(data[index].dateTime!),
-              transaction: data[index].trx!,
+              DateFormat.d().format(data[index].dateTime ?? DateTime.timestamp()),
+              transaction: data[index].trx ?? '',
               monthText:
-              DateFormat.MMM().format(data[index].dateTime!),
+              DateFormat.MMM().format(data[index].dateTime ?? DateTime.timestamp()),
             );
           },
           // ),

@@ -99,6 +99,7 @@ class ResetPinScreen extends StatelessWidget {
                               .commonSuccessModel.message.success.first,
                           onPressed: () {
                             Get.offAllNamed(Routes.bottomNavBarScreen);
+                            // Get.offAllNamed(Routes.bottomNavBarScreen);
                           },
                           showrecept: false,
                         );

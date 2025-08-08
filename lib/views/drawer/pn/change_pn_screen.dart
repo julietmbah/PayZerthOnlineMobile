@@ -110,6 +110,7 @@ class ChangePinScreen extends StatelessWidget {
                             subTitle: controller.pnSuccess.success!.first,
                             onPressed: () {
                               Get.offAllNamed(Routes.bottomNavBarScreen);
+                              // Get.offAllNamed(Routes.bottomNavBarScreen);
                             },
                             showrecept: false,
                           );
