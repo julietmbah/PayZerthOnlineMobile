@@ -234,6 +234,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
         ),
+
         verticalSpace(Dimensions.heightSize * 0.5),
 
         //!two_fa_secuirity

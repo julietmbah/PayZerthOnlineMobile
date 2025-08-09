@@ -1,6 +1,5 @@
-
 import 'package:carousel_slider/carousel_controller.dart' as agent;
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide CarouselController;
 import 'package:get/get.dart';
 import 'package:pusher_beams/pusher_beams.dart';
 
@@ -109,13 +108,13 @@ class DashBoardController extends GetxController {
         }));
       }
 
-      if (data.mobileTopUp) {
-        categoriesData.add(
-          CategoriesModel(Assets.icon.mobileTopUp, Strings.mobileTopUp, () {
-            Get.toNamed(Routes.mobileToUpScreen);
-          }),
-        );
-      }
+      // if (data.mobileTopUp) {
+      //   categoriesData.add(
+      //     CategoriesModel(Assets.icon.mobileTopUp, Strings.mobileTopUp, () {
+      //       Get.toNamed(Routes.mobileToUpScreen);
+      //     }),
+      //   );
+      // }
 
       _isLoading.value = false;
       update();

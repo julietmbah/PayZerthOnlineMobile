@@ -139,13 +139,13 @@ class DashBoardController extends customer.GetxController {
         }));
       }
 
-      if (data.mobileTopUp) {
-        categoriesData.add(
-          CategoriesModel(Assets.icon.mobileTopUp, customer.Strings.mobileTopUp, () {
-            customer.Get.toNamed(Routes.mobileToUpScreen);
-          }),
-        );
-      }
+      // if (data.mobileTopUp) {
+      //   categoriesData.add(
+      //     CategoriesModel(Assets.icon.mobileTopUp, customer.Strings.mobileTopUp, () {
+      //       customer.Get.toNamed(Routes.mobileToUpScreen);
+      //     }),
+      //   );
+      // }
       if (data.payLink) {
         categoriesData.add(
           CategoriesModel(Assets.icon.paylink, customer.Strings.payLink, () {

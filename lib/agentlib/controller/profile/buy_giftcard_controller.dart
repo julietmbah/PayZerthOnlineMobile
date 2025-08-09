@@ -4,8 +4,7 @@ import 'package:get/get.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
-import 'package:qrpay/agentlib/utils/basic_screen_imports.dart' as agent;
-
+import 'package:flutter/material.dart';
 
 class BuyGiftCardController extends GetxController {
   void ontapCard() {

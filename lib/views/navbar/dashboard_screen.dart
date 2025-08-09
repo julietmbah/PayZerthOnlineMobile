@@ -208,7 +208,7 @@ class DashboardScreen extends StatelessWidget {
                                   // Get.toNamed(Routes.bankAccount);
 
                                   Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (_) => FCMBDashboardScreen()));
+                                      builder: (_) => const FCMBDashboardScreen()));
                                 },
                                 icon: Assets.icon.virtualCard,
                                 text: "Naira Bank Account",
@@ -506,29 +506,29 @@ class DashboardScreen extends StatelessWidget {
         //   ),
         // ),
         horizontalSpace(Dimensions.widthSize),
-        GestureDetector(
-          onTap: () {
-            controller.switchCurrency.value = 1;
-          },
-          child: Chip(
-            backgroundColor: controller.switchCurrency.value == 1
-                ? Get.isDarkMode
-                    ? CustomColor.primaryBGDarkColor
-                    : CustomColor.whiteColor
-                : Theme.of(context).scaffoldBackgroundColor,
-            side: BorderSide(
-                color: controller.switchCurrency.value == 1
-                    ? Colors.transparent
-                    : Colors.grey.withOpacity(0.2)),
-            label: const TitleHeading4Widget(
-              text: Strings.cryptoCurrency,
-              fontWeight: FontWeight.w500,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radius),
-            ),
-          ),
-        ),
+        // GestureDetector(
+        //   onTap: () {
+        //     controller.switchCurrency.value = 1;
+        //   },
+        //   child: Chip(
+        //     backgroundColor: controller.switchCurrency.value == 1
+        //         ? Get.isDarkMode
+        //             ? CustomColor.primaryBGDarkColor
+        //             : CustomColor.whiteColor
+        //         : Theme.of(context).scaffoldBackgroundColor,
+        //     side: BorderSide(
+        //         color: controller.switchCurrency.value == 1
+        //             ? Colors.transparent
+        //             : Colors.grey.withOpacity(0.2)),
+        //     label: const TitleHeading4Widget(
+        //       text: Strings.cryptoCurrency,
+        //       fontWeight: FontWeight.w500,
+        //     ),
+        //     shape: RoundedRectangleBorder(
+        //       borderRadius: BorderRadius.circular(Dimensions.radius),
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }

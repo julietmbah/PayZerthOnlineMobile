@@ -290,7 +290,7 @@ class _FCMBDashboardScreenState extends State<FCMBDashboardScreen>
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Account: ${provider.currentAccount?.account ?? 'N/A'}',
+                'Account Number: ${provider.currentAccount?.account ?? 'N/A'}',
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.9),
                   fontSize: 12,

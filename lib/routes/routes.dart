@@ -164,6 +164,10 @@ class Routes {
   static const String paystackScreen = '/paystackScreen';
   static const String exchangeMoneyPreviewScreen = '/exchangeMoneyPreviewScreen';
 
+  // Automatic KYC Scanning
+  static const String kycScanScreen = '/kycScanScreen';
+  static const String kycLivenessScreen = '/kycLivenessScreen';
+
   // Bank Account
   static const String bankAccount = '/bankAccount';
 
@@ -199,4 +203,4 @@ class Routes {
   static const String fynxSgn = '/fynxSgn';
   static const String fynxRegster = '/fynxRegster';
   static const String fynxSplash = '/fynxSplash';
-}
+}  

@@ -79,6 +79,8 @@ import 'package:qrpay/views/referalScreen/referallHistory.dart';
 import '../bindings/initial_binding.dart';
 import '../bindings/splash_screen_binding.dart';
 import '../language/english.dart';
+import '../views/advKYC/id_verification_final.dart';
+import '../views/advKYC/passive_liveness_screen.dart';
 import '../views/auth/kyc_from/kyc_from_screen.dart';
 import '../views/auth/login/email_verification_screen.dart';
 import '../views/auth/login/reset_password_screen.dart';
@@ -618,6 +620,19 @@ class RoutePageList {
       name: Routes.exchangeMoneyPreviewScreen,
       page: () => ExchangeMoneyPreviewScreen(),
     ),
+
+
+    // Automatic KYC Scanning and LIVNESS
+    GetPage(
+      name: Routes.kycScanScreen,
+      page: () => IDVerificationFinal(),
+    ),
+    GetPage(
+      name: Routes.kycLivenessScreen,
+      page: () => PassiveLivenessScreen(),
+    ),
+
+
     GetPage(
       name: Routes.walletsScreen,
       page: () => WalletsScreen(),

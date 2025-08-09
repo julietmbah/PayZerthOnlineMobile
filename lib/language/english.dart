@@ -7,16 +7,11 @@ class Strings {
   static const String signUp = 'signUp';
   static const String richSignUp = 'richSignUp';
   static const String welcomeBack = 'welcomeBack';
-<<<<<<< HEAD
-    static const String cryptoCustody = 'Crypto Custody';
-
-=======
   static const String welcomeBack2 = "welcomeBack";
   static const String logAndCreate = "logAndCreate";
   static const String cryptoCustody = 'Crypto Custody';
   static const String createAnAccount = "createAnAccount";
   static const String doNotHaveAnAccount = "doNotHaveAnAccount";
->>>>>>> d4cfe2805d89a6da33bdde9994c08e0e66a855ae
   static const String country = 'country';
   static const String billingInformation = 'billingInformation';
   static const String topUpInformation = 'topUpInformation';
