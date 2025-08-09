@@ -1,4 +1,4 @@
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
@@ -23,33 +23,24 @@ class AddSubBalanceLogScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var data = controller.transactioData.data?.transactions?.addSubBalance;
-    return SizedBox(
-      height: MediaQuery.of(context).size.height,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: Dimensions.heightSize * 1.5,
-          ),
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.78,
-            child: data != null
-                ? ListView.separated(
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: Dimensions.paddingSize * .3,
-                    ),
-                    separatorBuilder: (_, index) => verticalSpace(4),
-                    itemCount: data?.length ?? 0,
-                    itemBuilder: (_, i) {
-                      return _mainListWidget(i, data!, context);
-                    },
-                  )
-                : NoDataWidget(
-                    title: Strings.noTransaction.tr,
-                  ),
-          ),
-        ],
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: data != null
+            ? ListView.separated(
+                physics: const BouncingScrollPhysics(),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Dimensions.paddingSize * .3,
+                ),
+                separatorBuilder: (_, index) => verticalSpace(4),
+                itemCount: data?.length ?? 0,
+                itemBuilder: (_, i) {
+                  return _mainListWidget(i, data!, context);
+                },
+              )
+            : NoDataWidget(
+                title: Strings.noTransaction.tr,
+              ),
       ),
     );
   }

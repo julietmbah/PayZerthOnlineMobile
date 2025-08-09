@@ -23,33 +23,29 @@ class WithdrawLogScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var data = controller.transactioData.data?.transactions?.moneyOut;
-    return SizedBox(
-      height: MediaQuery.of(context).size.height,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: Dimensions.heightSize * 1.5,
-          ),
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.78,
-            child: data != null
-                ? ListView.separated(
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: Dimensions.paddingSize * .3,
-                    ),
-                    separatorBuilder: (_, index) => verticalSpace(4),
-                    itemCount: data?.length ?? 0,
-                    itemBuilder: (_, i) {
-                      return _mainListWidget(i, data!, context);
-                    },
-                  )
-                : NoDataWidget(
+    return Scaffold(
+      body: SafeArea(
+        child: data != null && data.isNotEmpty
+            ? ListView.separated(
+                physics: const BouncingScrollPhysics(),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Dimensions.paddingSize * .3,
+                  vertical: Dimensions.heightSize * 1.5,
+                ),
+                separatorBuilder: (_, index) => verticalSpace(4),
+                itemCount: data.length,
+                itemBuilder: (_, i) {
+                  return _mainListWidget(i, data, context);
+                },
+              )
+            : Center(
+                child: Padding(
+                  padding: EdgeInsets.all(Dimensions.paddingSize),
+                  child: NoDataWidget(
                     title: Strings.noTransaction.tr,
                   ),
-          ),
-        ],
+                ),
+              ),
       ),
     );
   }
@@ -74,6 +70,7 @@ class WithdrawLogScreen extends StatelessWidget {
           Obx(() => Visibility(
                 visible: isExpansion.value,
                 child: Container(
+                  margin: EdgeInsets.only(bottom: Dimensions.heightSize),
                   padding: EdgeInsets.all(Dimensions.paddingSize * .6),
                   decoration: BoxDecoration(
                     color: CustomColor.primaryLightColor.withOpacity(0.9),

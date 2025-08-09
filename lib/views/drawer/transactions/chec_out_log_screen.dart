@@ -23,33 +23,42 @@ class CheckOutLogScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var data = controller.transactioData.data?.transactions?.checkout;
-    return SizedBox(
-      height: MediaQuery.of(context).size.height,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: Dimensions.heightSize * 1.5,
-          ),
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.78,
-            child: data != null
-                ? ListView.separated(
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.symmetric(
-                horizontal: Dimensions.paddingSize * .3,
-              ),
-              separatorBuilder: (_, index) => verticalSpace(4),
-              itemCount: data.length ?? 0,
-              itemBuilder: (_, i) {
-                return _mainListWidget(i, data, context);
-              },
-            )
-                : NoDataWidget(
-              title: Strings.noTransaction.tr,
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: Dimensions.paddingSize * .3,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: Dimensions.heightSize * 1.5,
+                ),
+                data != null && data.isNotEmpty
+                    ? ListView.separated(
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        separatorBuilder: (_, index) => verticalSpace(4),
+                        itemCount: data.length,
+                        itemBuilder: (_, i) {
+                          return _mainListWidget(i, data, context);
+                        },
+                      )
+                    : Center(
+                        child: NoDataWidget(
+                          title: Strings.noTransaction.tr,
+                        ),
+                      ),
+                SizedBox(
+                  height: Dimensions.heightSize * 2,
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -75,6 +84,7 @@ class CheckOutLogScreen extends StatelessWidget {
           Obx(() => Visibility(
             visible: isExpansion.value,
             child: Container(
+              margin: EdgeInsets.only(bottom: Dimensions.heightSize),
               padding: EdgeInsets.all(Dimensions.paddingSize * .6),
               decoration: BoxDecoration(
                 color: CustomColor.primaryLightColor.withOpacity(0.9),
@@ -101,7 +111,6 @@ class CheckOutLogScreen extends StatelessWidget {
                     value: data[i].transactionRemark ?? '',
                     textWrap: true,
                   ),
-
                   ExpendedItemWidget(
                     title: Strings.timeAndDate.tr,
                     value:
