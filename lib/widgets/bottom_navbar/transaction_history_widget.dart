@@ -42,43 +42,45 @@ class TransactionWidget extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-                child: Container(
-              margin: EdgeInsets.only(
-                left: Dimensions.marginSizeVertical * 0.4,
-                top: Dimensions.marginSizeVertical * 0.5,
-                bottom: Dimensions.marginSizeVertical * 0.4,
-                right: Dimensions.marginSizeVertical * 0.2,
+              flex: 1,
+              child: Container(
+                margin: EdgeInsets.only(
+                  left: Dimensions.marginSizeVertical * 0.4,
+                  top: Dimensions.marginSizeVertical * 0.5,
+                  bottom: Dimensions.marginSizeVertical * 0.4,
+                  right: Dimensions.marginSizeVertical * 0.2,
+                ),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: CustomColor.primaryLightColor.withOpacity(0.04),
+                  borderRadius: BorderRadius.circular(Dimensions.radius * 0.6),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    TitleHeading4Widget(
+                      text: dateText,
+                      fontSize: Dimensions.headingTextSize3 * 1.5,
+                      fontWeight: FontWeight.w800,
+                      color: CustomColor.primaryLightColor,
+                    ),
+                    TitleHeading4Widget(
+                      text: monthText,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w500,
+                      color: CustomColor.primaryLightColor,
+                    ),
+                  ],
+                ),
               ),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: CustomColor.primaryLightColor.withOpacity(0.04),
-                borderRadius: BorderRadius.circular(Dimensions.radius * 0.6),
-              ),
-              child: Column(
-                mainAxisAlignment: mainCenter,
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: crossCenter,
-                children: [
-                  TitleHeading4Widget(
-                    text: dateText,
-                    fontSize: Dimensions.headingTextSize3 * 2,
-                    fontWeight: FontWeight.w800,
-                    color: CustomColor.primaryLightColor,
-                  ),
-                  TitleHeading4Widget(
-                    text: monthText,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w500,
-                    color: CustomColor.primaryLightColor,
-                  ),
-                ],
-              ),
-            )),
+            ),
             Expanded(
-              flex: 2,
+              flex: 3,
               child: Column(
-                crossAxisAlignment: crossStart,
-                mainAxisAlignment: mainCenter,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   TitleHeading3Widget(
                     text: Get.find<LanguageController>().getTranslation(
@@ -87,11 +89,12 @@ class TransactionWidget extends StatelessWidget {
                           : snakeCaseToCamelCase(title),
                     ),
                     fontSize: Dimensions.headingTextSize4,
+                    maxLines: 1,
+                    textOverflow: TextOverflow.ellipsis,
                   ),
                   verticalSpace(Dimensions.widthSize * 0.7),
-                  Visibility(
-                    visible: !requestMoney && status != null,
-                    child: Container(
+                  if (!requestMoney && status != null)
+                    Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: Dimensions.paddingSize * .5,
                         vertical: Dimensions.paddingSize * .1,
@@ -110,10 +113,8 @@ class TransactionWidget extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
-                  ),
-                  Visibility(
-                    visible: requestMoney && status != null,
-                    child: Container(
+                  if (requestMoney && status != null)
+                    Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: Dimensions.paddingSize * .5,
                         vertical: Dimensions.paddingSize * .1,
@@ -138,24 +139,28 @@ class TransactionWidget extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
             Expanded(
-              flex: 0,
+              flex: 2,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   TitleHeading3Widget(
                     text: amount,
-                    fontSize: Dimensions.headingTextSize5,
+                    fontSize: Dimensions.headingTextSize6,
+                    maxLines: 1,
+                    textOverflow: TextOverflow.ellipsis,
                   ),
-                  TitleHeading3Widget(
-                    text: payableAmount,
-                    fontSize: Dimensions.headingTextSize5,
-                  ),
+                  if (payableAmount.isNotEmpty)
+                    TitleHeading3Widget(
+                      text: payableAmount,
+                      fontSize: Dimensions.headingTextSize6,
+                      maxLines: 1,
+                      textOverflow: TextOverflow.ellipsis,
+                    ),
                 ],
               ),
             ),

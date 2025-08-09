@@ -30,87 +30,89 @@ class TransactionItemTileWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: mainSpaceBet,
-      crossAxisAlignment: crossCenter,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Row(
-          crossAxisAlignment: crossCenter,
-          mainAxisAlignment: mainStart,
-          mainAxisSize: mainMin,
-          children: [
-            CustomTitleHeadingWidget(
-                text: title,
-                style: CustomStyle.whiteTextStyle.copyWith(
-                    color: CustomColor.whiteColor.withOpacity(.4),
-                    fontSize: Dimensions.headingTextSize4,
-                    fontWeight: FontWeight.w400)),
-            horizontalSpace(Dimensions.marginBetweenInputTitleAndBox),
-            Visibility(
-              visible: richText2.isNotEmpty,
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: Dimensions.paddingSize * .2,
-                  vertical: Dimensions.paddingSize * .1,
-                ),
-                decoration: BoxDecoration(
-                    color: CustomColor.yellowColor,
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radius * .4)),
-                child: CustomTitleHeadingWidget(
-                    text: richText2,
-                    style: CustomStyle.yellowTextStyle
-                        .copyWith(color: CustomColor.primaryTextColor)),
-              ),
-            )
-          ],
-        ),
-        SizedBox(
-          width: MediaQuery.sizeOf(context).width * 0.4,
+        Expanded(
+          flex: 3,
           child: Row(
-            crossAxisAlignment: crossCenter,
-            mainAxisAlignment: mainEnd,
-            mainAxisSize: mainMin,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              CustomTitleHeadingWidget(
-                  text: richText,
-                  style: CustomStyle.yellowTextStyle.copyWith(
-                      fontSize: Dimensions.headingTextSize4,
-                      fontWeight: FontWeight.w500)),
-              value.isNotEmpty
-                  ? textWrap ? Expanded(
-                    child: CustomTitleHeadingWidget(
-                            text: value,
-                            textAlign: TextAlign.right,
-                            style: CustomStyle.whiteTextStyle.copyWith(
-                                color: valueColor ??
-                                    CustomColor.whiteColor.withOpacity(.6),
-                                fontSize: Dimensions.headingTextSize3,
-                                fontWeight: FontWeight.w600),
-                            textOverflow: TextOverflow.clip,
-                          ),
-                  )
-                      : CustomTitleHeadingWidget(
-                          text: value,
-                          textAlign: TextAlign.right,
-                          style: CustomStyle.whiteTextStyle.copyWith(
-                              color: valueColor ??
-                                  CustomColor.whiteColor.withOpacity(.6),
-                              fontSize: Dimensions.headingTextSize3,
-                              fontWeight: FontWeight.w600))
-                   : Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Dimensions.widthSize * .5,
-                        vertical: Dimensions.heightSize * .2,
-                      ),
-                      decoration: BoxDecoration(
-                          color: color != null ? color!.withOpacity(.15) : null,
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radius * .4)),
-                      child: CustomTitleHeadingWidget(
-                          text: statusText,
-                          style:
-                              CustomStyle.statusTextStyle.copyWith(color: color)),
+              Flexible(
+                child: CustomTitleHeadingWidget(
+                    text: title,
+                    style: CustomStyle.whiteTextStyle.copyWith(
+                        color: CustomColor.whiteColor.withOpacity(.4),
+                        fontSize: Dimensions.headingTextSize4,
+                        fontWeight: FontWeight.w400)),
+              ),
+              if (richText2.isNotEmpty) ...[
+                horizontalSpace(Dimensions.marginBetweenInputTitleAndBox),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Dimensions.paddingSize * .2,
+                    vertical: Dimensions.paddingSize * .1,
+                  ),
+                  decoration: BoxDecoration(
+                      color: CustomColor.yellowColor,
+                      borderRadius:
+                          BorderRadius.circular(Dimensions.radius * .4)),
+                  child: CustomTitleHeadingWidget(
+                      text: richText2,
+                      style: CustomStyle.yellowTextStyle
+                          .copyWith(color: CustomColor.primaryTextColor)),
+                ),
+              ]
+            ],
+          ),
+        ),
+        Expanded(
+          flex: 2,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (richText.isNotEmpty)
+                Flexible(
+                  child: CustomTitleHeadingWidget(
+                      text: richText,
+                      style: CustomStyle.yellowTextStyle.copyWith(
+                          fontSize: Dimensions.headingTextSize5,
+                          fontWeight: FontWeight.w500)),
+                ),
+              if (value.isNotEmpty)
+                Flexible(
+                  child: CustomTitleHeadingWidget(
+                      text: value,
+                      textAlign: TextAlign.right,
+                      maxLines: 2,
+                      style: CustomStyle.whiteTextStyle.copyWith(
+                          color: valueColor ??
+                              CustomColor.whiteColor.withOpacity(.6),
+                          fontSize: Dimensions.headingTextSize5,
+                          fontWeight: FontWeight.w600)),
+                )
+              else
+                Flexible(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Dimensions.widthSize * .5,
+                      vertical: Dimensions.heightSize * .2,
                     ),
+                    decoration: BoxDecoration(
+                        color: color != null ? color!.withOpacity(.15) : null,
+                        borderRadius:
+                            BorderRadius.circular(Dimensions.radius * .4)),
+                    child: CustomTitleHeadingWidget(
+                        text: statusText,
+                        maxLines: 1,
+                        style:
+                            CustomStyle.statusTextStyle.copyWith(color: color)),
+                  ),
+                ),
             ],
           ),
         ),
