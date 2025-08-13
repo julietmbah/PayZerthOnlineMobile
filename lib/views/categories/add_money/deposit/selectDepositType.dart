@@ -8,6 +8,7 @@ import 'package:qrpay/views/categories/add_money/add_money_screen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositProvider.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositScreen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/currenciesScreen.dart';
+import 'package:qrpay/views/categories/add_money/deposit/depositMethods.dart';
 
 import '../../../../paycom/paycom_dashboard.dart';
 class DepositTypeSelectionScreen extends StatelessWidget {
@@ -86,7 +87,7 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                     Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => DepositScreen()));
+                            builder: (context) =>DepositMethodScreen ()));
                   },
                 ),
 

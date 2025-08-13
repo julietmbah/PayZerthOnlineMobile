@@ -11,6 +11,7 @@ import 'package:qrpay/routes/routes.dart'as  user;
 import 'package:qrpay/controller/referral/referral_controller.dart';
 import 'package:qrpay/userProviders/airtimeProvider.dart';
 import 'package:qrpay/userProviders/dataProvider.dart';
+import 'package:qrpay/userProviders/depositProvideres.dart';
 import 'package:qrpay/userProviders/educationProvider.dart';
 import 'package:qrpay/userProviders/electricityProvider.dart';
 import 'package:qrpay/userProviders/fcmbProvider.dart';
@@ -104,6 +105,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         ChangeNotifierProvider(create: (_) => ElectricityProvider()),
         ChangeNotifierProvider(create: (_) => VirtualAccountProvider()),
           ChangeNotifierProvider(create: (_) => AccountProvider()),
+    ChangeNotifierProvider(create: (_) => DepositProvider()),
 
         ChangeNotifierProvider(create: (_) => TvSubscriptionProvider()),
             ChangeNotifierProvider(create: (_) => AirtimeProvider()),
