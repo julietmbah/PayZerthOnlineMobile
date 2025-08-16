@@ -144,7 +144,7 @@ class _UpdateKycScreenState extends State<UpdateKycScreen> {
                 title: Strings.updateKYCForm.tr,
                 onPressed: (() {
                   if (formKey.currentState!.validate()) {
-                    controller.kycSubmitProcess();
+                    // controller.kycSubmitProcess();
                   }
                 })),
       ),
@@ -191,18 +191,7 @@ class _UpdateKycScreenState extends State<UpdateKycScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // ElevatedButton(
-                //   onPressed: () {
-                //     profController.profileModel.data?.user.kycnfo.validationId == null
-                //         ? Get.toNamed(Routes.autoKycScreen)
-                //         : CustomSnackBar.success('Auto Kyc completed already');
-                //   },
-                //   style: ElevatedButton.styleFrom(
-                //     foregroundColor: CustomColor.whiteColor,
-                //     backgroundColor: CustomColor.primaryLightColor,
-                //   ),
-                //   child: const Text("Auto KYC"),
-                // ),
+             
                 ElevatedButton(
                   onPressed: () {
                     Get.back();

@@ -7,6 +7,7 @@ import 'package:qrpay/controller/profile/update_profile_controller.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/views/advKYC/multiKycstep.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 
 import '../../backend/services/api_endpoint.dart';
@@ -214,7 +215,13 @@ class ProfileScreen extends StatelessWidget {
               controller.updateKYCFrom.value = true;
               Timer(const Duration(milliseconds: 10), () {
                 controller.updateKYCFrom.value = false;
-                Get.toNamed(Routes.updateKycScreen);
+
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => UpdateKycScreenn()));
+
+                // Get.toNamed(Routes.updateKycScreen);
               });
             }),
             child: Padding(

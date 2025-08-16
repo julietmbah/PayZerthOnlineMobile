@@ -116,6 +116,7 @@ class BasicSettings {
   String timezone;
   int fiatPrecision;
   int cryptoPrecision;
+  int otpExpSeconds;
 
   BasicSettings({
     required this.siteName,
@@ -128,6 +129,7 @@ class BasicSettings {
     required this.timezone,
     required this.fiatPrecision,
     required this.cryptoPrecision,
+    required this.otpExpSeconds,
   });
 
   factory BasicSettings.fromJson(Map<String, dynamic> json) => BasicSettings(
@@ -141,6 +143,7 @@ class BasicSettings {
         timezone: json["timezone"],
         fiatPrecision: json['fiat_precision_value'],
         cryptoPrecision: json['crypto_precision_value'],
+        otpExpSeconds: json['otp_exp_seconds'] ?? 60,
       );
 
   Map<String, dynamic> toJson() => {
@@ -154,6 +157,7 @@ class BasicSettings {
         "timezone": timezone,
         "fiat_precision_value": fiatPrecision,
         "crypto_precision_value": cryptoPrecision,
+        "otp_exp_seconds": otpExpSeconds,
       };
 }
 

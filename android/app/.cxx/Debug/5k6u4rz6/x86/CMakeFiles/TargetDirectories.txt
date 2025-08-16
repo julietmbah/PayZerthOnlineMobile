@@ -1,0 +1,2 @@
+C:/Users/Aluta-Prof/PayZerthOnlineMobile/android/app/.cxx/Debug/5k6u4rz6/x86/CMakeFiles/edit_cache.dir
+C:/Users/Aluta-Prof/PayZerthOnlineMobile/android/app/.cxx/Debug/5k6u4rz6/x86/CMakeFiles/rebuild_cache.dir

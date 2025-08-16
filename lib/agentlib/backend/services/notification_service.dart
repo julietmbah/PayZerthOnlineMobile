@@ -54,7 +54,7 @@ class NotificationService {
       body,
       notificationDetails,
     );
-    debugPrint("<<< Success! >>>");
+    // debugPrint("<<< Success! >>>");
   }
 
   Future<void> cancelNotification(int id) async {

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:qrpay/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qrpay/backend/services/api_services.dart';
+import 'package:qrpay/backend/model/app_settings/app_settings_model.dart';
 
 import 'kyc_form_controller.dart';
 
@@ -27,35 +29,34 @@ class EmailOtpController extends GetxController {
   @override
   void onInit() {
     // connectivityController.getConnectivity();
-
-    timerInit();
+    _fetchOtpExpirationTime();
     super.onInit();
+  }
+
+  Future<void> _fetchOtpExpirationTime() async {
+    try {
+      final appSettings = await ApiServices.appSettingsApi();
+      if (appSettings != null) {
+        final otpExpSeconds = appSettings.data.appSettings.user.basicSettings.otpExpSeconds;
+        print("this is the otpEXP $otpExpSeconds");
+        secondsRemaining.value = otpExpSeconds - 1;
+        timerInit();
+      } else {
+        // Fallback to default if API fails
+        secondsRemaining.value = 59;
+        timerInit();
+      }
+    } catch (e) {
+      // Fallback to default if error occurs
+      secondsRemaining.value = 59;
+      timerInit();
+    }
   }
 
   final _isVerifyCode = false.obs;
 
   bool get isVerifyCode => _isVerifyCode.value;
 
-  // void verifyOTP({
-  //   required BuildContext context,
-  //   required String verificationId,
-  //   required String userOTP,
-  // }) async {
-  //   _isVerifyCode.value = true;
-  //   try {
-  //     PhoneAuthCredential credential = PhoneAuthProvider.credential(
-  //       verificationId: verificationId,
-  //       smsCode: userOTP,
-  //     );
-  //     await FirebaseAuth.instance.signInWithCredential(credential);
-  //     basicDataController.getBasicData();
-  //     Get.toNamed(Routes.kycFromScreen);
-  //     _isVerifyCode.value = false;
-  //   } on FirebaseAuthException {
-  //     _isVerifyCode.value = false;
-  //     CustomSnackBar.error(Strings.theCodeisNotValid.tr);
-  //   }
-  // }
 
 //timer widget
   timerInit() {
@@ -68,15 +69,14 @@ class EmailOtpController extends GetxController {
     });
   }
 
-  RxInt secondsRemaining = 59.obs;
+  RxInt secondsRemaining = 0.obs;
   RxInt minuteRemaining = 00.obs;
   RxBool enableResend = false.obs;
   Timer? timer;
 
-  resendCode() {
-    secondsRemaining.value = 59;
+  resendCode() async {
     enableResend.value = false;
-    // onInit();
+    await _fetchOtpExpirationTime();
   }
 
   void onPressedSigninOtpSubmit() {

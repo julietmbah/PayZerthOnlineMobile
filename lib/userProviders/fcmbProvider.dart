@@ -1,10 +1,8 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
-import 'package:intl/intl.dart';
 import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
 
@@ -14,7 +12,7 @@ class AccountProvider extends ChangeNotifier {
   static const String BASE_URL =
       ApiEndpoint.mainDomain; // Replace with actual base URL
 
-  List<AccountDetails> _accounts = [];
+  final List<AccountDetails> _accounts = [];
   AccountDetails? _currentAccount;
   WalletBalance? _currentBalance;
   List<Transaction> _transactions = [];
@@ -44,42 +42,10 @@ class AccountProvider extends ChangeNotifier {
     return LocalStorages.getToken()!;
   }
 
-  Future<void> fetchAccountDetails() async {
-    setLoading(true);
-    setError(null);
-
-    try {
-      final response = await http.get(
-        Uri.parse('${BASE_URL}/api/account-details'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $_bearerToken',
-        },
-      );
-      log("this is the response of account details ${response.body}");
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        _currentAccount = AccountDetails.fromJson(data);
-        if (!_accounts.any((acc) => acc.account == _currentAccount!.account)) {
-          _accounts.add(_currentAccount!);
-        }
-        await fetchWalletBalance();
-      } else {
-        print("this is the response of account details ${response.body}");
-        setError('Failed to fetch account details');
-      }
-    } catch (e, stac) {
-      print("this is the rrror  from the account details $e $stac");
-      setError('Network error: ${e.toString()}');
-    }
-
-    setLoading(false);
-  }
-
   Future<void> fetchWalletBalance() async {
     try {
       final response = await http.get(
-        Uri.parse('${BASE_URL}/api/wallet-balance'),
+        Uri.parse('$BASE_URL/api/wallet-balance'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $_bearerToken',
@@ -104,30 +70,93 @@ class AccountProvider extends ChangeNotifier {
 
     try {
       final response = await http.post(
-        Uri.parse('${BASE_URL}/api/create-fcmb-wallet'),
+        Uri.parse('$BASE_URL/api/create-fcmb-wallet'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $_bearerToken',
         },
         body: json.encode({'dob': dob}),
       );
-      log("this is the response ${response.body}");
+
+      log("Account creation response: ${response.body}");
+
       if (response.statusCode == 200) {
         await fetchAccountDetails();
+        // Success - clear any previous errors
+        setError(null);
       } else {
         final resp = json.decode(response.body);
-        log("this is the errrro ${resp["message"]}");
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to create account: ${resp["message"]}'),
-            duration:
-                Duration(seconds: 5), // Optional: Auto-dismiss after 3 sec
-          ),
-        );
-        setError('Failed to create account');
+        String errorMessage = "Failed to create account";
+
+        // Extract detailed error message
+        if (resp.containsKey("error")) {
+          try {
+            final errorData = json.decode(resp["error"]
+                .toString()
+                .replaceFirst("API Request Failed: ", ""));
+            if (errorData["messages"] != null &&
+                errorData["messages"].isNotEmpty) {
+              errorMessage = errorData["messages"][0];
+            }
+          } catch (e) {
+            // If parsing fails, use the original message
+            errorMessage = resp["message"] ?? "Unknown error occurred";
+          }
+        } else if (resp.containsKey("message")) {
+          errorMessage = resp["message"];
+        }
+
+        log("Account creation error: $errorMessage");
+        setError(errorMessage);
       }
-    } catch (e) {
-      setError('Network error: ${e.toString()}');
+    } catch (e, stackTrace) {
+      log("Network error during account creation: $e");
+      log("Stack trace: $stackTrace");
+      String errorMessage = 'Network error: Unable to connect to server';
+      setError(errorMessage);
+    }
+
+    setLoading(false);
+  }
+
+// Enhanced error handling for other methods as well
+  Future<void> fetchAccountDetails() async {
+    setLoading(true);
+    setError(null);
+
+    try {
+      final response = await http.get(
+        Uri.parse('$BASE_URL/api/account-details'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_bearerToken',
+        },
+      );
+
+      log("Account details response: ${response.body}");
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        _currentAccount = AccountDetails.fromJson(data);
+        if (!_accounts.any((acc) => acc.account == _currentAccount!.account)) {
+          _accounts.add(_currentAccount!);
+        }
+        await fetchWalletBalance();
+      } else if (response.statusCode == 401) {
+        setError('Authentication failed. Please log in again.');
+      } else if (response.statusCode == 404) {
+        setError('Account not found.');
+      } else {
+        final errorBody = json.decode(response.body);
+        String errorMessage =
+            errorBody['message'] ?? 'Failed to fetch account details';
+        setError(errorMessage);
+        log("Account details error: ${response.body}");
+      }
+    } catch (e, stackTrace) {
+      log("Error fetching account details: $e");
+      log("Stack trace: $stackTrace");
+      setError('Network error: Unable to fetch account details');
     }
 
     setLoading(false);
@@ -140,7 +169,7 @@ class AccountProvider extends ChangeNotifier {
 
     try {
       final response = await http.post(
-        Uri.parse('${BASE_URL}/api/wallet-history'),
+        Uri.parse('$BASE_URL/api/wallet-history'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $_bearerToken',
@@ -151,7 +180,7 @@ class AccountProvider extends ChangeNotifier {
           'end_date': endDate,
         }),
       );
-log("this is the response body ${response.body}");
+      log("this is the response body ${response.body}");
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         if (data is List && data.isNotEmpty && data[0]['data'] is List) {
@@ -160,7 +189,7 @@ log("this is the response body ${response.body}");
               .toList();
         }
       } else {
-              log("this isthe error else  from history ${response.body}");
+        log("this isthe error else  from history ${response.body}");
 
         setError('Failed to fetch transaction history');
       }
@@ -184,7 +213,7 @@ log("this is the response body ${response.body}");
 
     try {
       String url =
-          '${BASE_URL}/api/wallet-transaction-history?account=$account&start_date=$startDate&end_date=$endDate';
+          '$BASE_URL/api/wallet-transaction-history?account=$account&start_date=$startDate&end_date=$endDate';
       if (minimumAmount != null) url += '&minimum_amount=$minimumAmount';
       if (maximumAmount != null) url += '&maximum_amount=$maximumAmount';
 

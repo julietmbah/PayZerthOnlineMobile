@@ -87,41 +87,86 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               const SizedBox(height: 40),
               Consumer<AccountProvider>(
                 builder: (context, provider, child) {
-                  return GestureDetector(
-                    onTap: selectedDate != null && !provider.isLoading
-                        ? () => _createAccount(provider, context)
-                        : null,
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        gradient: selectedDate != null
-                            ? const LinearGradient(
-                                colors: [Color(0xFF00D4B4), Color(0xFF007A6B)],
-                              )
+                  return Column(
+                    children: [
+                      // Error message display
+                      if (provider.error != null && provider.error!.isNotEmpty)
+                        Container(
+                          width: double.infinity,
+                          margin: const EdgeInsets.only(bottom: 20),
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.red.shade900.withOpacity(0.3),
+                            border: Border.all(color: Colors.red.shade600),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(
+                                Icons.error_outline,
+                                color: Colors.red.shade300,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  provider.error!,
+                                  style: TextStyle(
+                                    color: Colors.red.shade200,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () => provider.setError(null),
+                                child: Icon(
+                                  Icons.close,
+                                  color: Colors.red.shade300,
+                                  size: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      // Create account button
+                      GestureDetector(
+                        onTap: selectedDate != null && !provider.isLoading
+                            ? () => _createAccount(provider, context)
                             : null,
-                        color: selectedDate != null
-                            ? null
-                            : Colors.white.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(12),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            gradient: selectedDate != null
+                                ? const LinearGradient(
+                                    colors: [Color(0xFF00D4B4), Color(0xFF007A6B)],
+                                  )
+                                : null,
+                            color: selectedDate != null
+                                ? null
+                                : Colors.white.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: provider.isLoading
+                              ? const Center(
+                                  child: CircularProgressIndicator(
+                                    valueColor:
+                                        AlwaysStoppedAnimation<Color>(Colors.white),
+                                  ),
+                                )
+                              : const Text(
+                                  'Create Account',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                        ),
                       ),
-                      child: provider.isLoading
-                          ? const Center(
-                              child: CircularProgressIndicator(
-                                valueColor:
-                                    AlwaysStoppedAnimation<Color>(Colors.white),
-                              ),
-                            )
-                          : const Text(
-                              'Create Account',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                    ),
+                    ],
                   );
                 },
               ),
@@ -165,7 +210,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 }
 
-// Create Account Dialog
+
+
+
+
+
+
+// Enhanced Create Account Dialog with Error Handling
 class CreateAccountDialog extends StatefulWidget {
   const CreateAccountDialog({super.key});
 
@@ -183,91 +234,182 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'Add New Account',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 20),
-            GestureDetector(
-              onTap: () => _selectDate(context),
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1A1B23),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: selectedDate != null
-                        ? const Color(0xFF00D4B4)
-                        : Colors.white.withOpacity(0.2),
+        child: Consumer<AccountProvider>(
+          builder: (context, provider, child) {
+            print("DEBUG: Consumer rebuilding - error: ${provider.error}, isLoading: ${provider.isLoading}");
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Add New Account',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_today,
-                      color: selectedDate != null
-                          ? const Color(0xFF00D4B4)
-                          : Colors.white.withOpacity(0.5),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      selectedDate != null
-                          ? DateFormat('yyyy-MM-dd').format(selectedDate!)
-                          : 'Select Date of Birth',
-                      style: TextStyle(
+                const SizedBox(height: 20),
+                
+                // Date selection container
+                GestureDetector(
+                  onTap: provider.isLoading ? null : () => _selectDate(context),
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1A1B23),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
                         color: selectedDate != null
-                            ? Colors.white
-                            : Colors.white.withOpacity(0.5),
-                        fontSize: 16,
+                            ? const Color(0xFF00D4B4)
+                            : Colors.white.withOpacity(0.2),
                       ),
                     ),
-                  ],
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.calendar_today,
+                          color: selectedDate != null
+                              ? const Color(0xFF00D4B4)
+                              : Colors.white.withOpacity(0.5),
+                        ),
+                        const SizedBox(width: 12),
+                        Text(
+                          selectedDate != null
+                              ? DateFormat('yyyy-MM-dd').format(selectedDate!)
+                              : 'Select Date of Birth',
+                          style: TextStyle(
+                            color: selectedDate != null
+                                ? Colors.white
+                                : Colors.white.withOpacity(0.5),
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(12),
+                
+                // Error message display - Always visible for debugging
+                Container(
+                  margin: const EdgeInsets.only(top: 16),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: provider.error != null && provider.error!.isNotEmpty 
+                        ? Colors.red.shade900.withOpacity(0.3)
+                        : Colors.blue.shade900.withOpacity(0.3),
+                    border: Border.all(color: provider.error != null && provider.error!.isNotEmpty 
+                        ? Colors.red.shade600 
+                        : Colors.blue.shade600),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'DEBUG INFO:',
+                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                       ),
-                      child: const Text(
-                        'Cancel',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
+                      Text(
+                        'Error: ${provider.error ?? "null"}',
+                        style: TextStyle(color: Colors.white, fontSize: 12),
+                      ),
+                      Text(
+                        'IsLoading: ${provider.isLoading}',
+                        style: TextStyle(color: Colors.white, fontSize: 12),
+                      ),
+                      if (provider.error != null && provider.error!.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.error_outline,
+                              color: Colors.red.shade300,
+                              size: 20,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    provider.error!,
+                                    style: TextStyle(
+                                      color: Colors.red.shade200,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  // Show additional help for BVN errors
+                                  if (provider.error!.toLowerCase().contains('bvn') || 
+                                      provider.error!.toLowerCase().contains('names'))
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 8),
+                                      child: Text(
+                                        'Please ensure the names match exactly with your BVN record.',
+                                        style: TextStyle(
+                                          color: Colors.amber.shade300,
+                                          fontSize: 12,
+                                          fontStyle: FontStyle.italic,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => provider.setError(null),
+                              child: Icon(
+                                Icons.close,
+                                color: Colors.red.shade300,
+                                size: 18,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                
+                const SizedBox(height: 24),
+                
+                // Action buttons
+                Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: provider.isLoading ? null : () {
+                          provider.setError(null); // Clear error when closing
+                          Navigator.pop(context);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Text(
+                            'Cancel',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Consumer<AccountProvider>(
-                    builder: (context, provider, child) {
-                      return GestureDetector(
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: GestureDetector(
                         onTap: selectedDate != null && !provider.isLoading
                             ? () => _createAccount(provider, context)
                             : null,
                         child: Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            gradient: selectedDate != null
+                            gradient: selectedDate != null && !provider.isLoading
                                 ? const LinearGradient(
                                     colors: [
                                       Color(0xFF00D4B4),
@@ -275,7 +417,7 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
                                     ],
                                   )
                                 : null,
-                            color: selectedDate != null
+                            color: selectedDate != null && !provider.isLoading
                                 ? null
                                 : Colors.white.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(12),
@@ -302,13 +444,13 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
                                   ),
                                 ),
                         ),
-                      );
-                    },
-                  ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
@@ -340,13 +482,35 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
     }
   }
 
-  void _createAccount(AccountProvider provider, context) {
+  Future<void> _createAccount(AccountProvider provider, BuildContext context) async {
     if (selectedDate != null) {
-      provider.createAccount(DateFormat('yyyy-MM-dd').format(selectedDate!), context);
-      Navigator.pop(context);
+      // Clear any existing error before attempting to create account
+      provider.setError(null);
+      
+      print("DEBUG: About to create account, current error: ${provider.error}");
+      
+      await provider.createAccount(
+        DateFormat('yyyy-MM-dd').format(selectedDate!), 
+        context
+      );
+      
+      print("DEBUG: After create account, error: ${provider.error}");
+      print("DEBUG: After create account, isLoading: ${provider.isLoading}");
+      
+      // Only close dialog if account creation was successful (no error)
+      if (provider.error == null || provider.error!.isEmpty) {
+        print("DEBUG: No error, closing dialog");
+        Navigator.pop(context);
+      } else {
+        print("DEBUG: Error exists, keeping dialog open: ${provider.error}");
+      }
+      // If there's an error, the dialog stays open and shows the error
     }
   }
 }
+
+
+
 
 // Account Switcher Sheet
 class AccountSwitcherSheet extends StatelessWidget {

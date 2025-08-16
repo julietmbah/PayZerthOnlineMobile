@@ -30,6 +30,8 @@ class ApiEndpoint {
   static String updateKYCApi = '/user/kyc/submit'.addBaseURl();
   static String userAutoKycURL = '/user/kyc/submit/automatic'.addBaseURl();
   static String updateAutoKYCApi = '/user/kyc/otp/automatic'.addBaseURl();
+    static String passiveLiveness = '/user/kyc/passive-liveness'.addBaseURl();
+
 
   //! categories
   static String addMoneyInfoURL = '/user/add-money/information'.addBaseURl();

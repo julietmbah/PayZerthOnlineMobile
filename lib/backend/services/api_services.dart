@@ -1,5 +1,8 @@
 // ignore_for_file: unused_catch_stack
 
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/model/add_money/add_money_pagadito_insert_model.dart';
@@ -3009,6 +3012,125 @@ class ApiServices {
     return null;
   }
 
+
+ static Future<CommonSuccessModel?> completeKYCVerification({
+    required Map<String, String> body,
+    required List<String> fieldList,
+    required List<String> pathList,
+  }) async {
+    String url = "{ApiEndpoint.baseURL}api/user/kyc/complete";
+    
+    try {
+      var request = http.MultipartRequest('POST', Uri.parse(url));
+      
+      // Add headers
+      request.headers.addAll({
+        'Authorization': 'Bearer {LocalStorage.getToken()}',
+        'Content-Type': 'multipart/form-data',
+      });
+
+      // Add body fields
+      body.forEach((key, value) {
+        request.fields[key] = value;
+      });
+
+      // Add files
+      for (int i = 0; i < fieldList.length; i++) {
+        if (i < pathList.length && pathList[i].isNotEmpty) {
+          File file = File(pathList[i]);
+          if (await file.exists()) {
+            String extension = pathList[i].split('.').last.toLowerCase();
+            String mimeType = extension == 'png' ? 'image/png' : 'image/jpeg';
+            
+            // request.files.add(
+              // await http.MultipartFile.fromPath(
+              //   fieldList[i],
+              //   pathList[i],
+              //   contentType: MediaType.parse(mimeType),
+              // ),
+            // );
+          }
+        }
+      }
+
+      var response = await request.send();
+      var responseBody = await response.stream.bytesToString();
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonResponse = jsonDecode(responseBody);
+        return CommonSuccessModel.fromJson(jsonResponse);
+      } else {
+        log.e('Complete KYC API error: ${response.statusCode}');
+        // StatusDataHelper.checkStatusError(
+        //   jsonDecode(responseBody),
+        //   response.statusCode,
+        // );
+        return null;
+      }
+    } catch (e) {
+      log.e('Complete KYC API exception: $e');
+      rethrow;
+    }
+  }
+
+
+
+static Future<CommonSuccessModel?> submitPassiveLiveness({
+    required Map<String, String> body,
+    required List<String> fieldList,
+    required List<String> pathList,
+  }) async {
+    String url = "{ApiEndpoint.baseURL}api/user/kyc/passive-liveness";
+    
+    try {
+      var request = http.MultipartRequest('POST', Uri.parse(url));
+      
+      // Add headers
+      request.headers.addAll({
+        'Authorization': 'Bearer {LocalStorage.getToken()}',
+        'Content-Type': 'multipart/form-data',
+      });
+
+      // Add body fields
+      body.forEach((key, value) {
+        request.fields[key] = value;
+      });
+
+      // Add files
+      // for (int i = 0; i < fieldList.length; i++) {
+      //   if (i < pathList.length && pathList[i].isNotEmpty) {
+      //     File file = File(pathList[i]);
+      //     if (await file.exists()) {
+      //       request.files.add(
+      //         await http.MultipartFile.fromPath(
+      //           fieldList[i],
+      //           pathList[i],
+      //           contentType: MediaType('image', 'jpeg'),
+      //         ),
+      //       );
+      //     }
+      //   }
+      // }
+
+      var response = await request.send();
+      var responseBody = await response.stream.bytesToString();
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonResponse = jsonDecode(responseBody);
+        return CommonSuccessModel.fromJson(jsonResponse);
+      } else {
+        log.e('Passive liveness API error: ${response.statusCode}');
+        // StatusDataHelper.checkStatusError(
+        //   jsonDecode(responseBody),
+        //   response.statusCode,
+        // );
+        return null;
+      }
+    } catch (e) {
+      log.e('Passive liveness API exception: $e');
+      rethrow;
+    }
+  }
   // check user api
   static Future<CheckAgentWithQrCodeModel?> checkAgentWithQrCodeApi(
       {required Map<String, dynamic> body}) async {
