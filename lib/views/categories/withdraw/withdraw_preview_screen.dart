@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
+import 'package:qrpay/views/categories/withdraw/withdraw_safehaven_screen.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/others/preview/amount_preview_widget.dart';
 import 'package:qrpay/widgets/others/preview/information_amount_widget.dart';
@@ -12,7 +13,9 @@ import '../../../utils/dimensions.dart';
 import '../../../widgets/buttons/primary_button.dart';
 
 class WithdrawPreviewScreen extends StatelessWidget {
-  WithdrawPreviewScreen({super.key});
+    final bool autoFill;
+
+  WithdrawPreviewScreen({super.key,this.autoFill = false});
 
   final controller = Get.put(WithdrawController());
 
@@ -69,7 +72,8 @@ class WithdrawPreviewScreen extends StatelessWidget {
                 Get.toNamed(Routes.withdrawFlutterwaveScreen);
               } else if (controller.selectedCurrencyAlias.value
                   .contains('zerth')) {
-                Get.toNamed(Routes.withdrawSafehavenScreen);
+                Get.to(() => WithdrawSafeHavenScreen(autoFillAccount: autoFill));
+                // Get.toNamed(Routes.withdrawSafehavenScreen);
               }
             } else {
               Get.toNamed(Routes.withdrawManualPaymentScreen);

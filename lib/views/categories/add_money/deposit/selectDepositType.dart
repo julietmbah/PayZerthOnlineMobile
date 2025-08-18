@@ -98,8 +98,8 @@ class DepositTypeSelectionScreen extends StatelessWidget {
                   context,
                   icon: Icons.currency_bitcoin,
                   title: 'Crypto Deposit',
-                  // subtitle: 'Deposit using cryptocurrencies',
-                  subtitle: 'This option is coming soon. Thanks for your patience',
+                  subtitle: 'Deposit using cryptocurrencies',
+                  // subtitle: 'This option is coming soon. Thanks for your patience',
                   onTap: () {
                     Navigator.push(
                       context,

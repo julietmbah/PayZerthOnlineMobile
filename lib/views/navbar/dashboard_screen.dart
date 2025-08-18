@@ -7,6 +7,7 @@ import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/homescreen.dart';
 import 'package:qrpay/views/fcmb/dashboard.dart';
+import 'package:qrpay/views/categories/transfer/transfer_options_screen.dart';
 import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
 
@@ -205,10 +206,33 @@ class DashboardScreen extends StatelessWidget {
                               CategoriesWidget(
                                 onTap: () async {
                                   Navigator.pop(context); //Remove bottomsheet
-                                  // Get.toNamed(Routes.bankAccount);
-
-                                  Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (_) => const FCMBDashboardScreen()));
+                                  
+                                  showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return AlertDialog(
+                                        title: const Text("Choose Account Type"),
+                                        content: const Text("Which account would you like to open?"),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () {
+                                              Navigator.pop(context);
+                                              Navigator.of(context).push(MaterialPageRoute(
+                                                  builder: (_) => const FCMBDashboardScreen()));
+                                            },
+                                            child: const Text("FCMB Wallet"),
+                                          ),
+                                          TextButton(
+                                            onPressed: () {
+                                              Navigator.pop(context);
+                                              Get.toNamed(Routes.bankAccount);
+                                            },
+                                            child: const Text("Safe Heaven Wallet"),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
                                 },
                                 icon: Assets.icon.virtualCard,
                                 text: "Naira Bank Account",
@@ -257,68 +281,7 @@ class DashboardScreen extends StatelessWidget {
               .contains("send")) {
             return CategoriesWidget(
               onTap: () async {
-                showModalBottomSheet(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        left: Dimensions.marginSizeHorizontal,
-                        right: Dimensions.marginSizeVertical,
-                      ),
-                      child: Column(
-                        mainAxisSize: mainMin,
-                        children: [
-                          Container(
-                            width: Dimensions.widthSize * 4.5,
-                            height: Dimensions.heightSize * 0.55,
-                            margin: EdgeInsets.only(
-                              top: Dimensions.heightSize,
-                              bottom: Dimensions.heightSize * 1.5,
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                Dimensions.radius,
-                              ),
-                              color: Colors.grey.shade400,
-                            ),
-                          ),
-                          GridView.count(
-                            padding: const EdgeInsets.only(),
-                            physics: const NeverScrollableScrollPhysics(),
-                            scrollDirection: Axis.vertical,
-                            crossAxisCount: 4,
-                            crossAxisSpacing: 4.0,
-                            mainAxisSpacing: 10.0,
-                            childAspectRatio: 0.8,
-                            shrinkWrap: true,
-                            children: [
-                              //send
-                              CategoriesWidget(
-                                onTap: () async {
-                                  //
-                                  Navigator.pop(context); //Remove bottomsheet
-                                  Get.toNamed(Routes.moneyTransferScreen);
-                                },
-                                icon: Assets.icon.send,
-                                text: "Internal Fund Transfer",
-                              ),
-                              // bank transfer
-                              CategoriesWidget(
-                                onTap: () async {
-                                  Navigator.pop(context); //Remove bottomsheet
-                                  Get.toNamed(Routes.withdrawScreen);
-                                },
-                                icon: Assets.icon.transaction,
-                                text: "Bank Transfer (₦)",
-                              ),
-                            ],
-                          ),
-                          verticalSpace(Dimensions.heightSize)
-                        ],
-                      ),
-                    );
-                  },
-                );
+                Get.to(() => const TransferOptionsScreen());
               },
               icon: controller.categoriesData[index].icon,
               text: controller.categoriesData[index].text,

@@ -62,7 +62,9 @@ class _SafeHavenBanksDropDownState extends State<SafeHavenBanksDropDown> {
                 label: '',
                 prefixIcon: const Icon(Icons.search),
                 onChanged: (value) {
-                  controller.filterBan(value);
+                  if (value != null) {
+                    controller.filterBan(value);
+                  }
                 },
                 radius: Dimensions.radius,
               ),
@@ -75,13 +77,15 @@ class _SafeHavenBanksDropDownState extends State<SafeHavenBanksDropDown> {
                     itemBuilder: (_, index) {
                       var data = controller.banksModel.value[index];
                       return ListTile(
-                        title: TitleHeading4Widget(text: data.name!),
+                        title: TitleHeading4Widget(text: data.name ?? 'Unknown Bank'),
                         contentPadding: EdgeInsets.zero,
                         onTap: () {
-                          controller.bankCode.value = data.bankCode.toString();
-                          controller.bankNameController.text = data.name!;
-                          controller.isSearchEnable.value = false;
-                          Navigator.pop(context);
+                          if (data.bankCode != null && data.name != null) {
+                            controller.bankCode.value = data.bankCode.toString();
+                            controller.bankNameController.text = data.name!;
+                            controller.isSearchEnable.value = false;
+                            Navigator.pop(context);
+                          }
                         },
                       );
                     },

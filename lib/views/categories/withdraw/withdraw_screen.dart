@@ -18,8 +18,10 @@ import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/others/customInput_widget.dart/withdraw_keyboard_widget.dart';
 import '../../../widgets/text_labels/title_heading4_widget.dart';
 
-class WithdrawScreen extends StatelessWidget {
-  WithdrawScreen({super.key});
+class WithdrawScreen extends StatelessWidget { 
+   final bool autoFill;
+
+  WithdrawScreen({super.key,this.autoFill = false });
 
   final controller = Get.put(WithdrawController());
   final pController = Get.put(PinController());
@@ -53,7 +55,7 @@ class WithdrawScreen extends StatelessWidget {
               if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
                 if (controller.selectedCurrencyAlias.value
                     .contains('flutterwave')) {
-                  controller.automaticPaymentFlutterwaveInsertProcess();
+                  controller.automaticPaymentFlutterwaveInsertProcess(autoFill);
                 } else if (controller.selectedCurrencyAlias.value
                     .contains('zerth')) {
                   ycController.kycModelData.data.kycStatus == 0
@@ -65,11 +67,11 @@ class WithdrawScreen extends StatelessWidget {
                               "Kyc information is not yet verified!")
                           : profController.profileModel.data?.user.pin != null
                               ? controller
-                                  .automaticPaymentSafeHavenInsertProcess()
+                                  .automaticPaymentSafeHavenInsertProcess(autoFill)
                               : _createPinSheet(context);
                 }
               } else {
-                controller.manualPaymentGetGatewaysProcess();
+                controller.manualPaymentGetGatewaysProcess(autoFill);
               }
             }
           },

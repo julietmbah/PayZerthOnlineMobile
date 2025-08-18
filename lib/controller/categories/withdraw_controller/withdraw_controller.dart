@@ -6,6 +6,7 @@ import 'package:qrpay/backend/model/categories/send_money/validated_bank_user_mo
 import 'package:qrpay/backend/model/categories/withdraw/flutterwave_account_cheack_model.dart';
 import 'package:qrpay/backend/services/safehaven/safehaven_servce.dart';
 import 'package:qrpay/backend/utils/custom_snackbar.dart';
+import 'package:qrpay/views/categories/withdraw/withdraw_preview_screen.dart';
 
 import '../../../backend/model/categories/withdraw/flutter_wave_banks_branch_model.dart';
 import '../../../backend/model/categories/withdraw/flutter_wave_banks_model.dart';
@@ -435,7 +436,7 @@ class WithdrawController extends GetxController {
 
   // --------------------------- Api function ----------------------------------
   // Manual Payment Get Gateway process function
-  Future<WithdrawManualInsertModel> manualPaymentGetGatewaysProcess() async {
+  Future<WithdrawManualInsertModel> manualPaymentGetGatewaysProcess(bool autoFill) async {
     _isInsertLoading.value = true;
     inputFields.clear();
     listImagePath.clear();
@@ -539,7 +540,7 @@ class WithdrawController extends GetxController {
 
       //-------------------------- Process inputs end --------------------------
       _isInsertLoading.value = false;
-      goToAddMoneyPreviewScreen();
+      goToAddMoneyPreviewScreen(autoFill);
       update();
     }).catchError((onError) {
       _isInsertLoading.value = false;
@@ -557,7 +558,7 @@ class WithdrawController extends GetxController {
 
   // Automatic Payment Get Gateway process function
   Future<WithdrawFlutterWaveInsertModel>
-      automaticPaymentFlutterwaveInsertProcess() async {
+      automaticPaymentFlutterwaveInsertProcess(bool autoFill) async {
     _isInsertLoading.value = true;
     update();
 
@@ -581,7 +582,7 @@ class WithdrawController extends GetxController {
       getFlutterWaveBanks()
           .then((value) => getFlutterWaveBanksBranch())
           .then((v) {
-        goToAddMoneyPreviewScreen();
+        goToAddMoneyPreviewScreen(autoFill);
         _isInsertLoading.value = false;
       });
       update();
@@ -596,7 +597,7 @@ class WithdrawController extends GetxController {
 
   // ---------------------------- safehavenPaymentProcess -------------------------
   Future<WithdrawFlutterWaveInsertModel>
-      automaticPaymentSafeHavenInsertProcess() async {
+      automaticPaymentSafeHavenInsertProcess(bool autoFill) async {
     _isInsertLoading.value = true;
     update();
 
@@ -620,7 +621,7 @@ class WithdrawController extends GetxController {
       isBranch.value = _withdrawFlutterwaveInsertModel.data.branchAvailable;
 
       getSafeHavenBanks().then((v) {
-        goToAddMoneyPreviewScreen();
+        goToAddMoneyPreviewScreen(autoFill);
         _isInsertLoading.value = false;
       });
       update();
@@ -767,8 +768,11 @@ class WithdrawController extends GetxController {
     return _manualPaymentConfirmModel;
   }
 
-  goToAddMoneyPreviewScreen() {
-    Get.toNamed(Routes.withdrawPreviewScreen);
+  goToAddMoneyPreviewScreen(bool autoFill) {
+       Get.to(() =>
+              
+               WithdrawPreviewScreen(autoFill: autoFill));
+    // Get.toNamed(Routes.withdrawPreviewScreen);
   }
 
   goToAddMoneyCongratulationScreen() {

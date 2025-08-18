@@ -38,6 +38,7 @@ class Routes {
   static const String addRecipientScreen = '/addRecipientScreen';
   static const String editRecipientScreen = '/editRecipientScreen';
   static const String withdrawSafehavenScreen = '/withdrawSafehavenScreen';
+  static const String withdrawSafeHavenScreen = '/withdrawSafeHavenScreen';
 
   static const String makePaymentScreen = '/makePaymentScreen';
   static const String makePaymentPreviewScreen = '/makePaymentPreviewScreen';

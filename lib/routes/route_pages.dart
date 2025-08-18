@@ -201,6 +201,10 @@ class RoutePageList {
       page: () => WithdrawSafeHavenScreen(),
     ),
     GetPage(
+      name: Routes.withdrawSafeHavenScreen,
+      page: () => WithdrawSafeHavenScreen(),
+    ),
+    GetPage(
       name: Routes.qRCodeScreen,
       page: () => const QRCodeScreen(),
     ),

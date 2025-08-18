@@ -10,7 +10,9 @@ import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
 import 'package:qrpay/views/categories/pdf/pdf_receipt_service.dart';
 import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
+import 'package:qrpay/userProviders/fcmbProvider.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
+import 'package:provider/provider.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/dropdown/safehaven_banks_drop_down.dart';
 import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
@@ -21,12 +23,49 @@ import '../../../utils/custom_color.dart';
 import '../../../widgets/inputs/primary_input_filed.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 
-class WithdrawSafeHavenScreen extends StatelessWidget {
-  WithdrawSafeHavenScreen({super.key});
+class WithdrawSafeHavenScreen extends StatefulWidget {
+  final bool autoFillAccount;
+  
+  WithdrawSafeHavenScreen({super.key, this.autoFillAccount = false});
 
+  @override
+  State<WithdrawSafeHavenScreen> createState() => _WithdrawSafeHavenScreenState();
+}
+
+class _WithdrawSafeHavenScreenState extends State<WithdrawSafeHavenScreen> {
   final controller = Get.put(WithdrawController());
   PdfReceiptService receiptService = PdfReceiptService();
   final formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initializeScreen();
+    });
+  }
+
+  void _initializeScreen() async {
+    // Initialize SafeHaven banks without processing payment
+    await controller.getSafeHavenBanks();
+    
+    // Auto-fill account number only if requested
+    if (widget.autoFillAccount) {
+      _autoFillAccountNumber();
+    }
+  }
+
+  void _autoFillAccountNumber() async {
+    try {
+      final accountProvider = Provider.of<AccountProvider>(context, listen: false);
+      await accountProvider.fetchAccountDetails();
+      if (accountProvider.currentAccount != null) {
+        controller.accountNumberController.text = accountProvider.currentAccount!.account;
+      }
+    } catch (e) {
+      print('Error auto-filling account number: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,14 +115,18 @@ class WithdrawSafeHavenScreen extends StatelessWidget {
                 keyboardType: TextInputType.number,
                 onChanged: (val) {
                   controller.isButtonEnable.value = false;
-                  val.length == 10
-                      ? controller.validateAccountProcess().then((value) {
-                          controller.beneficiaryNameController.text = controller
-                              .validatedBankUserModel.data!.accountName!;
-                          controller.sessionId.value = controller
-                              .validatedBankUserModel.data!.sessionId!;
-                        })
-                      : null;
+                  if (val.length == 10) {
+                    controller.validateAccountProcess().then((value) {
+                      if (controller.validatedBankUserModel.data != null) {
+                        controller.beneficiaryNameController.text = 
+                            controller.validatedBankUserModel.data!.accountName ?? '';
+                        controller.sessionId.value = 
+                            controller.validatedBankUserModel.data!.sessionId ?? '';
+                      }
+                    }).catchError((error) {
+                      print('Validation error: $error');
+                    });
+                  }
                 },
               ),
               verticalSpace(Dimensions.heightSize * .8),
