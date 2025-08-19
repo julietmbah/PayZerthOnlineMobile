@@ -5,6 +5,8 @@ import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_safehaven_screen.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_screen.dart';
+import 'package:qrpay/views/fcmb/fcmb_wallet_transfer_screen.dart';
+import 'package:qrpay/views/fcmb/fcmb_to_fcmb_transfer_screen.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 
 class TransferOptionsScreen extends StatelessWidget {
@@ -198,7 +200,7 @@ class FCMBTransferOptionsScreen extends StatelessWidget {
             title: "My FCMB Wallet",
             subtitle: "Transfer to your wallet",
             onTap: () {
-              Get.to(() => const MyFCMBTransferScreen());
+              Get.to(() => const FCMBWalletTransferScreen());
             },
           ),
           
@@ -207,10 +209,10 @@ class FCMBTransferOptionsScreen extends StatelessWidget {
           _transferOptionCard(
             context: context,
             icon: Icons.swap_horiz,
-            title: "Another FCMB Wallet",
-            subtitle: "Transfer to other FCMB",
+            title: "FCMB to FCMB",
+            subtitle: "Transfer to another FCMB account",
             onTap: () {
-              Get.toNamed(Routes.withdrawScreen);
+              Get.to(() => const FCMBToFCMBTransferScreen());
             },
           ),
         ],

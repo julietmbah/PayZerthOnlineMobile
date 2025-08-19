@@ -4,6 +4,10 @@ import 'package:provider/provider.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/userProviders/fcmbProvider.dart';
 import 'package:qrpay/views/fcmb/accountScreen.dart';
+import 'package:qrpay/views/fcmb/fcmbBankTransfer.dart';
+import 'package:qrpay/views/fcmb/fcmbDeposit.dart';
+import 'package:qrpay/views/fcmb/fcmbToZerth.dart';
+import 'package:qrpay/views/fcmb/fcmb_to_fcmb_transfer_screen.dart';
 import 'package:qrpay/views/fcmb/transactionHistory.dart';
 // Dashboard Screen
 
@@ -73,8 +77,316 @@ class _FCMBDashboardScreenState extends State<FCMBDashboardScreen>
     return Theme.of(context).brightness == Brightness.dark
         ? Colors.white.withOpacity(0.6)
         : const Color(0xFF6B7280);
-  }
+  }// Add this method to your dashboard class (_FCMBDashboardScreenState)
 
+String _formatAmount(String amount) {
+  if (amount.isEmpty) return '0.00';
+  
+  try {
+    // Remove any existing commas and convert to double
+    final cleanAmount = amount.replaceAll(',', '');
+    final number = double.parse(cleanAmount);
+    
+    // Format with commas and 2 decimal places
+    return number.toStringAsFixed(2).replaceAllMapped(
+      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+      (Match m) => '${m[1]},',
+    );
+  } catch (e) {
+    return amount;
+  }
+}
+Widget _buildQuickActions() {
+  return Container(
+    margin: const EdgeInsets.symmetric(horizontal: 20),
+    child: Row(
+      children: [
+        Expanded(
+          child: GestureDetector(
+            onTap: () => _showTransferOptions(),
+            child: Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: _getCardColor(context),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: const Color(0xFF00D4B4).withOpacity(0.2),
+                ),
+                boxShadow: Theme.of(context).brightness == Brightness.light
+                    ? [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.1),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ]
+                    : [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.2),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF00D4B4).withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.send_rounded,
+                      color: Color(0xFF00D4B4),
+                      size: 28,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Transfer',
+                    style: TextStyle(
+                      color: _getTextColor(context),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Send money',
+                    style: TextStyle(
+                      color: _getSecondaryTextColor(context),
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: GestureDetector(
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const DepositScreen()),
+            ),
+            child: Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: _getCardColor(context),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: const Color(0xFF00D4B4).withOpacity(0.2),
+                ),
+                boxShadow: Theme.of(context).brightness == Brightness.light
+                    ? [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.1),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ]
+                    : [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.2),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF00D4B4).withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.download_rounded,
+                      color: Color(0xFF00D4B4),
+                      size: 28,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Deposit',
+                    style: TextStyle(
+                      color: _getTextColor(context),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Fund wallet',
+                    style: TextStyle(
+                      color: _getSecondaryTextColor(context),
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+void _showTransferOptions() {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (context) => Container(
+      decoration: BoxDecoration(
+        color: _getCardColor(context),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(24),
+          topRight: Radius.circular(24),
+        ),
+      ),
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: _getSecondaryTextColor(context),
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            'Transfer Options',
+            style: TextStyle(
+              color: _getTextColor(context),
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 24),
+          _buildTransferOption(
+            icon: Icons.account_balance_wallet_rounded,
+            title: 'ZerthPay Wallet',
+            subtitle: 'Transfer to another ZerthPay user',
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const ZerthPayTransferScreen(),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          _buildTransferOption(
+            icon: Icons.swap_horiz,
+            title: 'FCMB to FCMB',
+            subtitle: 'Transfer to another FCMB account',
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const FCMBToFCMBTransferScreen(),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          _buildTransferOption(
+            icon: Icons.account_balance_rounded,
+            title: 'Other Banks',
+            subtitle: 'Transfer to any Nigerian bank',
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const BankTransferScreen(),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 24),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget _buildTransferOption({
+  required IconData icon,
+  required String title,
+  required String subtitle,
+  required VoidCallback onTap,
+}) {
+  return GestureDetector(
+    onTap: onTap,
+    child: Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: _getBackgroundColor(context),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFF00D4B4).withOpacity(0.1),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFF00D4B4).withOpacity(0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              icon,
+              color: const Color(0xFF00D4B4),
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: _getTextColor(context),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    color: _getSecondaryTextColor(context),
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            Icons.arrow_forward_ios,
+            color: _getSecondaryTextColor(context),
+            size: 16,
+          ),
+        ],
+      ),
+    ),
+  );
+}
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -105,7 +417,9 @@ class _FCMBDashboardScreenState extends State<FCMBDashboardScreen>
                       children: [
                         _buildHeader(provider),
                         _buildBalanceCard(provider),
-                        // _buildQuickActions(),
+                                             SizedBox(height:20),
+
+                        _buildQuickActions(),
                         SizedBox(height:20),
                         _buildRecentTransactions(provider),
                       ],
@@ -324,42 +638,6 @@ class _FCMBDashboardScreenState extends State<FCMBDashboardScreen>
       ),
     );
   }
-
-  // Widget _buildQuickActions() {
-  //   return Container(
-  //     margin: const EdgeInsets.all(20),
-  //     child: Row(
-  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  //       children: [
-  //         _buildActionButton(
-  //           icon: Icons.history,
-  //           label: 'Transactions',
-  //           onTap: () => Navigator.push(
-  //             context,
-  //             MaterialPageRoute(
-  //                 builder: (_) => const TransactionHistoryScreen()),
-  //           ),
-  //         ),
-  //         _buildActionButton(
-  //           icon: Icons.send,
-  //           label: 'Transfer',
-  //           onTap: () {},
-  //         ),
-  //         _buildActionButton(
-  //           icon: Icons.account_balance_wallet,
-  //           label: 'Top Up',
-  //           onTap: () {},
-  //         ),
-  //         _buildActionButton(
-  //           icon: Icons.more_horiz,
-  //           label: 'More',
-  //           onTap: () {},
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-
   Widget _buildActionButton({
     required IconData icon,
     required String label,
@@ -565,10 +843,10 @@ class _FCMBDashboardScreenState extends State<FCMBDashboardScreen>
     );
   }
 
-  String _formatAmount(String amount) {
-    final formatter = NumberFormat('#,##0.00');
-    return formatter.format(double.parse(amount));
-  }
+  // String _formatAmount(String amount) {
+  //   final formatter = NumberFormat('#,##0.00');
+  //   return formatter.format(double.parse(amount));
+  // }
 
   void _showAddAccountDialog() {
     showDialog(

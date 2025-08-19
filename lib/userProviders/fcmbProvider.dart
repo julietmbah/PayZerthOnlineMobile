@@ -247,6 +247,302 @@ class AccountProvider extends ChangeNotifier {
     fetchWalletBalance();
     notifyListeners();
   }
+
+  Future<Map<String, dynamic>> transferToFCMBWallet({
+    required String amount,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$BASE_URL/api/user/wallet/transfer-zerthpay-wallet'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_bearerToken',
+        },
+        body: json.encode({
+          'amount': amount,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body);
+        await fetchAccountDetails();
+        notifyListeners();
+        return responseData;
+      } else {
+        throw Exception('Transfer failed: ${response.body}');
+      }
+    } catch (e) {
+      throw Exception('Transfer error: $e');
+    }
+  }
+
+  Future<Map<String, dynamic>> transferToFCMBAccount({
+    required String amount,
+    required String remark,
+    required String walletAccount,
+    required String pin,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$BASE_URL/api/user/wallet/transfer-wallet'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_bearerToken',
+        },
+        body: json.encode({
+          'amount': amount,
+          'remark': remark,
+          'wallent_account': walletAccount,
+          'pin': pin,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body);
+        await fetchAccountDetails();
+        notifyListeners();
+        return responseData;
+      } else {
+        throw Exception('Transfer failed: ${response.body}');
+      }
+    } catch (e) {
+      throw Exception('Transfer error: $e');
+    }
+  }
+
+ Future<Map<String, dynamic>> transferToZerthPayWallet({
+    required String amount,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$BASE_URL/api/user/wallet/transfer-wallet-zerthpay'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_bearerToken',
+
+
+        },
+        body: json.encode({
+          'amount': amount,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body);
+        
+        // Refresh account details after successful transfer
+        await fetchAccountDetails();
+        
+        notifyListeners();
+        return responseData;
+      } else {
+        throw Exception('Transfer failed: ${response.body}');
+      }
+    } catch (e) {
+      throw Exception('Transfer error: $e');
+    }
+  }
+
+  // Fetch available banks
+  Future<List<Bank>> fetchBanks() async {
+    log("Starting fetchBanks method");
+    log("BASE_URL: $BASE_URL");
+    log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
+    
+    try {
+      final url = '$BASE_URL/api/user/wallet';
+      log("Making request to: $url");
+      
+      final response = await http.get(
+        Uri.parse(url),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_bearerToken',
+        },
+      );
+
+      log("fetchBanks response status: ${response.statusCode}");
+      log("fetchBanks response body: ${response.body}");
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body);
+        log("Parsed response data: $responseData");
+        
+        final banksJson = responseData['data']['banks'] ?? [];
+        log("Banks found: ${banksJson.length} banks");
+        log("Banks data: $banksJson");
+        
+        final banks = (banksJson as List)
+            .map((bankJson) => Bank.fromJson(bankJson))
+            .toList();
+        
+        log("Parsed ${banks.length} bank objects");
+        return banks;
+      } else {
+        log("fetchBanks failed with status ${response.statusCode}: ${response.body}");
+        throw Exception('Failed to fetch banks: ${response.body}');
+      }
+    } catch (e, stackTrace) {
+      log("Error in fetchBanks: $e");
+      log("Stack trace: $stackTrace");
+      throw Exception('Error fetching banks: $e');
+    }
+  }
+
+  // Verify bank account
+  Future<Map<String, dynamic>> verifyBankAccount({
+    required String accountNumber,
+    required String bankCode,
+  }) async {
+    log("Starting verifyBankAccount method");
+    log("Account Number: $accountNumber");
+    log("Bank Code: $bankCode");
+    log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
+    
+    try {
+      final url = '$BASE_URL/api/user/wallet/confirm/account';
+      log("Making verification request to: $url");
+      
+      final requestBody = {
+        'account_number': accountNumber,
+        'bank_code': bankCode,
+      };
+      log("Request body: $requestBody");
+      
+      final response = await http.post(
+        Uri.parse(url),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_bearerToken',
+        },
+        body: json.encode(requestBody),
+      );
+
+      log("verifyBankAccount response status: ${response.statusCode}");
+      log("verifyBankAccount response body: ${response.body}");
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body);
+        log("Parsed verification response: $responseData");
+        
+        // Expected response format:
+        // {
+        //   "message": "Validated Bank User",
+        //   "data": {
+        //     "status": "SUCCESSFUL",
+        //     "message": "success",
+        //     "accountName": "NNOROM UZOMA CHUKWUDI",
+        //     "bankCode": "000003"
+        //   }
+        // }
+        
+        if (responseData['data'] != null && responseData['data']['status'] == 'SUCCESSFUL') {
+          log("Account verification successful. Account Name: ${responseData['data']['accountName']}");
+          return responseData['data'];
+        } else {
+          log("Account verification failed. Response data: ${responseData['data']}");
+          throw Exception('Account verification failed: ${responseData['message'] ?? 'Unknown error'}');
+        }
+      } else {
+        log("verifyBankAccount failed with status ${response.statusCode}: ${response.body}");
+        throw Exception('Verification failed: ${response.body}');
+      }
+    } catch (e, stackTrace) {
+      log("Error in verifyBankAccount: $e");
+      log("Stack trace: $stackTrace");
+      throw Exception('Verification error: $e');
+    }
+  }
+
+  // Transfer to bank
+  Future<Map<String, dynamic>> transferToBank({
+    required String accountNumber,
+    required String amount,
+    required String bankCode,
+    required String pin,
+    String? remark,
+  }) async {
+    log("Starting transferToBank method");
+    log("Account Number: $accountNumber");
+    log("Amount: $amount");
+    log("Bank Code: $bankCode");
+    log("PIN: ${pin.isNotEmpty ? 'Present' : 'Missing'}");
+    log("Remark: ${remark ?? 'None'}");
+    log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
+    
+    try {
+      final url = '$BASE_URL/api/user/wallet/transfer-wallet-bank';
+      log("Making transfer request to: $url");
+      
+      final requestBody = {
+        'account_number': accountNumber,
+        'amount': amount,
+        'bank_code': bankCode,
+        'pin': pin,
+        'remark': remark ?? '', // Optional field
+      };
+      log("Request body: ${json.encode(requestBody).replaceAll(pin, '****')}"); // Hide PIN in logs
+      
+      final response = await http.post(
+        Uri.parse(url),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_bearerToken',
+        },
+        body: json.encode(requestBody),
+      );
+
+      log("transferToBank response status: ${response.statusCode}");
+      log("transferToBank response body: ${response.body}");
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body);
+        log("Transfer successful. Response: $responseData");
+        
+        // Refresh account details after successful transfer
+        log("Refreshing account details after successful transfer");
+        await fetchAccountDetails();
+        
+        notifyListeners();
+        return responseData;
+      } else {
+        log("transferToBank failed with status ${response.statusCode}: ${response.body}");
+        throw Exception('Transfer failed: ${response.body}');
+      }
+    } catch (e, stackTrace) {
+      log("Error in transferToBank: $e");
+      log("Stack trace: $stackTrace");
+      throw Exception('Transfer error: $e');
+    }
+  }
+
+  // Helper method to format currency
+  String formatCurrency(String amount) {
+    if (amount.isEmpty) return '0.00';
+    
+    try {
+      final number = double.parse(amount);
+      return number.toStringAsFixed(2).replaceAllMapped(
+        RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+        (Match m) => '${m[1]},',
+      );
+    } catch (e) {
+      return amount;
+    }
+  }
+
+  // Method to handle errors consistently
+  void handleError(String error) {
+    // You can implement your error handling logic here
+    // For example, showing a snackbar or logging the error
+    print('AccountProvider Error: $error');
+    notifyListeners();
+  }
+
+
+
+
+
 }
 
 // Models
@@ -351,5 +647,37 @@ class Transaction {
       refNo: json['refNo'],
       date: json['date'],
     );
+  }
+}
+
+class Bank {
+  final int bankCode;
+  final String bankName;
+  final String bankShortName;
+  final int domBankCode;
+
+  Bank({
+    required this.bankCode,
+    required this.bankName,
+    required this.bankShortName,
+    required this.domBankCode,
+  });
+
+  factory Bank.fromJson(Map<String, dynamic> json) {
+    return Bank(
+      bankCode: json['bankCode'] ?? 0,
+      bankName: json['bankName'] ?? '',
+      bankShortName: json['bankShortName'] ?? '',
+      domBankCode: json['domBankCode'] ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'bankCode': bankCode,
+      'bankName': bankName,
+      'bankShortName': bankShortName,
+      'domBankCode': domBankCode,
+    };
   }
 }
