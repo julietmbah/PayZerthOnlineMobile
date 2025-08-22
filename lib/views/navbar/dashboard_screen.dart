@@ -207,29 +207,82 @@ class DashboardScreen extends StatelessWidget {
                                 onTap: () async {
                                   Navigator.pop(context); //Remove bottomsheet
                                   
-                                  showDialog(
+                                  showModalBottomSheet(
                                     context: context,
+                                    shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                                    ),
                                     builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        title: const Text("Choose Account Type"),
-                                        content: const Text("Which account would you like to open?"),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () {
-                                              Navigator.pop(context);
-                                              Navigator.of(context).push(MaterialPageRoute(
-                                                  builder: (_) => const FCMBDashboardScreen()));
-                                            },
-                                            child: const Text("FCMB Wallet"),
-                                          ),
-                                          TextButton(
-                                            onPressed: () {
-                                              Navigator.pop(context);
-                                              Get.toNamed(Routes.bankAccount);
-                                            },
-                                            child: const Text("Safe Heaven Wallet"),
-                                          ),
-                                        ],
+                                      return Padding(
+                                        padding: const EdgeInsets.all(20),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            const Text(
+                                              "Choose Account Type",
+                                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                                            ),
+                                            const SizedBox(height: 20),
+                                            GestureDetector(
+                                              onTap: () {
+                                                Navigator.pop(context);
+                                                Navigator.of(context).push(MaterialPageRoute(
+                                                    builder: (_) => const FCMBDashboardScreen()));
+                                              },
+                                              child: Container(
+                                                padding: const EdgeInsets.all(16),
+                                                margin: const EdgeInsets.only(bottom: 12),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(color: Colors.grey.shade300),
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                                child: const Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "FCMB Wallet",
+                                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                                    ),
+                                                    SizedBox(height: 4),
+                                                    Text(
+                                                      "Traditional bank account with FCMB. Access to full banking services and physical branches.",
+                                                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            GestureDetector(
+                                              onTap: () {
+                                                Navigator.pop(context);
+                                                Get.toNamed(Routes.bankAccount);
+                                              },
+                                              child: Container(
+                                                padding: const EdgeInsets.all(16),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(color: Colors.grey.shade300),
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                                child: const Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "Safe Heaven Wallet",
+                                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                                    ),
+                                                    SizedBox(height: 4),
+                                                    Text(
+                                                      "Digital wallet for secure transactions. Quick setup with enhanced security features.",
+                                                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 20),
+                                          ],
+                                        ),
                                       );
                                     },
                                   );
