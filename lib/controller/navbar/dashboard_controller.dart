@@ -5,6 +5,7 @@ import 'package:qrpay/backend/model/pusher/pusher_beams_model.dart';
 import 'package:qrpay/backend/services/api_endpoint.dart';
 import 'package:qrpay/backend/services/pusher/pusher_api_services.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart' as customer;
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/cryptohomescreen.dart';
 
 import '../../backend/model/bottom_navbar_model/dashboard_model.dart';
 import '../../backend/services/api_services.dart';
@@ -34,6 +35,18 @@ class DashBoardController extends customer.GetxController {
 
   customer.RxBool isFirst = true.obs;
   customer.RxBool isLoggedIn = true.obs;
+  customer.RxBool showTutorial = false.obs;
+  
+  void checkAndShowTutorial() {
+    if (!LocalStorages.isTutorialShown()) {
+      showTutorial.value = true;
+    }
+  }
+  
+  void completeTutorial() {
+    LocalStorages.saveTutorialShown();
+    showTutorial.value = false;
+  }
   Stream<DashboardModel> getDashboardDataStream() async* {
     //  while (isLoggedIn.value) {
     //   await Future.delayed(Duration(seconds: isFirst.value ? 0 : 1000));
@@ -106,8 +119,8 @@ class DashBoardController extends customer.GetxController {
 
       if (data.withdrawMoney) {
         categoriesData.add(
-          CategoriesModel(Assets.icon.withdraw, customer.Strings.withdraw, () {
-            customer.Get.toNamed(Routes.withdrawScreen);
+          CategoriesModel(Assets.icon.withdraw, "Crypto Custody", () {
+            customer.Get.to(() => const HomescreenCrypt ());
           }),
         );
       }

@@ -9,15 +9,200 @@ import 'package:qrpay/views/fcmb/fcmb_wallet_transfer_screen.dart';
 import 'package:qrpay/views/fcmb/fcmb_to_fcmb_transfer_screen.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 
-class TransferOptionsScreen extends StatelessWidget {
+class TransferOptionsScreen extends StatefulWidget {
   const TransferOptionsScreen({super.key});
+
+  @override
+  _TransferOptionsScreenState createState() => _TransferOptionsScreenState();
+}
+
+class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
+  bool _showTutorial = false;
 
   @override
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: const AppBarWidget(text: "Transfer Options"),
-        body: _bodyWidget(context),
+        appBar: AppBar(
+          title: const Text("Transfer Options"),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.help_outline),
+              onPressed: () => _showHelpDialog(),
+            ),
+          ],
+        ),
+        body: Stack(
+          children: [
+            _bodyWidget(context),
+            if (_showTutorial) _buildTutorialOverlay(),
+          ],
+        ),
+        // floatingActionButton: FloatingActionButton(
+        //   mini: true,
+        //   backgroundColor: CustomColor.primaryLightColor,
+        //   onPressed: () => setState(() => _showTutorial = !_showTutorial),
+        //   child: Icon(_showTutorial ? Icons.close : Icons.help_outline),
+        // ),
+      ),
+    );
+  }
+
+  void _showHelpDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Transfer Options Guide'),
+        content: const SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '💸 ZerthPay to ZerthPay',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              SizedBox(height: 8),
+              Text('Send money instantly to other ZerthPay users using their phone number or username.'),
+              SizedBox(height: 16),
+              Text(
+                '🏦 ZerthPay to Banks',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              SizedBox(height: 8),
+              Text('Send money directly to any Nigerian bank account. Perfect for paying friends, family, or businesses.'),
+              SizedBox(height: 16),
+              Text(
+                '💳 ZerthPay to FCMB',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              SizedBox(height: 8),
+              Text('Transfer between FCMB accounts:'),
+              SizedBox(height: 4),
+              Text('• My FCMB Wallet: Move funds from ZerthPay to your personal FCMB wallet'),
+              Text('• FCMB to FCMB: Send to other FCMB account holders'),
+              SizedBox(height: 16),
+              Text(
+                '💡 Tips:',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              SizedBox(height: 8),
+              Text('• ZerthPay transfers are instant and free'),
+              Text('• Bank transfers are instant during banking hours'),
+              Text('• FCMB transfers are always instant'),
+              Text('• All transfers are secured with your PIN'),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Got it!'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTutorialOverlay() {
+    return Container(
+      color: Colors.black.withOpacity(0.8),
+      child: Stack(
+        children: [
+          // ZerthPay to ZerthPay Tutorial
+          Positioned(
+            top: 120,
+            left: 20,
+            right: 20,
+            child: _buildTutorialCard(
+              '💸 ZerthPay to ZerthPay',
+              'Send money instantly to other ZerthPay users. Fast, free, and secure transfers.',
+              Colors.purple,
+            ),
+          ),
+          // ZerthPay to FCMB Tutorial
+          Positioned(
+            top: 280,
+            left: 20,
+            right: 20,
+            child: _buildTutorialCard(
+              '💳 ZerthPay to FCMB',
+              'Transfer to FCMB wallets. Move funds to your FCMB account or send to other FCMB users.',
+              Colors.green,
+            ),
+          ),
+          // Bank Transfer Tutorial
+          Positioned(
+            top: 440,
+            left: 20,
+            right: 20,
+            child: _buildTutorialCard(
+              '🏦 ZerthPay to Banks',
+              'Send money to any Nigerian bank account. Perfect for payments and transfers.',
+              Colors.blue,
+            ),
+          ),
+          // Close button
+          Positioned(
+            top: 50,
+            right: 20,
+            child: GestureDetector(
+              onTap: () => setState(() => _showTutorial = false),
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.close, color: Colors.black),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTutorialCard(String title, String description, Color color) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            description,
+            style: const TextStyle(
+              fontSize: 15,
+              color: Colors.black87,
+              height: 1.4,
+            ),
+          ),
+        ],
       ),
     );
   }

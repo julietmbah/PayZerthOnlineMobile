@@ -21,6 +21,7 @@ import 'package:qrpay/paystreet/paystreet_dashboard.dart';
 import 'package:qrpay/paystreet/psNavBarScreen.dart';
 import 'package:qrpay/routes/getmiddleware.dart';
 import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/views/advKYC/multiKycstep.dart';
 import 'package:qrpay/views/auth/kyc_from/wait_for_approval_screen.dart';
 import 'package:qrpay/views/auth/login/otp_verification_screen.dart';
 import 'package:qrpay/views/auth/registration/email_otp_screen.dart';
@@ -32,7 +33,7 @@ import 'package:qrpay/views/categories/bill_pay/bill_pay_screen.dart';
 import 'package:qrpay/views/categories/cryptoCustody/conversion/cryptoConversion.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/assetscreen.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/deposit/depositcrypto.dart';
-import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/homescreen.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/cryptohomescreen.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/recieve/recieve_crypto.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/send/Sendcryptoscreen.dart';
 import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/send/sendcrypto.dart';
@@ -424,7 +425,7 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.updateKycScreen,
-      page: () => UpdateKycScreen(),
+      page: () => UpdateKycScreenn(),
     ),
     GetPage(
       name: Routes.enable2FaScreen,

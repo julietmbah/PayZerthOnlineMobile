@@ -300,6 +300,7 @@ class AccountProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
         await fetchAccountDetails();
+        await _refreshRecentTransactions();
         notifyListeners();
         return responseData;
       } else {
@@ -310,7 +311,7 @@ class AccountProvider extends ChangeNotifier {
     }
   }
 
- Future<Map<String, dynamic>> transferToZerthPayWallet({
+  Future<Map<String, dynamic>> transferToZerthPayWallet({
     required String amount,
   }) async {
     try {
@@ -319,8 +320,6 @@ class AccountProvider extends ChangeNotifier {
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $_bearerToken',
-
-
         },
         body: json.encode({
           'amount': amount,
@@ -329,13 +328,16 @@ class AccountProvider extends ChangeNotifier {
 
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
-        
+
         // Refresh account details after successful transfer
         await fetchAccountDetails();
-        
+        await _refreshRecentTransactions();
+
         notifyListeners();
         return responseData;
       } else {
+        print("this is the response for fcmb to zerthpay ${response.body}");
+
         throw Exception('Transfer failed: ${response.body}');
       }
     } catch (e) {
@@ -348,11 +350,11 @@ class AccountProvider extends ChangeNotifier {
     log("Starting fetchBanks method");
     log("BASE_URL: $BASE_URL");
     log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
-    
+
     try {
       final url = '$BASE_URL/api/user/wallet';
       log("Making request to: $url");
-      
+
       final response = await http.get(
         Uri.parse(url),
         headers: {
@@ -367,15 +369,15 @@ class AccountProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
         log("Parsed response data: $responseData");
-        
+
         final banksJson = responseData['data']['banks'] ?? [];
         log("Banks found: ${banksJson.length} banks");
         log("Banks data: $banksJson");
-        
+
         final banks = (banksJson as List)
             .map((bankJson) => Bank.fromJson(bankJson))
             .toList();
-        
+
         log("Parsed ${banks.length} bank objects");
         return banks;
       } else {
@@ -398,17 +400,17 @@ class AccountProvider extends ChangeNotifier {
     log("Account Number: $accountNumber");
     log("Bank Code: $bankCode");
     log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
-    
+
     try {
       final url = '$BASE_URL/api/user/wallet/confirm/account';
       log("Making verification request to: $url");
-      
+
       final requestBody = {
         'account_number': accountNumber,
         'bank_code': bankCode,
       };
       log("Request body: $requestBody");
-      
+
       final response = await http.post(
         Uri.parse(url),
         headers: {
@@ -424,7 +426,7 @@ class AccountProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
         log("Parsed verification response: $responseData");
-        
+
         // Expected response format:
         // {
         //   "message": "Validated Bank User",
@@ -435,13 +437,15 @@ class AccountProvider extends ChangeNotifier {
         //     "bankCode": "000003"
         //   }
         // }
-        
-        if (responseData['data'] != null && responseData['data']['status'] == 'SUCCESSFUL') {
+
+        if (responseData['data'] != null &&
+            responseData['data']['status'] == 'SUCCESSFUL') {
           log("Account verification successful. Account Name: ${responseData['data']['accountName']}");
           return responseData['data'];
         } else {
           log("Account verification failed. Response data: ${responseData['data']}");
-          throw Exception('Account verification failed: ${responseData['message'] ?? 'Unknown error'}');
+          throw Exception(
+              'Account verification failed: ${responseData['message'] ?? 'Unknown error'}');
         }
       } else {
         log("verifyBankAccount failed with status ${response.statusCode}: ${response.body}");
@@ -469,11 +473,11 @@ class AccountProvider extends ChangeNotifier {
     log("PIN: ${pin.isNotEmpty ? 'Present' : 'Missing'}");
     log("Remark: ${remark ?? 'None'}");
     log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
-    
+
     try {
       final url = '$BASE_URL/api/user/wallet/transfer-wallet-bank';
       log("Making transfer request to: $url");
-      
+
       final requestBody = {
         'account_number': accountNumber,
         'amount': amount,
@@ -482,7 +486,7 @@ class AccountProvider extends ChangeNotifier {
         'remark': remark ?? '', // Optional field
       };
       log("Request body: ${json.encode(requestBody).replaceAll(pin, '****')}"); // Hide PIN in logs
-      
+
       final response = await http.post(
         Uri.parse(url),
         headers: {
@@ -498,11 +502,12 @@ class AccountProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
         log("Transfer successful. Response: $responseData");
-        
+
         // Refresh account details after successful transfer
         log("Refreshing account details after successful transfer");
         await fetchAccountDetails();
-        
+        await _refreshRecentTransactions();
+
         notifyListeners();
         return responseData;
       } else {
@@ -516,18 +521,84 @@ class AccountProvider extends ChangeNotifier {
     }
   }
 
+  // Helper method to refresh recent transactions
+  Future<void> _refreshRecentTransactions() async {
+    if (_currentAccount != null) {
+      final now = DateTime.now();
+      final thirtyDaysAgo = now.subtract(const Duration(days: 30));
+
+      await fetchTransactionHistory(
+        _currentAccount!.account,
+        thirtyDaysAgo.toIso8601String().split('T')[0],
+        now.toIso8601String().split('T')[0],
+      );
+    }
+  }
+
   // Helper method to format currency
   String formatCurrency(String amount) {
     if (amount.isEmpty) return '0.00';
-    
+
     try {
       final number = double.parse(amount);
       return number.toStringAsFixed(2).replaceAllMapped(
-        RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
-        (Match m) => '${m[1]},',
-      );
+            RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+            (Match m) => '${m[1]},',
+          );
     } catch (e) {
       return amount;
+    }
+  }
+
+  // Upgrade to Tier 2
+  Future<void> upgradeToTier2() async {
+    try {
+      final response = await http.post(
+        Uri.parse('$BASE_URL/api/upgrade-to-tier2'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_bearerToken',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        await fetchAccountDetails(); // Refresh account data
+        notifyListeners();
+      } else {
+        throw Exception('Failed to upgrade to Tier 2: ${response.body}');
+      }
+    } catch (e) {
+      throw Exception('Tier 2 upgrade error: $e');
+    }
+  }
+
+  // Upgrade to Tier 3
+  Future<void> upgradeToTier3(String utilityBillImagePath) async {
+    try {
+      var request = http.MultipartRequest(
+        'POST',
+        Uri.parse('$BASE_URL/api/upgrade-to-tier3'),
+      );
+      
+      request.headers['Authorization'] = 'Bearer $_bearerToken';
+      request.files.add(
+        await http.MultipartFile.fromPath(
+          'utilityBillImage',
+          utilityBillImagePath,
+        ),
+      );
+
+      final response = await request.send();
+      
+      if (response.statusCode == 200) {
+        await fetchAccountDetails(); // Refresh account data
+        notifyListeners();
+      } else {
+        final responseBody = await response.stream.bytesToString();
+        throw Exception('Failed to upgrade to Tier 3: $responseBody');
+      }
+    } catch (e) {
+      throw Exception('Tier 3 upgrade error: $e');
     }
   }
 
@@ -538,11 +609,6 @@ class AccountProvider extends ChangeNotifier {
     print('AccountProvider Error: $error');
     notifyListeners();
   }
-
-
-
-
-
 }
 
 // Models
@@ -573,6 +639,7 @@ class AccountData {
   final int debitCount;
   final int creditCount;
   final String account;
+  final int tier;
 
   AccountData({
     required this.totalCredits,
@@ -581,6 +648,7 @@ class AccountData {
     required this.debitCount,
     required this.creditCount,
     required this.account,
+    required this.tier,
   });
 
   factory AccountData.fromJson(Map<String, dynamic> json) {
@@ -591,6 +659,7 @@ class AccountData {
       debitCount: json['debitCount'] ?? 0,
       creditCount: json['creditCount'] ?? 0,
       account: json['account'] ?? '', // Provide default empty string
+      tier: json['tier'] ?? 1, // Default to tier 1
     );
   }
 }
