@@ -187,7 +187,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen>
                                     Color(0xFF00D4B4)),
                               ),
                             )
-                          : provider.transactions.isEmpty
+                          : _getFilteredTransactions(provider.transactions).isEmpty
                               ? _buildEmptyState()
                               : _buildTransactionsList(provider),
                     ),
@@ -430,6 +430,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen>
       minAmountController.clear();
       maxAmountController.clear();
     });
+    _loadTransactions(); // Reload all transactions
   }
 
   void _applyFilters() {
@@ -486,14 +487,56 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen>
   }
 
   Widget _buildTransactionsList(AccountProvider provider) {
+    final filteredTransactions = _getFilteredTransactions(provider.transactions);
+    
     return ListView.builder(
       padding: const EdgeInsets.all(20),
-      itemCount: provider.transactions.length,
+      itemCount: filteredTransactions.length,
       itemBuilder: (context, index) {
-        final transaction = provider.transactions[index];
+        final transaction = filteredTransactions[index];
         return _buildDetailedTransactionItem(transaction, index);
       },
     );
+  }
+
+  List<Transaction> _getFilteredTransactions(List<Transaction> transactions) {
+    return transactions.where((transaction) {
+      // Parse transaction date
+      final transactionDate = DateTime.parse(transaction.date);
+      final transactionAmount = double.parse(transaction.amount);
+      
+      // Date filtering
+      if (startDate != null) {
+        final startOfDay = DateTime(startDate!.year, startDate!.month, startDate!.day);
+        if (transactionDate.isBefore(startOfDay)) {
+          return false;
+        }
+      }
+      
+      if (endDate != null) {
+        final endOfDay = DateTime(endDate!.year, endDate!.month, endDate!.day, 23, 59, 59);
+        if (transactionDate.isAfter(endOfDay)) {
+          return false;
+        }
+      }
+      
+      // Amount filtering
+      if (minAmountController.text.isNotEmpty) {
+        final minAmount = double.tryParse(minAmountController.text);
+        if (minAmount != null && transactionAmount < minAmount) {
+          return false;
+        }
+      }
+      
+      if (maxAmountController.text.isNotEmpty) {
+        final maxAmount = double.tryParse(maxAmountController.text);
+        if (maxAmount != null && transactionAmount > maxAmount) {
+          return false;
+        }
+      }
+      
+      return true;
+    }).toList();
   }
 
   Widget _buildDetailedTransactionItem(Transaction transaction, int index) {

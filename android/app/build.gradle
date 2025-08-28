@@ -40,13 +40,13 @@ android {
         coreLibraryDesugaringEnabled true
         // sourceCompatibility JavaVersion.VERSION_1_8
         // targetCompatibility JavaVersion.VERSION_1_8
-        sourceCompatibility JavaVersion.VERSION_11
-        targetCompatibility JavaVersion.VERSION_11
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
 
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = '17'
     }
 
 
@@ -67,7 +67,7 @@ android {
         release {
             shrinkResources false
             minifyEnabled false
-            
+
             signingConfig signingConfigs.debug
         }
     }
@@ -84,14 +84,15 @@ flutter {
 dependencies {
     // Add this line ( for flutter local notifications plugin)
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
-    
+
     //implementation 'com.android.support:multidex:1.0.3'
     implementation 'androidx.multidex:multidex:2.0.1'
 
     implementation 'com.google.firebase:firebase-messaging:25.0.0'
     implementation 'com.pusher:push-notifications-android:1.10.0'
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
     testImplementation 'junit:junit:4.13.2'
     implementation 'com.google.android.gms:play-services-ads:24.5.0'
     implementation 'androidx.fragment:fragment:1.8.9'
 }
+

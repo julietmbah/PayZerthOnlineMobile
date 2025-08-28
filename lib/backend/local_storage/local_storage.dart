@@ -46,6 +46,7 @@ const String isKycVerificationKey = "isKycVerificationKey";
 
 const String isPusherAuthenticationKey = "isPusherAuthenticationKey";
 const String pusherInstanceIdKey = "pusherInstanceIdKey";
+const String tutorialShownKey = "tutorialShownKey";
 
 
 
@@ -323,6 +324,15 @@ class LocalStorages {
 
   static int getCryptoPrecision() {
     return GetStorage().read('CryptoPrecision') ?? 0;
+  }
+
+  static Future<void> saveTutorialShown() async {
+    final box = GetStorage();
+    await box.write(tutorialShownKey, true);
+  }
+
+  static bool isTutorialShown() {
+    return GetStorage().read(tutorialShownKey) ?? false;
   }
 
   static Future<void> logout() async {
