@@ -556,86 +556,78 @@ class DashboardScreen extends StatelessWidget {
   Widget _buildTutorialOverlay(BuildContext context) {
     return Container(
       color: Colors.black.withOpacity(0.8),
-      child: Stack(
-        children: [
-          // Crypto Custody highlight
-          Positioned(
-            top: MediaQuery.of(context).size.height * 0.35,
-            left: 20,
-            right: 20,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
+                const Icon(
+                  Icons.currency_bitcoin,
+                  size: 40,
+                  color: Color(0xFF00D4B4),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Crypto Custody',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
                   ),
-                  child: Column(
-                    children: [
-                      const Icon(
-                        Icons.currency_bitcoin,
-                        size: 40,
-                        color: Color(0xFF00D4B4),
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Crypto Custody',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Tap the withdraw icon to access your crypto wallet and manage digital currencies.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 14),
-                      ),
-                      const SizedBox(height: 16),
-                      const Divider(),
-                      const SizedBox(height: 16),
-                      const Icon(
-                        Icons.account_balance_wallet,
-                        size: 40,
-                        color: Color(0xFF00D4B4),
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'FCMB & Safe Haven Wallets',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Tap the virtual card icon to access FCMB wallet or create Safe Haven accounts.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 14),
-                      ),
-                      const SizedBox(height: 20),
-                      ElevatedButton(
-                        onPressed: () {
-                          controller.completeTutorial();
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF00D4B4),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 32,
-                            vertical: 12,
-                          ),
-                        ),
-                        child: const Text('Got it!'),
-                      ),
-                    ],
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Tap the withdraw icon to access your crypto wallet and manage digital currencies.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 14),
+                ),
+                const SizedBox(height: 16),
+                const Divider(),
+                const SizedBox(height: 16),
+                const Icon(
+                  Icons.account_balance_wallet,
+                  size: 40,
+                  color: Color(0xFF00D4B4),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'FCMB & Safe Haven Wallets',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
                   ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Tap the virtual card icon to access FCMB wallet or create Safe Haven accounts.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 14),
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: () {
+                    controller.completeTutorial();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF00D4B4),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 32,
+                      vertical: 12,
+                    ),
+                  ),
+                  child: const Text('Got it!'),
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
