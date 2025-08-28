@@ -31,57 +31,63 @@ class AppSettingsController extends GetxController {
 
   final _isLoading = false.obs;
   bool get isLoading => _isLoading.value;
-  late AppSettingsModel _appSettingsModel;
-  AppSettingsModel get appSettingsModel => _appSettingsModel;
-  Future<AppSettingsModel> getSplashAndOnboardData() async {
+  AppSettingsModel? _appSettingsModel;
+  AppSettingsModel? get appSettingsModel => _appSettingsModel;
+  Future<AppSettingsModel?> getSplashAndOnboardData() async {
     _isLoading.value = true;
     update();
-    await ApiServices.appSettingsApi().then((value) {
-      _appSettingsModel = value!;
-      splashImagePath.value =
-          "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.screenImagePath}/${_appSettingsModel.data.appSettings.user.splashScreen.splashScreenImage}";
-      for (var element
-          in _appSettingsModel.data.appSettings.user.onboardScreen) {
-        onboardScreen.add(
-          OnboardScreen(
-            id: element.id,
-            title: element.title,
-            subTitle: element.subTitle,
-            image: element.image,
-            status: element.status,
-            createdAt: element.createdAt,
-            updatedAt: element.updatedAt,
-          ),
-        );
-      }
-      path.value =
-          "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/";
-      if (_appSettingsModel.data.appSettings.user.basicSettings.siteLogo ==
-          '') {
-        appBasicLogoWhite.value =
-            "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.defaultImage}";
-        appBasicLogoDark.value = appBasicLogoWhite.value;
-      } else {
-        appBasicLogoWhite.value =
-            "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/${_appSettingsModel.data.appSettings.user.basicSettings.siteLogo}";
-        appBasicLogoDark.value =
-            "${ApiEndpoint.mainDomain}/${_appSettingsModel.data.logoImagePath}/${_appSettingsModel.data.appSettings.user.basicSettings.siteLogoDark}";
-      }
-      BasicSettings basicSettings =
-          _appSettingsModel.data.appSettings.user.basicSettings;
-      Strings.appName = basicSettings.siteName;
-      CustomColor.primaryDarkColor = HexColor(basicSettings.baseColor);
-      CustomColor.primaryLightColor = HexColor(basicSettings.baseColor);
-      LocalStorages.saveFiatPrecision(value: basicSettings.fiatPrecision);
-      LocalStorages.saveCryptoPrecision(value: basicSettings.cryptoPrecision);
-      update();
+    try {
+      await ApiServices.appSettingsApi().then((value) {
+        if (value != null) {
+          _appSettingsModel = value;
+          splashImagePath.value =
+              "${ApiEndpoint.mainDomain}/${_appSettingsModel!.data.screenImagePath}/${_appSettingsModel!.data.appSettings.user.splashScreen.splashScreenImage}";
+          for (var element
+              in _appSettingsModel!.data.appSettings.user.onboardScreen) {
+            onboardScreen.add(
+              OnboardScreen(
+                id: element.id,
+                title: element.title,
+                subTitle: element.subTitle,
+                image: element.image,
+                status: element.status,
+                createdAt: element.createdAt,
+                updatedAt: element.updatedAt,
+              ),
+            );
+          }
+          path.value =
+              "${ApiEndpoint.mainDomain}/${_appSettingsModel!.data.logoImagePath}/";
+          if (_appSettingsModel!.data.appSettings.user.basicSettings.siteLogo ==
+              '') {
+            appBasicLogoWhite.value =
+                "${ApiEndpoint.mainDomain}/${_appSettingsModel!.data.defaultImage}";
+            appBasicLogoDark.value = appBasicLogoWhite.value;
+          } else {
+            appBasicLogoWhite.value =
+                "${ApiEndpoint.mainDomain}/${_appSettingsModel!.data.logoImagePath}/${_appSettingsModel!.data.appSettings.user.basicSettings.siteLogo}";
+            appBasicLogoDark.value =
+                "${ApiEndpoint.mainDomain}/${_appSettingsModel!.data.logoImagePath}/${_appSettingsModel!.data.appSettings.user.basicSettings.siteLogoDark}";
+          }
+          BasicSettings basicSettings =
+              _appSettingsModel!.data.appSettings.user.basicSettings;
+          Strings.appName = basicSettings.siteName;
+          CustomColor.primaryDarkColor = HexColor(basicSettings.baseColor);
+          CustomColor.primaryLightColor = HexColor(basicSettings.baseColor);
+          LocalStorages.saveFiatPrecision(value: basicSettings.fiatPrecision);
+          LocalStorages.saveCryptoPrecision(value: basicSettings.cryptoPrecision);
+          update();
+          _isLoading.value = false;
+          update();
+        }
+      }).catchError((onError) {
+        log.e(onError);
+        _isLoading.value = false;
+      });
+    } catch (e) {
+      log.e('Error in getSplashAndOnboardData: $e');
       _isLoading.value = false;
-      update();
-    }).catchError((onError) {
-      log.e(onError);
-      _isLoading.value = false;
-    });
-    _isLoading.value = false;
+    }
     update();
     return _appSettingsModel;
   }

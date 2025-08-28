@@ -48,7 +48,7 @@ class OnboardScreen extends StatelessWidget {
                       child: CachedNetworkImage(
                         height: MediaQuery.of(context).size.height,
                         imageUrl:
-                            "${ApiEndpoint.mainDomain}/${appSettingsController.appSettingsModel.data.screenImagePath}/${data.image}",
+                            "${ApiEndpoint.mainDomain}/${appSettingsController.appSettingsModel?.data.screenImagePath ?? ''}/${data.image}",
                         placeholder: (context, url) => Container(),
                         errorWidget: (context, url, error) => Container(),
                         fit: BoxFit.cover,

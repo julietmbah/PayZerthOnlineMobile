@@ -5,8 +5,8 @@ import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
-import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/homescreen.dart';
-import 'package:qrpay/views/fcmb/dashboard.dart';
+import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/views/cryptohomescreen.dart';
+import 'package:qrpay/views/fcmb/fcmbdashboard.dart';
 import 'package:qrpay/views/categories/transfer/transfer_options_screen.dart';
 import 'package:qrpay/widgets/bottom_navbar/categorie_widget.dart';
 import 'package:qrpay/widgets/others/custom_glass/custom_glass_widget.dart';
@@ -37,6 +37,9 @@ class DashboardScreen extends StatelessWidget {
           return const Center(child: Text(Strings.somethingWentWrong));
         }
         if (snapshot.hasData) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            controller.checkAndShowTutorial();
+          });
           return Obx(() => Stack(
                 children: [
                   ListView(
@@ -47,7 +50,8 @@ class DashboardScreen extends StatelessWidget {
                       _categoriesWidget(context),
                     ],
                   ),
-                  _draggableSheet(context)
+                  _draggableSheet(context),
+                  if (controller.showTutorial.value) _buildTutorialOverlay(context),
                 ],
               ));
         }
@@ -207,29 +211,82 @@ class DashboardScreen extends StatelessWidget {
                                 onTap: () async {
                                   Navigator.pop(context); //Remove bottomsheet
                                   
-                                  showDialog(
+                                  showModalBottomSheet(
                                     context: context,
+                                    shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                                    ),
                                     builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        title: const Text("Choose Account Type"),
-                                        content: const Text("Which account would you like to open?"),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () {
-                                              Navigator.pop(context);
-                                              Navigator.of(context).push(MaterialPageRoute(
-                                                  builder: (_) => const FCMBDashboardScreen()));
-                                            },
-                                            child: const Text("FCMB Wallet"),
-                                          ),
-                                          TextButton(
-                                            onPressed: () {
-                                              Navigator.pop(context);
-                                              Get.toNamed(Routes.bankAccount);
-                                            },
-                                            child: const Text("Safe Heaven Wallet"),
-                                          ),
-                                        ],
+                                      return Padding(
+                                        padding: const EdgeInsets.all(20),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            const Text(
+                                              "Choose Account Type",
+                                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                                            ),
+                                            const SizedBox(height: 20),
+                                            GestureDetector(
+                                              onTap: () {
+                                                Navigator.pop(context);
+                                                Navigator.of(context).push(MaterialPageRoute(
+                                                    builder: (_) => const FCMBDashboardScreen()));
+                                              },
+                                              child: Container(
+                                                padding: const EdgeInsets.all(16),
+                                                margin: const EdgeInsets.only(bottom: 12),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(color: Colors.grey.shade300),
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                                child: const Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "FCMB Wallet",
+                                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                                    ),
+                                                    SizedBox(height: 4),
+                                                    Text(
+                                                      "Traditional bank account with FCMB. Access to full banking services and physical branches.",
+                                                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            GestureDetector(
+                                              onTap: () {
+                                                Navigator.pop(context);
+                                                Get.toNamed(Routes.bankAccount);
+                                              },
+                                              child: Container(
+                                                padding: const EdgeInsets.all(16),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(color: Colors.grey.shade300),
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                                child: const Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "Safe Heaven Wallet",
+                                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                                    ),
+                                                    SizedBox(height: 4),
+                                                    Text(
+                                                      "Digital wallet for secure transactions. Quick setup with enhanced security features.",
+                                                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 20),
+                                          ],
+                                        ),
                                       );
                                     },
                                   );
@@ -493,6 +550,93 @@ class DashboardScreen extends StatelessWidget {
         //   ),
         // ),
       ],
+    );
+  }
+
+  Widget _buildTutorialOverlay(BuildContext context) {
+    return Container(
+      color: Colors.black.withOpacity(0.8),
+      child: Stack(
+        children: [
+          // Crypto Custody highlight
+          Positioned(
+            top: MediaQuery.of(context).size.height * 0.35,
+            left: 20,
+            right: 20,
+            child: Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    children: [
+                      const Icon(
+                        Icons.currency_bitcoin,
+                        size: 40,
+                        color: Color(0xFF00D4B4),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Crypto Custody',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Tap the withdraw icon to access your crypto wallet and manage digital currencies.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 14),
+                      ),
+                      const SizedBox(height: 16),
+                      const Divider(),
+                      const SizedBox(height: 16),
+                      const Icon(
+                        Icons.account_balance_wallet,
+                        size: 40,
+                        color: Color(0xFF00D4B4),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'FCMB & Safe Haven Wallets',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Tap the virtual card icon to access FCMB wallet or create Safe Haven accounts.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 14),
+                      ),
+                      const SizedBox(height: 20),
+                      ElevatedButton(
+                        onPressed: () {
+                          controller.completeTutorial();
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF00D4B4),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 32,
+                            vertical: 12,
+                          ),
+                        ),
+                        child: const Text('Got it!'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

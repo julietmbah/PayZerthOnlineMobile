@@ -289,22 +289,21 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                           return Builder(
                                             builder: (context) {
                                               if (isNaira == true) {
-                                                final account = controller
+                                                final accounts = controller
                                                     .virtualAccountModel
                                                     ?.data
-                                                    ?.myVirtualAccounts?[index];
-                                                return BankCardWidget.fromNaira(
-                                                    context,
-                                                    nairaBankAccount: account);
+                                                    ?.myVirtualAccounts;
+                                                if (accounts != null && index < accounts.length) {
+                                                  final account = accounts[index];
+                                                  return BankCardWidget.fromNaira(
+                                                      context,
+                                                      nairaBankAccount: account);
+                                                }
+                                                return const SizedBox.shrink();
                                               } else if (isDollar == true) {
-                                                final account = controller
-                                                    .virtualAccountModel
-                                                    ?.data
-                                                    ?.myVirtualAccounts?[index];
                                                 return BankCardWidget
                                                     .fromDollar(context,
-                                                        dollarBankAccount:
-                                                            account);
+                                                        dollarBankAccount: null);
                                               }
                                               return const SizedBox.shrink();
                                             },

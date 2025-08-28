@@ -16,12 +16,14 @@ class _BankTransferScreenState extends State<BankTransferScreen>
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _remarkController = TextEditingController();
   final TextEditingController _pinController = TextEditingController();
+  final TextEditingController _bankSearchController = TextEditingController();
   
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
   
   List<Bank> _banks = [];
+  List<Bank> _filteredBanks = [];
   Bank? _selectedBank;
   Map<String, dynamic>? _accountDetails;
   bool _isLoadingBanks = false;
@@ -50,6 +52,10 @@ class _BankTransferScreenState extends State<BankTransferScreen>
     
     // Listen to account number changes
     _accountNumberController.addListener(_onAccountNumberChanged);
+    // Listen to amount changes for button activation
+    _amountController.addListener(() => setState(() {}));
+    // Listen to bank search changes
+    _bankSearchController.addListener(_filterBanks);
   }
 
 Future<void> _verifyAccountNumber() async {
@@ -84,6 +90,7 @@ Future<void> _verifyAccountNumber() async {
     _amountController.dispose();
     _remarkController.dispose();
     _pinController.dispose();
+    _bankSearchController.dispose();
     super.dispose();
   }
 
@@ -132,6 +139,7 @@ Future<void> _fetchBanks() async {
     final banks = await context.read<AccountProvider>().fetchBanks();
     setState(() {
       _banks = banks;
+      _filteredBanks = banks;
     });
   } catch (e) {
     _showErrorDialog('Failed to load banks: $e');
@@ -140,6 +148,15 @@ Future<void> _fetchBanks() async {
       _isLoadingBanks = false;
     });
   }
+}
+
+void _filterBanks() {
+  String query = _bankSearchController.text.toLowerCase();
+  setState(() {
+    _filteredBanks = _banks.where((bank) => 
+      bank.bankName.toLowerCase().contains(query)
+    ).toList();
+  });
 }
   @override
   Widget build(BuildContext context) {
@@ -795,6 +812,8 @@ Future<void> _fetchBanks() async {
         _accountNumberController.text.length == 10 &&
         _accountDetails != null &&
         _amountController.text.isNotEmpty &&
+        double.tryParse(_amountController.text) != null &&
+        double.parse(_amountController.text) > 0 &&
         (!_showPinInput || _pinController.text.length == 4);
 
     return Container(
@@ -861,6 +880,7 @@ Future<void> _fetchBanks() async {
           if (_banks.isEmpty) {
             context.read<AccountProvider>().fetchBanks().then((banks) {
               _banks = banks;
+              _filteredBanks = banks;
               setModalState(() {}); // Rebuild modal when banks are loaded
             }).catchError((error) {
               // Handle error if needed
@@ -901,6 +921,45 @@ Future<void> _fetchBanks() async {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
+                      const SizedBox(height: 16),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: _getBackgroundColor(context),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: const Color(0xFF00D4B4).withOpacity(0.2),
+                          ),
+                        ),
+                        child: TextField(
+                          controller: _bankSearchController,
+                          style: TextStyle(
+                            color: _getTextColor(context),
+                            fontSize: 16,
+                          ),
+                          decoration: InputDecoration(
+                            prefixIcon: Icon(
+                              Icons.search,
+                              color: const Color(0xFF00D4B4),
+                              size: 20,
+                            ),
+                            hintText: 'Search banks...',
+                            hintStyle: TextStyle(
+                              color: _getSecondaryTextColor(context),
+                              fontSize: 16,
+                            ),
+                            border: InputBorder.none,
+                            contentPadding: const EdgeInsets.all(16),
+                          ),
+                          onChanged: (value) {
+                            String query = value.toLowerCase();
+                            setModalState(() {
+                              _filteredBanks = _banks.where((bank) => 
+                                bank.bankName.toLowerCase().contains(query)
+                              ).toList();
+                            });
+                          },
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -912,9 +971,9 @@ Future<void> _fetchBanks() async {
                           ),
                         )
                       : ListView.builder(
-                          itemCount: _banks.length,
+                          itemCount: _filteredBanks.length,
                           itemBuilder: (context, index) {
-                            final bank = _banks[index];
+                            final bank = _filteredBanks[index];
                             return ListTile(
                               leading: Container(
                                 padding: const EdgeInsets.all(8),
@@ -940,6 +999,8 @@ Future<void> _fetchBanks() async {
                                   _selectedBank = bank;
                                   _accountDetails = null;
                                   _accountNumberController.clear();
+                                  _bankSearchController.clear();
+                                  _filteredBanks = _banks;
                                 });
                                 Navigator.pop(context);
                               },
@@ -1089,12 +1150,5 @@ Future<void> _handleTransfer() async {
         ],
       ),
     );
-  
-
-      setState(() {
-        _isLoadingBanks = false;
-      });
-    
-  
-
-}}
+  }
+}

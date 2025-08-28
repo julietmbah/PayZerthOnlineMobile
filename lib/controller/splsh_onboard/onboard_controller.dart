@@ -19,7 +19,7 @@ class OnBoardController extends GetxController {
 
   bool get isLastPage =>
       selectedIndex.value ==
-      controller.appSettingsModel.data.appSettings.user.onboardScreen.length -
+      (controller.appSettingsModel?.data.appSettings.user.onboardScreen.length ?? 1) -
           1;
 
   bool get isFirstPage => selectedIndex.value == 0;
@@ -86,8 +86,7 @@ class OnBoardController extends GetxController {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: List.generate(
-          controller
-              .appSettingsModel.data.appSettings.user.onboardScreen.length,
+          controller.appSettingsModel?.data.appSettings.user.onboardScreen.length ?? 0,
           (index) => buildDot(index: index),
         ),
       ),
@@ -102,8 +101,7 @@ class OnBoardController extends GetxController {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(
-          controller
-              .appSettingsModel.data.appSettings.user.onboardScreen.length,
+          controller.appSettingsModel?.data.appSettings.user.onboardScreen.length ?? 0,
           (index) => buildArrow(index: index),
         ),
       ),
