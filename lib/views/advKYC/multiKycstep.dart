@@ -934,6 +934,8 @@ import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/services/api_endpoint.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
 import 'package:qrpay/widgets/dropdown/input_dropdown.dart';
+import 'package:flutter_custom_tabs/flutter_custom_tabs.dart';
+import 'package:qrpay/backend/local_storage/local_storage.dart';
 
 import '../../backend/utils/custom_loading_api.dart';
 import '../../controller/profile/update_kyc_controller.dart';
@@ -966,6 +968,14 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
   RxString capturedIDImagePath = "".obs;
   RxString idCaptureStep = "front".obs; // front, back, complete
   List<String> capturedImages = [];
+  
+  // Date of birth controller
+  final TextEditingController dateOfBirthController = TextEditingController();
+  final TextEditingController bvnController = TextEditingController();
+  
+  // Countries list
+  List<Map<String, dynamic>> countries = [];
+  String selectedCountryIso3 = '';
 
   @override
   void initState() {
@@ -987,6 +997,8 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
   void dispose() {
     cameraController?.dispose();
     controller.idNumberController.text = "";
+    dateOfBirthController.dispose();
+    bvnController.dispose();
     // ... existing dispose code ...
     super.dispose();
   }
@@ -1014,8 +1026,10 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
                       children: [
                         _bodyWidget(context), // Step 1: User details
                         // Step 3: Face verification
+
                         _buildIDVerificationStep(),
                         _buildLivenessStep(), // Step 2: ID verification
+
                       ],
                     ),
                   ),
@@ -1099,13 +1113,39 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
           verticalSpace(Dimensions.heightSize * 0.5),
           Form(
             key: formKey,
-            child: Obx(() => Column(
-                  children: [
-                    ...controller.inputFields.map((element) {
-                      return element;
-                    }),
-                  ],
-                )),
+            child: Column(
+              children: [
+                // Date of Birth Field
+                GestureDetector(
+                  onTap: _selectDateOfBirth,
+                  child: AbsorbPointer(
+                    child: PrimaryInputWidget(
+                      hint: 'Select your date of birth',
+                      label: 'Date of Birth *',
+                      controller: dateOfBirthController,
+                      readOnly: true,
+                      suffixIcon: const Icon(Icons.calendar_today),
+                    ),
+                  ),
+                ),
+                verticalSpace(Dimensions.heightSize * 0.9),
+                
+                // NIN Field (Optional)
+                PrimaryInputWidget(
+                  hint: 'Enter your NIN (Optional)',
+                  label: 'NIN',
+                  controller: controller.idNumberController,
+                ),
+                verticalSpace(Dimensions.heightSize * 0.9),
+                
+                // BVN Field (Optional)
+                PrimaryInputWidget(
+                  hint: 'Enter your BVN (Optional)',
+                  label: 'BVN',
+                  controller: bvnController,
+                ),
+              ],
+            ),
           ),
           _buildNavigationButton(
             'Continue to ID Verification',
@@ -1830,12 +1870,29 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
   }
 
   void _goToIDVerification() {
-    if (formKey.currentState!.validate()) {
-      currentStep.value = 1;
-      pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+    if (dateOfBirthController.text.isEmpty) {
+      Get.snackbar('Error', 'Please select your date of birth');
+      return;
+    }
+    
+    currentStep.value = 1;
+    pageController.nextPage(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+  
+  Future<void> _selectDateOfBirth() async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now().subtract(const Duration(days: 6570)), // 18 years ago
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now().subtract(const Duration(days: 6570)), // Must be at least 18
+      helpText: 'Select Date of Birth',
+    );
+    
+    if (picked != null) {
+      dateOfBirthController.text = '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
     }
   }
 
@@ -1915,41 +1972,216 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
         barrierDismissible: false,
       );
 
-      // Prepare the API call
-      var request = http.MultipartRequest(
-          'POST', Uri.parse('${ApiEndpoint.passiveLiveness}'));
-
-      // Add authorization header
-      request.headers['Authorization'] = 'Bearer ${LocalStorages.getToken()}';
-
-      // Add the face photo
-      request.files.add(
-        await http.MultipartFile.fromPath('face_photo', facePath),
-      );
-
-      // Send the request
-      var response = await request.send();
-      var responseBody = await response.stream.bytesToString();
-      print("this is the response body of passive $responseBody");
-      // Hide loading
-      Get.back();
-
-      if (response.statusCode == 200) {
-        // Success
-
-        await flutterTts
-            .speak("Congratulations! Your KYC has been successfully updated.");
-
-        _showSuccessDialog();
-      } else {
-        Map<String, dynamic> errorResponse = jsonDecode(responseBody);
-        Get.snackbar(
-            'Error', errorResponse['message'] ?? 'Face verification failed');
+      // Step 1: Get countries list
+      await _getCountriesList();
+      
+      if (countries.isEmpty) {
+        Get.back();
+        Get.snackbar('Error', 'Failed to load countries data');
+        return;
       }
+      
+      // Step 2: Start KYC session
+      await _startKycSession(facePath);
+      
     } catch (e) {
       Get.back(); // Hide loading
       Get.snackbar('Error', 'Failed to submit face photo: $e');
     }
+  }
+  
+  Future<void> _getCountriesList() async {
+    try {
+      print('=== CALLING COUNTRIES ENDPOINT ===');
+      print('URL: ${ApiEndpoint.baseUrl}/user/kyc/countries');
+      print('Token: ${LocalStorages.getToken()}');
+      
+      final response = await http.get(
+        Uri.parse('${ApiEndpoint.baseUrl}/user/kyc/countries'),
+        headers: {
+          'Authorization': 'Bearer ${LocalStorages.getToken()}',
+          'Content-Type': 'application/json',
+        },
+      );
+      
+      print('Countries Response Status: ${response.statusCode}');
+      print('Countries Response Body: ${response.body}');
+      
+      if (response.statusCode == 200) {
+        final List<dynamic> countriesData = jsonDecode(response.body);
+        countries = countriesData.cast<Map<String, dynamic>>();
+        
+        print('Countries loaded: ${countries.length}');
+        if (countries.isNotEmpty) {
+          selectedCountryIso3 = countries.first['iso3'] ?? '';
+          print('Selected country ISO3: $selectedCountryIso3');
+        }
+      } else {
+        throw Exception('Failed to load countries: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Error in _getCountriesList: $e');
+      throw Exception('Error fetching countries: $e');
+    }
+  }
+  
+  Future<void> _startKycSession(String facePath) async {
+    try {
+      print('=== CALLING KYC START ENDPOINT ===');
+      print('URL: ${ApiEndpoint.baseUrl}/user/kyc/start');
+      print('Date of Birth: ${dateOfBirthController.text}');
+      print('Country ISO3: $selectedCountryIso3');
+      print('Face Path: $facePath');
+      print('Token: ${LocalStorages.getToken()}');
+      
+      var request = http.MultipartRequest(
+        'POST', 
+        Uri.parse('${ApiEndpoint.baseUrl}/user/kyc/start')
+      );
+      
+      // Add authorization header
+      request.headers['Authorization'] = 'Bearer ${LocalStorages.getToken()}';
+      
+      // Add form fields
+      request.fields['date_of_birth'] = dateOfBirthController.text;
+      request.fields['country_iso'] = selectedCountryIso3;
+      
+      print('Request fields: ${request.fields}');
+      
+      // Add the portrait image
+      request.files.add(
+        await http.MultipartFile.fromPath('portrait_image', facePath),
+      );
+      
+      print('Request files: ${request.files.map((f) => f.field).toList()}');
+      
+      // Send the request
+      var response = await request.send();
+      var responseBody = await response.stream.bytesToString();
+      
+      print('KYC Start Response Status: ${response.statusCode}');
+      print('KYC Start Response Body: $responseBody');
+      
+      // Hide loading
+      Get.back();
+      
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = jsonDecode(responseBody);
+        final String verificationUrl = responseData['url'] ?? '';
+        
+        print('Verification URL: $verificationUrl');
+        
+        if (verificationUrl.isNotEmpty) {
+          // Open the verification URL using flutter_custom_tabs
+          await _openVerificationUrl(verificationUrl);
+        } else {
+          Get.snackbar('Error', 'Verification URL not found');
+        }
+      } else {
+        Map<String, dynamic> errorResponse = jsonDecode(responseBody);
+        print('Error response: $errorResponse');
+        Get.snackbar('Error', errorResponse['message'] ?? 'KYC session failed to start');
+      }
+    } catch (e) {
+      print('Error in _startKycSession: $e');
+      Get.back(); // Hide loading
+      Get.snackbar('Error', 'Failed to start KYC session: $e');
+    }
+  }
+  
+  Future<void> _openVerificationUrl(String url) async {
+    try {
+      await launchUrl(
+        Uri.parse(url),
+        customTabsOptions: CustomTabsOptions(
+          colorSchemes: CustomTabsColorSchemes.defaults(
+            // lightParams: CustomTabsColorSchemeParams(
+            //   toolbarColor: CustomColor.primaryLightColor,
+            // ),
+          ),
+          urlBarHidingEnabled: true,
+          showTitle: true,
+          closeButton: CustomTabsCloseButton(
+            icon: CustomTabsCloseButtonIcons.back,
+          ),
+        ),
+        safariVCOptions: SafariViewControllerOptions(
+          preferredBarTintColor: CustomColor.primaryLightColor,
+          preferredControlTintColor: Colors.white,
+          barCollapsingEnabled: true,
+          dismissButtonStyle: SafariViewControllerDismissButtonStyle.close,
+        ),
+      );
+      
+      // Show success message after opening the URL
+      await flutterTts.speak("Please complete the verification process in the opened browser.");
+      
+      // Show completion dialog
+      _showVerificationDialog();
+      
+    } catch (e) {
+      Get.snackbar('Error', 'Failed to open verification URL: $e');
+    }
+  }
+  
+  void _showVerificationDialog() {
+    Get.dialog(
+      AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.blue.shade50,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.open_in_browser,
+                size: 60,
+                color: Colors.blue.shade600,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'Verification Process Started',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.blue.shade800,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 15),
+            Text(
+              'Please complete the verification process in the opened browser. Once completed, you will be able to access all app features.',
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey.shade600,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 30),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () => Get.offAllNamed(Routes.bottomNavBarScreen),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue.shade600,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: const Text('Continue to App'),
+              ),
+            ),
+          ],
+        ),
+      ),
+      barrierDismissible: false,
+    );
   }
 
   void _showSuccessDialog() {
