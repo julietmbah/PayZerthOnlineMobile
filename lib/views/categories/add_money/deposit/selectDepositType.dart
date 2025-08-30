@@ -84,6 +84,9 @@ class _DepositTypeSelectionScreenState extends State<DepositTypeSelectionScreen>
                           : CustomStyle.lightHeading4TextStyle,
                       textAlign: TextAlign.center,
                     ),
+
+
+                    
                     SizedBox(height: Dimensions.heightSize * 4),
 
                     // Naira Deposit Option
