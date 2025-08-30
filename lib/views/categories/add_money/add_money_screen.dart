@@ -32,39 +32,61 @@ class DepositScreen extends StatelessWidget {
       isLoading: controller.isInsertLoading.obs,
       buttonText: Strings.addMoney,
       onTap: () {
-        debugPrint(controller.selectedCurrencyAlias.value);
+        debugPrint('=== DEPOSIT BUTTON TAPPED ===');
+        debugPrint('Selected Currency Alias: ${controller.selectedCurrencyAlias.value}');
+        debugPrint('Selected Currency Type: ${controller.selectedCurrencyType.value}');
+        debugPrint('Amount: ${controller.amountTextController.text}');
+        
         if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
-          if (controller.selectedCurrencyAlias.contains('paypal')) {
+          debugPrint('Processing AUTOMATIC payment type');
+          
+          if (controller.selectedCurrencyAlias.value.contains('paypal')) {
+            debugPrint('Triggering PayPal process');
             controller.addMoneyPaypalInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('flutterwave')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('flutterwave')) {
+            debugPrint('Triggering FlutterWave process');
             controller.addMoneyFlutterWaveInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('stripe')) {
-            debugPrint("Stripe is working");
+          } else if (controller.selectedCurrencyAlias.value.contains('stripe')) {
+            debugPrint('Triggering Stripe process');
             controller.addMoneyStripeInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('razorpay')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('razorpay')) {
+            debugPrint('Triggering RazorPay process');
             controller.addMoneyRazorPayInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('pagadito')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('pagadito')) {
+            debugPrint('Triggering Pagadito process');
             controller.addMoneyPagaditoInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('ssl')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('ssl')) {
+            debugPrint('Triggering SSL process');
             controller.addMoneySslInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('coingate')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('coingate')) {
+            debugPrint('Triggering CoinGate process');
             controller.addMoneyCoinGateInsertProcess();
-          } else if (controller.selectedCurrencyAlias
-              .contains('perfect-money')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('perfect-money')) {
+            debugPrint('Triggering Perfect Money process');
             controller.addMoneyPerfectMoneyInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('tatum')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('tatum')) {
+            debugPrint('Triggering Tatum process');
             controller.tatumProcess();
-          } else if (controller.selectedCurrencyAlias.contains('zerth')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('zerth')) {
+            debugPrint('Triggering Zerth SafeHaven process');
             controller.addMoneySafeHavenInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('safehaven')) {
+          } else if (controller.selectedCurrencyAlias.value.contains('safehaven') || controller.selectedCurrencyAlias.value.contains('safe-haven')) {
+            debugPrint('Triggering SafeHaven process');
             controller.addMoneySafeHavenInsertProcess();
-          } else if (controller.selectedCurrencyAlias.contains('paystack')) {
-            debugPrint("==============> this is working ");
+          } else if (controller.selectedCurrencyAlias.value.contains('paystack')) {
+            debugPrint('Triggering PayStack process');
             controller.addMoneyPayStackInsertProcess();
+          } else {
+            debugPrint('No matching payment method found for: ${controller.selectedCurrencyAlias.value}');
           }
         } else if (controller.selectedCurrencyType.value.contains('MANUAL')) {
+          debugPrint('Processing MANUAL payment type');
           controller.manualPaymentGetGatewaysProcess();
+        } else {
+          debugPrint('Unknown payment type: ${controller.selectedCurrencyType.value}');
         }
+        
+        debugPrint('=== END DEPOSIT BUTTON TAP ===');
       },
     );
   }

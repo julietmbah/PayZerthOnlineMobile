@@ -615,11 +615,17 @@ class AccountProvider extends ChangeNotifier {
 class AccountDetails {
   final String status;
   final String account;
+  final String name;
+  final String bank;
+  final int? tier;
   final AccountData data;
 
   AccountDetails({
     required this.status,
     required this.account,
+    required this.name,
+    required this.bank,
+    this.tier,
     required this.data,
   });
 
@@ -627,6 +633,9 @@ class AccountDetails {
     return AccountDetails(
       status: json['status'],
       account: json['account'],
+      name: json['name'] ?? '',
+      bank: json['bank'] ?? '',
+      tier: json['tier'],
       data: AccountData.fromJson(json['data']),
     );
   }

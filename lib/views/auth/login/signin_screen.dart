@@ -357,16 +357,39 @@ class _SignInScreenState extends State<SignInScreen> {
             child: PrimaryButton(
               title: Strings.signInWithTouchId.tr,
               onPressed: () async {
-                bool isAuthenticated =
-                    await Authentication.authenticateWithBiometrics();
+                try {
+                  bool isAuthenticated =
+                      await Authentication.authenticateWithBiometrics();
 
-                if (isAuthenticated) {
-                  ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
-                  // Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
-                  // Get.offAndToNamed(Routes.hpNavBarScreen); // To switch to holypay
-                  Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to Paycom
-                } else {
-                  debugPrint('isAuthenticated : false');
+                  if (isAuthenticated) {
+                    ///TODO'::::::::::::::::::Here HERE HERE!!!!!!!!!!';
+                    // Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to ZERTH PAY
+                    // Get.offAndToNamed(Routes.hpNavBarScreen); // To switch to holypay
+                    Get.offAndToNamed(Routes.bottomNavBarScreen); // To switch to Paycom
+                  } else {
+                    debugPrint('Fingerprint authentication failed');
+                    // Check if user was logged out due to expired token
+                    if (!LocalStorages.isLoggedIn()) {
+                      Get.snackbar(
+                        'Session Expired',
+                        'Please sign in again with your credentials',
+                        snackPosition: SnackPosition.TOP,
+                        backgroundColor: CustomColor.redColor.withOpacity(0.1),
+                        colorText: CustomColor.redColor,
+                        duration: const Duration(seconds: 3),
+                      );
+                    }
+                  }
+                } catch (e) {
+                  debugPrint('Fingerprint authentication error: $e');
+                  Get.snackbar(
+                    'Authentication Error',
+                    'Please try again or sign in with your credentials',
+                    snackPosition: SnackPosition.TOP,
+                    backgroundColor: CustomColor.redColor.withOpacity(0.1),
+                    colorText: CustomColor.redColor,
+                    duration: const Duration(seconds: 3),
+                  );
                 }
               },
               buttonTextColor: CustomColor.whiteColor,

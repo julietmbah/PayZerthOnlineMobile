@@ -62,41 +62,60 @@ class DepositPreviewScreen extends StatelessWidget {
       child: PrimaryButton(
           title: Strings.confirm,
           onPressed: () {
+            debugPrint('=== PREVIEW CONFIRM BUTTON TAPPED ===');
+            debugPrint('Selected Currency Alias: ${controller.selectedCurrencyAlias.value}');
+            debugPrint('Selected Currency Type: ${controller.selectedCurrencyType.value}');
+            
             if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
-              if (controller.selectedCurrencyAlias.contains('paypal')) {
+              debugPrint('Processing AUTOMATIC payment type in preview');
+              
+              if (controller.selectedCurrencyAlias.value.contains('paypal')) {
+                debugPrint('Going to PayPal web payment screen');
                 controller.goToWebPaymentViewScreen();
-              } else if (controller.selectedCurrencyAlias
-                  .contains('flutterwave')) {
-                debugPrint("_______________2.2 flutterwave");
+              } else if (controller.selectedCurrencyAlias.value.contains('flutterwave')) {
+                debugPrint('Going to FlutterWave web payment screen');
                 controller.goToWebFlutterWavePaymentViewScreen();
-              } else if (controller.selectedCurrencyAlias.contains('stripe')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('stripe')) {
+                debugPrint('Going to Stripe screen');
                 controller.goToStripeScreen();
-              } else if (controller.selectedCurrencyAlias
-                  .contains('razorpay')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('razorpay')) {
+                debugPrint('Going to RazorPay screen');
                 controller.goToRazorPayScreen();
-              } else if (controller.selectedCurrencyAlias
-                  .contains('pagadito')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('pagadito')) {
+                debugPrint('Going to Pagadito web payment screen');
                 controller.goToPagaditoWebPaymentScreen();
-              } else if (controller.selectedCurrencyAlias.contains('ssl')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('ssl')) {
+                debugPrint('Going to SSL screen');
                 controller.goToSslScreen();
-              } else if (controller.selectedCurrencyAlias
-                  .contains('coingate')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('coingate')) {
+                debugPrint('Going to CoinGate screen');
                 controller.goToCoinGateScreen();
-              } else if (controller.selectedCurrencyAlias
-                  .contains('perfect-money')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('perfect-money')) {
+                debugPrint('Going to Perfect Money screen');
                 controller.goToPerfectMoneyScreen();
-              } else if (controller.selectedCurrencyAlias.contains('zerth')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('zerth')) {
+                debugPrint('Going to Zerth SafeHaven web payment screen');
                 controller.goToWebSafeHavenPaymentViewScreen();
-              } else if (controller.selectedCurrencyAlias
-                  .contains('safehaven')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('safehaven') || controller.selectedCurrencyAlias.value.contains('safe-haven')) {
+                debugPrint('Going to SafeHaven web payment screen');
                 controller.goToWebSafeHavenPaymentViewScreen();
-              } else if (controller.selectedCurrencyAlias.contains('tatum')) {
+              } else if (controller.selectedCurrencyAlias.value.contains('tatum')) {
+                debugPrint('Going to Tatum screen');
                 controller.goToTatumScreen();
+              } else if (controller.selectedCurrencyAlias.value.contains('paystack')) {
+                debugPrint('Going to PayStack screen');
+                controller.gotoPaystackScreen();
+              } else {
+                debugPrint('No matching payment method found in preview for: ${controller.selectedCurrencyAlias.value}');
               }
-            } else if (controller.selectedCurrencyType.value
-                .contains("MANUAL")) {
+            } else if (controller.selectedCurrencyType.value.contains("MANUAL")) {
+              debugPrint('Going to manual payment screen');
               controller.goToManualSendMoneyManualScreen();
+            } else {
+              debugPrint('Unknown payment type in preview: ${controller.selectedCurrencyType.value}');
             }
+            
+            debugPrint('=== END PREVIEW CONFIRM BUTTON TAP ===');
           }),
     );
   }
