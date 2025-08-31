@@ -65,7 +65,7 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               SizedBox(height: 8),
-              Text('Send money instantly to other ZerthPay users using their phone number or username.'),
+              Text('Send money instantly to other Zerth Pay users using their phone number or username.'),
               SizedBox(height: 16),
               Text(
                 '🏦 ZerthPay to Banks',
@@ -230,8 +230,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           _transferOptionCard(
             context: context,
             icon: Icons.send,
-            title: "ZerthPay to ZerthPay",
-            subtitle: "Send money instantly",
+            title: "ZERTH Pay ==>> ZERTH PAY",
+            subtitle: "From ZERTH Pay Wallet to Other\nUsers ZERTH Pay Wallet",
             onTap: () {
               Get.toNamed(Routes.moneyTransferScreen);
             },
@@ -242,8 +242,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           _transferOptionCard(
             context: context,
             icon: Icons.account_balance_wallet,
-            title: "ZerthPay to FCMB",
-            subtitle: "Transfer to FCMB wallets",
+            title: "ZERTH Pay ==>> FCMB MFB",
+            subtitle: "Transfer Money to other FCMB MFB\nBank Accounts",
             onTap: () {
               Get.to(() => const FCMBTransferOptionsScreen());
             },
@@ -254,8 +254,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           _transferOptionCard(
             context: context,
             icon: Icons.account_balance,
-            title: "ZerthPay to Banks",
-            subtitle: "Send to any bank account",
+            title: "ZERTH Pay ==>> Other Banks",
+            subtitle: "Make Transfers to other Banks\nin Nigeria",
             onTap: () {
               Get.toNamed(Routes.withdrawScreen);
             },
