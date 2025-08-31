@@ -72,7 +72,7 @@ import 'package:qrpay/views/profile/2fa/enable_2fa_screen.dart';
 import 'package:qrpay/views/profile/2fa/two_fa_otp_screen.dart';
 import 'package:qrpay/views/profile/my_wallet_screen.dart';
 import 'package:qrpay/views/profile/profile_screen.dart';
-import 'package:qrpay/views/profile/update_kyc_screen.dart';
+// import 'package:qrpay/views/profile/update_kyc_screen.dart'; // OLD KYC SCREEN - REPLACED
 import 'package:qrpay/views/profile/update_profile_screen.dart';
 import 'package:qrpay/views/referalScreen/referalScreen.dart';
 import 'package:qrpay/views/referalScreen/referallHistory.dart';

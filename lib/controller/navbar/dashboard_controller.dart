@@ -71,7 +71,17 @@ class DashBoardController extends customer.GetxController {
     update();
     // calling  from api service
     await ApiServices.dashboardApi().then((value) async {
-      _dashboardModel = value!;
+      if (value == null) {
+        // Handle null response - likely due to expired token
+        print('Dashboard API returned null - possible token expiration');
+        if (!LocalStorages.isLoggedIn()) {
+          // User was logged out due to expired token
+          customer.Get.offAllNamed(Routes.signInScreen);
+          return;
+        }
+        throw Exception('Failed to load dashboard data');
+      }
+      _dashboardModel = value;
       final data = _dashboardModel.data.moduleAccess;
       if (LocalStorages.isPusherAuthentication() == false) {
         await PusherBeams.instance.start(

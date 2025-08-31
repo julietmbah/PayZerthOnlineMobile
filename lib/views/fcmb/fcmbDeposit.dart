@@ -270,7 +270,7 @@ class _DepositScreenState extends State<DepositScreen>
           const SizedBox(height: 24),
           _buildDetailRow(
             'Account Name',
-            provider.currentAccount?.data.account ?? 'N/A',
+            provider.currentAccount?.name ?? 'N/A',
             Icons.person_outline,
           ),
           const SizedBox(height: 20),
@@ -284,7 +284,7 @@ class _DepositScreenState extends State<DepositScreen>
           const SizedBox(height: 20),
           _buildDetailRow(
             'Bank Name',
-            'FCMB (First City Monument Bank)',
+            provider.currentAccount?.bank ?? 'FCMB MFB',
             Icons.account_balance,
           ),
         ],
@@ -545,9 +545,9 @@ class _DepositScreenState extends State<DepositScreen>
     final accountDetails = '''
 ZerthPay Account Details
 
-Account Name: ${provider.currentAccount?.data.account ?? 'N/A'}
+Account Name: ${provider.currentAccount?.name ?? 'N/A'}
 Account Number: ${provider.currentAccount?.account ?? 'N/A'}
-Bank: FCMB (First City Monument Bank)
+Bank: ${provider.currentAccount?.bank ?? 'FCMB MFB'}
 
 Send money to this account to fund your ZerthPay wallet.
     ''';

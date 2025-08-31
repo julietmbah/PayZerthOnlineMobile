@@ -146,14 +146,14 @@ class CustomAmountWidget extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: isLoading.value
+            child: Obx(() => isLoading.value
                 ? const CustomLoadingAPI()
                 : PrimaryButton(
                     title: buttonText,
                     onPressed: onTap,
                     borderColor: CustomColor.primaryLightColor,
                     buttonColor: CustomColor.primaryLightColor,
-                  ),
+                  )),
           ),
         ],
       ),

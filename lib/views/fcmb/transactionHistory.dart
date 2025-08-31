@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/userProviders/fcmbProvider.dart';
+import 'package:qrpay/views/fcmb/transactionDetails.dart';
 class TransactionHistoryScreen extends StatefulWidget {
   const TransactionHistoryScreen({super.key});
 
@@ -550,28 +551,30 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen>
           offset: Offset(0, 20 * (1 - value)),
           child: Opacity(
             opacity: value,
-            child: Container(
-              margin: const EdgeInsets.only(bottom: 16),
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: _getCardColor(context),
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: Theme.of(context).brightness == Brightness.light
-                    ? [
-                        BoxShadow(
-                          color: Colors.grey.withOpacity(0.1),
-                          blurRadius: 8,
-                          offset: const Offset(0, 2),
-                        ),
-                      ]
-                    : [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 8,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-              ),
+            child: GestureDetector(
+              onTap: () => _navigateToTransactionDetails(transaction),
+              child: Container(
+                margin: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: _getCardColor(context),
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: Theme.of(context).brightness == Brightness.light
+                      ? [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.1),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -674,10 +677,20 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen>
               ),
             ),
           ),
-        );
-      },
-    );
-  }
+        ),
+      );
+    },
+  );
+}
+
+void _navigateToTransactionDetails(Transaction transaction) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => TransactionDetailsScreen(transaction: transaction),
+    ),
+  );
+}
 
   String _formatAmount(String amount) {
     final formatter = NumberFormat('#,##0.00');

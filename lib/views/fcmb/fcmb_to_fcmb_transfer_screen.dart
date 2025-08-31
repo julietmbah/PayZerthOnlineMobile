@@ -15,6 +15,7 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen> {
   final TextEditingController _remarkController = TextEditingController();
   final TextEditingController _pinController = TextEditingController();
   bool _isLoading = false;
+  bool _showPinInput = false;
 
   @override
   void dispose() {
@@ -159,13 +160,7 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen> {
           hint: 'Enter transfer description',
         ),
         const SizedBox(height: 16),
-        _buildTextField(
-          controller: _pinController,
-          label: 'Transaction PIN',
-          hint: 'Enter your 4-digit PIN',
-          keyboardType: TextInputType.number,
-          obscureText: true,
-        ),
+        if (_showPinInput) _buildPinSection(),
       ],
     );
   }
@@ -228,7 +223,7 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen> {
   Widget _buildTransferButton() {
     bool canTransfer = _accountController.text.length == 10 &&
         _amountController.text.isNotEmpty &&
-        _pinController.text.length == 4;
+        (!_showPinInput || _pinController.text.length == 4);
 
     return Container(
       width: double.infinity,
@@ -258,9 +253,9 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen> {
                       strokeWidth: 2,
                     ),
                   )
-                : const Text(
-                    'Transfer Now',
-                    style: TextStyle(
+                : Text(
+                    _showPinInput ? 'Complete Transfer' : 'Continue',
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -273,6 +268,13 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen> {
   }
 
   Future<void> _handleTransfer() async {
+    if (!_showPinInput) {
+      setState(() {
+        _showPinInput = true;
+      });
+      return;
+    }
+
     setState(() {
       _isLoading = true;
     });
@@ -293,6 +295,135 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen> {
         _isLoading = false;
       });
     }
+  }
+
+  Widget _buildPinSection() {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: _getCardColor(context),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFF00D4B4).withOpacity(0.3),
+        ),
+        boxShadow: Theme.of(context).brightness == Brightness.light
+            ? [
+                BoxShadow(
+                  color: Colors.grey.withOpacity(0.1),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ]
+            : null,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.security,
+                color: const Color(0xFF00D4B4),
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'Enter Transaction PIN',
+                style: TextStyle(
+                  color: _getTextColor(context),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: List.generate(4, (index) {
+              return Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  color: _getBackgroundColor(context),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: _pinController.text.length > index
+                        ? const Color(0xFF00D4B4)
+                        : const Color(0xFF00D4B4).withOpacity(0.2),
+                  ),
+                ),
+                child: Center(
+                  child: _pinController.text.length > index
+                      ? Container(
+                          width: 12,
+                          height: 12,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFF00D4B4),
+                            shape: BoxShape.circle,
+                          ),
+                        )
+                      : null,
+                ),
+              );
+            }),
+          ),
+          const SizedBox(height: 16),
+          _buildPinKeypad(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPinKeypad() {
+    return GridView.count(
+      shrinkWrap: true,
+      crossAxisCount: 3,
+      childAspectRatio: 1.5,
+      physics: const NeverScrollableScrollPhysics(),
+      children: [
+        for (int i = 1; i <= 9; i++) _buildPinKey(i.toString()),
+        _buildPinKey(''),
+        _buildPinKey('0'),
+        _buildPinKey('⌫', isBackspace: true),
+      ],
+    );
+  }
+
+  Widget _buildPinKey(String value, {bool isBackspace = false}) {
+    return GestureDetector(
+      onTap: () {
+        if (value.isEmpty) return;
+        
+        if (isBackspace) {
+          if (_pinController.text.isNotEmpty) {
+            _pinController.text = _pinController.text.substring(0, _pinController.text.length - 1);
+          }
+        } else {
+          if (_pinController.text.length < 4) {
+            _pinController.text += value;
+          }
+        }
+        setState(() {});
+      },
+      child: Container(
+        margin: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: value.isEmpty ? Colors.transparent : _getBackgroundColor(context),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Center(
+          child: Text(
+            value,
+            style: TextStyle(
+              color: _getTextColor(context),
+              fontSize: 24,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   void _showSuccessDialog() {
