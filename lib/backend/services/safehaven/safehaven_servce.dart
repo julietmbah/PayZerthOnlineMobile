@@ -1000,6 +1000,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/data/data_success_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/data/select_data_model.dart';
 import 'package:qrpay/backend/model/categories/bill_pay_model/tv/select_tv_model.dart';
@@ -1501,58 +1502,54 @@ class SafehavenServices {
   // }
   static Future<CommonSuccessModel?> sendMoneySafeHavenApi(
       {required Map<String, dynamic> body}) async {
-    Map<String, dynamic>? mapResponse;
     try {
-      mapResponse = await ApiMethod(isBasic: false, isSafe: true).post(
-          SafehavenApiEndpoint.sendMoneyURL, body,
-          code: 200, showResult: true);
-
-      print("this is the reposnse ${mapResponse}");
-
-      if (mapResponse != null) {
-        // Check if this is an error response
-        if (mapResponse.containsKey('statusCode') &&
-            mapResponse['statusCode'] != 200) {
-          // Handle error response
-          String errorMessage = 'Something went wrong!';
-
-          if (mapResponse['message'] != null &&
-              mapResponse['message']['error'] != null) {
-            errorMessage = mapResponse['message']['error'][0].toString();
-          } else if (mapResponse['data'] != null &&
-              mapResponse['data']['message'] != null) {
-            errorMessage = mapResponse['data']['message'].toString();
-          }
-
-          CustomSnackBar.error(
-              "${errorMessage} ${mapResponse["error"]} ${mapResponse["data"]["message"]}");
-          return null;
-        }
-
-        // Only try to parse as CommonSuccessModel if it's actually a success response
-        CommonSuccessModel sendMoneyCommonSuccessModel =
-            CommonSuccessModel.fromJson(mapResponse);
-        return sendMoneyCommonSuccessModel;
+      // Use the new endpoint and form-urlencoded format
+      final url = '${ApiEndpoint.mainDomain}/api/user/wallet/transfer';
+      
+      // Extract values from body
+      final accountNumber = body['account_number'] ?? '';
+      final bankCode = body['bank_code'] ?? '';
+      final amount = body['amount'] ?? '';
+      final remark = body['remark']?.isNotEmpty == true ? body['remark'] : 'Withdrawal';
+      final pin = body['pin'] ?? '';
+      
+      // Create form-urlencoded body string
+      final bodyString = 'account_number=${Uri.encodeComponent(accountNumber)}&bank_code=${Uri.encodeComponent(bankCode)}&amount=${Uri.encodeComponent(amount)}&remark=${Uri.encodeComponent(remark)}&pin=${Uri.encodeComponent(pin)}';
+      
+      print("Withdrawal request to: $url");
+      print("Request body: ${bodyString.replaceAll(RegExp(r'pin=[^&]*'), 'pin=****')}");
+      
+      final response = await http.post(
+        Uri.parse(url),
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Authorization': 'Bearer ${LocalStorages.getToken()}',
+        },
+        body: bodyString,
+      );
+      
+      print("Withdrawal response status: ${response.statusCode}");
+      print("Withdrawal response body: ${response.body}");
+      
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body);
+        return CommonSuccessModel.fromJson(responseData);
+      } else {
+        final errorData = json.decode(response.body);
+        String errorMessage = errorData['error'] ?? errorData['message'] ?? 'Withdrawal failed';
+        CustomSnackBar.error(errorMessage);
+        throw Exception(errorMessage);
       }
     } catch (e) {
-      log.e('err from send money flutter wave api service ==> $e');
-
-      // Better error handling - check if we have response data
-      String errorMessage = 'Something went Wrong!';
-      if (mapResponse != null) {
-        if (mapResponse['message'] != null &&
-            mapResponse['message']['error'] != null) {
-          errorMessage += ' ${mapResponse['message']['error'][0]}';
-        } else if (mapResponse['data'] != null &&
-            mapResponse['data']['message'] != null) {
-          errorMessage += ' ${mapResponse['data']['message']}';
-        }
+      log.e('err from withdrawal api service ==> $e');
+      if (e.toString().contains('Incorrect Pin')) {
+        CustomSnackBar.error('Incorrect Pin Inserted! Please try again.');
+        throw Exception('Incorrect Pin Inserted! Please try again.');
+      } else {
+        CustomSnackBar.error('Something went Wrong!');
+        throw Exception('Something went Wrong!');
       }
-
-      CustomSnackBar.error("$errorMessage ${mapResponse!["error"]}");
-      return null;
     }
-    return null;
   }
 
   static Future<WithdrawFlutterWaveInsertModel?> withdrawSafeHavenApi(

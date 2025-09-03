@@ -113,6 +113,8 @@ class DepositController extends GetxController {
   // --------------------------- Api function ----------------------------------
   // add money safehaven
   Future<SafeHavenDataModel> addMoneySafeHavenInsertProcess() async {
+    debugPrint('=== SAFEHAVEN PROCESS STARTED ===');
+    debugPrint('Setting loading to true');
     _isInsertLoading.value = true;
     update();
 
@@ -125,9 +127,13 @@ class DepositController extends GetxController {
       'email': profController.profileModel.data?.user.email,
       'full_mobile': profController.profileModel.data?.user.fullMobile,
     };
+    
+    debugPrint('SafeHaven Input Body: $inputBody');
+    debugPrint('Calling SafehavenServices.depostInsertSafeHavenApi...');
 
     await SafehavenServices.depostInsertSafeHavenApi(body: inputBody)
         .then((value) {
+      debugPrint('SafeHaven API Success Response received');
       _addMoneyInsertSafeHavenModel = value!;
       final data = _addMoneyInsertSafeHavenModel.amount;
       enteredAmount = data!.requestedAmount!;
@@ -135,13 +141,18 @@ class DepositController extends GetxController {
       totalCharge = data.totalCharge!;
       youWillGet = data.willGet!;
       payableAmount = data.totalAmount!;
+      debugPrint('Navigating to preview screen...');
       gotoPreview();
       update();
     }).catchError((onError) {
+      debugPrint('SafeHaven API Error: $onError');
       log.e(onError);
     });
+    
+    debugPrint('Setting loading to false');
     _isInsertLoading.value = false;
     update();
+    debugPrint('=== SAFEHAVEN PROCESS COMPLETED ===');
     return _addMoneyInsertSafeHavenModel;
   }
 

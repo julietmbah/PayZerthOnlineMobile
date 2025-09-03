@@ -84,7 +84,12 @@ class ApiMethod {
           '|📒📒📒|-----------------[[ GET ]] method response end -----------------|📒📒📒|');
       // Check Unauthorized
       if (response.statusCode == 401) {
-        LocalStorages.logout();
+        log.e('🔐 Unauthorized access - token expired or invalid');
+        await LocalStorages.logout();
+        if (isNotStream) {
+          CustomSnackBar.error('Session expired. Please login again.');
+        }
+        return null;
       }
       if (response.statusCode == code) {
         return jsonDecode(response.body);
@@ -175,7 +180,10 @@ class ApiMethod {
           '|📒📒📒|-----------------[[ POST ]] method response end --------------------|📒📒📒|');
       // Check Unauthorized
       if (response.statusCode == 401) {
-        LocalStorages.logout();
+        log.e('🔐 Unauthorized access - token expired or invalid');
+        await LocalStorages.logout();
+        CustomSnackBar.error('Session expired. Please login again.');
+        return null;
       }
       if (response.statusCode == code) {
         return jsonDecode(response.body);

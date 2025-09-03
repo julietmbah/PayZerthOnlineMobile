@@ -1,4 +1,5 @@
 // Dashboard Screen
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
@@ -515,7 +516,7 @@ Widget _buildTransferOption({
               child: Row(
                 children: [
                   Text(
-                    'Tier ${provider.currentAccount?.data.tier ?? 1}',
+                    'Tier ${(provider.currentAccount?.tier ?? provider.currentAccount?.data.tier) ?? 1}',
                     style: TextStyle(
                       color: _getTextColor(context),
                       fontWeight: FontWeight.w600,
@@ -629,38 +630,53 @@ Widget _buildTransferOption({
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Account Number: ${provider.currentAccount?.account ?? 'N/A'}',
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.9),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      if (provider.currentAccount?.account != null) {
+                        Clipboard.setData(ClipboardData(text: provider.currentAccount!.account));
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Account number copied to clipboard'),
+                            backgroundColor: Color(0xFF00D4B4),
+                            duration: Duration(seconds: 2),
+                          ),
+                        );
+                      }
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(4),
+                      child: Icon(
+                        Icons.copy,
+                        color: Colors.white.withOpacity(0.8),
+                        size: 16,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
               Text(
-                'Account Number: ${provider.currentAccount?.account ?? 'N/A'}',
+                provider.currentAccount?.name ?? 'N/A',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.9),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
+                  color: Colors.white.withOpacity(0.7),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
-              // GestureDetector(
-              //   onTap: () {
-              //     // Navigate to account type details page
-              //   },
-                // child: Container(
-                //   padding:
-                //       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                //   decoration: BoxDecoration(
-                //     color: Colors.white.withOpacity(0.2),
-                //     borderRadius: BorderRadius.circular(12),
-                //   ),
-                //   child: Text(
-                //     provider.currentAccount?.data.accountType ?? 'N/A',
-                //     style: const TextStyle(
-                //       color: Colors.white,
-                //       fontSize: 12,
-                //       fontWeight: FontWeight.w600,
-                //     ),
-                //   ),
-                // ),
-              // ),
             ],
           ),
         ],
@@ -893,7 +909,7 @@ Widget _buildTransferOption({
   }
 
   void _showTierUpgradeSheet(AccountProvider provider) {
-    final currentTier = provider.currentAccount?.data.tier ?? 1;
+    final currentTier = (provider.currentAccount?.tier ?? provider.currentAccount?.data.tier) ?? 1;
     
     showModalBottomSheet(
       context: context,

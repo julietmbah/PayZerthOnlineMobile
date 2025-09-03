@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
+import 'package:qrpay/views/fcmb/fcmbdashboard.dart';
 
 // Provider
 
@@ -64,7 +65,7 @@ class AccountProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> createAccount(String dob, BuildContext context) async {
+  Future<bool> createAccount(String dob, BuildContext context) async {
     setLoading(true);
     setError(null);
 
@@ -84,6 +85,14 @@ class AccountProvider extends ChangeNotifier {
         await fetchAccountDetails();
         // Success - clear any previous errors
         setError(null);
+        setLoading(false);
+        
+        // Navigate to FCMB dashboard on success
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const FCMBDashboardScreen()),
+        );
+        return true;
       } else {
         final resp = json.decode(response.body);
         String errorMessage = "Failed to create account";
@@ -117,6 +126,7 @@ class AccountProvider extends ChangeNotifier {
     }
 
     setLoading(false);
+    return false;
   }
 
 // Enhanced error handling for other methods as well
@@ -283,18 +293,18 @@ class AccountProvider extends ChangeNotifier {
     required String pin,
   }) async {
     try {
+      final url = '$BASE_URL/api/user/wallet/transfer-wallet';
+      
+      final finalRemark = remark.isNotEmpty ? remark : 'FCMB Transfer';
+      final bodyString = 'amount=${Uri.encodeComponent(amount)}&wallet_account=${Uri.encodeComponent(walletAccount.trim())}&remark=${Uri.encodeComponent(finalRemark)}&pin=${Uri.encodeComponent(pin)}';
+
       final response = await http.post(
-        Uri.parse('$BASE_URL/api/user/wallet/transfer-wallet'),
+        Uri.parse(url),
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
           'Authorization': 'Bearer $_bearerToken',
         },
-        body: json.encode({
-          'amount': amount,
-          'remark': remark,
-          'wallent_account': walletAccount,
-          'pin': pin,
-        }),
+        body: bodyString,
       );
 
       if (response.statusCode == 200) {
@@ -363,22 +373,22 @@ class AccountProvider extends ChangeNotifier {
         },
       );
 
-      log("fetchBanks response status: ${response.statusCode}");
-      log("fetchBanks response body: ${response.body}");
+      // log("fetchBanks response status: ${response.statusCode}");
+      // log("fetchBanks response body: ${response.body}");
 
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
-        log("Parsed response data: $responseData");
+        // log("Parsed response data: $responseData");
 
         final banksJson = responseData['data']['banks'] ?? [];
-        log("Banks found: ${banksJson.length} banks");
-        log("Banks data: $banksJson");
+        // log("Banks found: ${banksJson.length} banks");
+        // log("Banks data: $banksJson");
 
         final banks = (banksJson as List)
             .map((bankJson) => Bank.fromJson(bankJson))
             .toList();
 
-        log("Parsed ${banks.length} bank objects");
+        // log("Parsed ${banks.length} bank objects");
         return banks;
       } else {
         log("fetchBanks failed with status ${response.statusCode}: ${response.body}");
@@ -406,7 +416,7 @@ class AccountProvider extends ChangeNotifier {
       log("Making verification request to: $url");
 
       final requestBody = {
-        'account_number': accountNumber,
+        'account_number': accountNumber.trim(),
         'bank_code': bankCode,
       };
       log("Request body: $requestBody");
@@ -427,17 +437,6 @@ class AccountProvider extends ChangeNotifier {
         final responseData = json.decode(response.body);
         log("Parsed verification response: $responseData");
 
-        // Expected response format:
-        // {
-        //   "message": "Validated Bank User",
-        //   "data": {
-        //     "status": "SUCCESSFUL",
-        //     "message": "success",
-        //     "accountName": "NNOROM UZOMA CHUKWUDI",
-        //     "bankCode": "000003"
-        //   }
-        // }
-
         if (responseData['data'] != null &&
             responseData['data']['status'] == 'SUCCESSFUL') {
           log("Account verification successful. Account Name: ${responseData['data']['accountName']}");
@@ -445,7 +444,7 @@ class AccountProvider extends ChangeNotifier {
         } else {
           log("Account verification failed. Response data: ${responseData['data']}");
           throw Exception(
-              'Account verification failed: ${responseData['message'] ?? 'Unknown error'}');
+              'Account verification failed: ${responseData['data']['message'] ?? responseData['message'] ?? 'Unknown error'}');
         }
       } else {
         log("verifyBankAccount failed with status ${response.statusCode}: ${response.body}");
@@ -477,23 +476,22 @@ class AccountProvider extends ChangeNotifier {
     try {
       final url = '$BASE_URL/api/user/wallet/transfer-wallet-bank';
       log("Making transfer request to: $url");
-
-      final requestBody = {
-        'account_number': accountNumber,
-        'amount': amount,
-        'bank_code': bankCode,
-        'pin': pin,
-        'remark': remark ?? '', // Optional field
-      };
-      log("Request body: ${json.encode(requestBody).replaceAll(pin, '****')}"); // Hide PIN in logs
+      
+      final finalRemark = remark?.isNotEmpty == true ? remark! : 'Transfer to User';
+      final bodyString = 'account_number=${Uri.encodeComponent(accountNumber.trim())}&bank_code=${Uri.encodeComponent(bankCode)}&amount=${Uri.encodeComponent(amount)}&remark=${Uri.encodeComponent(finalRemark)}&pin=${Uri.encodeComponent(pin)}';
+      log("Request body: ${bodyString.replaceAll(RegExp(r'pin=[^&]*'), 'pin=****')}");
 
       final response = await http.post(
         Uri.parse(url),
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
           'Authorization': 'Bearer $_bearerToken',
+          'User-Agent': 'PostmanRuntime/7.32.3',
+          'Accept': '*/*',
+          'Accept-Encoding': 'gzip, deflate, br',
+          'Connection': 'keep-alive',
         },
-        body: json.encode(requestBody),
+        body: bodyString,
       );
 
       log("transferToBank response status: ${response.statusCode}");
@@ -502,12 +500,8 @@ class AccountProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
         log("Transfer successful. Response: $responseData");
-
-        // Refresh account details after successful transfer
-        log("Refreshing account details after successful transfer");
         await fetchAccountDetails();
         await _refreshRecentTransactions();
-
         notifyListeners();
         return responseData;
       } else {
@@ -615,11 +609,17 @@ class AccountProvider extends ChangeNotifier {
 class AccountDetails {
   final String status;
   final String account;
+  final String name;
+  final String bank;
+  final int? tier;
   final AccountData data;
 
   AccountDetails({
     required this.status,
     required this.account,
+    required this.name,
+    required this.bank,
+    this.tier,
     required this.data,
   });
 
@@ -627,6 +627,9 @@ class AccountDetails {
     return AccountDetails(
       status: json['status'],
       account: json['account'],
+      name: json['name'] ?? '',
+      bank: json['bank'] ?? '',
+      tier: json['tier'],
       data: AccountData.fromJson(json['data']),
     );
   }
