@@ -203,9 +203,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     }
   }
 
-  void _createAccount(AccountProvider provider, BuildContext context) {
+  Future<void> _createAccount(AccountProvider provider, BuildContext context) async {
     if (selectedDate != null) {
-      provider.createAccount(DateFormat('yyyy-MM-dd').format(selectedDate!), context);
+      await provider.createAccount(DateFormat('yyyy-MM-dd').format(selectedDate!), context);
     }
   }
 }

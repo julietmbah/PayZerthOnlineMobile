@@ -23,38 +23,63 @@ class BottomNavBarScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () {
-        if (bottomNavBarController.selectedIndex.value == 0) {
-          return Scaffold(
-            drawer: CustomDrawer(),
-            key: scaffoldKey,
-            appBar: appBarWidget(context),
-            extendBody: true,
-            backgroundColor: CustomColor.primaryLightColor,
-            bottomNavigationBar:
-                buildBottomNavigationMenu(context, bottomNavBarController),
-            floatingActionButtonLocation:
-                FloatingActionButtonLocation.centerDocked,
-            body: bottomNavBarController
-                .page[bottomNavBarController.selectedIndex.value],
-          );
-        } else {
-          return Scaffold(
-            drawer: CustomDrawer(),
-            key: scaffoldKey,
-            extendBody: true,
-            backgroundColor: CustomColor.primaryLightColor,
-            bottomNavigationBar:
-                buildBottomNavigationMenu(context, bottomNavBarController),
-            floatingActionButtonLocation:
-                FloatingActionButtonLocation.centerDocked,
-            body: bottomNavBarController
-                .page[bottomNavBarController.selectedIndex.value],
-          );
-        }
+    return WillPopScope(
+      onWillPop: () async {
+        return await _showExitDialog(context);
       },
+      child: Obx(
+        () {
+          if (bottomNavBarController.selectedIndex.value == 0) {
+            return Scaffold(
+              drawer: CustomDrawer(),
+              key: scaffoldKey,
+              appBar: appBarWidget(context),
+              extendBody: true,
+              backgroundColor: CustomColor.primaryLightColor,
+              bottomNavigationBar:
+                  buildBottomNavigationMenu(context, bottomNavBarController),
+              floatingActionButtonLocation:
+                  FloatingActionButtonLocation.centerDocked,
+              body: bottomNavBarController
+                  .page[bottomNavBarController.selectedIndex.value],
+            );
+          } else {
+            return Scaffold(
+              drawer: CustomDrawer(),
+              key: scaffoldKey,
+              extendBody: true,
+              backgroundColor: CustomColor.primaryLightColor,
+              bottomNavigationBar:
+                  buildBottomNavigationMenu(context, bottomNavBarController),
+              floatingActionButtonLocation:
+                  FloatingActionButtonLocation.centerDocked,
+              body: bottomNavBarController
+                  .page[bottomNavBarController.selectedIndex.value],
+            );
+          }
+        },
+      ),
     );
+  }
+
+  Future<bool> _showExitDialog(BuildContext context) async {
+    return await showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Exit App'),
+        content: const Text('Are you sure you want to exit the app?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Exit'),
+          ),
+        ],
+      ),
+    ) ?? false;
   }
 
   appBarWidget(BuildContext context) {
