@@ -64,9 +64,14 @@ Future<void> _verifyAccountNumber() async {
   });
 
   try {
+    print('Selected Bank: ${_selectedBank!.bankName}');
+    print('Bank Code: ${_selectedBank!.bankCode}');
+    print('Dom Bank Code: ${_selectedBank!.domBankCode}');
+    print('Account Number: ${_accountNumberController.text}');
+    
     final accountDetails = await context.read<AccountProvider>().verifyBankAccount(
       accountNumber: _accountNumberController.text,
-      bankCode: _selectedBank!.domBankCode.toString(),
+      bankCode: _selectedBank!.bankCode.toString(),
     );
     
     setState(() {
@@ -1030,10 +1035,15 @@ Future<void> _handleTransfer() async {
   });
 
   try {
+    print('Transfer - Selected Bank: ${_selectedBank!.bankName}');
+    print('Transfer - Bank Code: ${_selectedBank!.bankCode}');
+    print('Transfer - Dom Bank Code: ${_selectedBank!.domBankCode}');
+    print('Transfer - Using bankCode: ${_selectedBank!.bankCode.toString()}');
+    
     await context.read<AccountProvider>().transferToBank(
       accountNumber: _accountNumberController.text,
       amount: _amountController.text,
-      bankCode: _selectedBank!.domBankCode.toString(),
+      bankCode: _selectedBank!.bankCode.toString(),
       remark: _remarkController.text.isEmpty ? null : _remarkController.text,
       pin: _pinController.text,
     );

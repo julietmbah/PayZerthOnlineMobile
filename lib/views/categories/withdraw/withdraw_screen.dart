@@ -50,29 +50,63 @@ class WithdrawScreen extends StatelessWidget {
           isLoading: controller.isInsertLoading.obs,
           buttonText: Strings.withdraw,
           onTap: () {
-            debugPrint(controller.selectedCurrencyAlias.value);
-            if (controller.amountTextController.text.isNotEmpty) {
+            try {
+              debugPrint('Withdraw button tapped');
+              debugPrint('Amount: ${controller.amountTextController.text}');
+              debugPrint('Selected Currency Alias: ${controller.selectedCurrencyAlias.value}');
+              debugPrint('Selected Currency Type: ${controller.selectedCurrencyType.value}');
+              
+              if (controller.amountTextController.text.isEmpty || controller.amountTextController.text == '0.0') {
+                CustomSnackBar.error('Please enter an amount');
+                return;
+              }
+              
+              double? amount = double.tryParse(controller.amountTextController.text);
+              if (amount == null || amount <= 0) {
+                CustomSnackBar.error('Please enter a valid amount');
+                return;
+              }
+              
+              if (controller.selectedCurrencyAlias.value.isEmpty) {
+                CustomSnackBar.error('Please select a withdrawal method');
+                return;
+              }
+              
               if (controller.selectedCurrencyType.value.contains("AUTOMATIC")) {
-                if (controller.selectedCurrencyAlias.value
-                    .contains('flutterwave')) {
+                if (controller.selectedCurrencyAlias.value.contains('flutterwave')) {
                   controller.automaticPaymentFlutterwaveInsertProcess(autoFill);
-                } else if (controller.selectedCurrencyAlias.value
-                    .contains('zerth')) {
-                  ycController.kycModelData.data.kycStatus == 0
-                      ? { CustomSnackBar.error("Please submit kyc information!"),
-                    Get.toNamed(Routes.updateKycScreen)
+                } else if (controller.selectedCurrencyAlias.value.contains('zerth')) {
+                  // Check if KYC data is available
+                  try {
+                    final kycStatus = ycController.kycModelData.data?.kycStatus;
+                    if (kycStatus == 0) {
+                      CustomSnackBar.error("Please submit kyc information!");
+                      Get.toNamed(Routes.updateKycScreen);
+                    } else if (kycStatus == 2) {
+                      CustomSnackBar.error("Kyc information is not yet verified!");
+                    } else if (profController.profileModel.data?.user.pin != null) {
+                      controller.automaticPaymentSafeHavenInsertProcess(autoFill);
+                    } else {
+                      _createPinSheet(context);
+                    }
+                  } catch (e) {
+                    // KYC data not initialized, assume need to create PIN
+                    debugPrint('KYC data not available: $e');
+                    if (profController.profileModel.data?.user.pin != null) {
+                      controller.automaticPaymentSafeHavenInsertProcess(autoFill);
+                    } else {
+                      _createPinSheet(context);
+                    }
                   }
-                      : ycController.kycModelData.data.kycStatus == 2
-                          ? CustomSnackBar.error(
-                              "Kyc information is not yet verified!")
-                          : profController.profileModel.data?.user.pin != null
-                              ? controller
-                                  .automaticPaymentSafeHavenInsertProcess(autoFill)
-                              : _createPinSheet(context);
+                } else {
+                  CustomSnackBar.error('Unsupported automatic payment method');
                 }
               } else {
                 controller.manualPaymentGetGatewaysProcess(autoFill);
               }
+            } catch (e) {
+              debugPrint('Error in withdraw button onTap: $e');
+              CustomSnackBar.error('An error occurred. Please try again.');
             }
           },
         ),

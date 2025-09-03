@@ -121,7 +121,9 @@ class WithdrawController extends GetxController {
 
   @override
   void onInit() {
+    print('🚀 WithdrawController onInit called');
     amountTextController.text = '0.0';
+    print('💰 Amount controller initialized with: ${amountTextController.text}');
     getWithdrawInfoData();
     super.onInit();
   }
@@ -676,7 +678,7 @@ class WithdrawController extends GetxController {
     return validatedBankUserModel;
   }
 
-  Future<CommonSuccessModel> safeHavenWithdrawalProcess() async {
+  Future<CommonSuccessModel?> safeHavenWithdrawalProcess() async {
     _isLoading.value = true;
     update();
 
@@ -689,19 +691,24 @@ class WithdrawController extends GetxController {
       'pin': otp
     };
 
-    await SafehavenServices.sendMoneySafeHavenApi(body: inputBody)
-        .then((value) {
-      safehavenSuccessModel = value!;
+    try {
+      final result = await SafehavenServices.sendMoneySafeHavenApi(body: inputBody);
+      if (result != null) {
+        safehavenSuccessModel = result;
+        _isLoading.value = false;
+        update();
+        return safehavenSuccessModel;
+      }
+    } catch (error) {
       _isLoading.value = false;
-
+      log.e('Withdrawal error: $error');
+      // Error is already shown via CustomSnackBar in the service
       update();
-    }).catchError((onError) {
-      _isLoading.value = false;
-      log.e(onError);
-    });
+    }
 
+    _isLoading.value = false;
     update();
-    return safehavenSuccessModel;
+    return null;
   }
   // ---------------------------- manualPaymentProcess -------------------------
 
