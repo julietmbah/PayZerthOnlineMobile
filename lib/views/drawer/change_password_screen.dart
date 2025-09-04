@@ -21,7 +21,7 @@ class ChangePasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: const AppBarWidget(text: Strings.changePassword),
+        appBar: AppBarWidget(text: Strings.changePassword),
         body: _bodyWidget(context),
       ),
     );

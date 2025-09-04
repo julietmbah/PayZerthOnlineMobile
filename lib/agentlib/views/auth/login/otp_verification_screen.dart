@@ -22,7 +22,7 @@ class ResetOtpScreen extends StatelessWidget {
   ResetOtpScreen({Key? key}) : super(key: key);
   final controller = Get.put(ResetOtpController());
   final _otpFormKey = GlobalKey<FormState>();
-  final signInController = Get.put(AgentSignInController());
+  final signInController = Get.find<AgentSignInController>();
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +173,7 @@ class ResetOtpScreen extends StatelessWidget {
     return Column(
       children: [
         Obx(
+          // () => signInController.isLoading2.value
           () => signInController.isLoading2
               ? const CustomLoadingAPI()
               : PrimaryButton(
@@ -194,6 +195,7 @@ class ResetOtpScreen extends StatelessWidget {
                 signInController.sendForgotOTPEmailProcess();
                 controller.resendCode();
               },
+              // child: signInController.isSendOTPLoading.value
               child: signInController.isSendOTPLoading
                   ? const CustomLoadingAPI()
                   : CustomTitleHeadingWidget(

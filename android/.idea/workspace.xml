@@ -14,14 +14,68 @@
       <change beforePath="$PROJECT_DIR$/../.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/../.flutter-plugins-dependencies" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/libraries/Dart_Packages.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../.idea/libraries/Flutter_Plugins.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/libraries/Flutter_Plugins.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/arm64-v8a/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/arm64-v8a/configure_fingerprint.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/armeabi-v7a/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/armeabi-v7a/configure_fingerprint.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/x86/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/x86/configure_fingerprint.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/x86_64/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/5h5p553g/x86_64/configure_fingerprint.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/Debug/2a75m6h3/x86/.cmake/api/v1/reply/index-2025-08-31T15-47-01-0971.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/Debug/2a75m6h3/x86/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/Debug/2a75m6h3/x86/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/Debug/2a75m6h3/x86/CMakeFiles/CMakeOutput.log" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/Debug/2a75m6h3/x86/CMakeFiles/CMakeOutput.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/Debug/2a75m6h3/x86/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/Debug/2a75m6h3/x86/configure_fingerprint.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/arm64-v8a/.cmake/api/v1/reply/index-2025-08-31T15-56-56-0787.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/arm64-v8a/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/arm64-v8a/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/arm64-v8a/CMakeFiles/CMakeOutput.log" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/arm64-v8a/CMakeFiles/CMakeOutput.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/arm64-v8a/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/arm64-v8a/configure_fingerprint.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/armeabi-v7a/.cmake/api/v1/reply/index-2025-08-31T15-57-01-0863.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/armeabi-v7a/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/armeabi-v7a/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/armeabi-v7a/CMakeFiles/CMakeOutput.log" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/armeabi-v7a/CMakeFiles/CMakeOutput.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/armeabi-v7a/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/armeabi-v7a/configure_fingerprint.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86/.cmake/api/v1/reply/index-2025-08-31T15-57-04-0981.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86/CMakeFiles/CMakeOutput.log" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86/CMakeFiles/CMakeOutput.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86/configure_fingerprint.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86_64/.cmake/api/v1/reply/index-2025-08-31T15-57-07-0673.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86_64/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86_64/CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86_64/CMakeFiles/CMakeOutput.log" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86_64/CMakeFiles/CMakeOutput.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86_64/configure_fingerprint.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/.cxx/RelWithDebInfo/18j1m3u1/x86_64/configure_fingerprint.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/release/baselineProfiles/0/app-release.dm" beforeDir="false" afterPath="$PROJECT_DIR$/app/release/baselineProfiles/0/app-release.dm" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/release/baselineProfiles/1/app-release.dm" beforeDir="false" afterPath="$PROJECT_DIR$/app/release/baselineProfiles/1/app-release.dm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/agentlib/views/auth/login/email_verification_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/agentlib/views/auth/login/email_verification_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/agentlib/views/auth/login/otp_verification_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/agentlib/views/auth/login/otp_verification_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/agentlib/views/auth/login/reset_password_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/agentlib/views/auth/login/reset_password_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/agentlib/views/auth/login/signin_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/agentlib/views/auth/login/signin_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/agentlib/views/drawer/transaction_logs_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/agentlib/views/drawer/transaction_logs_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/backend/model/transaction_log/transaction_log_model.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/backend/model/transaction_log/transaction_log_model.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/controller/drawer/transaction_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/controller/drawer/transaction_controller.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/controller/referral/referral_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/controller/referral/referral_controller.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/bill_payment_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/bill_payment_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/change_password_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/change_password_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/giftcard_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/giftcard_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/mobile_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/mobile_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/saved_recipient_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/saved_recipient_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/setting_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/setting_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transaction_logs_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transaction_logs_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/add_money_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/add_money_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/add_sub_balance_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/add_sub_balance_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/agent_moneyout_transaction.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/agent_moneyout_transaction.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/bank_transfer_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/bank_transfer_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/bill_pay_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/bill_pay_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/chec_out_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/chec_out_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/exchange_money_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/exchange_money_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/make_payment_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/make_payment_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/merchant_payment_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/merchant_payment_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/mobile_top_up_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/mobile_top_up_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/moble_data_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/moble_data_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/money_n_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/money_n_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/pay_link_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/pay_link_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/pay_user_pay_link_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/pay_user_pay_link_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/remittance_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/remittance_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/send_money_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/send_money_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/virtual_card_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/virtual_card_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/vrtual_account_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/vrtual_account_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/transactions/withdraw_log_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/transactions/withdraw_log_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/drawer/web_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/drawer/web_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/referalScreen/referalScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/referalScreen/referalScreen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/referalScreen/referallHistory.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/referalScreen/referallHistory.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lib/views/splash_screen/splash_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/../lib/views/splash_screen/splash_screen.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../pubspec.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/../pubspec.yaml" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/dev/devicelab/test/adb_test.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/dev/devicelab/test/adb_test.dart" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/dev/tools/localization/language_subtag_registry.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/dev/tools/localization/language_subtag_registry.dart" afterDir="false" />
       <change beforePath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/lib/src/material/carousel.dart" beforeDir="false" afterPath="$USER_HOME$/fvm/versions/3.24.3/packages/flutter/lib/src/material/carousel.dart" afterDir="false" />
@@ -71,34 +125,34 @@
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Android App.app.executor&quot;: &quot;Run&quot;,
-    &quot;ApkExportedModule&quot;: &quot;android.app&quot;,
-    &quot;BundleExportedModule&quot;: &quot;android.app&quot;,
-    &quot;ExportApk.ApkPathForandroid.app&quot;: &quot;/Users/mac/Documents/works/ZERTH-PAY/Mobile/PayZerthOnlineMobile/android/app&quot;,
-    &quot;ExportBundle.BundlePathForandroid.app&quot;: &quot;/Users/mac/Documents/works/ZERTH-PAY/Mobile/PayZerthOnlineMobile/android/app&quot;,
-    &quot;Gradle.Upgrade Gradle wrapper.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;JamesKPIE&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Volumes/Seagate BUP 2TB/MacBookPro-Bamidele/WORKS/ZERTH.Online/PAY/MobileApp/PayZerthOnlineMobile/android&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;,
-    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Android App.app.executor": "Run",
+    "ApkExportedModule": "android.app",
+    "BundleExportedModule": "android.app",
+    "ExportApk.ApkPathForandroid.app": "/Users/mac/Documents/works/ZERTH-PAY/Mobile/PayZerthOnlineMobile/android/app",
+    "ExportBundle.BundlePathForandroid.app": "/Users/mac/Documents/works/ZERTH-PAY/Mobile/PayZerthOnlineMobile/android/app",
+    "Gradle.Upgrade Gradle wrapper.executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "JamesKPIE",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Volumes/Seagate BUP 2TB/MacBookPro-Bamidele/WORKS/ZERTH.Online/PAY/MobileApp/PayZerthOnlineMobile/android",
+    "settings.editor.selected.configurable": "flutter.settings",
+    "show.migrate.to.gradle.popup": "false"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;ExportApk.BuildVariants&quot;: [
-      &quot;release&quot;
+  "keyToStringList": {
+    "ExportApk.BuildVariants": [
+      "release"
     ]
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App">
       <module name="android.app" />

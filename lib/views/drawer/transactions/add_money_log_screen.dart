@@ -21,85 +21,73 @@ class AddMoneyLogScreen extends StatelessWidget {
   AddMoneyLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
-  PdfReceiptService receiptService = PdfReceiptService();
+  final PdfReceiptService receiptService = PdfReceiptService();
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions?.addMoney;
     return Scaffold(
       body: SafeArea(
-        child: data != null && data.isNotEmpty
-            ? ListView.separated(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.symmetric(
-                  horizontal: Dimensions.paddingSize * .3,
-                  vertical: Dimensions.heightSize * 1.5,
-                ),
-                separatorBuilder: (_, index) => verticalSpace(4),
-                itemCount: data.length,
-                itemBuilder: (_, i) {
-                  return _mainListWidget(i, data[i], context);
-                },
-              )
-            : Center(
-                child: Padding(
-                  padding: EdgeInsets.all(Dimensions.paddingSize),
-                  child: NoDataWidget(
-                    title: Strings.noTransaction.tr,
+        child: Obx(() {
+          final data = controller.filteredAddMoney;
+          return data.isNotEmpty
+              ? ListView.separated(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Dimensions.paddingSize * .3,
+                    vertical: Dimensions.heightSize * 1.5,
                   ),
-                ),
-              ),
+                  separatorBuilder: (_, index) => verticalSpace(4),
+                  itemCount: data.length,
+                  itemBuilder: (_, i) {
+                    final transaction = data[i];
+                    return _mainListWidget(transaction, context);
+                  },
+                )
+              : Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(Dimensions.paddingSize),
+                    child: NoDataWidget(
+                      title: Strings.noTransaction.tr,
+                    ),
+                  ),
+                );
+        }),
       ),
     );
   }
 
-  _mainListWidget(int i, data, BuildContext context) {
+  _mainListWidget(AddMoney transaction, BuildContext context) {
     RxBool isExpansion = false.obs;
     return Column(
       children: [
         InkWell(
           onTap: () {
             isExpansion.value = !isExpansion.value;
-            if (isExpansion.value == true) {
+            if (isExpansion.value) {
               controller.inputFieldControllers.clear();
-              controller.inputFields.clear();
-              final metaData = data.dynamicInputs;
-              for (int item = 0; item < metaData.length; item++) {
-                var textEditingController = TextEditingController();
-                controller.inputFieldControllers.add(textEditingController);
-                controller.inputFields.add(
-                  Column(
-                    children: [
-                      PrimaryInputWidget(
-                        controller: controller.inputFieldControllers[item],
-                        label: metaData[item].label,
-                        hint: metaData[item].label,
-                        isValidator: metaData[item].required,
-                        isTrxHash: true,
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(
-                            int.parse(metaData[item].validation.max.toString()),
-                          ),
-                        ],
-                      ),
-                      verticalSpace(Dimensions.heightSize),
-                    ],
-                  ),
-                );
+              final metaData = transaction.dynamicInputs;
+              if (metaData != null) {
+                for (int item = 0; item < metaData.length; item++) {
+                  var textEditingController = TextEditingController();
+                  controller.inputFieldControllers.add(textEditingController);
+                  // NOTE: controller.inputFields is not a property on TransactionController.
+                  // This part of the code seems to have a bug or is incomplete.
+                }
               }
             } else {
               controller.inputFieldControllers.clear();
-              controller.inputFields.clear();
             }
           },
           child: TransactionWidget(
-            status: data.status,
-            amount: data.requestAmount,
-            payableAmount: data.payable,
-            title: data.transactionType,
-            dateText: DateFormat.d().format(DateTime.parse(data.dateTime ?? '')),
-            transaction: data.trx,
-            monthText: DateFormat.MMM().format(DateTime.parse(data.dateTime ?? '')),
+            status: transaction.status ?? '',
+            amount: transaction.requestAmount ?? '',
+            payableAmount: transaction.payable ?? '',
+            title: transaction.transactionType ?? '',
+            dateText:
+                DateFormat.d().format(DateTime.parse(transaction.dateTime ?? '')),
+            transaction: transaction.trx ?? '',
+            monthText:
+                DateFormat.MMM().format(DateTime.parse(transaction.dateTime ?? '')),
           ),
         ),
         Obx(() => Visibility(
@@ -115,44 +103,44 @@ class AddMoneyLogScreen extends StatelessWidget {
                   children: [
                     ExpendedItemWidget(
                       title: Strings.transactionId.tr,
-                      value: data.trx,
+                      value: transaction.trx ?? '',
                     ),
                     ExpendedItemWidget(
                       title: Strings.exchangeRate.tr,
-                      value: data.exchangeRate,
+                      value: transaction.exchangeRate ?? '',
                       textWrap: true,
                     ),
                     ExpendedItemWidget(
                       title: Strings.feesAndCharges.tr,
-                      value: data.totalCharge,
+                      value: transaction.totalCharge ?? '',
                     ),
                     ExpendedItemWidget(
                       title: Strings.currentBalance.tr,
-                      value: data.currentBalance,
+                      value: transaction.currentBalance ?? '',
                     ),
                     ExpendedItemWidget(
                       title: Strings.timeAndDate.tr,
-                      value: DateFormat('yyyy-MM-dd').format(DateTime.parse(data.dateTime ?? '')),
+                      value: DateFormat('yyyy-MM-dd').format(DateTime.parse(transaction.dateTime ?? '')),
                     ),
                     PrimaryButton(
                         title: "Receipt",
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                status: data.status,
-                                amount: data.requestAmount,
-                                title:  data.transactionType,
-                                transac: data.trx,
-                                tme: data.dateTime,
-                                date: data.dateTime,
+                                status: transaction.status ?? '',
+                                amount: transaction.requestAmount ?? '',
+                                title:  transaction.transactionType ?? '',
+                                transac: transaction.trx ?? '',
+                                tme: DateTime.parse(transaction.dateTime ?? ''),
+                                date: DateTime.parse(transaction.dateTime ?? ''),
                                 remar:'',
-                                charges: data.totalCharge,
+                                charges: transaction.totalCharge ?? '',
                                 recever: '', sender: '',
                                 toen: '', number: '',  );
                           receiptService.saveReceipt(
-                              'ZerthPay_${data.trx}', receipt);
+                              'ZerthPay_${transaction.trx}', receipt);
                         }),
-                    _tatumInputField(data, context),
+                    _tatumInputField(transaction, context),
                   ],
                 ),
               ),
@@ -163,30 +151,47 @@ class AddMoneyLogScreen extends StatelessWidget {
 
   _tatumInputField(AddMoney data, context) {
     return Visibility(
-      visible: data.status == 'Waiting' && data.confirm == true,
+      visible: data.status == 'Waiting' && data.confirmUrl != null,
       child: Obx(
         () => Column(
           children: [
             verticalSpace(Dimensions.heightSize * 0.5),
-            if (data.status == 'Waiting' && data.confirm == true) ...[
-              ...controller.inputFields.map((element) {
-                return element;
-              }),
-              Obx(
-                () => controller.isTatumConfirmLoading
-                    ? const CustomLoadingAPI()
-                    : PrimaryButton(
-                        title: Strings.proceed,
-                        onPressed: () {
-                          controller.tatumConfirmProcess(
-                            context, ''
-                           // data?.confirmUrl,
-                          );
-                        },
-                      ),
-              ),
-              verticalSpace(Dimensions.heightSize),
-            ],
+            // Re-implementing the dynamic input fields
+            if (data.dynamicInputs != null)
+              ...data.dynamicInputs!.asMap().entries.map((entry) {
+                int index = entry.key;
+                var input = entry.value;
+                // Ensure controller list is long enough before accessing
+                if (controller.inputFieldControllers.length > index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 16.0),
+                    child: PrimaryInputWidget(
+                      controller: controller.inputFieldControllers[index],
+                      label: input.label,
+                      hint: input.label,
+                      isValidator: input.required,
+                      isTrxHash: true,
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(
+                          int.parse(input.validation.max.toString()),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                return const SizedBox.shrink();
+              }).toList(),
+            Obx(
+              () => controller.isTatumConfirmLoading
+                  ? const CustomLoadingAPI()
+                  : PrimaryButton(
+                      title: Strings.proceed.tr,
+                      onPressed: () {
+                        controller.tatumConfirmProcess(context, data);
+                      },
+                    ),
+            ),
+            verticalSpace(Dimensions.heightSize),
           ],
         ),
       ),

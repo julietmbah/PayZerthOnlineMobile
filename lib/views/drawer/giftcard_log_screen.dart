@@ -14,7 +14,7 @@ class GiftCardLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: const AppBarWidget(
+        appBar: AppBarWidget(
           text: Strings.giftcardLog,
         ),
         body: _bodyWidget(context),

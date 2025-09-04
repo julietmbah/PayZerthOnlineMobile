@@ -19,7 +19,7 @@ class MobileLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: const AppBarWidget(
+        appBar: AppBarWidget(
           text: Strings.mobileTopUpLog,
         ),
         body: Obx(() => controller.isLoading
