@@ -447,11 +447,14 @@ Widget _buildTransferOption({
                       children: [
                         _buildHeader(provider),
                         _buildBalanceCard(provider),
-                                             SizedBox(height:20),
+                        SizedBox(height:20),
 
                         _buildQuickActions(),
                         SizedBox(height:20),
                         _buildRecentTransactions(provider),
+
+                        SizedBox(height:20),
+                        _buildInstructionsCard(),
                       ],
                     ),
                   ),
@@ -892,6 +895,123 @@ Widget _buildTransferOption({
   //   final formatter = NumberFormat('#,##0.00');
   //   return formatter.format(double.parse(amount));
   // }
+
+  // Account LIMIT
+  Widget _buildInstructionsCard() {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: const Color(0xFF00D4B4).withOpacity(0.05),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFF00D4B4).withOpacity(0.2),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.lightbulb_outline,
+                color: Color(0xFF00D4B4),
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'How to Fund Your Wallet',
+                style: TextStyle(
+                  color: _getTextColor(context),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          _buildInstructionStep(
+            '1',
+            'Use the account details above to transfer money from any bank',
+          ),
+          const SizedBox(height: 12),
+          _buildInstructionStep(
+            '2',
+            'Your wallet will be credited automatically within minutes',
+          ),
+          const SizedBox(height: 12),
+          _buildInstructionStep(
+            '3',
+            'You can transfer any amount from ₦100 to ₦1,000,000',
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.blue.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.info_outline,
+                  color: Colors.blue,
+                  size: 16,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Note: Only use this account number for deposits. Do not share with others.',
+                    style: TextStyle(
+                      color: _getTextColor(context),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInstructionStep(String number, String instruction) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 24,
+          height: 24,
+          decoration: const BoxDecoration(
+            color: Color(0xFF00D4B4),
+            shape: BoxShape.circle,
+          ),
+          child: Center(
+            child: Text(
+              number,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            instruction,
+            style: TextStyle(
+              color: _getTextColor(context),
+              fontSize: 14,
+              height: 1.4,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   void _showAddAccountDialog() {
     showDialog(

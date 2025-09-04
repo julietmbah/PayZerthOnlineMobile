@@ -72,6 +72,7 @@ class _TransactionLogScreenState extends State<TransactionLogScreen>
       mobileScaffold: Scaffold(
         appBar: TransactionAppBarWidget(
           text: Strings.transactionLog,
+          onTapLeading: () => Get.back(),
         ),
         body: Obx(
           () => controller.isLoading.value
