@@ -374,6 +374,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       verticalSpace(Dimensions.heightSize * 1.5),
                       Obx(
+                        // () => controller.isLoading2.value
                         () => controller.isLoading2
                             ? const CustomLoadingAPI()
                             : PrimaryButton(

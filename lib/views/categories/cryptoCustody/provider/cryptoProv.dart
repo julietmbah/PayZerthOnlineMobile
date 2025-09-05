@@ -154,7 +154,8 @@ class CryptoProvider with ChangeNotifier {
 
 // Get available wallet currencies
   List<String> getAvailableWalletCurrencies() {
-    return ['USD', 'NGN']; // Add more currencies as needed
+    // return ['USD', 'NGN']; // Add more currencies as needed
+    return ['USD']; // Add more currencies as needed // remove NGN from list
   }
 
 // Get crypto assets with balance > 0 (for crypto-to-wallet conversion)

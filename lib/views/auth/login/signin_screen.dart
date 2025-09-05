@@ -78,65 +78,6 @@ class _SignInScreenState extends State<SignInScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           children: [
-            // // COMMENT ZERTH PAY AGENT AND MERCHANT BUTTON
-            // Padding(
-            //   padding: const EdgeInsets.symmetric(horizontal: 20),
-            //   child: Row(
-            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //     children: [
-            //       ElevatedButton(
-            //         style: ElevatedButton.styleFrom(
-            //           shape: RoundedRectangleBorder(
-            //             borderRadius: BorderRadius.circular(10),
-            //           ),
-            //           side: BorderSide(
-            //             color: CustomColor.primaryLightColor,
-            //             width: 2,
-            //           ),
-            //         ),
-            //         onPressed: () {
-            //           Get.to(() => agent_splashscreen.SplashScreen());
-            //           Future.delayed(const Duration(seconds: 2), () {
-            //             // Navigate to the agent sign-in screen after the delay
-            //             Get.off(() => const agent_signin.SignInScreen());
-            //           });
-            //         },
-            //         child: const Text(
-            //           'For Sales Agents',
-            //           style: TextStyle(
-            //             color: CustomColor.primaryLightTextColor,
-            //             fontWeight: FontWeight.w600,
-            //           ),
-            //         ),
-            //       ),
-            //       ElevatedButton(
-            //         style: ElevatedButton.styleFrom(
-            //           shape: RoundedRectangleBorder(
-            //             borderRadius: BorderRadius.circular(10),
-            //           ),
-            //           side: BorderSide(
-            //             color: CustomColor.primaryLightColor,
-            //             width: 2,
-            //           ),
-            //         ),
-            //         onPressed: () {
-            //           Get.to(() => merchant_splashscreen.SplashScreen());
-            //           Future.delayed(const Duration(seconds: 2), () {
-            //             // Navigate to the agent sign-in screen after the delay
-            //             Get.off(() => const merchant_signin.SignInScreen());
-            //           });
-            //         },
-            //         child: const Text(
-            //           'Online Merchants',
-            //           style: TextStyle(
-            //             color: CustomColor.primaryLightTextColor,
-            //             fontWeight: FontWeight.w600,
-            //           ),
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(

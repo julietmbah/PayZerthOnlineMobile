@@ -66,16 +66,16 @@ class TransferTutorialScreen extends StatelessWidget {
             _buildMethodCard(
               isDarkMode: isDarkMode,
               icon: Icons.swap_horiz,
-              title: 'FCMB Transfer',
-              description: 'Transfer to FCMB accounts and wallets',
+              title: 'FCMB (MFB) Transfer',
+              description: 'Transfer to FCMB (MFB) accounts and wallets',
               features: [
-                'Direct FCMB integration',
-                'Transfer to FCMB accounts',
-                'Transfer to FCMB wallets',
-                'Preferential rates for FCMB users',
+                'Direct FCMB (MFB) integration',
+                'Transfer to FCMB (MFB) accounts',
+                'Transfer to FCMB (MFB) wallets',
+                'Preferential rates for FCMB (MFB) users',
               ],
               howItWorks: [
-                'Select FCMB Transfer option',
+                'Select FCMB (MFB) Transfer option',
                 'Choose transfer type (Account/Wallet)',
                 'Enter recipient details',
                 'Complete secure transfer',

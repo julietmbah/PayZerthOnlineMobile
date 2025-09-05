@@ -65,7 +65,7 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               SizedBox(height: 8),
-              Text('Send money instantly to other ZerthPay users using their phone number or username.'),
+              Text('Send money instantly to other Zerth Pay users using their phone number or username.'),
               SizedBox(height: 16),
               Text(
                 '🏦 ZerthPay to Banks',
@@ -75,14 +75,14 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
               Text('Send money directly to any Nigerian bank account. Perfect for paying friends, family, or businesses.'),
               SizedBox(height: 16),
               Text(
-                '💳 ZerthPay to FCMB',
+                '💳 ZerthPay to FCMB (MFB)',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               SizedBox(height: 8),
               Text('Transfer between FCMB accounts:'),
               SizedBox(height: 4),
               Text('• My FCMB Wallet: Move funds from ZerthPay to your personal FCMB wallet'),
-              Text('• FCMB to FCMB: Send to other FCMB account holders'),
+              Text('• FCMB to FCMB: Send to other FCMB (MFB) account holders'),
               SizedBox(height: 16),
               Text(
                 '💡 Tips:',
@@ -91,7 +91,7 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
               SizedBox(height: 8),
               Text('• ZerthPay transfers are instant and free'),
               Text('• Bank transfers are instant during banking hours'),
-              Text('• FCMB transfers are always instant'),
+              Text('• FCMB (MFB) transfers are always instant'),
               Text('• All transfers are secured with your PIN'),
             ],
           ),
@@ -128,8 +128,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
             left: 20,
             right: 20,
             child: _buildTutorialCard(
-              '💳 ZerthPay to FCMB',
-              'Transfer to FCMB wallets. Move funds to your FCMB account or send to other FCMB users.',
+              '💳 ZerthPay to FCMB (MFB)',
+              'Transfer to FCMB (MFB) wallets. Move funds to your FCMB (MFB) account or send to other FCMB (MFB) users.',
               Colors.green,
             ),
           ),
@@ -230,8 +230,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           _transferOptionCard(
             context: context,
             icon: Icons.send,
-            title: "ZerthPay to ZerthPay",
-            subtitle: "Send money instantly",
+            title: "ZERTH Pay ==>> ZERTH PAY",
+            subtitle: "From ZERTH Pay Wallet to Other\nUsers ZERTH Pay Wallet",
             onTap: () {
               Get.toNamed(Routes.moneyTransferScreen);
             },
@@ -242,8 +242,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           _transferOptionCard(
             context: context,
             icon: Icons.account_balance_wallet,
-            title: "ZerthPay to FCMB",
-            subtitle: "Transfer to FCMB wallets",
+            title: "ZERTH Pay ==>> FCMB MFB",
+            subtitle: "Transfer Money to other FCMB MFB\nBank Accounts",
             onTap: () {
               Get.to(() => const FCMBTransferOptionsScreen());
             },
@@ -254,8 +254,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           _transferOptionCard(
             context: context,
             icon: Icons.account_balance,
-            title: "ZerthPay to Banks",
-            subtitle: "Send to any bank account",
+            title: "ZERTH Pay ==>> Other Banks",
+            subtitle: "Make Transfers to other Banks\nin Nigeria",
             onTap: () {
               Get.toNamed(Routes.withdrawScreen);
             },

@@ -93,5 +93,6 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
     testImplementation 'junit:junit:4.13.2'
     implementation 'com.google.android.gms:play-services-ads:24.5.0'
+    implementation 'androidx.fragment:fragment:1.8.9'
 }
 

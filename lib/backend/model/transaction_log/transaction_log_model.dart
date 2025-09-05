@@ -1061,7 +1061,7 @@ class AddMoney {
   String? currentBalance;
   bool? confirm;
   List<DynamicInput>? dynamicInputs;
-  bool? confirmUrl;
+  String? confirmUrl;
   String? status;
   String? dateTime;
   StatusInfo? statusInfo;
@@ -1102,7 +1102,11 @@ class AddMoney {
         dynamicInputs!.add(DynamicInput.fromJson(v));
       });
     }
-    confirmUrl = json['confirm_url'];
+    // The confirm_url from API can be a boolean (false) or a string (URL).
+    // This safely handles both cases.
+    if (json['confirm_url'] is String) {
+      confirmUrl = json['confirm_url'];
+    }
     status = json['status'];
     dateTime = json['date_time'];
     statusInfo = json['status_info'] != null

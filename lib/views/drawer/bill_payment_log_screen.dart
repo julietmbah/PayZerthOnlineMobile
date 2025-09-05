@@ -19,7 +19,7 @@ class BillPaymentLogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: const AppBarWidget(
+        appBar: AppBarWidget(
           text: Strings.billPaymentLog,
         ),
         body: Obx(() => controller.isLoading

@@ -18,52 +18,55 @@ class CheckOutLogScreen extends StatelessWidget {
   CheckOutLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
-  PdfReceiptService receiptService = PdfReceiptService();
+  final PdfReceiptService receiptService = PdfReceiptService();
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions?.checkout;
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: Dimensions.paddingSize * .3,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: Dimensions.heightSize * 1.5,
-                ),
-                data != null && data.isNotEmpty
-                    ? ListView.separated(
-                        physics: const NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        padding: EdgeInsets.zero,
-                        separatorBuilder: (_, index) => verticalSpace(4),
-                        itemCount: data.length,
-                        itemBuilder: (_, i) {
-                          return _mainListWidget(i, data, context);
-                        },
-                      )
-                    : Center(
-                        child: NoDataWidget(
-                          title: Strings.noTransaction.tr,
+        child: Obx(() {
+          final data = controller.filteredCheckOut;
+          return SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Dimensions.paddingSize * .3,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: Dimensions.heightSize * 1.5,
+                  ),
+                  data.isNotEmpty
+                      ? ListView.separated(
+                          physics: const NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          separatorBuilder: (_, index) => verticalSpace(4),
+                          itemCount: data.length,
+                          itemBuilder: (_, i) {
+                            final transaction = data[i];
+                            return _mainListWidget(transaction, context);
+                          },
+                        )
+                      : Center(
+                          child: NoDataWidget(
+                            title: Strings.noTransaction.tr,
+                          ),
                         ),
-                      ),
-                SizedBox(
-                  height: Dimensions.heightSize * 2,
-                ),
-              ],
+                  SizedBox(
+                    height: Dimensions.heightSize * 2,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        }),
       ),
     );
   }
 
-  _mainListWidget(int i, List<Checkout> data, BuildContext context) {
+  _mainListWidget(Checkout transaction, BuildContext context) {
     RxBool isExpansion = false.obs;
 
     return GestureDetector(
@@ -73,13 +76,13 @@ class CheckOutLogScreen extends StatelessWidget {
       child: Column(
         children: [
           TransactionWidget(
-            status: data[i].status,
-            amount: data[i].requestAmount ?? '',
-            payableAmount: data[i].payable ?? '',
-            title: data[i].transactionType ?? '',
-            dateText: DateFormat.d().format(DateTime.parse(data[i].dateTime ?? '')),
-            transaction: data[i].trx ?? '',
-            monthText: DateFormat.MMM().format(DateTime.parse(data[i].dateTime ?? '')),
+            status: transaction.status,
+            amount: transaction.requestAmount ?? '',
+            payableAmount: transaction.payable ?? '',
+            title: transaction.transactionType ?? '',
+            dateText: DateFormat.d().format(DateTime.parse(transaction.dateTime ?? '')),
+            transaction: transaction.trx ?? '',
+            monthText: DateFormat.MMM().format(DateTime.parse(transaction.dateTime ?? '')),
           ),
           Obx(() => Visibility(
             visible: isExpansion.value,
@@ -94,45 +97,45 @@ class CheckOutLogScreen extends StatelessWidget {
                 children: [
                   ExpendedItemWidget(
                     title: Strings.transactionId.tr,
-                    value: data[i].trx ?? '',
+                    value: transaction.trx ?? '',
                   ),
                   ExpendedItemWidget(
                     title: 'sender'.tr,
-                    value: data[i].sendingAccount ?? '',
+                    value: transaction.sendingAccount ?? '',
                     textWrap: true,
                   ),
                   ExpendedItemWidget(
                     title: 'receiver'.tr,
-                    value: data[i].receivingAccount ?? '',
+                    value: transaction.receivingAccount ?? '',
                     textWrap: true,
                   ),
                   ExpendedItemWidget(
                     title: 'Remark'.tr,
-                    value: data[i].transactionRemark ?? '',
+                    value: transaction.transactionRemark ?? '',
                     textWrap: true,
                   ),
                   ExpendedItemWidget(
                     title: Strings.timeAndDate.tr,
                     value:
-                    DateFormat('yyyy-MM-dd').format(DateTime.parse(data[i].dateTime ?? '')),
+                    DateFormat('yyyy-MM-dd').format(DateTime.parse(transaction.dateTime ?? '')),
                   ),
                   PrimaryButton(
                     title: "Receipt",
                     onPressed: () async {
                       final receipt =
                       await receiptService.downloadTransReceipt(
-                          status: data[i].status ?? '',
-                          amount: data[i].requestAmount?? '',
-                          title: data[i].transactionType ?? '',
-                          transac: data[i].trx ?? '',
+                          status: transaction.status ?? '',
+                          amount: transaction.requestAmount?? '',
+                          title: transaction.transactionType ?? '',
+                          transac: transaction.trx ?? '',
                           number:'', toen: '',
-                          remar: data[i].transactionRemark ?? '', charges: '', recever: data[i].receivingAccount ?? '',
-                          date: DateTime.parse(data[i].dateTime ?? ''),
-                          tme: DateTime.parse(data[i].dateTime ?? ''),
-                          sender: data[i].sendingAccount ?? ''
+                          remar: transaction.transactionRemark ?? '', charges: '', recever: transaction.receivingAccount ?? '',
+                          date: DateTime.parse(transaction.dateTime ?? ''),
+                          tme: DateTime.parse(transaction.dateTime ?? ''),
+                          sender: transaction.sendingAccount ?? ''
                       );
                       receiptService.saveReceipt(
-                          'ZerthPay_${data[i].trx}', receipt);
+                          'ZerthPay_${transaction.trx}', receipt);
                     },
                   )
                 ],

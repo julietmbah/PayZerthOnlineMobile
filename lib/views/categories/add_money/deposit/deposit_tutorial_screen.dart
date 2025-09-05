@@ -66,17 +66,17 @@ class DepositTutorialScreen extends StatelessWidget {
             _buildMethodCard(
               isDarkMode: isDarkMode,
               icon: Icons.account_balance_wallet,
-              title: 'FCMB Wallet',
-              description: 'Deposit directly to your FCMB wallet account',
+              title: 'FCMB (MFB) Wallet',
+              description: 'Deposit directly to your FCMB (MFB) wallet account',
               features: [
-                'Direct FCMB integration',
+                'Direct FCMB (MFB) integration',
                 'Secure transactions',
                 'Real-time processing',
-                'FCMB account required',
+                'FCMB (MFB) account required',
               ],
               howItWorks: [
-                'Select FCMB Wallet option',
-                'Login with FCMB credentials',
+                'Select FCMB (MFB) Wallet option',
+                'Login with FCMB (MFB) credentials',
                 'Enter deposit amount',
                 'Confirm and complete deposit',
               ],

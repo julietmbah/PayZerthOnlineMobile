@@ -18,34 +18,37 @@ class PayUserPayLinkScreen extends StatelessWidget {
   PayUserPayLinkScreen({super.key, required this.controller});
   final TransactionController controller;
 
-  PdfReceiptService receiptService = PdfReceiptService();
+  final PdfReceiptService receiptService = PdfReceiptService();
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions?.payUserPayLink;
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
-        child: data != null
-            ? ListView.separated(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.symmetric(
-                  horizontal: Dimensions.paddingSize * .3,
-                ),
-                separatorBuilder: (_, index) => verticalSpace(4),
-                itemCount: data?.length ?? 0,
-                itemBuilder: (_, i) {
-                  return _mainListWidget(i, data!, context);
-                },
-              )
-            : NoDataWidget(
-                title: Strings.noTransaction.tr,
-              ),
+        child: Obx(() {
+          final data = controller.filteredPayUserPayLink;
+          return data.isNotEmpty
+              ? ListView.separated(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Dimensions.paddingSize * .3,
+                  ),
+                  separatorBuilder: (_, index) => verticalSpace(4),
+                  itemCount: data.length,
+                  itemBuilder: (_, i) {
+                    final transaction = data[i];
+                    return _mainListWidget(transaction, context);
+                  },
+                )
+              : NoDataWidget(
+                  title: Strings.noTransaction.tr,
+                );
+        }),
       ),
     );
   }
 
-  _mainListWidget(int i, List<PayUserPayLink> data, BuildContext context) {
+  _mainListWidget(PayUserPayLink transaction, BuildContext context) {
     RxBool isExpansion = false.obs;
     return GestureDetector(
       onTap: () {
@@ -54,13 +57,13 @@ class PayUserPayLinkScreen extends StatelessWidget {
       child: Column(
         children: [
           TransactionWidget(
-            status: data[i].status,
-            amount: data[i].requestAmount,
-            payableAmount: data[i].payable,
-            title: data[i].transactionType,
-            dateText: DateFormat.d().format(data[i].dateTime),
-            transaction: data[i].trx,
-            monthText: DateFormat.MMM().format(data[i].dateTime),
+            status: transaction.status,
+            amount: transaction.requestAmount ?? '',
+            payableAmount: transaction.payable ?? '',
+            title: transaction.transactionType ?? '',
+            dateText: DateFormat.d().format(transaction.dateTime),
+            transaction: transaction.trx,
+            monthText: DateFormat.MMM().format(transaction.dateTime),
           ),
           Obx(() => Visibility(
                 visible: isExpansion.value,
@@ -74,41 +77,41 @@ class PayUserPayLinkScreen extends StatelessWidget {
                     children: [
                       ExpendedItemWidget(
                         title: Strings.transactionId.tr,
-                        value: data[i].trx,
+                        value: transaction.trx,
                       ),
                       ExpendedItemWidget(
                         title: Strings.feesAndCharges.tr,
-                        value: data[i].totalCharge,
+                        value: transaction.totalCharge ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.currentBalance.tr,
-                        value: data[i].currentBalance,
+                        value: transaction.currentBalance ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.totalPayable.tr,
-                        value: data[i].payable,
+                        value: transaction.payable ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.timeAndDate.tr,
                         value:
-                            DateFormat('yyyy-MM-dd').format(data[i].dateTime),
+                            DateFormat('yyyy-MM-dd').format(transaction.dateTime),
                       ),
                       PrimaryButton(
                         title: "Receipt",
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                  status: data[i].status ?? '',
-                                  amount: data[i].requestAmount?? '',
-                                  title: data[i].transactionType ?? '',
-                                  transac: data[i].trx ?? '',
+                                  status: transaction.status ?? '',
+                                  amount: transaction.requestAmount?? '',
+                                  title: transaction.transactionType ?? '',
+                                  transac: transaction.trx ?? '',
                                   number:'', toen: '',
-                                  remar: '', charges:  data[i].totalCharge ?? '', recever: '',
-                                  date: data[i].dateTime,
-                                  tme: data[i].dateTime,
+                                  remar: '', charges:  transaction.totalCharge ?? '', recever: '',
+                                  date: transaction.dateTime,
+                                  tme: transaction.dateTime,
                                   sender: '');
                           receiptService.saveReceipt(
-                              'ZerthPay_${data[i].trx}', receipt);
+                              'ZerthPay_${transaction.trx}', receipt);
                         },
                       )
                     ],

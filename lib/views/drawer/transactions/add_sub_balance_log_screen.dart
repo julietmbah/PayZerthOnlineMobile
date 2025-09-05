@@ -18,34 +18,37 @@ class AddSubBalanceLogScreen extends StatelessWidget {
   AddSubBalanceLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
-  PdfReceiptService receiptService = PdfReceiptService();
+  final PdfReceiptService receiptService = PdfReceiptService();
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions?.addSubBalance;
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
-        child: data != null
-            ? ListView.separated(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.symmetric(
-                  horizontal: Dimensions.paddingSize * .3,
-                ),
-                separatorBuilder: (_, index) => verticalSpace(4),
-                itemCount: data?.length ?? 0,
-                itemBuilder: (_, i) {
-                  return _mainListWidget(i, data!, context);
-                },
-              )
-            : NoDataWidget(
-                title: Strings.noTransaction.tr,
-              ),
+        child: Obx(() {
+          final data = controller.filteredAddSubBalance;
+          return data.isNotEmpty
+              ? ListView.separated(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Dimensions.paddingSize * .3,
+                  ),
+                  separatorBuilder: (_, index) => verticalSpace(4),
+                  itemCount: data.length,
+                  itemBuilder: (_, i) {
+                    final transaction = data[i];
+                    return _mainListWidget(transaction, context);
+                  },
+                )
+              : NoDataWidget(
+                  title: Strings.noTransaction.tr,
+                );
+        }),
       ),
     );
   }
 
-  _mainListWidget(int i, List<AddSubBalance> data, BuildContext context) {
+  _mainListWidget(AddSubBalance transaction, BuildContext context) {
     RxBool isExpansion = false.obs;
     return GestureDetector(
       onTap: () {
@@ -54,12 +57,12 @@ class AddSubBalanceLogScreen extends StatelessWidget {
       child: Column(
         children: [
           TransactionWidget(
-            status: data[i].status,
-            amount: data[i].requestAmount,
-            title: data[i].transactionType,
-            dateText: DateFormat.d().format(data[i].dateTime),
-            transaction: data[i].trx,
-            monthText: DateFormat.MMM().format(data[i].dateTime),
+            status: transaction.status,
+            amount: transaction.requestAmount ?? '',
+            title: transaction.transactionType ?? '',
+            dateText: DateFormat.d().format(transaction.dateTime),
+            transaction: transaction.trx,
+            monthText: DateFormat.MMM().format(transaction.dateTime),
           ),
           Obx(() => Visibility(
                 visible: isExpansion.value,
@@ -73,50 +76,50 @@ class AddSubBalanceLogScreen extends StatelessWidget {
                     children: [
                       ExpendedItemWidget(
                         title: Strings.transactionId.tr,
-                        value: data[i].trx,
+                        value: transaction.trx,
                       ),
                       ExpendedItemWidget(
                         title: Strings.exchangeRate.tr,
-                        value: data[i].exchangeRate,
+                        value: transaction.exchangeRate ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.feesAndCharges.tr,
-                        value: data[i].totalCharge,
+                        value: transaction.totalCharge ?? '',
                       ),
-                      if (data[i].operationType == 'ADD') ...[
+                      if (transaction.operationType == 'ADD') ...[
                         ExpendedItemWidget(
                           title: Strings.totalReceived.tr,
-                          value: data[i].receiveAmount,
+                          value: transaction.receiveAmount ?? '',
                         ),
                       ],
-                      if (data[i].operationType == 'SUBTRACT') ...[
+                      if (transaction.operationType == 'SUBTRACT') ...[
                         ExpendedItemWidget(
                           title: Strings.deductedAmount.tr,
-                          value: data[i].deductedAmount,
+                          value: transaction.deductedAmount ?? '',
                         ),
                       ],
                       ExpendedItemWidget(
                         title: Strings.remark.tr,
-                        value: data[i].remark.toUpperCase(),
+                        value: (transaction.remark ?? '').toUpperCase(),
                       ),
                       ExpendedItemWidget(
                         title: Strings.timeAndDate.tr,
                         value:
-                            DateFormat('yyyy-MM-dd').format(data[i].dateTime),
+                            DateFormat('yyyy-MM-dd').format(transaction.dateTime),
                       ),
                       PrimaryButton(
                         title: "Receipt",
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                  status: data[i].status,
-                                  amount: data[i].receiveAmount, title: data[i].transactionType,
-                                  transac: data[i].trx, tme: data[i].dateTime,
-                                  date: data[i].dateTime, remar: data[i].remark,
-                                  charges: data[i].totalCharge, recever: '', sender: '', toen: '', number: '' );
+                                  status: transaction.status ?? '',
+                                  amount: transaction.receiveAmount ?? '', title: transaction.transactionType ?? '',
+                                  transac: transaction.trx ?? '', tme: transaction.dateTime,
+                                  date: transaction.dateTime, remar: transaction.remark ?? '',
+                                  charges: transaction.totalCharge ?? '', recever: '', sender: '', toen: '', number: '' );
 
                           receiptService.saveReceipt(
-                              'ZerthPay_${data[i].trx}', receipt);
+                              'ZerthPay_${transaction.trx}', receipt);
                         },
                       )
                     ],

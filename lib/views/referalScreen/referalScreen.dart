@@ -1,8 +1,10 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:dotted_border/dotted_border.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
+import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/controller/referral/referral_controller.dart';
 import 'package:qrpay/routes/routes.dart';
@@ -68,8 +70,7 @@ class _ReferalscreenState extends State<Referalscreen> {
             color: CustomColor.whiteColor,
             backgroundColor: CustomColor.primaryDarkColor,
             onRefresh: () async {
-              await service.fetchReferrerDetails();
-              await service.fetchReferralTrxHistory();
+              await service.fetchAllData();
             },
             child: SingleChildScrollView(
               physics: ClampingScrollPhysics(),
@@ -132,7 +133,7 @@ class _ReferalscreenState extends State<Referalscreen> {
                         children: [
                           _obscureText == false
                               ? Text(
-                                  service.reffererDetails.value?.data.balance
+                                  service.referrerDetails.value?.data.balance
                                           .toStringAsFixed(2) ??
                                       '0.00',
                                   style: CustomStyle.darkHeading3TextStyle)
@@ -267,12 +268,12 @@ class _ReferalscreenState extends State<Referalscreen> {
                       SizedBox(height: 20.h),
                       ReferalContainer(
                         text: 'Your Referral Link',
-                        value: service.reffererDetails.value?.data.link ?? '',
+                        value: service.referrerDetails.value?.data.link ?? '',
                       ),
                       SizedBox(height: 10.h),
                       ReferalContainer(
                         text: 'Your Referral Code',
-                        value: service.reffererDetails.value?.data.code ?? '',
+                        value: service.referrerDetails.value?.data.code ?? '',
                       ),
                       SizedBox(height: 20),
                       Text(
@@ -293,7 +294,7 @@ class _ReferalscreenState extends State<Referalscreen> {
                           Text("Referral Bonus History",
                               style: CustomStyle.lightHeading3TextStyle),
                           Builder(builder: (context) {
-                            if (service.refferralTrxHistory.isEmpty) {
+                            if (service.referralTrxHistory.isEmpty) {
                               return SizedBox.shrink();
                             }
                             return GestureDetector(
@@ -307,7 +308,7 @@ class _ReferalscreenState extends State<Referalscreen> {
                         ],
                       ),
                       SizedBox(height: 20.h),
-                      Obx(() => service.refferralTrxHistory.isEmpty
+                      Obx(() => service.referralTrxHistory.isEmpty
                           ? Container(
                               padding: EdgeInsets.symmetric(vertical: 20.h),
                               child: Center(
@@ -350,12 +351,12 @@ class _ReferalscreenState extends State<Referalscreen> {
                               separatorBuilder:
                                   (BuildContext context, int index) =>
                                       SizedBox(height: 10.h),
-                              itemCount: service.refferralTrxHistory.length > 5
+                              itemCount: service.referralTrxHistory.length > 5
                                   ? 5
-                                  : service.refferralTrxHistory.length,
+                                  : service.referralTrxHistory.length,
                               itemBuilder: (BuildContext context, int index) {
                                 final history =
-                                    service.refferralTrxHistory[index];
+                                    service.referralTrxHistory[index];
                                 return HistoryContainer(
                                   text: history?.title ?? "Unknown",
                                   subText: history?.subtitle ?? "",
@@ -389,35 +390,31 @@ class HistoryContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
       decoration: BoxDecoration(
-          border: Border.all(color: const Color(0xFFC4C4C4)),
-          borderRadius: BorderRadius.circular(12)),
-      child: Row(
-        children: [
-          const CircleAvatar(
-            minRadius: 30,
-            backgroundColor: CustomColor.yellowColor,
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: CircleAvatar(
+          radius: 24.r,
+          backgroundColor: CustomColor.primaryLightColor.withOpacity(0.1),
+          child: Icon(
+            Icons.card_giftcard_rounded,
+            color: CustomColor.primaryDarkColor,
           ),
-          const SizedBox(width: 15),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                text,
-                style: CustomStyle.lightHeading3TextStyle,
-              ),
-              Text(
-                subText,
-                style: CustomStyle.lightHeading4TextStyle,
-              ),
-            ],
+        ),
+        title: Text(text, style: CustomStyle.lightHeading4TextStyle),
+        subtitle: Text(subText, style: CustomStyle.lightHeading5TextStyle),
+        trailing: Text(
+          '+$amount NGN',
+          style: CustomStyle.lightHeading4TextStyle.copyWith(
+            color: Colors.green,
+            fontWeight: FontWeight.bold,
           ),
-          const Spacer(),
-          Row(
-            children: [Text(amount)],
-          )
-        ],
+        ),
       ),
     );
   }
@@ -428,77 +425,70 @@ class ReferalContainer extends StatelessWidget {
     super.key,
     required this.text,
     required this.value,
+    this.isLink = false,
   });
   final String text;
   final String value;
+  final bool isLink;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          text,
-          style: CustomStyle.darkHeading4TextStyle,
+    return DottedBorder(
+      color: CustomColor.primaryDarkColor.withOpacity(0.3),
+      strokeWidth: 1.5,
+      dashPattern: const [8, 4],
+      radius: Radius.circular(12.r),
+      borderType: BorderType.RRect,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+        decoration: BoxDecoration(
+          color: CustomColor.primaryLightColor.withOpacity(0.05),
+          borderRadius: BorderRadius.circular(12.r),
         ),
-        SizedBox(
-          height: 10.h,
-        ),
-        Row(
+        child: Row(
           children: [
-            Container(
-              height: 39,
-              width: 290,
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                  color: CustomColor.whiteColor,
-                  borderRadius: BorderRadius.circular(7),
-                  border: Border.all(color: const Color(0xFFC4C4C4))),
-              child: Row(
+            Icon(
+              isLink ? Icons.link : Icons.qr_code_2,
+              color: CustomColor.primaryDarkColor,
+              size: 20.sp,
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: 230,
-                    child: Text(
-                      value,
-                      overflow: TextOverflow.ellipsis,
+                  Text(
+                    text,
+                    style: CustomStyle.lightHeading5TextStyle.copyWith(
+                      color: CustomColor.primaryLightColor.withOpacity(0.7),
                     ),
                   ),
-                  GestureDetector(
-                    onTap: () {
-                      Clipboard.setData(ClipboardData(text: value)).then(
-                        (value) => CustomSnackBar.success(
-                          'Copied',
-                        ),
-                      );
-                    },
-                    child: Icon(
-                      Icons.copy,
-                      size: 20,
+                  SizedBox(height: 2.h),
+                  Text(
+                    value,
+                    style: CustomStyle.lightHeading4TextStyle.copyWith(
+                      fontWeight: FontWeight.w600,
                     ),
-                  )
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ],
               ),
             ),
-            const SizedBox(width: 10),
-            GestureDetector(
-              onTap: () {
-                Share.share(value);
+            SizedBox(width: 8.w),
+            IconButton(
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: value))
+                    .then((_) => CustomSnackBar.success('Copied to clipboard'));
               },
-              child: Container(
-                height: 29,
-                decoration: BoxDecoration(
-                  color: CustomColor.whiteColor,
-                  borderRadius: BorderRadius.circular(7),
-                  border: Border.all(
-                    color: const Color(0xFFC4C4C4),
-                  ),
-                ),
-                child: const Icon(Icons.upload),
-              ),
-            )
+              icon: Icon(Icons.copy, size: 20.sp, color: Colors.grey.shade600),
+            ),
+            IconButton(
+              onPressed: () => Share.share(value),
+              icon: Icon(Icons.share, size: 20.sp, color: Colors.grey.shade600),
+            ),
           ],
         ),
-      ],
+      ),
     );
   }
 }

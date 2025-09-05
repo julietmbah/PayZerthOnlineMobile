@@ -476,6 +476,7 @@ class _DepositScreenState extends State<DepositScreen>
       ],
     );
   }
+  
 
   Widget _buildShareAccountButton(AccountProvider provider) {
     return Container(

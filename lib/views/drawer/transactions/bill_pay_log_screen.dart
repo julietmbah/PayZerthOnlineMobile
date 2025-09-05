@@ -18,46 +18,46 @@ class BillPayLogScreen extends StatelessWidget {
   BillPayLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
-  PdfReceiptService receiptService = PdfReceiptService();
+  final PdfReceiptService receiptService = PdfReceiptService();
 
   @override
   Widget build(BuildContext context) {
-    var data = controller.transactioData.data?.transactions?.billPay;
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              height: Dimensions.heightSize * 1.5,
-            ),
-            Expanded(
-              child: data != null && data!.isNotEmpty
-                  ? ListView.separated(
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Dimensions.paddingSize * .3,
-                      ),
-                      separatorBuilder: (_, index) => verticalSpace(4),
-                      itemCount: data?.length ?? 0,
-                      itemBuilder: (_, i) {
-                        return _mainListWidget(i, data!, context);
-                      },
-                    )
-                  : Center(
-                      child: NoDataWidget(
+        child: Obx(() {
+          final data = controller.filteredBillPay;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: Dimensions.heightSize * 1.5,
+              ),
+              Expanded(
+                child: data.isNotEmpty
+                    ? ListView.separated(
+                        physics: const BouncingScrollPhysics(),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Dimensions.paddingSize * .3,
+                        ),
+                        separatorBuilder: (_, index) => verticalSpace(4),
+                        itemCount: data.length,
+                        itemBuilder: (_, i) {
+                          return _mainListWidget(data[i], context);
+                        },
+                      )
+                    : NoDataWidget(
                         title: Strings.noTransaction.tr,
                       ),
-                    ),
-            ),
-          ],
-        ),
+              ),
+            ],
+          );
+        }),
       ),
     );
   }
 
-  _mainListWidget(int i, List<BillPay> data, BuildContext context) {
+  _mainListWidget(BillPay transaction, BuildContext context) {
     RxBool isExpansion = false.obs;
 
     return GestureDetector(
@@ -67,13 +67,15 @@ class BillPayLogScreen extends StatelessWidget {
       child: Column(
         children: [
           TransactionWidget(
-            status: data[i].status,
-            amount: data[i].requestAmount ?? '',
-            payableAmount: data[i].payable ?? '',
-            title: data[i].transactionType ?? '',
-            dateText: DateFormat.d().format(DateTime.parse(data[i].dateTime ?? '')),
-            transaction: data[i].trx ?? '',
-            monthText: DateFormat.MMM().format(DateTime.parse(data[i].dateTime ?? '')),
+            status: transaction.status,
+            amount: transaction.requestAmount ?? '',
+            payableAmount: transaction.payable ?? '',
+            title: transaction.transactionType ?? '',
+            dateText:
+                DateFormat.d().format(DateTime.parse(transaction.dateTime ?? '')),
+            transaction: transaction.trx ?? '',
+            monthText:
+                DateFormat.MMM().format(DateTime.parse(transaction.dateTime ?? '')),
           ),
           Obx(() => Visibility(
                 visible: isExpansion.value,
@@ -87,50 +89,53 @@ class BillPayLogScreen extends StatelessWidget {
                     children: [
                       ExpendedItemWidget(
                         title: Strings.transactionId.tr,
-                        value: data[i].trx ?? '',
+                        value: transaction.trx ?? '',
+                        // value: data[i].trx ?? '',
                       ),
                       ExpendedItemWidget(
                         title: 'Amount'.tr,
-                        value: data[i].billAmount ?? '',
+                        value: transaction.billAmount ?? '',
                       ),
                       ExpendedItemWidget(
                         title: 'Provider'.tr,
-                        value: data[i].billProvider ?? '',
+                        value: transaction.billProvider ?? '',
                       ),
                       ExpendedItemWidget(
                         title: 'Electricity Token'.tr,
-                        value: data[i].electricityToken ?? '',
+                        value: transaction.electricityToken ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.feesAndCharges.tr,
-                        value: data[i].totalCharge ?? '',
+                        value: transaction.totalCharge ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.currentBalance.tr,
-                        value: data[i].currentBalance ?? '',
+                        value: transaction.currentBalance ?? '',
                       ),
                       ExpendedItemWidget(
                         title: Strings.timeAndDate.tr,
                         value:
-                            DateFormat('yyyy-MM-dd').format(DateTime.parse(data[i].dateTime ?? '')),
+                            DateFormat('yyyy-MM-dd').format(DateTime.parse(transaction.dateTime ?? '')),
                       ),
                       PrimaryButton(
                         title: "Receipt",
                         onPressed: () async {
                           final receipt =
                               await receiptService.downloadTransReceipt(
-                                  status: data[i].status ?? '',
-                                  amount: data[i].requestAmount?? '',
-                                  title: data[i].transactionType ?? '',
-                                  transac: data[i].trx ?? '',
-                                  number: data[i].meterNumber ?? '', toen: data[i].electricityToken ?? '',
-                                  remar: '', charges: data[i].totalCharge ?? '', recever: data[i].meterNumber?? '',
-                                  date: DateTime.parse(data[i].dateTime ?? ''),
-                                  tme: DateTime.parse(data[i].dateTime ?? ''),
-                                  sender: data[i].billProvider ?? ''
-                              );
+                                  status: transaction.status ?? '',
+                                  amount: transaction.requestAmount ?? '',
+                                  title: transaction.transactionType ?? '',
+                                  transac: transaction.trx ?? '',
+                                  number: transaction.meterNumber ?? '',
+                                  toen: transaction.electricityToken ?? '',
+                                  remar: '',
+                                  charges: transaction.totalCharge ?? '',
+                                  recever: transaction.meterNumber ?? '',
+                                  date: DateTime.parse(transaction.dateTime ?? ''),
+                                  tme: DateTime.parse(transaction.dateTime ?? ''),
+                                  sender: transaction.billProvider ?? '');
                           receiptService.saveReceipt(
-                              'ZerthPay_${data[i].trx}', receipt);
+                              'ZerthPay_${transaction.trx}', receipt);
                         },
                       )
                     ],

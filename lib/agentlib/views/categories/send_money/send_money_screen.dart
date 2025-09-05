@@ -29,7 +29,8 @@ class MoneyTransferScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: const AppBarWidget(text: Strings.sendMoney),
+        // appBar: const AppBarWidget(text: Strings.sendMoney),
+        appBar: const AppBarWidget(text: 'Send Money'),
         body: Obx(
           () => controller.isLoading
               ? const CustomLoadingAPI()
