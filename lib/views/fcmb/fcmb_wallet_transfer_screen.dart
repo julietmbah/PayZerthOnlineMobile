@@ -56,7 +56,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Transfer to FCMB Wallet',
+          'Transfer to FCMB (MFB) Wallet',
           style: TextStyle(
             color: _getTextColor(context),
             fontSize: 18,
@@ -116,7 +116,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
           ),
           const SizedBox(height: 16),
           const Text(
-            'Transfer to FCMB Wallet',
+            'Transfer to FCMB (MFB) Wallet',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -125,7 +125,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Transfer from ZerthPay to your FCMB wallet',
+            'Transfer from ZerthPay to your FCMB (MFB) wallet',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withOpacity(0.8),
@@ -305,7 +305,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
                     ),
                   )
                 : const Text(
-                    'Transfer to FCMB Wallet',
+                    'Transfer to FCMB (MFB) Wallet',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,

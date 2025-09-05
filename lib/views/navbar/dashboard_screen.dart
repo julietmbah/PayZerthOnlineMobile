@@ -245,45 +245,45 @@ class DashboardScreen extends StatelessWidget {
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
-                                                      "FCMB Wallet",
+                                                      "FCMB MFB Bank Account",
                                                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                                                     ),
                                                     SizedBox(height: 4),
                                                     Text(
-                                                      "Traditional bank account with FCMB. Access to full banking services and physical branches.",
+                                                      "Traditional bank account with FCMB Microfinance Bank. Access to full banking services without visiting any physical branch.",
                                                       style: TextStyle(fontSize: 14, color: Colors.grey),
                                                     ),
                                                   ],
                                                 ),
                                               ),
                                             ),
-                                            GestureDetector(
-                                              onTap: () {
-                                                Navigator.pop(context);
-                                                Get.toNamed(Routes.bankAccount);
-                                              },
-                                              child: Container(
-                                                padding: const EdgeInsets.all(16),
-                                                decoration: BoxDecoration(
-                                                  border: Border.all(color: Colors.grey.shade300),
-                                                  borderRadius: BorderRadius.circular(8),
-                                                ),
-                                                child: const Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "Safe Heaven Wallet",
-                                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                                                    ),
-                                                    SizedBox(height: 4),
-                                                    Text(
-                                                      "Digital wallet for secure transactions. Quick setup with enhanced security features.",
-                                                      style: TextStyle(fontSize: 14, color: Colors.grey),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
+                                            // GestureDetector(
+                                            //   onTap: () {
+                                            //     Navigator.pop(context);
+                                            //     Get.toNamed(Routes.bankAccount);
+                                            //   },
+                                            //   child: Container(
+                                            //     padding: const EdgeInsets.all(16),
+                                            //     decoration: BoxDecoration(
+                                            //       border: Border.all(color: Colors.grey.shade300),
+                                            //       borderRadius: BorderRadius.circular(8),
+                                            //     ),
+                                            //     child: const Column(
+                                            //       crossAxisAlignment: CrossAxisAlignment.start,
+                                            //       children: [
+                                            //         Text(
+                                            //           "Safe Haven MFB Account",
+                                            //           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                            //         ),
+                                            //         SizedBox(height: 4),
+                                            //         Text(
+                                            //           "Digital wallet for secure transactions. Quick setup with enhanced security features.",
+                                            //           style: TextStyle(fontSize: 14, color: Colors.grey),
+                                            //         ),
+                                            //       ],
+                                            //     ),
+                                            //   ),
+                                            // ),
                                             const SizedBox(height: 20),
                                           ],
                                         ),
@@ -297,29 +297,29 @@ class DashboardScreen extends StatelessWidget {
                               CategoriesWidget(
                                 onTap: () async {
                                   Navigator.pop(context); //Remove bottomsheet
-                                  Get.toNamed(Routes.bankAccount);
+                                  // Get.toNamed(Routes.bankAccount); // Make it not link anywhere yet
                                 },
                                 icon: Assets.icon.fund,
-                                text: "Dollar Bank Account",
+                                text: "UK Bank Account",
                               ),
-                              CategoriesWidget(
-                                onTap: () async {
-                                  Navigator.pop(context); //Remove bottomsheet
-                                  // Fetch data from api
-                                  controller.categoriesData[index].onTap.call();
-                                },
-                                icon: Assets.icon.virtualCard,
-                                text: "Naira Card",
-                              ),
-                              CategoriesWidget(
-                                onTap: () async {
-                                  Navigator.pop(context); //Remove bottomsheet
-                                  // Fetch dollar card data from api
-                                  controller.categoriesData[index].onTap.call();
-                                },
-                                icon: Assets.icon.fund,
-                                text: "Dollar Card",
-                              ),
+                              // CategoriesWidget(
+                              //   onTap: () async {
+                              //     Navigator.pop(context); //Remove bottomsheet
+                              //     // Fetch data from api
+                              //     controller.categoriesData[index].onTap.call();
+                              //   },
+                              //   icon: Assets.icon.virtualCard,
+                              //   text: "Naira Card",
+                              // ),
+                              // CategoriesWidget(
+                              //   onTap: () async {
+                              //     Navigator.pop(context); //Remove bottomsheet
+                              //     // Fetch dollar card data from api
+                              //     controller.categoriesData[index].onTap.call();
+                              //   },
+                              //   icon: Assets.icon.fund,
+                              //   text: "Dollar Card",
+                              // ),
                             ],
                           ),
                           verticalSpace(Dimensions.heightSize)
@@ -575,15 +575,15 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Crypto Custody',
+                  'Swap Crypto & Fiat in Minutes',
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Tap the withdraw icon to access your crypto wallet and manage digital currencies.',
+                  'We support instant crypto exchange to Naira. You can also hold crypto in your custody wallet. Transfer between wallets seamlessly.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14),
                 ),
@@ -597,15 +597,15 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'FCMB & Safe Haven Wallets',
+                  'Open Bank Account With FCMB (MFB)',
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Tap the virtual card icon to access FCMB wallet or create Safe Haven accounts.',
+                  'You can open & maintain a traditional bank account with FCMB (MFB) directly from the app. Enjoy full banking services with ease.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14),
                 ),

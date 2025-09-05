@@ -105,8 +105,7 @@ class ResetPasswordScreen extends StatelessWidget {
   _continueButtonWidget(BuildContext context) {
     return Column(
       children: [
-        Obx(() =>
-        controller.isLoading
+        Obx(() => controller.isLoading
             ? const CustomLoadingAPI()
             : PrimaryButton(
           title: Strings.resetPassword,

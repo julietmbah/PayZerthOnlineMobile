@@ -30,6 +30,7 @@ class ProfileScreen extends StatelessWidget {
       mobileScaffold: Scaffold(
         appBar: AppBarWidget(
           text: Strings.profile.tr,
+          onTapLeading: () => Get.back(),
         ),
         body: Obx(
           () => controller.isLoading

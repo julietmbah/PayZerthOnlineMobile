@@ -11,78 +11,180 @@ final log = logger(TransactionController);
 class TransactionController extends GetxController {
   RxList<TextEditingController> inputFieldControllers =
       <TextEditingController>[].obs;
-  RxList inputFields = [].obs;
-  List<String> listFieldName = [];
-  RxList inputFileFields = [].obs;
-  final _isLoading = false.obs;
-  bool get isLoading => _isLoading.value;
+  final isLoading = true.obs;
 
-  TransactionLogModel _transactioData = TransactionLogModel();
-  TransactionLogModel get transactioData => _transactioData;
+  final transactioData = TransactionLogModel().obs;
+
+  // NEW: Add these properties for search functionality
+  var searchQuery = ''.obs;
+
+  // Filtered lists for each transaction type
+  var filteredAddMoney = <AddMoney>[].obs;
+  var filteredCheckOut = <Checkout>[].obs;
+  var filteredWithdraw = <MoneyOut>[].obs;
+  var filteredSendMoney = <SendMoney>[].obs;
+  var filteredExchangeMoney = <ExchangeMoney>[].obs;
+  var filteredVirtualAccount = <CreateVirtualAccount>[].obs;
+  var filteredMoneyIn = <MoneyIn>[].obs;
+  var filteredBankTransfer = <BankTransfer>[].obs;
+  var filteredBillPay = <BillPay>[].obs;
+  var filteredMobileTopUp = <MobileTopUp>[].obs;
+  var filteredMobileData = <MobileData>[].obs;
+  var filteredVirtualCard = <VirtualCard>[].obs;
+  var filteredRemittance = <Remittance>[].obs;
+  var filteredMerchantPayment = <MerchantPayment>[].obs;
+  var filteredMakePayment = <MakePayment>[].obs;
+  var filteredAgentMoneyOut = <AgentMoneyOut>[].obs;
+  var filteredPayLink = <PayPayLink>[].obs;
+  var filteredPayUserPayLink = <PayUserPayLink>[].obs;
+  var filteredAddSubBalance = <AddSubBalance>[].obs;
 
   @override
   void onInit() {
     super.onInit();
     getTransactionData();
+    // Listen to search query changes to trigger filtering
+    searchQuery.listen((_) => _filterAllTransactions());
+  }
+
+  // Method to be called by the search bar's listener
+  void onSearch(String query) {
+    searchQuery.value = query;
   }
 
   // --------------------------- Api function ----------------------------------
-  Future<TransactionLogModel> getTransactionData() async {
-    inputFields.clear();
-    inputFieldControllers.clear();
-    _isLoading.value = true;
-    update();
+  Future<void> getTransactionData() async {
+    inputFieldControllers.clear(); // This is used in tatumConfirmProcess, but it's not clear where it's populated.
+    isLoading.value = true;
 
-    await ApiServices.getTransactionLogAPi().then((value) {
-      _transactioData = value!;
-      update();
-    }).catchError((onError) {
-      log.e(onError);
-    });
+    try {
+      final value = await ApiServices.getTransactionLogAPi();
+      if (value != null) {
+        transactioData.value = value;
+        // Initialize and filter lists after fetching data
+        _filterAllTransactions();
+      }
+    } catch (onError, stackTrace) {
+      log.e("Error in getTransactionData: $onError\n$stackTrace");
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
-    _isLoading.value = false;
-    update();
-    return _transactioData;
+  void _filterAllTransactions() {
+    final query = searchQuery.value.toLowerCase();
+    final original = transactioData.value.data?.transactions;
+
+    if (original == null) return;
+
+    // Helper to filter a list or return the original if the query is empty
+    List<T> filter<T>(List<T>? originalList, bool Function(T) test) {
+      if (query.isEmpty) return originalList ?? [];
+      return originalList?.where(test).toList() ?? [];
+    }
+
+    // A generic test function for common fields like trx and requestAmount
+    bool defaultTest(String? trx, String? amount) {
+      return (trx ?? '').toLowerCase().contains(query) ||
+          (amount ?? '').toLowerCase().contains(query);
+    }
+
+    // Apply filters to all transaction types
+    filteredAddMoney.value =
+        filter(original.addMoney, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredCheckOut.value = filter(
+        original.checkout, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredWithdraw.value =
+        filter(original.moneyOut, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredSendMoney.value = filter(
+        original.sendMoney, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredExchangeMoney.value = filter(
+        original.exchangeMoney, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredVirtualAccount.value = filter(original.createVirtualAccount,
+        (t) => defaultTest(t.trx, t.requestAmount));
+    filteredMoneyIn.value =
+        filter(original.moneyIn, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredBankTransfer.value = filter(
+        original.bankTransfer, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredBillPay.value =
+        filter(original.billPay, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredMobileTopUp.value = filter(
+        original.mobileTopUp, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredMobileData.value = filter(
+        original.mobileData, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredVirtualCard.value = filter(
+        original.virtualCard, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredRemittance.value = filter(
+        original.remittance, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredMerchantPayment.value = filter(original.merchantPayment,
+        (t) => defaultTest(t.trx, t.requestAmount));
+    filteredMakePayment.value = filter(
+        original.makePayment, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredAgentMoneyOut.value = filter(
+        original.agentMoneyOut, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredPayLink.value =
+        filter(original.payLink, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredPayUserPayLink.value = filter(
+        original.payUserPayLink, (t) => defaultTest(t.trx, t.requestAmount));
+    filteredAddSubBalance.value = filter(
+        original.addSubBalance, (t) => defaultTest(t.trx, t.requestAmount));
   }
 
   final _isTatumConfirmLoading = false.obs;
   bool get isTatumConfirmLoading => _isTatumConfirmLoading.value;
-  late CommonSuccessModel _addMoneyConfirm;
-  CommonSuccessModel get addMoneyConfirm => _addMoneyConfirm;
+
+  // Made nullable to avoid LateInitializationError
+  CommonSuccessModel? _addMoneyConfirm;
+  CommonSuccessModel? get addMoneyConfirm => _addMoneyConfirm;
 
   // Profile TatumConfirm process with image
-  Future<CommonSuccessModel> tatumConfirmProcess(context, String url) async {
+  Future<CommonSuccessModel?> tatumConfirmProcess(
+      BuildContext context, AddMoney transaction) async {
     _isTatumConfirmLoading.value = true;
-    update();
+    _addMoneyConfirm = null; // Reset on new attempt
 
-    Map<String, String> inputBody = {};
-    final data = _transactioData.data?.transactions?.addMoney?[1].dynamicInputs;
+    try {
+      Map<String, String> inputBody = {};
 
-    for (int i = 0; i < data!.length; i += 1) {
-      if (data[i].type != 'file') {
-        inputBody[data[i].name] = inputFieldControllers[i].text;
+      final data = transaction.dynamicInputs;
+
+      if (data != null) {
+        if (inputFieldControllers.length < data.length) {
+          log.e("Mismatch between dynamic inputs and input controllers.");
+          return null;
+        }
+        for (int i = 0; i < data.length; i += 1) {
+          if (data[i].type != 'file' && inputFieldControllers.length > i) {
+            inputBody[data[i].name] = inputFieldControllers[i].text;
+          }
+        }
       }
-    }
 
-    await ApiServices.tatumConfirmApiProcess(
-      body: inputBody,
-      url: url,
-    ).then((value) {
-      _addMoneyConfirm = value!;
-      StatusScreen.show(
-        context: context,
-        subTitle: Strings.yourMoneyAddedSucces.tr,
-        onPressed: () {
-          Get.offAllNamed(Routes.bottomNavBarScreen);
-        },
+      final value = await ApiServices.tatumConfirmApiProcess(
+        body: inputBody,
+        url: transaction.confirmUrl ?? '',
+        // url: url,
       );
-      update();
-    }).catchError((onError) {
-      log.e(onError);
-    });
 
-    _isTatumConfirmLoading.value = false;
-    update();
-    return _addMoneyConfirm;
+      if (value != null) {
+        _addMoneyConfirm = value;
+        StatusScreen.show(
+          context: context,
+          subTitle: Strings.yourMoneyAddedSucces.tr,
+          onPressed: () {
+            Get.offAllNamed(Routes.bottomNavBarScreen);
+          },
+        );
+        return _addMoneyConfirm;
+      }
+      return null;
+    } catch (onError, stackTrace) {
+      log.e("Error in tatumConfirmProcess: $onError\n$stackTrace");
+      return null; // Explicitly return null on error
+    } finally {
+      _isTatumConfirmLoading.value = false;
+    }
   }
+
+
 }

@@ -17,6 +17,7 @@ class GiftCardScreen extends StatelessWidget {
         child: Scaffold(
           appBar: AppBarWidget(
             text: Strings.giftCard.tr,
+            onTapLeading: () => Get.back(),
           ),
           floatingActionButton: _giftCardAddButton(context),
           body: Obx(

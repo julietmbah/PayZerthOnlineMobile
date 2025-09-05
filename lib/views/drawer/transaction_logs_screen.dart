@@ -30,232 +30,232 @@ import 'transactions/send_money_log_screen.dart';
 import 'transactions/virtual_card_log_screen.dart';
 import 'transactions/withdraw_log_screen.dart';
 
-class TransactionLogScreen extends StatelessWidget {
+class TransactionLogScreen extends StatefulWidget {
   TransactionLogScreen({super.key});
 
+  @override
+  State<TransactionLogScreen> createState() => _TransactionLogScreenState();
+}
+
+class _TransactionLogScreenState extends State<TransactionLogScreen>
+    with TickerProviderStateMixin {
   final controller = Get.put(TransactionController());
+  final searchController = TextEditingController();
+  late final TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: _tabItems.length, vsync: this);
+    _tabController.addListener(() {
+      // Rebuild to update the selected tab style
+      if (mounted) {
+        setState(() {});
+      }
+    });
+    // Add listener to update the controller's search query
+    searchController.addListener(() {
+      controller.onSearch(searchController.text);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return ResponsiveLayout(
-      mobileScaffold: DefaultTabController(
-        length: 19,
-        child: Scaffold(
-          appBar: TransactionAppBarWidget(
-              text: Strings.transactionLog,
-              bottomBar: PreferredSize(
-                preferredSize: _tabBarWidget.preferredSize,
-                child: ColoredBox(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  child: _tabBarWidget,
-                ),
-              )),
-          body: Obx(
-                () => controller.isLoading
-                ? const CustomLoadingAPI()
-                : _bodyWidget(context),
+      mobileScaffold: Scaffold(
+        appBar: TransactionAppBarWidget(
+          text: Strings.transactionLog,
+          onTapLeading: () => Get.back(),
+        ),
+        body: Obx(
+          () => controller.isLoading.value
+              ? const CustomLoadingAPI()
+              : _buildBody(context),
+        ),
+      ),
+    );
+  }
+
+  Widget _textWidget(String text, {required bool isSelected}) {
+    final languageController = Get.find<LanguageController>();
+    return Obx(
+      () => Text(
+        languageController.getTranslation(text),
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: (isSelected
+                ? CustomStyle.lightHeading4TextStyle
+                : CustomStyle.lightHeading4TextStyle.copyWith(
+                    color: CustomColor.primaryLightTextColor,
+                  ))
+            .copyWith(
+          fontSize: Dimensions.headingTextSize5,
+          fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
+    return Column(
+      children: [
+        _buildSearchWidget(context),
+        _buildTabGrid(context),
+        Expanded(
+          child: Container(
+            margin: EdgeInsets.symmetric(
+                horizontal: Dimensions.marginSizeHorizontal * 0.5),
+            child: TabBarView(
+              controller: _tabController,
+              physics: const BouncingScrollPhysics(),
+              children: _tabScreens,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSearchWidget(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: Dimensions.paddingSize * 0.8,
+        vertical: Dimensions.paddingSize * 0.5,
+      ),
+      child: TextFormField(
+        controller: searchController,
+        style: CustomStyle.lightHeading4TextStyle
+            .copyWith(color: CustomColor.primaryLightTextColor),
+        decoration: InputDecoration(
+          hintText: 'Search by ID, amount, etc...',
+          hintStyle: CustomStyle.lightHeading4TextStyle.copyWith(
+              color: CustomColor.primaryLightTextColor.withOpacity(0.4)),
+          prefixIcon: Icon(
+            Icons.search,
+            color: CustomColor.primaryLightTextColor.withOpacity(0.5),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+            borderSide: BorderSide(
+              color: CustomColor.primaryLightTextColor.withOpacity(0.2),
+            ),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+            borderSide: BorderSide(
+              color: CustomColor.primaryLightTextColor.withOpacity(0.2),
+            ),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+            borderSide: BorderSide(
+              color: CustomColor.primaryLightColor,
+            ),
           ),
         ),
       ),
     );
   }
 
-  // tab bar widget
-  TabBar get _tabBarWidget => TabBar(
-    dividerColor: Colors.transparent,
-    isScrollable: true,
-    labelColor: Colors.white,
-    unselectedLabelColor: CustomColor.primaryLightTextColor,
-    indicatorSize: TabBarIndicatorSize.tab,
-    labelStyle: CustomStyle.lightHeading4TextStyle.copyWith(
-      color: CustomColor.primaryLightColor,
-      fontSize: Dimensions.headingTextSize4,
-    ),
-    unselectedLabelStyle: CustomStyle.lightHeading4TextStyle.copyWith(
-      color: CustomColor.primaryLightTextColor,
-      fontSize: Dimensions.headingTextSize4,
-    ),
-    indicator: BoxDecoration(
-      shape: BoxShape.rectangle,
-      borderRadius: BorderRadius.circular(50),
-      color: CustomColor.primaryLightColor,
-    ),
-    tabs: [
-      Tab(
-        child: _textWidget(
-          Strings.addMoneyLog,
-          textAlign: TextAlign.center,
-        ),
+  Widget _buildTabGrid(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: Dimensions.paddingSize * 0.5,
+        vertical: Dimensions.paddingSize * 0.7,
       ),
-      Tab(
-        child: _textWidget(
-          Strings.checkOutLog,
-          textAlign: TextAlign.center,
+      child: GridView.builder(
+        padding: EdgeInsets.zero,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 4,
+          crossAxisSpacing: Dimensions.widthSize * 0.7,
+          mainAxisSpacing: Dimensions.heightSize * 0.7,
+          childAspectRatio: 1.8,
         ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.withdrawLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.sendMoneyLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.exchangeMoney,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.virtualAccountLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.moneyInLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-
-      Tab(
-        child: _textWidget(
-          Strings.bankDeposit,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.billPayLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.mobileTopUpLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.mobileData,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.virtualCardLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.remittanceLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.merchantPaymentLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.makePaymentLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.agentMoneyOut,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.payLink,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.payUserPayLink,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Tab(
-        child: _textWidget(
-          Strings.addSubBalanceLog,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      // Tab(
-      //   child: _textWidget(
-      //     Strings.subAccountTopUpLog,
-      //     textAlign: TextAlign.center,
-      //   ),
-      // ),
-      // Tab(
-      //   child: _textWidget(
-      //     Strings.subAccountTransferLog,
-      //     textAlign: TextAlign.center,
-      //   ),
-      // ),
-      // Tab(
-      //   child: _textWidget(
-      //     Strings.subAccountWithdrawLog,
-      //     textAlign: TextAlign.center,
-      //   ),
-      // ),
-    ],
-  );
-
-  _textWidget(text, {required TextAlign textAlign}) {
-    final languageController = Get.put(LanguageController());
-    return Obx(
-          () => Text(
-        languageController.getTranslation(text),
+        itemCount: _tabItems.length,
+        itemBuilder: (context, index) {
+          final isSelected = _tabController.index == index;
+          return GestureDetector(
+            onTap: () {
+              _tabController.animateTo(index);
+            },
+            child: Container(
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? CustomColor.primaryLightColor
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+                border: Border.all(
+                  color: isSelected
+                      ? CustomColor.primaryLightColor
+                      : CustomColor.primaryLightTextColor.withOpacity(0.2),
+                ),
+              ),
+              child: _textWidget(
+                _tabItems[index],
+                isSelected: isSelected,
+              ),
+            ),
+          );
+        },
       ),
     );
   }
 
-  _bodyWidget(BuildContext context) {
-    return Container(
-      height: MediaQuery.of(context).size.height,
-      width: MediaQuery.of(context).size.width,
-      margin: EdgeInsets.symmetric(
-          horizontal: Dimensions.marginSizeHorizontal * 0.5),
-      child: TabBarView(
-        physics: const BouncingScrollPhysics(),
-        children: [
-          AddMoneyLogScreen(controller: controller),
-          CheckOutLogScreen(controller: controller),
-          WithdrawLogScreen(controller: controller),
-          SendMoneyLogScreen(controller: controller),
-          ExchangeMoneyLogScreen(controller: controller),
-          VirtualAccountLogScreen(controller: controller),
-          MoneyInLogScreen(controller: controller),
-          BankTransferLogScreen(controller: controller),
-          BillPayLogScreen(controller: controller),
-          MobileTopUpLogScreen(controller: controller),
-          MobileDataPayLogScreen(controller: controller),
-          VirtualCardLogScreen(controller: controller),
-          RemittanceLogScreen(controller: controller),
-          MerchantPaymentLogScreen(controller: controller),
-          MakePaymentLogScreen(controller: controller),
-          AgentTransactionLogScreen(controller: controller),
-          PayLinkLogScreen(controller: controller),
-          PayUserPayLinkScreen(controller: controller),
-          AddSubBalanceLogScreen(controller: controller),
-        ],
-      ),
-    );
-  }
+  // Storing tab titles in a list for easier management
+  final List<String> _tabItems = [
+    Strings.addMoneyLog,
+    Strings.checkOutLog,
+    Strings.withdrawLog,
+    Strings.sendMoneyLog,
+    Strings.exchangeMoney,
+    Strings.virtualAccountLog,
+    Strings.moneyInLog,
+    Strings.bankDeposit,
+    Strings.billPayLog,
+    Strings.mobileTopUpLog,
+    Strings.mobileData,
+    Strings.virtualCardLog,
+    Strings.remittanceLog,
+    Strings.merchantPaymentLog,
+    Strings.makePaymentLog,
+    Strings.agentMoneyOut,
+    Strings.payLink,
+    Strings.payUserPayLink,
+    Strings.addSubBalanceLog,
+  ];
+
+  // Storing TabBarView children in a list
+  List<Widget> get _tabScreens => [
+        AddMoneyLogScreen(controller: controller),
+        CheckOutLogScreen(controller: controller),
+        WithdrawLogScreen(controller: controller),
+        SendMoneyLogScreen(controller: controller),
+        ExchangeMoneyLogScreen(controller: controller),
+        VirtualAccountLogScreen(controller: controller),
+        MoneyInLogScreen(controller: controller),
+        BankTransferLogScreen(controller: controller),
+        BillPayLogScreen(controller: controller),
+        MobileTopUpLogScreen(controller: controller),
+        MobileDataPayLogScreen(controller: controller),
+        VirtualCardLogScreen(controller: controller),
+        RemittanceLogScreen(controller: controller),
+        MerchantPaymentLogScreen(controller: controller),
+        MakePaymentLogScreen(controller: controller),
+        AgentTransactionLogScreen(controller: controller),
+        PayLinkLogScreen(controller: controller),
+        PayUserPayLinkScreen(controller: controller),
+        AddSubBalanceLogScreen(controller: controller),
+      ];
 }

@@ -105,7 +105,7 @@ class TransactionLogScreen extends StatelessWidget {
           // add new tab
           Tab(
             child: _textWidget(
-              'Exchange Money Log',
+              'Exchange Money',
               textAlign: TextAlign.center,
             ),
           ),
