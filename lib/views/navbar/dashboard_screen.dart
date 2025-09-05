@@ -597,7 +597,7 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Open Bank Account With FCMB',
+                  'Open Bank Account With FCMB (MFB)',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

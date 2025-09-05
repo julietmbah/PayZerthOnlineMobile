@@ -39,7 +39,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Please provide your date of birth to create a new FCMB wallet account',
+                'Please provide your date of birth to create a new FCMB (MFB) wallet account',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.7),
@@ -236,7 +236,7 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
         padding: const EdgeInsets.all(24),
         child: Consumer<AccountProvider>(
           builder: (context, provider, child) {
-            print("DEBUG: Consumer rebuilding - error: ${provider.error}, isLoading: ${provider.isLoading}");
+            // print("DEBUG: Consumer rebuilding - error: ${provider.error}, isLoading: ${provider.isLoading}");
             return Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -305,10 +305,10 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'DEBUG INFO:',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-                      ),
+                      // Text(
+                      //   'DEBUG INFO:',
+                      //   style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                      // ),
                       Text(
                         'Error: ${provider.error ?? "null"}',
                         style: TextStyle(color: Colors.white, fontSize: 12),

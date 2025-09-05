@@ -625,7 +625,7 @@ Widget _buildOtpAndDobWidget(
           const SizedBox(height: 24),
           if (accountDetails != null) ...[
             _buildAccountCard(
-              'FCMB Wallet',
+              'FCMB (MFB) Virtual Account',
               [
                 'Account Number: ${accountDetails.fcmbWallet.accountNumber}',
                 'Wallet Tier: ${accountDetails.fcmbWallet.walletTier}',
