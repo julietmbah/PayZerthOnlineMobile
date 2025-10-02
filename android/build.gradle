@@ -1,13 +1,12 @@
 buildscript {
-//    ext.kotlin_version = '1.7.10'
-    ext.kotlin_version = '2.1.10'
+    ext.kotlin_version = '2.0.21'
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.9.3'
+        classpath 'com.android.tools.build:gradle:8.7.3'   // ✅ updated
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
         classpath 'com.google.gms:google-services:4.4.3'
     }
@@ -20,7 +19,6 @@ allprojects {
     }
 }
 
-// Add this block to fix JVM compatibility issues
 subprojects {
     afterEvaluate { project ->
         if (project.hasProperty('android')) {
@@ -31,7 +29,7 @@ subprojects {
                 }
             }
         }
-        
+
         project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
             kotlinOptions {
                 jvmTarget = "11"
